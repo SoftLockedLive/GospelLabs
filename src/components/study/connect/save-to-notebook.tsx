@@ -87,11 +87,9 @@ export function SaveToNotebook({ session, source, note, savedCard, ready, unavai
               Include my note
             </label>
           )}
-          <p className="max-w-sm text-xs leading-relaxed text-pretty text-sacred-muted">
-            {unavailable
-              ? `Your Notebook can’t be opened right now. ${unavailable}`
-              : `Optional. Keeps ${source.label} in your Notebook so you can find it again.`}
-          </p>
+          {unavailable && (
+            <p className="max-w-sm text-xs leading-relaxed text-pretty text-sacred-muted">Your Notebook can’t be opened right now. {unavailable}</p>
+          )}
         </>
       )}
 

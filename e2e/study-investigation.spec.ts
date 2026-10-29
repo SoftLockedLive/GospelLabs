@@ -1,6 +1,6 @@
 /**
  * A guided investigation from start to discovery, answered through the UI:
- * gentle feedback and hints for wrong answers, "Continue anyway" from the
+ * gentle feedback and hints for wrong answers, "Skip this step" from the
  * start and "Show me" after two tries, quick vs. deep paths, changing
  * difficulty mid-way, side questions that return to the same step, resuming
  * after a reload, remembering the level and length for the next
@@ -14,7 +14,7 @@
  * core steps, and a deep session adds one deeper step and two side questions.
  */
 import { expect, test, type Page } from "@playwright/test";
-import { ACTIVITY_TYPE_LABELS, type CheckedActivity } from "@/domain/study/content-schema";
+import type { CheckedActivity } from "@/domain/study/content-schema";
 import { STUDY_DATA_VERSION, type DiscoveryCard, type StudyProgress } from "@/domain/study/user-data";
 import { RELATION_PHRASES } from "@/domain/study/vocabulary";
 import {
@@ -72,7 +72,7 @@ function putRaw(page: Page, store: string, records: readonly unknown[]) {
   );
 }
 
-test("a wrong answer points back to the evidence without giving it away, then hints, then Show me after two tries; Continue anyway is there from the start", async ({ page }) => {
+test("a wrong answer points back to the evidence without giving it away, then hints, then Show me after two tries; Skip this step is there from the start", async ({ page }) => {
   await startInvestigation(page, ID, { difficulty: "medium", length: "quick" });
   const activity = activityAt(whoDidSin, "medium");
   if (activity.type !== "clue") throw new Error("Expected a clue activity on the first step at medium");
@@ -80,20 +80,19 @@ test("a wrong answer points back to the evidence without giving it away, then hi
   const correct = activity.question.options.find((option) => activity.question.correct.includes(option.id))!;
   const wrong = activity.question.options.filter((option) => !activity.question.correct.includes(option.id));
 
-  // The question opens once every clue has been examined.
+  // The question opens once every clue has been opened.
   const group = section.getByRole("group", { name: activity.question.prompt });
   for (const radio of await group.getByRole("radio").all()) await expect(radio).toBeDisabled();
-  await expect(section.getByText("Examine every clue to answer.")).toBeVisible();
+  await expect(section.getByText("Open every clue to answer.")).toBeVisible();
   // Hints are available from the start, quietly, and so is moving on: nobody is held on a step.
   await expect(section.getByRole("button", { name: "Need a hint?" })).toBeVisible();
-  await expect(section.getByRole("button", { name: "Continue anyway" })).toBeVisible();
-  await expect(section.getByRole("button", { name: "Show me" })).toHaveCount(0);
-  await expect(section.getByText(/^You can keep looking/)).toHaveCount(0);
+  await expect(section.getByRole("button", { name: "Skip this step" })).toBeVisible();
+  await expect(section.getByRole("button", { name: "Show me the answer" })).toHaveCount(0);
 
   // First wrong answer: calm feedback that points at the evidence, never the answer.
   await answer(page, section, activity, wrongResponse(activity, 0));
   await checkButton(section).click();
-  await expect(section.getByText("Not yet. Look again at the evidence.")).toBeVisible();
+  await expect(section.getByText("Not yet. Try another answer.")).toBeVisible();
   await expect(section.getByText(wrong[0].feedback!)).toBeVisible();
   await expect(group.getByRole("radio", { name: startsWith(wrong[0].text) })).toHaveAccessibleName(/Look again$/);
   await expect(group.getByRole("radio", { name: startsWith(correct.text) })).toHaveAccessibleName(correct.text);
@@ -102,21 +101,19 @@ test("a wrong answer points back to the evidence without giving it away, then hi
   // The same answer can't be checked again until it changes.
   await expect(checkButton(section)).toBeDisabled();
   // One try isn't enough to be shown the answer (hints remain).
-  await expect(section.getByRole("button", { name: "Show me" })).toHaveCount(0);
-  await expect(section.getByText(/^You can keep looking/)).toHaveCount(0);
+  await expect(section.getByRole("button", { name: "Show me the answer" })).toHaveCount(0);
 
   // Hints come one at a time, each in the list of hints.
   const hints = section.getByRole("list", { name: "Hints" }).getByRole("listitem");
   await section.getByRole("button", { name: "Need a hint?" }).click();
   await expect(hints).toHaveText([`Hint 1: ${activity.hints[0]}`]);
 
-  // A second try opens "Show me", explained in words.
+  // A second try opens "Show me the answer".
   await answer(page, section, activity, wrongResponse(activity, 1));
   await checkButton(section).click();
   await expect(section.getByText(wrong[1].feedback!)).toBeVisible();
-  await expect(section.getByText("You can keep looking, see the answer with an explanation, or continue and come back later.")).toBeVisible();
-  await expect(section.getByRole("button", { name: "Show me" })).toBeVisible();
-  await expect(section.getByRole("button", { name: "Continue anyway" })).toBeVisible();
+  await expect(section.getByRole("button", { name: "Show me the answer" })).toBeVisible();
+  await expect(section.getByRole("button", { name: "Skip this step" })).toBeVisible();
 
   // When the hints run out, "More help" points to the evidence to reread (labeled as a suggestion).
   expect(activity.hints).toHaveLength(3);
@@ -129,40 +126,41 @@ test("a wrong answer points back to the evidence without giving it away, then hi
   await expect(hints.last()).toContainText("Lay the clues side by side.");
   await expect(hints.last()).toContainText("Suggested by Gospel Labs");
 
-  // Show me: the answer with its explanation, saved as shown rather than discovered.
-  await section.getByRole("button", { name: "Show me" }).click();
+  // Show me the answer: the answer with its explanation, labeled as shown (Gospel Labs' suggestion) rather than discovered.
+  await section.getByRole("button", { name: "Show me the answer" }).click();
   await expect(section.getByText("Here is the answer, and why")).toBeVisible();
-  await expect(section.getByText("Because you chose to see the answer, this is saved as “Suggested by Gospel Labs” rather than “You discovered.”")).toBeVisible();
   await expect(section.getByText(activity.explanation)).toBeVisible();
+  await expect(section.getByText(activity.explanation).locator("xpath=..")).toContainText("Suggested by Gospel Labs");
   await expect(group.getByRole("radio", { name: startsWith(correct.text) })).toBeChecked();
   await expect(stepStatus(page, 0)).toHaveAccessibleName(/Step 1: .*, completed with the answer shown/);
   // Nobody is scored for it.
   await expectNoScoring(page);
 });
 
-test("Continue anyway moves on at once, even before trying, and the step can be tried again later", async ({ page }) => {
+test("Skip this step moves on at once, even before trying, and the step can be tried again later", async ({ page }) => {
   await startInvestigation(page, ID, { difficulty: "medium", length: "quick" });
   await solveStep(page, whoDidSin, "medium");
   const activity = activityAt(whereArtThou, "medium") as CheckedActivity;
   const section = activitySection(stepArticle(page, whereArtThou), activity);
   // Nothing tried yet: moving on is already offered, the answer isn't.
-  await expect(section.getByRole("button", { name: "Continue anyway" })).toBeVisible();
-  await expect(section.getByRole("button", { name: "Show me" })).toHaveCount(0);
-  await section.getByRole("button", { name: "Continue anyway" }).click();
+  await expect(section.getByRole("button", { name: "Skip this step" })).toBeVisible();
+  await expect(section.getByRole("button", { name: "Show me the answer" })).toHaveCount(0);
+  await section.getByRole("button", { name: "Skip this step" }).click();
 
-  // On to the next step, with the skipped one marked "moved on" (not completed).
+  // On to the next step, with the skipped one marked "skipped" (not completed).
   await expect(stepArticle(page, whoIsWithYou)).toBeVisible();
-  await expect(stepStatus(page, 1)).toHaveAccessibleName(/Step 2: .*, moved on/);
-  await expect(stepStatus(page, 2)).toHaveAccessibleName(/Step 3: .*, in progress \(current\)|Step 3: .*, not started \(current\)/);
+  await expect(stepStatus(page, 1)).toHaveAccessibleName(/Step 2: .*, skipped/);
+  await expect(stepStatus(page, 2)).toHaveAccessibleName(/Step 3: .*, (in progress|not started)$/);
+  await expect(stepStatus(page, 2)).toHaveAttribute("aria-current", "step");
 
   // Back to it from the progress path: it can still be worked out.
   await stepStatus(page, 1).click();
   const article = stepArticle(page, whereArtThou);
-  await expect(article.getByText("You moved on from this step. You can try it again here any time.")).toBeVisible();
+  await expect(article.getByText("You skipped this step. You can still try it here.")).toBeVisible();
   await answer(page, section, activity);
   await checkButton(section).click();
   await expect(fitsTheEvidence(section)).toBeVisible();
-  await expect(stepStatus(page, 1)).toHaveAccessibleName(/Step 2: .*, completed( \(current\))?$/);
+  await expect(stepStatus(page, 1)).toHaveAccessibleName(/Step 2: .*, completed$/);
 });
 
 test("the browser's Back button returns from the steps to the overview, without leaving the investigation", async ({ page }) => {
@@ -186,7 +184,7 @@ test("quick and deep sessions follow different paths, and only deep sessions off
   await startInvestigation(page, ID, { difficulty: "medium", length: "quick" });
   await expect(progressSteps(page)).toHaveCount(quick.length);
   await solveStep(page, whoDidSin, "medium", { next: false });
-  await expect(page.getByRole("complementary", { name: "A related question" })).toHaveCount(0);
+  await expect(page.getByRole("complementary", { name: "Side question" })).toHaveCount(0);
   await page.getByRole("button", { name: "Next step" }).click();
   // The deeper step is left out of a quick session.
   await expect(stepArticle(page, whereArtThou)).toBeVisible();
@@ -199,7 +197,7 @@ test("quick and deep sessions follow different paths, and only deep sessions off
   await expect(progressSteps(page)).toHaveCount(deep.length);
   await expect(stepStatus(page, 1)).toHaveAccessibleName(new RegExp(`Step 2: ${hardThings.title}, not started`));
   await stepStatus(page, 0).click();
-  await expect(page.getByRole("complementary", { name: "A related question" })).toContainText(branchAt("easier-for-others").question);
+  await expect(page.getByRole("complementary", { name: "Side question" })).toContainText(branchAt("easier-for-others").question);
 });
 
 test("difficulty can change mid-way without losing finished steps; side questions return to the same step; the discovery keeps provenance", async ({ page }) => {
@@ -210,13 +208,13 @@ test("difficulty can change mid-way without losing finished steps; side question
   const first = activityAt(whoDidSin, "medium") as CheckedActivity;
   const firstSection = activitySection(stepArticle(page, whoDidSin), first);
   await wrongTries(page, firstSection, first);
-  await firstSection.getByRole("button", { name: "Show me" }).click();
+  await firstSection.getByRole("button", { name: "Show me the answer" }).click();
 
   // A side question is offered here. Explore it, finish it, and come back to this same step.
   const easier = branchAt("easier-for-others");
-  const offer = page.getByRole("complementary", { name: "A related question" });
+  const offer = page.getByRole("complementary", { name: "Side question" });
   await expect(offer).toContainText(easier.question);
-  await expect(offer).toContainText("Optional · 1 step · you’ll come right back here");
+  await expect(offer).toContainText("1 step · you’ll come right back here");
   await offer.getByRole("button", { name: "Explore" }).click();
   const banner = page.getByRole("region", { name: "Side question" });
   await expect(banner).toContainText("Side question · step 1 of 1");
@@ -229,7 +227,8 @@ test("difficulty can change mid-way without losing finished steps; side question
   await expect(banner).toHaveCount(0);
   await expect(offer.getByText("Explored", { exact: true })).toBeVisible();
   await expect(offer.getByRole("button", { name: "Explore again" })).toBeVisible();
-  await expect(stepStatus(page, 0)).toHaveAccessibleName(/Step 1: .*completed with the answer shown \(current\)/);
+  await expect(stepStatus(page, 0)).toHaveAccessibleName(/Step 1: .*completed with the answer shown$/);
+  await expect(stepStatus(page, 0)).toHaveAttribute("aria-current", "step");
 
   // Step 2 (deep only), worked out. Its side question can be left at once, back to the same step.
   await page.getByRole("button", { name: "Next step" }).click();
@@ -248,16 +247,17 @@ test("difficulty can change mid-way without losing finished steps; side question
   await pick(settings.getByRole("radio", { name: /^Easy/ }));
   await settings.getByRole("button", { name: "Done" }).click();
   await expect(page.getByRole("button", { name: /change difficulty or session length/ })).toContainText("Easy · Deep");
-  await expect(stepArticle(page, hardThings).getByText("Evidence Connections · Medium")).toBeVisible();
+  await expect(activitySection(stepArticle(page, hardThings), activityAt(hardThings, "medium"))).toBeVisible();
   await expect(stepStatus(page, 0)).toHaveAccessibleName(/completed with the answer shown/);
-  await expect(stepStatus(page, 1)).toHaveAccessibleName(/Step 2: .*, completed \(current\)/);
+  await expect(stepStatus(page, 1)).toHaveAccessibleName(/Step 2: .*, completed$/);
+  await expect(stepStatus(page, 1)).toHaveAttribute("aria-current", "step");
 
   // Step 3 now comes at Easy. Answer part of it, then reload: position and answer are restored.
   await page.getByRole("button", { name: "Next step" }).click();
   const third = activityAt(whereArtThou, "easy");
   if (third.type !== "sort") throw new Error("Expected a sort activity on step 3 at easy");
   const thirdArticle = stepArticle(page, whereArtThou);
-  await expect(thirdArticle.getByText("Sort It Out · Easy")).toBeVisible();
+  await expect(activitySection(thirdArticle, third)).toBeVisible();
   const [firstItem] = third.items;
   const firstCategory = third.categories.find((category) => category.id === firstItem.category)!;
   await thirdArticle.getByRole("group", { name: firstItem.text, exact: true }).getByRole("radio", { name: firstCategory.label, exact: true }).check();
@@ -303,7 +303,6 @@ test("difficulty can change mid-way without losing finished steps; side question
   await page.getByText("See everything you found").click();
   const discovered = page.getByRole("region", { name: "What you discovered" });
   const shown = page.getByRole("region", { name: "Shown along the way" });
-  await expect(discovered).toContainText("You discovered");
   await expect(shown).toContainText("Suggested by Gospel Labs");
   for (const connection of demonstrated) await expect(discovered.getByRole("listitem").filter({ hasText: sentence(connection) }).first()).toBeVisible();
   for (const connection of suggested) await expect(shown.getByRole("listitem").filter({ hasText: sentence(connection) }).first()).toBeVisible();
@@ -322,7 +321,7 @@ test("reloading inside a side question, right after a choice, resumes there with
   await startInvestigation(page, ID, { difficulty: "medium", length: "deep" });
   await solveStep(page, whoDidSin, "medium", { next: false });
   const easier = branchAt("easier-for-others");
-  await page.getByRole("complementary", { name: "A related question" }).getByRole("button", { name: "Explore" }).click();
+  await page.getByRole("complementary", { name: "Side question" }).getByRole("button", { name: "Explore" }).click();
   const branchStep = easier.steps[0];
   const activity = activityAt(branchStep, "medium");
   if (activity.type !== "clue") throw new Error("Expected a clue activity in the side question at medium");
@@ -333,19 +332,20 @@ test("reloading inside a side question, right after a choice, resumes there with
 
   // Examine one clue and reload at once, as someone closing the tab right after a tap would.
   await section.getByRole("button", { name: /^Clue 1\b/ }).click();
-  await expect(section.getByText(`1 of ${activity.clues.length} examined`)).toBeVisible();
+  await expect(section.getByText(`1 of ${activity.clues.length} opened`)).toBeVisible();
   await page.reload();
   // Resume is offered right under the question, without scrolling past the introduction.
   await page.getByRole("region", { name: "Continue" }).getByRole("button", { name: "Resume", exact: true }).click();
   const banner = page.getByRole("region", { name: "Side question" });
   await expect(banner).toContainText(easier.question);
-  await expect(section.getByText(`1 of ${activity.clues.length} examined`)).toBeVisible();
+  await expect(section.getByText(`1 of ${activity.clues.length} opened`)).toBeVisible();
   await expect(section.getByRole("button", { name: /^Clue 1\b/ })).toHaveAttribute("aria-expanded", "true");
 
   // Returning still comes back to the step the side question was opened from.
   await banner.getByRole("button", { name: "Return to the investigation" }).click();
   await expect(stepArticle(page, whoDidSin)).toBeVisible();
-  await expect(stepStatus(page, 0)).toHaveAccessibleName(/Step 1: .*, completed \(current\)/);
+  await expect(stepStatus(page, 0)).toHaveAccessibleName(/Step 1: .*, completed$/);
+  await expect(stepStatus(page, 0)).toHaveAttribute("aria-current", "step");
 });
 
 test("study preferences choose the starting difficulty and length of a new investigation", async ({ page }) => {
@@ -357,9 +357,9 @@ test("study preferences choose the starting difficulty and length of a new inves
   await page.goto(`/investigate/${ID}`);
   await expect(page.getByRole("group", { name: "Difficulty" }).getByRole("radio", { name: /^Complex/ })).toBeChecked();
   await expect(page.getByRole("group", { name: "Session" }).getByRole("radio", { name: /^Deep/ })).toBeChecked();
-  await page.getByRole("button", { name: "Begin the investigation" }).click();
+  await page.getByRole("region", { name: "How would you like to study?" }).getByRole("button", { name: "Begin", exact: true }).click();
   await expect(progressSteps(page)).toHaveCount(deep.length);
-  await expect(stepArticle(page, whoDidSin).getByText(`${ACTIVITY_TYPE_LABELS[activityAt(whoDidSin, "complex").type]} · Complex`)).toBeVisible();
+  await expect(activitySection(stepArticle(page, whoDidSin), activityAt(whoDidSin, "complex"))).toBeVisible();
   await expect(page.getByRole("button", { name: /change difficulty or session length/ })).toContainText("Complex · Deep");
   const [progress] = await readStore<StudyProgress>(page, "studyProgress");
   expect(progress).toMatchObject({ difficulty: "complex", length: "deep" });
@@ -374,7 +374,7 @@ test("a new learner starts at Easy, and the level and length they begin with ope
   await expect(page.getByRole("region", { name: "Begin" })).toContainText("Easy · Quick");
 
   await chooseStudySettings(page, { difficulty: "hard", length: "deep" });
-  await page.getByRole("button", { name: "Begin the investigation" }).click();
+  await page.getByRole("region", { name: "How would you like to study?" }).getByRole("button", { name: "Begin", exact: true }).click();
   await expect(stepArticle(page, deep[0])).toBeVisible();
 
   // The next investigation opens at Hard and Deep, and Settings shows them as the preferences.
@@ -428,7 +428,7 @@ test("studying a finished investigation again updates the same Discovery Card, a
 
 test("progress saved by a newer version of the investigation is shown read-only and never saved over", async ({ page }) => {
   await page.goto(`/investigate/${ID}`);
-  await expect(page.getByRole("button", { name: "Begin the investigation" })).toBeVisible();
+  await expect(page.getByRole("region", { name: "How would you like to study?" }).getByRole("button", { name: "Begin", exact: true })).toBeVisible();
   const at = new Date().toISOString();
   const state = (status: "started" | "complete") => ({ status, difficulty: "medium", attempts: 1, hintsShown: 0, revealed: false, skipped: false, updatedAt: at });
   // As a newer build would save it: a step and a side question this build doesn't have, and an answer in progress.
@@ -466,7 +466,7 @@ test("progress saved by a newer version of the investigation is shown read-only 
 
 test("progress that can't be read is never replaced: the investigation can only be studied without saving", async ({ page }) => {
   await page.goto(`/investigate/${ID}`);
-  await expect(page.getByRole("button", { name: "Begin the investigation" })).toBeVisible();
+  await expect(page.getByRole("region", { name: "How would you like to study?" }).getByRole("button", { name: "Begin", exact: true })).toBeVisible();
   const at = new Date().toISOString();
   // A finished investigation with one damaged field: this version can't read it, but it holds the learner's work.
   const damaged = {
@@ -489,7 +489,7 @@ test("progress that can't be read is never replaced: the investigation can only 
   const setup = page.getByRole("region", { name: "How would you like to study?" });
   await expect(setup.getByRole("alert")).toContainText("Your saved progress couldn’t be loaded.");
   await expect(setup.getByRole("button", { name: "Reload" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Begin the investigation" })).toHaveCount(0);
+  await expect(page.getByRole("region", { name: "How would you like to study?" }).getByRole("button", { name: "Begin", exact: true })).toHaveCount(0);
   await expect(page.getByRole("button", { name: /^Resume/ })).toHaveCount(0);
   await chooseStudySettings(page, { difficulty: "medium", length: "quick" });
   await page.getByRole("button", { name: "Study without saving" }).click();

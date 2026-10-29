@@ -147,8 +147,7 @@ export function HighlightList({ items, reference, themes, recentId, onUpdate, on
   if (!items.length) {
     return (
       <p className="rounded-xl border border-dashed border-line-strong px-4 py-5 text-sm leading-relaxed text-muted">
-        No highlights yet. Tap the words that stand out to you, then save them. Tag a highlight with a theme to mark something you
-        found.
+        No highlights yet.
       </p>
     );
   }

@@ -14,7 +14,7 @@ test("explore a trail in any order, record discoveries, and resume where you lef
   await expect(page.getByText("Discovery trail · 5 steps")).toHaveCount(1);
   await page.goto("/questions/forgiveness-before-the-atonement");
   await expect(page.getByRole("heading", { name: "Discovery trail: Forgiveness before the Atonement" })).toBeVisible();
-  await page.getByRole("link", { name: "Start a research notebook" }).click();
+  await page.getByRole("link", { name: "Start a research project" }).click();
 
   // The Question section points to the trail, which lives in Research.
   await expect(page.getByRole("textbox", { name: "Question", exact: true })).toHaveValue(QUESTION);
@@ -63,7 +63,7 @@ test("explore a trail in any order, record discoveries, and resume where you lef
   );
   await expect(trailPanel(page).getByRole("checkbox", { name: /explored this step/ })).toBeChecked();
 
-  // My Library shows trail progress, and backups include the notes.
+  // My research shows trail progress, and backups include the notes.
   await page.goto("/library");
   await expect(libraryItem(page, QUESTION)).toContainText("1 of 5 steps explored");
   await page.goto("/settings/data");

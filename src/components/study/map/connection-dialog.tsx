@@ -84,12 +84,6 @@ export function ConnectionDialog({ graph, editor, onClose, onSaved }: Connection
       open={editor !== null}
       onClose={onClose}
       title={editing ? "Edit your connection" : "Connect two things on your Map"}
-      description={
-        <>
-          Connections you add are your own interpretation, and are labeled that way on your Map. Explain in your own words
-          why you see them as connected.
-        </>
-      }
       className="max-w-xl"
       footer={
         <>
@@ -137,7 +131,7 @@ export function ConnectionDialog({ graph, editor, onClose, onSaved }: Connection
 
         <Field
           label="Why you see this connection"
-          hint="In your own words. Only you see it, on this device."
+          hint="In your own words."
           error={submitted ? errors.note : undefined}
         >
           {(props) => (

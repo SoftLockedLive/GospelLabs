@@ -16,7 +16,7 @@ export function SaveIndicator({ status, onRetry }: { status: SaveStatus; onRetry
       return (
         <p className={`${pill} border-dashed border-line-strong text-subtle`}>
           <CircleDashed aria-hidden className="size-3.5" />
-          Not saved yet · saves when you start editing
+          Saves when you start typing
         </p>
       );
     case "pending":
@@ -31,7 +31,7 @@ export function SaveIndicator({ status, onRetry }: { status: SaveStatus; onRetry
       return (
         <p className={`${pill} border-line text-subtle`}>
           <Check aria-hidden className="size-3.5 text-green" />
-          Saved on this device
+          Saved
         </p>
       );
     case "error":

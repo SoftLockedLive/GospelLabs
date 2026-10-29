@@ -12,7 +12,7 @@ export default function QuestionBankPage() {
       <PageHeader
         eyebrow="Question Bank"
         title="Find a question worth studying"
-        description="Curated questions with suggested starting points. None of them comes with a predetermined answer."
+        description="Questions to research yourself, with places to start. None comes with a set answer."
       />
       <QuestionBankBrowser questions={QUESTION_BANK} />
     </PageContainer>

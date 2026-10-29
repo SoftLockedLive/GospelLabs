@@ -140,7 +140,7 @@
     {
       "type": "sort",
       "id": "long-suffering-or-not",
-      "prompt": "Sort each example: is it long-suffering as the scriptures describe it, or something long-suffering does not ask of anyone?",
+      "prompt": "Sort each example against how the scriptures describe long-suffering.",
       "sourceIds": [
         "dc-121-41-43",
         "ephesians-4-1-2",

@@ -14,7 +14,7 @@ const WIDTHS = [320, 768, 1280] as const;
 /**
  * A 1.x research notebook as people really left them: no title (so its long
  * question names it), and a saved discovery with a pasted link in it. The
- * Notebook lists these under "From your research notebooks".
+ * Notebook lists these under "From your research projects".
  */
 const LONG_RESEARCH_NOTEBOOK = {
   ...RECORD_FROM_1_1,
@@ -134,7 +134,7 @@ for (const width of WIDTHS) {
     }
     // The Map's List view, too.
     await page.goto("/map");
-    await page.getByRole("radio", { name: "List view" }).locator("xpath=ancestor::label[1]").click();
+    await page.getByRole("radio", { name: "List", exact: true }).locator("xpath=ancestor::label[1]").click();
     await expect(page.getByRole("heading", { level: 3, name: CARD_FROM_2_0.concepts[0].label })).toBeVisible();
     await expectNoHorizontalOverflow(page, `/map (List view) at ${width}px`);
 

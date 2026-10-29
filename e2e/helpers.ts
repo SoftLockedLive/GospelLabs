@@ -1,6 +1,6 @@
 import { expect, type Page } from "@playwright/test";
 
-export const sections = (page: Page) => page.getByRole("navigation", { name: "Notebook sections" });
+export const sections = (page: Page) => page.getByRole("navigation", { name: "Project steps" });
 
 export async function goToSection(page: Page, name: string) {
   await sections(page).getByRole("button", { name: new RegExp(name) }).click();
@@ -15,7 +15,7 @@ export async function openActivity(page: Page, name: string) {
 }
 
 export async function expectSaved(page: Page) {
-  await expect(page.getByText("Saved on this device").filter({ visible: true })).toBeVisible();
+  await expect(page.getByText("Saved", { exact: true }).filter({ visible: true })).toBeVisible();
 }
 
 /** Creates and saves a small investigation with one piece of evidence. Returns its URL. */
@@ -28,7 +28,7 @@ export async function createInvestigation(page: Page, title: string): Promise<st
 
   await goToSection(page, "Research");
   await openActivity(page, "Evidence");
-  await page.getByRole("button", { name: "Add evidence", exact: true }).first().click();
+  await addEvidenceButton(page).click();
   await page.getByRole("textbox", { name: "Source title or reference" }).fill("Luke 9:23");
   await page.getByRole("textbox", { name: "Observation" }).fill("Following Christ is described as a daily choice.");
   await page.locator("form").getByRole("button", { name: "Add evidence" }).click();
@@ -36,14 +36,21 @@ export async function createInvestigation(page: Page, title: string): Promise<st
   return page.url();
 }
 
-/** The item for an investigation in My Library. */
+/** The item for an investigation in My research. */
 export const libraryItem = (page: Page, title: string) =>
   page.getByRole("article").filter({ has: page.getByRole("heading", { name: title, exact: true }) });
+
+/**
+ * The button that opens the evidence form: "Add your first evidence" in the empty state, otherwise
+ * "Add evidence" above the cards (only one of them shows at a time).
+ */
+export const addEvidenceButton = (page: Page) =>
+  page.getByRole("button", { name: /^Add (your first )?evidence$/ }).first();
 
 /** Adds an evidence card in Research. */
 export async function addEvidence(page: Page, title: string, observation: string) {
   await openActivity(page, "Evidence");
-  await page.getByRole("button", { name: "Add evidence", exact: true }).first().click();
+  await addEvidenceButton(page).click();
   await page.getByRole("textbox", { name: "Source title or reference" }).fill(title);
   await page.getByRole("textbox", { name: "Observation" }).fill(observation);
   await page.locator("form").getByRole("button", { name: "Add evidence" }).click();

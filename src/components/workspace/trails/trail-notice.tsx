@@ -25,7 +25,7 @@ export function TrailNotice({
           Discovery trail: {trail.title}
         </p>
         <p className="mt-1 text-xs leading-relaxed text-muted">
-          {trail.steps.length} steps · {explored} explored. Optional, and you can take the steps in any order.
+          {trail.steps.length} steps · {explored} explored
         </p>
       </div>
       <Button variant="secondary" size="sm" className="self-start sm:self-center" onClick={onOpen}>

@@ -91,12 +91,11 @@ export function StoragePanel() {
         info.canPersist && (
           <div className="flex flex-col items-start gap-2">
             <p className="text-muted">
-              When a device runs low on space, browsers may clear site data. You can ask this browser to keep
-              Gospel Labs data.
+              When a device runs low on space, browsers may clear site data.
             </p>
             <Button variant="secondary" size="md" onClick={requestPersistence}>
               <ShieldCheck aria-hidden />
-              Keep my data protected
+              Ask the browser to keep my data
             </Button>
             {requestDenied && (
               <p role="status" className="text-xs text-subtle">

@@ -9,9 +9,9 @@ import { MOTION_LABELS, MOTION_PREFERENCES, updatePreferences, usePreferences, t
 
 const MOTION_DESCRIPTIONS: Record<MotionPreference, string> = {
   system: "Subtle motion, or none when your device asks for reduced motion.",
-  full: "Gentle but expressive: content rises into place, confirmations settle, and new discoveries glow.",
-  subtle: "Shorter, smaller movements. Feedback without distraction.",
-  off: "No animation. Everything simply appears in place.",
+  full: "Things slide in, and new discoveries glow.",
+  subtle: "Smaller, quicker movements.",
+  off: "No animation.",
 };
 
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
@@ -58,8 +58,7 @@ export function MotionSelector() {
 
       {reduced && (
         <HelpText>
-          Your device is set to reduce motion, and Gospel Labs always respects that: animation stays off whichever option you
-          choose here.
+          Your device is set to reduce motion, so animation stays off whatever you choose here.
         </HelpText>
       )}
 

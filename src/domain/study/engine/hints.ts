@@ -76,7 +76,7 @@ export const LOOK_AGAIN: Record<ActivityType, string> = {
   "evidence-connect": "Take one statement at a time. Read each piece of evidence and ask: does this say what the statement says?",
   clue: "Lay the clues side by side. The answer should fit every clue, not just one of them.",
   "build-principle": "Start with what the evidence states plainly. Leave out any piece that adds something the sources don't say.",
-  compare: "For each perspective, look for the words in the sources that speak to it. If none do, it may go beyond them.",
+  compare: "For each statement, look for the words in the sources that speak to it. If none do, the sources don’t say it.",
   "scripture-connect": "Read the passages one after the other, and notice the words and ideas they share.",
   "vocab-match": "Find each term where it appears in the scriptures. How is it used there?",
   sort: "Take the items one at a time, and test each against the description of each group.",

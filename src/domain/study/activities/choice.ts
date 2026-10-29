@@ -59,7 +59,7 @@ export function checkChoice(question: ChoiceQuestion, selected: readonly string[
 
   let summary: string;
   if (correct) summary = question.multiple ? "Those answers fit the evidence." : "That fits the evidence.";
-  else if (!question.multiple) summary = "Not yet. Look again at the evidence.";
+  else if (!question.multiple) summary = "Not yet. Try another answer.";
   else if (wrong > 0) {
     summary = `${capitalize(countOf(wrong, "choice doesn't", "choices don't"))} fit the evidence.`;
     if (remaining > 0) summary += ` There ${remaining === 1 ? "is" : "are"} also ${countOf(remaining, "more answer", "more answers")} to find.`;

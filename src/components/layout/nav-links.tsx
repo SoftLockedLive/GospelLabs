@@ -162,7 +162,7 @@ function MoreMenu({ open, onClose, pathname }: { open: boolean; onClose: () => v
             <MoreLink item={SETTINGS_ITEM} active={pathname !== null && isNavItemActive(SETTINGS_ITEM, pathname)} onNavigate={onClose} />
           </li>
         </ul>
-        <p className="px-3 text-[13px] leading-relaxed text-subtle">No accounts or tracking. Everything you study stays on this device.</p>
+        <p className="px-3 text-[13px] leading-relaxed text-subtle">No accounts or tracking. Your study stays on this device.</p>
       </nav>
     </Sheet>
   );

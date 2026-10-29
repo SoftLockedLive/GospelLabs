@@ -149,7 +149,6 @@ export function StartScreen({ investigation, progress, preferences, blocked = nu
               </li>
             ))}
           </ul>
-          <p className="mt-4 text-sm text-muted">This investigation looks for what the sources say.</p>
         </section>
       )}
 
@@ -176,9 +175,7 @@ export function StartScreen({ investigation, progress, preferences, blocked = nu
             <h2 id="study-setup" className="text-heading text-fg">
               {progress && !completed ? "Pick up where you left off" : "How would you like to study?"}
             </h2>
-            <p className="mt-1 text-[0.9375rem] leading-relaxed text-muted">
-              Difficulty changes the kind of thinking each step asks for, not how many questions there are. You can change either one at any time.
-            </p>
+            <p className="mt-1 text-[0.9375rem] leading-relaxed text-muted">You can change these any time.</p>
           </div>
           {blocked && (
             <StorageNotice
@@ -204,18 +201,15 @@ export function StartScreen({ investigation, progress, preferences, blocked = nu
               {
                 value: "quick",
                 label: `Quick · about ${investigation.estimatedMinutes.quick} min`,
-                description: `${mainPath(investigation, "quick").length} steps: the heart of the investigation.`,
+                description: `${mainPath(investigation, "quick").length} steps.`,
               },
               {
                 value: "deep",
                 label: `Deep · about ${investigation.estimatedMinutes.deep} min`,
-                description: investigation.branches.length ? "Every step, plus side questions to explore along the way." : "Every step, including the deeper ones.",
+                description: investigation.branches.length ? "Every step, plus side questions." : "Every step, including the deeper ones.",
               },
             ]}
           />
-          {progress && !completed && (
-            <p className="text-xs leading-relaxed text-subtle">Steps you&rsquo;ve finished stay finished at the level you did them.</p>
-          )}
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <Button size="lg" onClick={begin} className="w-full sm:w-auto">
               {blocked
@@ -224,7 +218,7 @@ export function StartScreen({ investigation, progress, preferences, blocked = nu
                   ? `Resume · step ${Math.min(completion.currentIndex + 1, completion.total)} of ${completion.total}`
                   : completed
                     ? "Look through the steps"
-                    : "Begin the investigation"}
+                    : "Begin"}
               <ArrowRight aria-hidden />
             </Button>
             {progress && !blocked && (
@@ -297,7 +291,7 @@ function PrimaryQuestionCard({ investigation }: { investigation: StudyInvestigat
         onClick={() => setOpen((value) => !value)}
         className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-md text-[0.9375rem] font-semibold text-accent hover:text-accent-strong sm:min-h-0 sm:py-1"
       >
-        Primary and secondary questions
+        Where this idea comes from
         <ChevronDown aria-hidden className={cn("size-4 transition-transform", open && "rotate-180")} />
       </button>
       {open && (
@@ -306,10 +300,6 @@ function PrimaryQuestionCard({ investigation }: { investigation: StudyInvestigat
             In his BYU devotional <cite className="not-italic text-fg">Stand Forever</cite> (January 2019), Elder Lawrence E. Corbridge
             distinguished a few primary questions from the many secondary ones. He taught that the primary questions are the most
             important to answer, and that their answers give perspective for the secondary questions.
-          </p>
-          <p>
-            Every guided investigation names the primary question it ultimately rests on, so you can see how today&rsquo;s question
-            connects to the ones that matter most.
           </p>
           <a
             href={STAND_FOR_EVER_URL}

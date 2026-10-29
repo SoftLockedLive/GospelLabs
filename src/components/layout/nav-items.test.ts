@@ -30,9 +30,9 @@ describe("navigation", () => {
     expect(new Set(phone)).toEqual(new Set(NAV_ITEMS.map((item) => item.href)));
   });
 
-  it("keeps the 1.x research pages, with their names, under Research", () => {
+  it("keeps the 1.x research pages under Research", () => {
     const research = NAV_GROUPS.find((group) => group.id === "research");
-    expect(research?.items.map((item) => item.label)).toEqual(["Question Bank", "My Library"]);
+    expect(research?.items.map((item) => item.label)).toEqual(["Question Bank", "My research"]);
   });
 
   it("marks More as current on pages it contains", () => {

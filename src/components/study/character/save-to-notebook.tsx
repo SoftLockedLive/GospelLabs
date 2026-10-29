@@ -31,8 +31,7 @@ export function SaveToNotebook() {
             Keep what you’ve studied
           </h2>
           <p className="mt-1 text-sm leading-relaxed text-muted">
-            Your Notebook card for {attribute.name.toLowerCase()} gathers its definition, the words you opened, and the connections and sources on this
-            page. It also places {attribute.name.toLowerCase()} on your Map. Finishing an activity updates the card for you.
+            Saves {attribute.name.toLowerCase()} to your Notebook and Map, with the words you opened. Finished activities are added for you.
           </p>
           {card && (
             <p className="mt-2 inline-flex items-center gap-1.5 text-xs text-subtle">
@@ -44,7 +43,7 @@ export function SaveToNotebook() {
         <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <Button onClick={() => void handleSave()} disabled={state === "saving"} className="w-full sm:w-auto">
             <BookmarkPlus aria-hidden />
-            {card ? "Update Notebook card" : "Save to Notebook"}
+            {card ? "Update Discovery Card" : "Save to Notebook"}
           </Button>
           {card && (
             <>

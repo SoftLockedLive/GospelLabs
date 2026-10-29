@@ -30,10 +30,8 @@ export function RecentDiscoveries({ cards, total, now }: { cards: readonly Disco
     return (
       <div className="flex flex-col items-start gap-4 rounded-xl bg-surface-sunken p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
         <div>
-          <p className="font-serif text-lg text-fg">Your discoveries will gather here</p>
-          <p className="mt-1 max-w-lg text-[0.9375rem] leading-relaxed text-muted">
-            Finish an investigation and Gospel Labs saves a Discovery Card of what you found, with its sources. Your
-            cards also grow your Map.
+          <p className="max-w-lg text-[0.9375rem] leading-relaxed text-muted">
+            Finish an investigation to save your first Discovery Card.
           </p>
         </div>
         <Link href={investigateHref()} className={cn(buttonClasses({ variant: "secondary" }), "w-full sm:w-auto")}>

@@ -25,7 +25,7 @@
     "quick": 10,
     "deep": 25
   },
-  "intro": "Many people wonder how they can come to know for themselves that the gospel is true, and what to do with hard questions, including questions about Church history. In a 2019 BYU devotional, Elder Lawrence E. Corbridge, a General Authority Seventy, offered a way to approach questions like these: distinguish primary questions from secondary ones, answer the primary questions first, and use every method of learning, especially the divine. This investigation presents his framework as his teaching and tests it against scripture. Questions are welcome here. As Elder Corbridge put it, the methods of learning “all begin the same way: with a question.”",
+  "intro": "In a 2019 BYU devotional, Elder Lawrence E. Corbridge, a General Authority Seventy, offered a way to approach questions like these: distinguish primary questions from secondary ones, answer the primary questions first, and use every method of learning, especially the divine. This investigation presents his framework as his teaching and tests it against scripture. Questions are welcome here. As Elder Corbridge put it, the methods of learning “all begin the same way: with a question.”",
   "sources": [
     {
       "id": "corbridge-stand-for-ever-2019",
@@ -428,7 +428,7 @@
         "medium": {
           "type": "clue",
           "id": "why-primary-first",
-          "prompt": "Examine Elder Corbridge's statements, then decide why he said to answer the primary questions first.",
+          "prompt": "Why did Elder Corbridge say to answer the primary questions first?",
           "sourceIds": [
             "corbridge-stand-for-ever-2019"
           ],
@@ -466,7 +466,7 @@
           ],
           "question": {
             "id": "why-first",
-            "prompt": "According to Elder Corbridge, why answer the primary questions first?",
+            "prompt": "Which answer fits the clues best?",
             "options": [
               {
                 "id": "foundation",
@@ -506,7 +506,7 @@
             "For the ‘resolved right away’ statement, look at what he says a person can do with things they don't understand.",
             "Two statements are supported, two are contradicted, and one says more than he did about timing."
           ],
-          "explanation": "Elder Corbridge ranked questions; he didn't discourage them. He taught that questions begin every method of learning, and James 1:5 invites us to ask God. He said secondary questions have answers, and he also acknowledged that “we may not know the answer to every question,” teaching that a person grounded in the primary questions can live with that. He didn't say when every answer will come.",
+          "explanation": "Elder Corbridge ranked questions; he didn't discourage them. He said secondary questions have answers, and he also acknowledged that “we may not know the answer to every question,” teaching that a person grounded in the primary questions can live with that.",
           "perspectives": [
             {
               "id": "weak-faith",
@@ -548,7 +548,7 @@
         "complex": {
           "type": "build-principle",
           "id": "principle-primary-first",
-          "prompt": "Build a principle that Elder Corbridge's teaching and James 1:5 support together. Leave out fragments they don't support.",
+          "prompt": "Build a principle that Elder Corbridge's teaching and James 1:5 support together, leaving out pieces they don't support.",
           "sourceIds": [
             "corbridge-stand-for-ever-2019",
             "james-1-5"
@@ -556,9 +556,9 @@
           "hints": [
             "Start with how questions differ, then what to do first.",
             "James 1:5 describes how God responds to those who ask.",
-            "Leave out the fragments about avoiding hard questions and disproving every claim; Elder Corbridge taught neither."
+            "Leave out the pieces about avoiding hard questions and disproving every claim; Elder Corbridge taught neither."
           ],
-          "explanation": "The principle combines Elder Corbridge's ordering (primary questions first, with secondary ones answered or paling in significance) with James's promise that God gives “liberally” and “upbraideth not”: He doesn't scold those who ask. The distractors misread Elder Corbridge. He said not to put your head in the sand, and he warned that “you cannot prove a positive by disproving every negative.”",
+          "explanation": "The principle combines Elder Corbridge's ordering (primary questions first, with secondary ones answered or paling in significance) with James's promise that God gives “liberally” and “upbraideth not”: He doesn't scold those who ask. The leftover pieces misread Elder Corbridge. He said not to put your head in the sand, and he warned that “you cannot prove a positive by disproving every negative.”",
           "fragments": [
             {
               "id": "not-equal",
@@ -704,7 +704,7 @@
         "medium": {
           "type": "scripture-connect",
           "id": "doing-studying-asking",
-          "prompt": "Each of these passages asks the learner to do something. Answer each question from the verses.",
+          "prompt": "Each of these passages asks the reader to do something.",
           "sourceIds": [
             "john-7-16-17",
             "dc-9-7-9",
@@ -796,7 +796,7 @@
         "hard": {
           "type": "clue",
           "id": "why-divine-trumps",
-          "prompt": "Elder Corbridge said the divine method “ultimately trumps everything else.” Examine the clues, then choose what they show together.",
+          "prompt": "What do the clues show about Elder Corbridge's statement that the divine method “ultimately trumps everything else”?",
           "sourceIds": [
             "corbridge-stand-for-ever-2019",
             "1-corinthians-2-11-14",
@@ -879,7 +879,7 @@
             "For the ‘same day’ statement, ask whether Moroni says when the manifestation will come.",
             "Two statements are supported, two are contradicted, and one adds a timeline the sources don't give."
           ],
-          "explanation": "The sources make room for every method: doing (John 7:17), reasoning and evidence (D&C 9:8; Elder Corbridge), and the Spirit (1 Corinthians 2; Moroni 10). They contradict the ideas that study alone can produce a spiritual witness and that evidence has no place in faith. And while Moroni promises a manifestation, he doesn't say when it will come, so claims about timing go beyond these sources.",
+          "explanation": "The sources make room for every method: doing (John 7:17), reasoning and evidence (D&C 9:8; Elder Corbridge), and the Spirit (1 Corinthians 2; Moroni 10). They contradict the ideas that study alone can produce a spiritual witness and that evidence has no place in faith.",
           "perspectives": [
             {
               "id": "doing-teaches",
@@ -1136,7 +1136,7 @@
         "hard": {
           "type": "clue",
           "id": "the-game-of-clue",
-          "prompt": "Elder Corbridge compared learning by elimination to a board game. Examine the clues, then choose the best summary of his reasoning.",
+          "prompt": "What was Elder Corbridge's reasoning when he compared learning by elimination to a board game?",
           "sourceIds": [
             "corbridge-stand-for-ever-2019",
             "matthew-16-13-17"
@@ -1211,7 +1211,7 @@
         "complex": {
           "type": "scripture-connect",
           "id": "affirmative-witness",
-          "prompt": "Read Matthew 16, 1 Corinthians 2, and Moroni 10 side by side. Answer each question, drawing on Elder Corbridge's teaching too.",
+          "prompt": "Read Matthew 16, 1 Corinthians 2, and Moroni 10 side by side, drawing on Elder Corbridge's teaching too.",
           "sourceIds": [
             "matthew-16-13-17",
             "1-corinthians-2-11-14",
@@ -1347,7 +1347,7 @@
         "easy": {
           "type": "sort",
           "id": "do-or-notice",
-          "prompt": "Alma's experiment has two parts: what you do, and what you notice. Sort each phrase from Alma 32:27–28.",
+          "prompt": "Sort each phrase from Alma 32:27–28 by its part in Alma's experiment.",
           "sourceIds": [
             "alma-32-26-28"
           ],
@@ -1423,7 +1423,7 @@
         "medium": {
           "type": "scripture-connect",
           "id": "desire-to-witness",
-          "prompt": "Compare Alma 32, Ether 12:6, and John 7:17. Answer each question from the verses.",
+          "prompt": "Compare Alma 32, Ether 12:6, and John 7:17.",
           "sourceIds": [
             "alma-32-26-28",
             "ether-12-6",
@@ -1567,7 +1567,7 @@
         "complex": {
           "type": "build-principle",
           "id": "principle-experiment",
-          "prompt": "Build a principle that Alma 32, John 7:17, and Ether 12:6 support together. Leave out fragments they don't support.",
+          "prompt": "Build a principle that Alma 32, John 7:17, and Ether 12:6 support together, leaving out pieces they don't support.",
           "sourceIds": [
             "alma-32-26-28",
             "john-7-16-17",
@@ -1577,9 +1577,9 @@
           "hints": [
             "Begin with the smallest starting point Alma accepts.",
             "Then add what to do, what to notice, and when a witness comes.",
-            "Leave out the fragments that add a deadline or require proof before starting."
+            "Leave out the pieces that add a deadline or require proof before starting."
           ],
-          "explanation": "This principle draws on Alma 32:27–28 (desire, give place, enlarge, enlighten), John 7:17 (do His will), and Ether 12:6 (a witness after the trial of faith). It fits the scientific method as Elder Corbridge described it, applied to the word of God. The distractors add a deadline Alma never gives, or reverse the order by requiring proof before the experiment begins.",
+          "explanation": "This principle draws on Alma 32:27–28 (desire, give place, enlarge, enlighten), John 7:17 (do His will), and Ether 12:6 (a witness after the trial of faith). It fits the scientific method as Elder Corbridge described it, applied to the word of God. The leftover pieces add a deadline Alma never gives, or reverse the order by requiring proof before the experiment begins.",
           "fragments": [
             {
               "id": "desire",
@@ -1769,7 +1769,7 @@
             "For the statement about Peter, ask whether John 6 says anything about his unanswered questions.",
             "Two statements are supported, two are contradicted, and one goes beyond what John 6 says."
           ],
-          "explanation": "These sources show faith that holds on to what it knows while some things remain unclear. They contradict the idea that one unanswered question cancels everything else, or that Nephi had to understand everything first. The statement about Peter is subtle: John 6 gives his reason for staying but doesn't say whether he had questions. Elder Holland's counsel is not to deny questions, but to put first what you know.",
+          "explanation": "These sources show faith that holds on to what it knows while some things remain unclear. They contradict the idea that one unanswered question cancels everything else, or that Nephi had to understand everything first. Elder Holland's counsel is not to deny questions, but to put first what you know.",
           "perspectives": [
             {
               "id": "faith-with-open-questions",
@@ -1839,7 +1839,7 @@
       "activity": {
         "type": "reflect",
         "id": "reflect-whom-say-ye",
-        "prompt": "The Savior asked His disciples, “But whom say ye that I am?” Each person answers that question for themselves. If you'd like, write a question you want to bring to Heavenly Father about His Son, or one small way you could “experiment upon my words” this week.",
+        "prompt": "The Savior asked His disciples, “But whom say ye that I am?” Each person answers that question for themselves. Write a question you want to bring to Heavenly Father about His Son, or one small way you could “experiment upon my words” this week.",
         "sourceIds": [
           "matthew-16-13-17",
           "alma-32-26-28",
@@ -1862,7 +1862,7 @@
     {
       "id": "church-history-questions",
       "question": "What can I do with a hard question about Church history?",
-      "intro": "Many people come across questions about the Church's past, such as something a past leader said or did, or a practice that has changed over time. This side question won't try to settle specific historical issues; those deserve careful study with reliable sources. Instead, it looks at how Church leaders have counseled approaching such questions.",
+      "intro": "This side question won't try to settle specific historical issues; those deserve careful study with reliable sources. Instead, it looks at how Church leaders have counseled approaching such questions.",
       "returnNote": "For specific topics, the Church's Gospel Topics Essays and Church History Topics are good places to start. You can also bring your questions to a parent, teacher, or leader you trust.",
       "steps": [
         {
@@ -1882,7 +1882,7 @@
             "easy": {
               "type": "sort",
               "id": "counsel-or-caution",
-              "prompt": "Sort each approach to a hard historical question: counsel these sources give, or something they caution against.",
+              "prompt": "Sort each approach to a hard historical question.",
               "sourceIds": [
                 "corbridge-stand-for-ever-2019",
                 "uchtdorf-come-join-with-us-2013",
@@ -2027,7 +2027,7 @@
     {
       "id": "not-sure-i-believe-yet",
       "question": "What if I'm not sure I believe yet?",
-      "intro": "Some people aren't sure yet what they believe. That's an honest place to be. President Dieter F. Uchtdorf described a Church “that honors personal agency so strongly” and said, “we respect those who honestly search for truth.” Scripture speaks gently to this place: belief can begin as no more than a desire, and honest questions can sit alongside real faith.",
+      "intro": "That's an honest place to be. President Dieter F. Uchtdorf described a Church “that honors personal agency so strongly” and said, “we respect those who honestly search for truth.” Scripture speaks gently to this place: belief can begin as no more than a desire, and honest questions can sit alongside real faith.",
       "returnNote": "Wherever you are, you're welcome to keep studying. Elder Holland told a young man who could say only that he believed that he “need never apologize” for that.",
       "steps": [
         {
@@ -2047,7 +2047,7 @@
             "medium": {
               "type": "scripture-connect",
               "id": "partial-faith",
-              "prompt": "Read Mark 9:23–24, Alma 32:27, and D&C 46:13–14. Answer each question from the verses.",
+              "prompt": "Read Mark 9:23–24, Alma 32:27, and D&C 46:13–14.",
               "sourceIds": [
                 "mark-9-23-24",
                 "alma-32-26-28",

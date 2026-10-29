@@ -137,7 +137,7 @@ test("Come unto Christ reflection is optional, saves as you type, and doesn't af
 
 test("an investigation saved before reflections and discoveries keeps all of its data", async ({ page }) => {
   await page.goto("/library");
-  await expect(page.getByText("No research notebooks yet")).toBeVisible();
+  await expect(page.getByText("No research projects yet")).toBeVisible();
   await putRawRecord(page, RECORD_BEFORE_REFLECTION);
 
   await page.goto(`/investigations/view?id=${RECORD_BEFORE_REFLECTION.id}`);

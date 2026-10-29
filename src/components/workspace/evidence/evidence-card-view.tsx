@@ -42,7 +42,7 @@ export function EvidenceCardView({
             {citationCount > 0 && (
               <span className="inline-flex items-center gap-1 text-xs text-subtle">
                 <Link2 aria-hidden className="size-3" />
-                Cited by {citationCount} {citationCount === 1 ? "claim" : "claims"}
+                Used in {citationCount} {citationCount === 1 ? "key point" : "key points"}
               </span>
             )}
             {connectionCount > 0 && (

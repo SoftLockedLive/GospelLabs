@@ -68,7 +68,7 @@ export function PassageLibrary({ passages }: { passages: readonly PassageListIte
                     )}
                   </span>
                 ) : (
-                  <span>Not explored yet</span>
+                  <span />
                 )}
                 <ArrowRight aria-hidden className="size-4 text-subtle transition-transform group-hover:translate-x-0.5 group-hover:text-accent" />
               </span>

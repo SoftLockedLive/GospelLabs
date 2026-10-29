@@ -87,7 +87,7 @@ export async function startInvestigation(page: Page, id: string, settings: { dif
   await page.goto(`/investigate/${id}`);
   await expect(page.getByRole("heading", { level: 1, name: inv.title })).toBeVisible();
   await chooseStudySettings(page, settings);
-  await page.getByRole("button", { name: "Begin the investigation" }).click();
+  await page.getByRole("region", { name: "How would you like to study?" }).getByRole("button", { name: "Begin", exact: true }).click();
   await expect(stepArticle(page, pathSteps(inv, settings.length)[0])).toBeVisible();
   return inv;
 }
@@ -304,13 +304,13 @@ export async function solveActivity(page: Page, scope: Locator, activity: Activi
 
 /**
  * Different wrong answers in a row, each checked. The default count is just enough to offer "Show me"
- * ("Continue anyway" is there from the start).
+ * ("Skip this step" is there from the start).
  */
 export async function wrongTries(page: Page, section: Locator, activity: CheckedActivity, count = ATTEMPTS_BEFORE_REVEAL) {
   for (let variant = 0; variant < count; variant++) {
     await answer(page, section, activity, wrongResponse(activity, variant));
     await checkButton(section).click();
-    await expect(section.getByText("Change your answer, then check again.")).toBeVisible();
+    await expect(checkButton(section)).toHaveAttribute("aria-disabled", "true");
   }
 }
 

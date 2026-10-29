@@ -127,7 +127,7 @@ for (const theme of THEMES) {
     }
     // The Map as a list, and a Connect session read to the end.
     await page.goto("/map");
-    await page.getByRole("radio", { name: "List view" }).locator("xpath=ancestor::label[1]").click();
+    await page.getByRole("radio", { name: "List", exact: true }).locator("xpath=ancestor::label[1]").click();
     await expectNoViolations(page, `/map List view (${theme.name})`);
     await page.goto("/connect");
     // Today's session varies by date, and so does how many sections it has: continue until its pause is offered.
@@ -161,7 +161,7 @@ for (const theme of THEMES) {
     await answer(page, section, activity);
     await checkButton(section).click();
     await expectNoViolations(page, `a finished step with a side question offered (${theme.name})`);
-    await page.getByRole("complementary", { name: "A related question" }).getByRole("button", { name: "Explore" }).click();
+    await page.getByRole("complementary", { name: "Side question" }).getByRole("button", { name: "Explore" }).click();
     await expectNoViolations(page, `inside a side question (${theme.name})`);
     await page.getByRole("region", { name: "Side question" }).getByRole("button", { name: "Return to the investigation" }).click();
 
@@ -271,7 +271,7 @@ test("keyboard focus is always visible on study controls", async ({ page }) => {
   await expect(page.getByRole("radio", { name: /^Medium/ })).toBeFocused();
   await expect(page.getByRole("radio", { name: /^Medium/ })).toBeChecked();
   await expectVisibleFocus(page, "the next difficulty choice");
-  const begin = page.getByRole("button", { name: "Begin the investigation" });
+  const begin = page.getByRole("region", { name: "How would you like to study?" }).getByRole("button", { name: "Begin", exact: true });
   for (let i = 0; i < 20 && !(await begin.evaluate((el) => el === document.activeElement)); i++) await page.keyboard.press("Tab");
   await expectVisibleFocus(page, "the Begin button");
   await page.keyboard.press("Enter");

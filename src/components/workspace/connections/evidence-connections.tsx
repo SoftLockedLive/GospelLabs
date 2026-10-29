@@ -61,9 +61,6 @@ export function EvidenceConnections({
             Evidence connections
             {connections.length > 0 && <span className="font-normal text-subtle">({connections.length})</span>}
           </h3>
-          <p className="mt-1 text-xs leading-relaxed text-subtle">
-            Note how two pieces of evidence relate. Every connection is yours; Gospel Labs never makes or judges them.
-          </p>
         </div>
         {evidence.length >= 2 && (
           <Button
@@ -74,7 +71,7 @@ export function EvidenceConnections({
             onClick={() => onOpenForm()}
           >
             <Plus aria-hidden />
-            Create connection
+            Add a connection
           </Button>
         )}
       </div>
@@ -99,8 +96,7 @@ export function EvidenceConnections({
           )}
           {connections.length === 0 && !form && (
             <p className="rounded-lg border border-dashed border-line-strong px-4 py-3 text-sm leading-relaxed text-muted">
-              No connections yet. Connect two pieces of evidence to note whether one supports, challenges, or raises a
-              question about the other, or simply connects to it.
+              No connections yet.
             </p>
           )}
           {allConnected && <p className="text-xs text-subtle">Every pair of evidence is connected.</p>}

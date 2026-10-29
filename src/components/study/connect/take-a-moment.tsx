@@ -60,7 +60,7 @@ export function TakeAMoment() {
             <div className="size-2.5 rounded-full bg-sacred-accent/70" />
           </div>
           <p className="max-w-xs font-serif text-lg leading-relaxed text-pretty text-sacred-fg">
-            Be still. Read the verses again, or simply rest. Stay as long as you like.
+            Be still. Read the verses again, or simply rest.
           </p>
           <Button variant="ghost" size="lg" onClick={close}>
             Continue when you’re ready

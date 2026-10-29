@@ -62,8 +62,8 @@ describe("ActivityRenderer", () => {
       createElement(ActivityRenderer, { activity, sources, onComplete: noop, allowSkip: true, initialState: { attempts: 3, hintsShown: 1 } }),
     );
     if (activity.type !== "reflect") {
-      expect(stuck).toContain("Show me");
-      expect(stuck).toContain("Continue anyway");
+      expect(stuck).toContain("Show me the answer");
+      expect(stuck).toContain("Skip this step");
     }
 
     const revealed = render(
@@ -92,7 +92,7 @@ describe.each(investigations.map(({ registry, investigation }) => [investigation
 
   it("renders the start screen, new and in progress", () => {
     const fresh = render(createElement(StartScreen, { investigation, progress: null, preferences: DEFAULT_PREFERENCES, onStart: noop, onRestart: noop, onReview: noop }));
-    expect(fresh).toContain("Begin the investigation");
+    expect(fresh).toContain("Begin<svg");
     const progress = startProgress(investigation, { difficulty: "hard", length: "deep", now: NOW });
     expect(render(createElement(StartScreen, { investigation, progress, preferences: DEFAULT_PREFERENCES, onStart: noop, onRestart: noop, onReview: noop }))).toContain(
       "Resume",
@@ -107,7 +107,7 @@ describe.each(investigations.map(({ registry, investigation }) => [investigation
       const html = render(createElement(StartScreen, { ...props, progress, blocked }));
       expect(html).toContain(escape(NEWER_CONTENT_MESSAGE));
       expect(html).toContain(">Reload<");
-      for (const action of ["Resume", "Begin the investigation", "Look through the steps", "Start over", "Study it again", "Review your discovery", "Study without saving"]) {
+      for (const action of ["Resume", "Begin<svg", "Look through the steps", "Start over", "Study it again", "Review your discovery", "Study without saving"]) {
         expect(html).not.toContain(action);
       }
     }
@@ -122,7 +122,7 @@ describe.each(investigations.map(({ registry, investigation }) => [investigation
     expect(html).toContain("Your saved progress couldn’t be loaded.");
     expect(html).toContain(escape(message));
     expect(html).toContain("Study without saving");
-    expect(html).not.toContain("Begin the investigation");
+    expect(html).not.toContain("Begin<svg");
     expect(html).not.toContain("Start over");
   });
 

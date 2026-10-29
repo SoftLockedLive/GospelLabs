@@ -10,8 +10,6 @@ import type { ActivityChecker, CheckResult, HighlightResponse, ItemFeedback, Ite
 
 type Highlight = ActivityOf<"highlight">;
 
-export const WRONG_PHRASE_FEEDBACK = "This phrase doesn't answer the question. Read it again in its verse.";
-
 /** How many targets must be found. */
 export const targetsRequired = (activity: Highlight) => activity.minTargets ?? activity.targets.length;
 
@@ -47,7 +45,6 @@ export const highlight: ActivityChecker<Highlight, HighlightResponse> = {
       } else {
         wrong++;
         marks[String(index)] = "incorrect";
-        feedback.push({ itemId: String(index), message: WRONG_PHRASE_FEEDBACK });
       }
     }
     const required = targetsRequired(activity);

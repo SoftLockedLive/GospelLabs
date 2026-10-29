@@ -387,7 +387,7 @@ describe("scripture-connect", () => {
   it("uses the question's own wording when there is only one question", () => {
     const single = make("scripture-connect", { ...scripture, questions: [scripture.questions[0]] });
     const result = check(single, { answers: { q1: ["law"] } });
-    expect(result.summary).toBe("Not yet. Look again at the evidence.");
+    expect(result.summary).toBe("Not yet. Try another answer.");
     expect(result.marks.q1).toBe("incorrect");
   });
 });
@@ -445,7 +445,7 @@ describe("sort", () => {
   it("asks about the chosen category without naming the right one", () => {
     const result = check(sortActivity, { placements: { temptations: "v12", death: "v12", infirmities: "v12" } });
     expect(result.marks).toEqual({ temptations: "incorrect", death: "correct", infirmities: "correct" });
-    expect(result.feedback).toEqual([{ itemId: "temptations", message: "Look again at this one. Does the evidence put it under ‘Verse 12’?" }]);
+    expect(result.feedback).toEqual([{ itemId: "temptations", message: "Does the evidence put it under ‘Verse 12’?" }]);
     expect(result.summary).toBe("One of these still needs another look; it’s marked.");
   });
 });

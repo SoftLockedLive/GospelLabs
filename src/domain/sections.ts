@@ -13,13 +13,13 @@ export const SECTIONS: readonly SectionInfo[] = [
     id: "question",
     step: 1,
     title: "Question",
-    summary: "Frame what you want to understand and why it matters to you.",
+    summary: "Ask your question, and say why it matters to you.",
   },
   {
     id: "hypothesis",
     step: 2,
     title: "Hypothesis",
-    summary: "Note your current thinking. Optional, and free to change.",
+    summary: "Your best guess for now. Writing it down helps you notice when your study changes your mind.",
   },
   {
     id: "research",

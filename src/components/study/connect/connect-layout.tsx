@@ -22,9 +22,6 @@ export function ConnectHeader() {
       <ArtImage use="connect" ratio="square" decorative sizes="6rem" priority className="mx-auto mb-5 size-24 rounded-full ring-1 ring-sacred-line" />
       <p className="scripture-caps text-sacred-accent">A few quiet minutes</p>
       <h1 className="text-title mt-2">Connect with Christ</h1>
-      <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-pretty text-sacred-muted">
-        A quiet space to come to know the Savior. There’s no timer.
-      </p>
     </header>
   );
 }

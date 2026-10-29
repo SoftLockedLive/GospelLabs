@@ -7,11 +7,11 @@ export const metadata: Metadata = { title: "Appearance" };
 
 export default function AppearanceSettingsPage() {
   return (
-    <SettingsPage title="Appearance" description="Saved in this browser, and included in your backups.">
-      <SettingsGroup title="Theme" description="Every theme has the same layout. Parchment is made for long reading; System follows your device.">
+    <SettingsPage title="Appearance">
+      <SettingsGroup title="Theme">
         <ThemeSelector />
       </SettingsGroup>
-      <SettingsGroup title="Motion" description="How much the screen moves when something appears or an answer is confirmed. Never needed to understand anything.">
+      <SettingsGroup title="Motion" description="How much things move on screen.">
         <MotionSelector />
       </SettingsGroup>
     </SettingsPage>

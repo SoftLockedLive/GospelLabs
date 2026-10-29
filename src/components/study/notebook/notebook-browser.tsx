@@ -75,30 +75,9 @@ export function NotebookBrowser({ filters, onFiltersChange, returnFocusTo, annou
     }
   }, [loaded]);
 
-  const header = (
-    <p className="max-w-2xl text-[0.9375rem] leading-relaxed text-muted">
-      Each investigation you finish adds a Discovery Card here. In Scripture Explorer, Character of Christ, and Connect with
-      Christ, choose Save to add one.
-    </p>
-  );
-
   // Wait for research notebooks too: deciding on the empty state before they load flashed the wrong one.
-  if (cardsState.status === "loading" || researchState.status === "loading") {
-    return (
-      <div className="flex flex-col gap-8">
-        {header}
-        <NotebookSkeleton />
-      </div>
-    );
-  }
-  if (cardsState.status === "error") {
-    return (
-      <div className="flex flex-col gap-8">
-        {header}
-        <StorageErrorState error={cardsState.error} />
-      </div>
-    );
-  }
+  if (cardsState.status === "loading" || researchState.status === "loading") return <NotebookSkeleton />;
+  if (cardsState.status === "error") return <StorageErrorState error={cardsState.error} />;
 
   const { unreadable } = cardsState.value;
   const narrowed = hasActiveFilters(filters);
@@ -107,12 +86,7 @@ export function NotebookBrowser({ filters, onFiltersChange, returnFocusTo, annou
     onFiltersChange((current) => ({ ...current, [key]: value }));
 
   if (cards.length === 0 && allResearch.length === 0) {
-    return (
-      <div className="flex flex-col gap-8">
-        {header}
-        <NotebookEmptyState hasResearchNotebooks={investigations.length > 0} />
-      </div>
-    );
+    return <NotebookEmptyState hasResearchNotebooks={investigations.length > 0} />;
   }
 
   const searchBox = (
@@ -141,8 +115,6 @@ export function NotebookBrowser({ filters, onFiltersChange, returnFocusTo, annou
 
   return (
     <div className="flex flex-col gap-8">
-      {header}
-
       {unreadable > 0 && (
         <p role="status" className="flex items-start gap-2 rounded-lg border border-amber/40 bg-amber-soft px-4 py-3 text-sm text-fg">
           <FileWarning aria-hidden className="mt-0.5 size-4 shrink-0 text-amber" />
@@ -169,7 +141,7 @@ export function NotebookBrowser({ filters, onFiltersChange, returnFocusTo, annou
                 value={filters.origin ?? ""}
                 onChange={(event) => setFilter("origin", (event.target.value || null) as DiscoveryOrigin | null)}
               >
-                <option value="">Everywhere</option>
+                <option value="">From anywhere</option>
                 {options.origins.map((option) => (
                   <option key={option.value} value={option.value}>
                     {option.label} ({option.count})
@@ -197,7 +169,7 @@ export function NotebookBrowser({ filters, onFiltersChange, returnFocusTo, annou
                 onChange={(event) => setFilter("sourceKind", (event.target.value || null) as SourceKind | null)}
                 disabled={options.sourceKinds.length === 0}
               >
-                <option value="">All kinds of sources</option>
+                <option value="">All sources</option>
                 {options.sourceKinds.map((option) => (
                   <option key={option.value} value={option.value}>
                     {option.label} ({option.count})
@@ -264,7 +236,7 @@ function NoCardsYet() {
     <div className="flex flex-col gap-3 rounded-xl bg-surface-sunken px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
       <p className="flex items-start gap-2.5 text-[0.9375rem] leading-relaxed text-muted">
         <NotebookPen aria-hidden className="mt-0.5 size-4 shrink-0" />
-        No Discovery Cards yet. Finish an investigation and one is added here.
+        No Discovery Cards yet.
       </p>
       <ButtonLink href={investigateHref()} variant="secondary" size="sm" className="h-11 shrink-0 sm:h-9">
         <Compass aria-hidden />
@@ -280,7 +252,7 @@ function NotebookEmptyState({ hasResearchNotebooks = false }: { hasResearchNoteb
       icon={NotebookPen}
       headingLevel={2}
       title="Your Notebook grows as you study"
-      description="Finish an investigation and a Discovery Card is added here automatically, with what you found and the sources behind it. In Scripture Explorer, Character of Christ, and Connect with Christ, you choose Save to add one. There’s nothing you have to write."
+      description="Finish an investigation, or choose Save in Scripture Explorer, Character of Christ, or Connect with Christ."
       action={
         <div className="flex flex-col gap-3 sm:flex-row">
           <ButtonLink href={investigateHref()}>
@@ -294,7 +266,7 @@ function NotebookEmptyState({ hasResearchNotebooks = false }: { hasResearchNoteb
           {hasResearchNotebooks && (
             <ButtonLink href="/library" variant="ghost">
               <Library aria-hidden />
-              Your research notebooks
+              My research
             </ButtonLink>
           )}
         </div>

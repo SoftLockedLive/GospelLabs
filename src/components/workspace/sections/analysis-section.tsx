@@ -12,12 +12,11 @@ export function AnalysisSection({ investigation, actions, onNavigate }: SectionP
     <div className="flex min-w-0 flex-col gap-8">
       <EvidenceReferencePanel investigation={investigation} onManage={goToResearch} />
       <div className="flex min-w-0 flex-col gap-8">
-        <Field label="Analysis notes" hint="Where do sources agree or differ? What patterns or tensions stand out?">
+        <Field label="Analysis notes" hint="Where do your sources agree or differ? What stands out?">
           {(props) => (
             <Textarea
               {...props}
               rows={8}
-              placeholder="Compare, connect, and weigh what you’ve found"
               value={investigation.analysisNotes}
               onChange={(event) => actions.setText("analysisNotes", event.target.value)}
             />
@@ -27,8 +26,8 @@ export function AnalysisSection({ investigation, actions, onNavigate }: SectionP
           section="analysis"
           investigation={investigation}
           actions={actions}
-          title="Claims"
-          description="State specific things you’ve noticed, and link the evidence behind each one."
+          title="Key points"
+          description="Link each one to the evidence behind it."
           placeholder="Something the evidence suggests…"
           onGoToResearch={goToResearch}
         />

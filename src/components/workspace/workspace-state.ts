@@ -18,7 +18,7 @@ const REMOVAL_LABELS: Record<RemovalAction, string> = {
   removeSubquestion: "Subquestion removed",
   removeHypothesis: "Hypothesis removed",
   removeEvidence: "Evidence removed",
-  removeClaim: "Claim removed",
+  removeClaim: "Key point removed",
   removeConnection: "Connection removed",
   removeHighlight: "Insight removed",
   removeChallengeResponse: "Challenge response removed",

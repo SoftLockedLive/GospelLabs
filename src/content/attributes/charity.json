@@ -167,7 +167,7 @@
         "‘Puffed up’ describes something swollen with air. ‘Her own’ means charity’s own interests.",
         "Two of the meanings describe pride and self-interest; the phrases that start with ‘not’ or ‘seeketh not’ are the opposite of those."
       ],
-      "explanation": "Each phrase describes love that looks outward. It doesn’t resent others’ blessings (‘envieth not’), isn’t full of itself (‘not puffed up’), isn’t self-seeking (‘seeketh not her own’), isn’t quick to anger (‘not easily provoked’), and delights in what is true (‘rejoiceth in the truth’).",
+      "explanation": "Each phrase describes love that looks outward.",
       "pairs": [
         {
           "id": "charity-envieth-not",
@@ -204,7 +204,7 @@
     {
       "type": "sort",
       "id": "charity-stated-or-assumed",
-      "prompt": "Sort each statement: does Moroni 7:45–48 say it, or is it an assumption these verses don’t support?",
+      "prompt": "Sort each statement against Moroni 7:45–48.",
       "sourceIds": [
         "moroni-7-44-48"
       ],

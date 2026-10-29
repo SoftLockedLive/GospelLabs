@@ -155,7 +155,7 @@
     {
       "type": "sort",
       "id": "humility-or-not",
-      "prompt": "Sort each example: does it show humility as the scriptures and Church teachings describe it, or not?",
+      "prompt": "Sort each example against how the scriptures and Church teachings describe humility.",
       "sourceIds": [
         "gospel-topics-humility",
         "gs-pride",
@@ -237,7 +237,7 @@
         "One word is humility’s opposite.",
         "One of the extra meanings describes timidity, which Gospel Topics says humility is not."
       ],
-      "explanation": "A humble person is teachable, depends on God, submits to His will, and is grateful; pride is the absence of these. Thinking poorly of yourself and avoiding all attention are not what the scriptures mean by humility.",
+      "explanation": "Thinking poorly of yourself and avoiding all attention are not what the scriptures mean by humility.",
       "pairs": [
         {
           "id": "humility-teachable",

@@ -26,7 +26,7 @@ test("study data and preferences made in the app survive export, delete everythi
   // A finished investigation, with a note on its card.
   await completeInvestigation(page, "one-by-one", { difficulty: "easy", length: "quick" });
   await page.getByRole("textbox", { name: /Your note/ }).fill("Each one, by name.");
-  await expect(page.getByText("Saved on this device").first()).toBeVisible();
+  await expect(page.getByText("Saved", { exact: true }).first()).toBeVisible();
   // An investigation in progress.
   const inProgress = await startInvestigation(page, "again-and-again", { difficulty: "easy", length: "quick" });
   await solveStep(page, pathSteps(inProgress, "quick")[0], "easy");
@@ -56,7 +56,7 @@ test("study data and preferences made in the app survive export, delete everythi
   await page.goto("/settings/study");
   await pick(page.getByRole("group", { name: "Default difficulty" }).getByRole("radio", { name: /^Hard/ }));
   await page.goto("/settings/data");
-  await expect(savedData(page)).toHaveText(["0 research notebooks", "2 investigations", "1 Discovery Card", "1 Map connection", "2 explored passages and attributes", "0 journal entries"]);
+  await expect(savedData(page)).toHaveText(["0 research projects", "2 investigations", "1 Discovery Card", "1 Map connection", "2 explored passages and attributes", "0 journal entries"]);
   const before = await snapshot(page);
 
   // Export.
@@ -71,7 +71,7 @@ test("study data and preferences made in the app survive export, delete everythi
   const confirm = page.getByRole("dialog", { name: "Delete all data?" });
   await confirm.getByRole("checkbox", { name: /I understand/ }).check();
   await confirm.getByRole("button", { name: "Delete everything" }).click();
-  await expect(savedData(page)).toHaveText(["0 research notebooks", "0 investigations", "0 Discovery Cards", "0 Map connections", "0 explored passages and attributes", "0 journal entries"]);
+  await expect(savedData(page)).toHaveText(["0 research projects", "0 investigations", "0 Discovery Cards", "0 Map connections", "0 explored passages and attributes", "0 journal entries"]);
   await page.goto("/settings/appearance");
   await pick(page.getByRole("group", { name: "Theme" }).getByRole("radio", { name: /^Lab/ }));
   await page.goto("/settings/study");
@@ -86,7 +86,7 @@ test("study data and preferences made in the app survive export, delete everythi
   await importDialog.getByRole("checkbox", { name: /Also restore appearance and study preferences/ }).check();
   await importDialog.getByRole("button", { name: "Import", exact: true }).click();
   await expect(page.getByText(/^Imported: 6 new, 0 updated, 0 unchanged\. Appearance and study preferences restored\.$/)).toBeVisible();
-  await expect(savedData(page)).toHaveText(["0 research notebooks", "2 investigations", "1 Discovery Card", "1 Map connection", "2 explored passages and attributes", "0 journal entries"]);
+  await expect(savedData(page)).toHaveText(["0 research projects", "2 investigations", "1 Discovery Card", "1 Map connection", "2 explored passages and attributes", "0 journal entries"]);
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dawn");
   await expect(page.locator("html")).toHaveAttribute("data-motion", "off");
   await page.goto("/settings/study");
@@ -99,7 +99,7 @@ test("study data and preferences made in the app survive export, delete everythi
   await expect(page.getByRole("region", { name: /^Search the scriptures/ }).getByRole("heading", { level: 2 })).toHaveText(inProgress.title);
   await expect(page.getByRole("region", { name: "Your discoveries" })).toContainText(card.title);
   await page.goto(`/notebook?card=${card.id}`);
-  await expect(page.getByRole("textbox", { name: /Your notes/ })).toHaveValue("Each one, by name.");
+  await expect(page.getByRole("textbox", { name: /Your note/ })).toHaveValue("Each one, by name.");
   await page.goto(`/map?node=${encodeURIComponent(card.concepts[0].ref)}`);
   await expect(page.getByRole("complementary", { name: card.concepts[0].label })).toContainText("Mine to remember.");
   await page.goto("/character");

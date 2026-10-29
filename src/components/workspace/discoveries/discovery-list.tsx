@@ -29,9 +29,6 @@ export function DiscoveryList({ investigation, actions }: { investigation: Inves
           Your saved insights
           {highlights.length > 0 && <span className="font-normal text-subtle">({highlights.length})</span>}
         </h3>
-        <p className="mt-1 text-xs leading-relaxed text-subtle">
-          Insights you saved along the way, to review as you write your conclusion.
-        </p>
       </div>
 
       {highlights.length === 0 ? (

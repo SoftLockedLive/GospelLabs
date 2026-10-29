@@ -37,7 +37,7 @@ export const sort: ActivityChecker<Sort, SortResponse> = {
       } else {
         marks[item.id] = "incorrect";
         const label = activity.categories.find((category) => category.id === chosen)?.label ?? "that group";
-        feedback.push({ itemId: item.id, message: `Look again at this one. Does the evidence put it under ‘${label}’?` });
+        feedback.push({ itemId: item.id, message: `Does the evidence put it under ‘${label}’?` });
       }
     }
     const total = activity.items.length;

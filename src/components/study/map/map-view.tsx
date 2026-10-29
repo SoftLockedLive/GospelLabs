@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpenText, Compass, FileWarning, List, MousePointerClick, NotebookText, Plus, SlidersHorizontal, Waypoints } from "lucide-react";
+import { BookOpenText, Compass, FileWarning, List, NotebookText, Plus, SlidersHorizontal, Waypoints } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { StorageErrorState } from "@/components/investigations/storage-error-state";
@@ -30,7 +30,7 @@ type ViewMode = "graph" | "list";
 
 const VIEW_OPTIONS: readonly SegmentedOption<ViewMode>[] = [
   { value: "graph", label: "Map", icon: Waypoints },
-  { value: "list", label: "List view", icon: List },
+  { value: "list", label: "List", icon: List },
 ];
 
 /**
@@ -123,11 +123,10 @@ export function MapView() {
     setAnnouncement(`${next.has(kind) ? "Hiding" : "Showing"} ${NODE_KIND_LABELS[kind].toLowerCase()} items.`);
   };
 
+  // The description is about selecting things, so it's left off while the Map is still empty.
   const header = (
     <PageHeader
-      eyebrow="Discovery Map"
-      title="Your Map of understanding"
-      description="It grows only from what you discover. Select anything to see how it connects, and why."
+      title="Discovery Map"
       actions={
         <ButtonLink href={notebookHref()} variant="secondary">
           <NotebookText aria-hidden />
@@ -217,7 +216,7 @@ export function MapView() {
               className="h-11 sm:hidden"
             >
               <SlidersHorizontal aria-hidden />
-              {hiddenKinds.size ? `Showing ${kinds.length - kinds.filter((kind) => hiddenKinds.has(kind)).length} of ${kinds.length} kinds` : "Filter"}
+              {hiddenKinds.size ? `Filter (${kinds.length - kinds.filter((kind) => hiddenKinds.has(kind)).length} of ${kinds.length})` : "Filter"}
             </Button>
             <Button onClick={() => openEditor({ mode: "create", from: selected })} disabled={graph.nodes.length < 2} className="h-11 sm:h-10">
               <Plus aria-hidden />
@@ -264,12 +263,12 @@ export function MapView() {
               describedBy={hintId}
             />
             <p id={hintId} className="text-xs leading-relaxed text-subtle">
-              Drag to move around; pinch, scroll, or use + and − to zoom. With a keyboard, Tab to the map, use the arrow
-              keys to move between items, Enter to see details, and Escape to close them. Prefer reading? Choose{" "}
-              <button type="button" className="text-accent underline-offset-2 hover:underline" onClick={() => setMode("list")}>
-                List view
-              </button>
-              .
+              Drag to move, pinch to zoom.
+              <span className="sr-only">
+                {" "}
+                With a keyboard, Tab to the map, use the arrow keys to move between items, Enter to see details, and Escape
+                to close them.
+              </span>
             </p>
           </div>
           {mode === "list" && <MapListView graph={graph} visible={visible} newRefs={newRefs} selected={selected} onSelect={select} />}
@@ -298,12 +297,6 @@ export function MapView() {
           />
         ) : (
           <aside aria-label="About your Map" className="hidden flex-col gap-4 rounded-2xl border border-dashed border-line-strong p-5 lg:sticky lg:top-6 lg:flex">
-            <div className="flex items-start gap-3">
-              <MousePointerClick aria-hidden className="mt-0.5 size-5 shrink-0 text-accent" />
-              <p className="text-sm leading-relaxed text-muted">
-                Select anything on your Map to see where you found it, what it connects to, and why.
-              </p>
-            </div>
             <ul aria-label="Kinds of items" className="flex flex-col gap-2 text-sm text-muted">
               {kinds.map((kind) => (
                 <li key={kind} className="flex items-center gap-2.5">
@@ -354,7 +347,7 @@ function MapEmptyState() {
       icon={Waypoints}
       headingLevel={2}
       title="Your Map grows from your discoveries"
-      description="Nothing is drawn here ahead of time. As you finish investigations and save what you study, the concepts, verses, and questions you work with appear, connected the way you found them. You can add connections of your own, too."
+      description="Finish an investigation or save a study, and what you found shows up here, connected."
       action={
         <div className="flex flex-col gap-3 sm:flex-row">
           <ButtonLink href={investigateHref()}>

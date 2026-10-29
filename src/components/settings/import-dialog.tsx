@@ -50,7 +50,7 @@ type Previews = Record<ImportMode, BackupImportSummary>;
 
 const ACTIVITY_LABELS: Record<keyof ActivityPreferences, string> = {
   offerBranches: "Side questions",
-  showReflections: "Reflection prompts",
+  showReflections: "A place to write",
   suggestDifficulty: "Difficulty suggestions",
 };
 
@@ -206,7 +206,7 @@ export function ImportDialog({ pending, onClose, onImported }: ImportDialogProps
             <span className="font-medium text-fg">{pending.fileName}</span>
             {backup.exportedAt && <> · exported {formatDate(backup.exportedAt)}</>} ·{" "}
             {describeCounts(contents, "nothing to import")}
-            {backup.version < 3 && <> · made by Gospel Labs 1.x, which saved only research notebooks</>}
+            {backup.version < 3 && <> · made by Gospel Labs 1.x, which saved only research projects</>}
           </>
         )
       }
@@ -278,8 +278,8 @@ export function ImportDialog({ pending, onClose, onImported }: ImportDialogProps
                 value="merge"
                 selected={mode === "merge"}
                 onSelect={setMode}
-                title="Merge with my data (recommended)"
-                description="Adds what’s in the backup. If something exists in both places, the more recently updated copy is kept. Nothing is deleted."
+                title="Add to my data (recommended)"
+                description="If you have the same item in both, the newer one is kept. Nothing is deleted."
                 preview={previews && previewLines(previews.merge)}
               />
               <ModeOption

@@ -54,6 +54,8 @@ export interface ActivityRendererProps {
   allowSkip?: boolean;
   /** Visually compact layout for embedding (e.g. inside an attribute page). */
   compact?: boolean;
+  /** Leaves out the activity's type ("Sort It Out") above the prompt, for hosts that already name it (a tab). */
+  hideTypeLabel?: boolean;
   /**
    * Help once the activity's own hints have run out (a StudyAssistant's
    * moreHelp). Defaults to curated "where to look again" guidance.

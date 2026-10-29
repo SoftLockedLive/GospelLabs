@@ -26,7 +26,7 @@
     "quick": 10,
     "deep": 30
   },
-  "intro": "This is one of the most common questions people ask about faith. Many assume that keeping the commandments should keep hard things away, so a trial must mean God is displeased or far away. This investigation looks at what Jesus said when His own disciples made that assumption, what the Lord told Joseph Smith in a jail cell, what scripture says the Savior Himself suffered, and what happened when people asked God to take their trials away. It won’t explain any one person’s pain; scripture often doesn’t say why a particular hardship comes. It says a great deal about who is with us in it. If you’re carrying something heavy right now, please also talk with someone you trust.",
+  "intro": "Many assume that keeping the commandments should keep hard things away, so a trial must mean God is displeased or far away. This investigation won’t explain any one person’s pain; scripture often doesn’t say why a particular hardship comes. It says a great deal about who is with us in it. If you’re carrying something heavy right now, please also talk with someone you trust.",
   "sources": [
     {
       "id": "john-9-1-3",
@@ -452,7 +452,7 @@
         "easy": {
           "type": "highlight",
           "id": "who-sinned-highlight",
-          "prompt": "The disciples’ question assumes something about suffering. Tap the phrase where they assume someone must have sinned, and the phrase where Jesus answers that assumption.",
+          "prompt": "Tap the phrase where the disciples assume someone must have sinned, and the phrase where Jesus answers that assumption.",
           "sourceIds": [
             "john-9-1-3"
           ],
@@ -505,7 +505,7 @@
         "medium": {
           "type": "clue",
           "id": "who-sinned-clue",
-          "prompt": "Jesus spoke about suffering more than once. Examine each clue, then decide what His answers have in common.",
+          "prompt": "What do Jesus’s answers about suffering have in common?",
           "sourceIds": [
             "luke-13-1-5",
             "john-9-1-3"
@@ -515,7 +515,7 @@
             "One tragedy came from a ruler’s cruelty and the other from a falling tower, yet His answer is the same both times.",
             "Both times He says “Nay”: the people who suffered were not worse sinners than everyone else."
           ],
-          "explanation": "Jesus asked whether those who died were “sinners above all” the others, and answered, “I tell you, Nay.” One tragedy came from Pilate’s cruelty and the other from a falling tower, yet His answer didn’t change. With the man born blind He said the same: “Neither hath this man sinned, nor his parents.” He didn’t explain why these things happened. He rejected the idea that suffering marks someone as worse than others, and then turned His listeners to their own need to repent.",
+          "explanation": "Jesus asked whether those who died were “sinners above all” the others, and answered, “I tell you, Nay.” One tragedy came from Pilate’s cruelty and the other from a falling tower, yet His answer didn’t change. With the man born blind He said the same: “Neither hath this man sinned, nor his parents.” In Luke 13 He also turned His listeners to their own need to repent.",
           "clues": [
             {
               "id": "galileans",
@@ -544,7 +544,7 @@
           ],
           "question": {
             "id": "who-sinned-pattern",
-            "prompt": "What do these answers show together?",
+            "prompt": "Which choice fits the clues best?",
             "options": [
               {
                 "id": "not-worse",
@@ -574,13 +574,12 @@
         "hard": {
           "type": "compare",
           "id": "who-sinned-compare",
-          "prompt": "People still reason about suffering the way the disciples did. Decide how each statement compares with John 9:1–3 and Luke 13:1–5.",
+          "prompt": "Decide how each statement compares with John 9:1–3 and Luke 13:1–5.",
           "sourceIds": [
             "john-9-1-3",
             "luke-13-1-5"
           ],
           "hints": [
-            "For each statement, ask: do the verses say this, leave it open, or say the opposite?",
             "One statement is the very assumption the disciples made. Another adds an explanation that verse 3 doesn’t give.",
             "The disciples’ assumption is contradicted by “Neither hath this man sinned.” The claim that God caused the blindness goes beyond verse 3."
           ],
@@ -626,15 +625,15 @@
         "complex": {
           "type": "build-principle",
           "id": "who-sinned-principle",
-          "prompt": "Build a statement that John 9 and Luke 13 support together. Leave out the fragments that claim more than Jesus said.",
+          "prompt": "Build a statement that John 9 and Luke 13 support together, leaving out the pieces that claim more than Jesus said.",
           "sourceIds": [
             "john-9-1-3",
             "luke-13-1-5"
           ],
           "hints": [
             "Start with what Jesus denied in both passages.",
-            "Luke 13 includes two different kinds of harm. Add a fragment that covers both, then one about what He didn’t explain.",
-            "The principle uses five fragments. Each fragment left over claims something neither passage says."
+            "Luke 13 includes two different kinds of harm. Add a piece that covers both, then one about what He didn’t explain.",
+            "The principle uses five pieces. Each piece left over claims something neither passage says."
           ],
           "explanation": "Both passages deny that suffering marks someone as a worse sinner (“Neither hath this man sinned”; “I tell you, Nay”). Luke 13 covers harm from another person’s cruelty (Pilate) and from an accident (the tower). In neither passage does Jesus explain why the tragedy happened, and neither promises that faithful people won’t suffer.",
           "fragments": [
@@ -727,7 +726,7 @@
       "title": "Where hard things come from",
       "phase": "evidence",
       "method": "analytical",
-      "intro": "The Church’s Gospel Topics article on adversity describes several different sources of hardship and several different responses. Then it names one response that should never change. Read it closely: notice what it says, and what it doesn’t.",
+      "intro": "The Church’s Gospel Topics article on adversity describes several different sources of hardship and several different responses. Then it names one response that should never change. Notice what it says, and what it doesn’t.",
       "sourceIds": [
         "gospel-topics-adversity",
         "alma-36-3"
@@ -736,7 +735,7 @@
         "easy": {
           "type": "sort",
           "id": "sources-sort",
-          "prompt": "Sort each statement: does the Gospel Topics article on adversity say this, or not?",
+          "prompt": "Sort each statement against the Gospel Topics article on adversity.",
           "sourceIds": [
             "gospel-topics-adversity"
           ],
@@ -804,7 +803,7 @@
         "medium": {
           "type": "evidence-connect",
           "id": "sources-responses",
-          "prompt": "The article says “different kinds of adversity require different responses.” Connect each kind of hardship with the response it recommends.",
+          "prompt": "Connect each kind of hardship with the response the article recommends.",
           "sourceIds": [
             "gospel-topics-adversity"
           ],
@@ -813,7 +812,7 @@
             "Each sentence in that paragraph pairs one kind of hardship with one response. Two of the responses on the right aren’t in the article at all.",
             "Illness: patience and faithfulness. Others’ words or actions: forgiveness. Abuse: seek help immediately. Disobedience: correct the behavior and seek forgiveness."
           ],
-          "explanation": "The article pairs illness with being “patient and faithful,” hurt from others with working “toward forgiving,” abuse with seeking “help immediately,” and trials from disobedience with correcting the behavior and humbly seeking forgiveness. Then it adds that “one response should be constant—trust in Heavenly Father and Jesus Christ.” Nowhere does it say to assume God is punishing you or to hide a hard thing and carry it alone. Patience with an illness or injury doesn’t have to mean going without care: telling a parent and seeing a doctor can be part of responding wisely.",
+          "explanation": "The article adds that “one response should be constant—trust in Heavenly Father and Jesus Christ.” Nowhere does it say to assume God is punishing you or to hide a hard thing and carry it alone. Patience with an illness or injury doesn’t have to mean going without care: telling a parent and seeing a doctor can be part of responding wisely.",
           "left": {
             "label": "Kind of hardship",
             "items": [
@@ -894,7 +893,7 @@
         "hard": {
           "type": "compare",
           "id": "sources-compare",
-          "prompt": "It’s natural to wonder where a hard thing came from, and whether it’s meant to teach you something. Decide how each statement compares with the Gospel Topics article and Alma 36:3.",
+          "prompt": "Decide how each statement compares with the Gospel Topics article and Alma 36:3.",
           "sourceIds": [
             "gospel-topics-adversity",
             "alma-36-3"
@@ -904,7 +903,7 @@
             "Two statements turn a possibility into a rule. One statement contradicts the article’s counsel about getting help.",
             "“May also come through a loving Heavenly Father” doesn’t mean every trial is sent; trust is called “constant”; and the article tells some people to “seek help immediately.”"
           ],
-          "explanation": "The article names a loving Heavenly Father’s tutoring as one possibility: suffering “may also come through a loving Heavenly Father as a tutoring experience.” It lists that alongside other sources, never says every trial is sent, and never says a person must identify the source first. What it calls constant is trust in Heavenly Father and Jesus Christ, and Alma promises that those who trust God “shall be supported in their trials.” Trusting God doesn’t replace getting help: the article tells victims of abuse to “seek help immediately.”",
+          "explanation": "The article names a loving Heavenly Father’s tutoring as one possible source of suffering. It lists that alongside other sources, never says every trial is sent, and never says a person must identify the source first. What it calls constant is trust in Heavenly Father and Jesus Christ, and Alma promises that those who trust God “shall be supported in their trials.” Trusting God doesn’t replace getting help: the article tells victims of abuse to “seek help immediately.”",
           "perspectives": [
             {
               "id": "all-sent",
@@ -946,7 +945,7 @@
         "complex": {
           "type": "scripture-connect",
           "id": "sources-scripture",
-          "prompt": "Read the Gospel Topics article together with these passages. How do the official teaching and the scriptures fit together?",
+          "prompt": "How does the official teaching in the Gospel Topics article fit together with these scriptures?",
           "sourceIds": [
             "gospel-topics-adversity"
           ],
@@ -1057,7 +1056,7 @@
         "easy": {
           "type": "sort",
           "id": "jail-sort",
-          "prompt": "Sort each line: is it part of Joseph’s question, part of the Lord’s promise, or something the Lord’s answer doesn’t include?",
+          "prompt": "Sort each item.",
           "sourceIds": [
             "dc-121-1-3",
             "dc-121-7-8",
@@ -1146,7 +1145,7 @@
         "medium": {
           "type": "clue",
           "id": "jail-clue",
-          "prompt": "Joseph asked where God was. Examine the clues from the Lord’s answer, then decide what it emphasizes.",
+          "prompt": "What does the Lord’s answer to Joseph emphasize most?",
           "sourceIds": [
             "dc-121-1-3",
             "dc-121-7-8",
@@ -1186,7 +1185,7 @@
           ],
           "question": {
             "id": "jail-emphasis",
-            "prompt": "What does the Lord’s answer emphasize most?",
+            "prompt": "Which choice fits the clues best?",
             "options": [
               {
                 "id": "presence",
@@ -1216,7 +1215,7 @@
         "hard": {
           "type": "scripture-connect",
           "id": "jail-connect",
-          "prompt": "Read the Lord’s answer closely. Answer each question from the words of the verses.",
+          "prompt": "Read the Lord’s answer to Joseph in D&C 121 and 122.",
           "sourceIds": [
             "dc-121-1-3",
             "dc-121-7-8",
@@ -1308,7 +1307,7 @@
         "complex": {
           "type": "compare",
           "id": "jail-compare",
-          "prompt": "Many people feel alone in a trial. Weigh each statement against Joseph’s prayer, the Lord’s answer, and Paul’s words in Romans 8.",
+          "prompt": "Weigh each statement against Joseph’s prayer, the Lord’s answer, and Paul’s words in Romans 8.",
           "sourceIds": [
             "dc-121-1-3",
             "dc-121-7-8",
@@ -1623,7 +1622,7 @@
         "complex": {
           "type": "build-principle",
           "id": "descended-principle",
-          "prompt": "Build a statement that D&C 122, Alma 7, and Isaiah 53 support together. Some fragments say what the passages don’t.",
+          "prompt": "Build a statement that D&C 122, Alma 7, and Isaiah 53 support together, leaving out the pieces that say what the passages don’t.",
           "sourceIds": [
             "dc-122-7-9",
             "alma-7-11-12",
@@ -1632,7 +1631,7 @@
           "hints": [
             "Start with D&C 122:8, then add what Alma and Isaiah say He took upon Him.",
             "Alma 7:12 gives the purpose. It’s about knowing how to help, not about preventing every trial.",
-            "Four fragments make the statement. The others claim He spared the faithful from suffering, that He suffered for His own sins, or that He explains every trial."
+            "Four pieces make the statement. The others claim He spared the faithful from suffering, that He suffered for His own sins, or that He explains every trial."
           ],
           "explanation": "D&C 122:8 says “The Son of Man hath descended below them all.” Alma says He took upon Him pains, sicknesses, and infirmities, and Isaiah says “he hath borne our griefs.” Alma gives the purpose: “that he may know according to the flesh how to succor his people according to their infirmities.” None of these passages says He prevents every trial or explains each one. They say He knows, and that He helps.",
           "fragments": [
@@ -1727,7 +1726,7 @@
         "easy": {
           "type": "evidence-connect",
           "id": "strength-match",
-          "prompt": "Each of these people asked God for relief. Connect each one with what they received.",
+          "prompt": "Connect each person who asked God for relief with what they received.",
           "sourceIds": [
             "mosiah-24-12-15",
             "2-corinthians-12-7-10",
@@ -1738,7 +1737,7 @@
             "One option on the right appears in none of the accounts.",
             "Alma’s people: burdens eased. Paul: “My grace is sufficient for thee.” The Savior: an angel strengthening Him."
           ],
-          "explanation": "Alma’s people had their burdens eased “even while you are in bondage.” Paul was told, “My grace is sufficient for thee: for my strength is made perfect in weakness.” In Gethsemane “there appeared an angel unto him from heaven, strengthening him.” In none of the accounts did the hard thing vanish the moment they asked.",
+          "explanation": "Alma’s people had their burdens eased “even while you are in bondage.” In none of the accounts did the hard thing vanish the moment they asked.",
           "left": {
             "label": "Who asked",
             "items": [
@@ -1896,7 +1895,7 @@
         "hard": {
           "type": "compare",
           "id": "strength-compare",
-          "prompt": "When a hardship keeps getting worse, it’s natural to wonder how to ask for more help. Weigh each statement against these accounts.",
+          "prompt": "Weigh each statement against these accounts.",
           "sourceIds": [
             "mosiah-24-12-15",
             "2-corinthians-12-7-10",
@@ -1949,7 +1948,7 @@
         "complex": {
           "type": "build-principle",
           "id": "strength-principle",
-          "prompt": "Build a principle that all three accounts support. Be careful: some fragments promise more than the passages do, and some promise less.",
+          "prompt": "Build a principle that all three accounts support; some pieces promise more than the passages do, and some promise less.",
           "sourceIds": [
             "mosiah-24-12-15",
             "2-corinthians-12-7-10",
@@ -1958,7 +1957,7 @@
           "hints": [
             "Begin with what each person did, then what didn’t happen right away.",
             "Mosiah 24:14 says the Lord does “visit my people in their afflictions.” Include His presence as well as His strength.",
-            "The principle has five fragments, ending with the three examples. Leave out fragments saying God doesn’t hear, that we should stop asking, or that faith always removes trials."
+            "The principle has five pieces, ending with the three examples. Leave out pieces saying God doesn’t hear, that we should stop asking, or that faith always removes trials."
           ],
           "explanation": "In all three accounts someone asked, the trial wasn’t removed right away, and strength came: burdens made light, grace that was sufficient, an angel strengthening. Mosiah 24:14 adds the reason: “that ye may know of a surety that I, the Lord God, do visit my people in their afflictions.” The passages don’t say God never removes trials (Alma’s people were later delivered), and they don’t say asking is wrong.",
           "fragments": [
@@ -2049,7 +2048,6 @@
       "title": "Who is with you",
       "phase": "understand",
       "method": "divine",
-      "intro": "Scripture doesn’t explain every trial, but it says a great deal about who is with us in one. Take a few quiet minutes with these passages, if you’d like. Nothing you write is checked or shared.",
       "sourceIds": [
         "dc-121-7-8",
         "alma-7-11-12",
@@ -2084,7 +2082,7 @@
     {
       "id": "easier-for-others",
       "question": "Why does life seem easier for other people?",
-      "intro": "It’s common to look around and feel that everyone else has an easier life, or that some people do well no matter what they choose. A psalm in the Bible records a faithful person struggling with this same comparison, and the Savior said something about it in the Sermon on the Mount.",
+      "intro": "A psalm in the Bible records a faithful person struggling with this same question, and the Savior said something about it in the Sermon on the Mount.",
       "steps": [
         {
           "id": "comparing-lives",
@@ -2103,7 +2101,7 @@
             "medium": {
               "type": "clue",
               "id": "comparing-clue",
-              "prompt": "Examine each clue, then decide what they suggest together about comparing our lives with others’.",
+              "prompt": "What do these clues suggest about comparing our lives with others’?",
               "sourceIds": [
                 "psalm-73-2-3",
                 "psalm-73-16-17",
@@ -2143,7 +2141,7 @@
               ],
               "question": {
                 "id": "comparing-meaning",
-                "prompt": "What do these clues suggest about comparing our lives with others’?",
+                "prompt": "Which answer fits the clues best?",
                 "options": [
                   {
                     "id": "outside",
@@ -2244,14 +2242,14 @@
     {
       "id": "other-peoples-choices",
       "question": "Why do I suffer because of other people’s choices?",
-      "intro": "It can feel unfair to suffer because of what someone else chose. Scripture teaches that God gives His children agency, and it also shows Him staying close to people who are hurt by others’ choices. If someone is hurting or abusing you, it is not your fault, and you should get help right away: tell a parent, leader, teacher, or another adult you trust. Gospel Topics says, “Victims should be assured that they are never to blame for the harmful behavior of others.”",
+      "intro": "Scripture teaches that God gives His children agency, and it also shows Him staying close to people who are hurt by others’ choices. If someone is hurting or abusing you, it is not your fault, and you should get help right away: tell a parent, leader, teacher, or another adult you trust. Gospel Topics says, “Victims should be assured that they are never to blame for the harmful behavior of others.”",
       "steps": [
         {
           "id": "others-choices",
           "title": "When others choose",
           "phase": "discover",
           "method": "analytical",
-          "intro": "Joseph, the son of Jacob, was sold by his brothers and later imprisoned in Egypt after being falsely accused. Read what Genesis says about the Lord during that time, alongside what scripture and Church teachers say about agency and innocent suffering, and what Gospel Topics says to anyone who is being abused.",
+          "intro": "Joseph, the son of Jacob, was sold by his brothers and later imprisoned in Egypt after being falsely accused. Read what Genesis says about the Lord during that time.",
           "sourceIds": [
             "2-nephi-2-27",
             "gospel-topics-agency-and-accountability",
@@ -2277,7 +2275,7 @@
                 "One source on the right is about an accident, not a choice, so it pairs with nothing.",
                 "Free to choose: 2 Nephi 2:27. Others’ poor choices: Gospel Topics. The Lord with Joseph: Genesis 39:21. Innocent suffering: Elder Renlund."
               ],
-              "explanation": "2 Nephi 2:27 says people are “free to choose liberty and eternal life” or “captivity and death,” and Gospel Topics names “others’ poor choices and hurtful words and actions” as one source of adversity. Genesis says that while Joseph was in prison, “the Lord was with Joseph, and shewed him mercy.” Elder Renlund taught that the Savior “understands perfectly what it is like to suffer innocently as a consequence of another’s transgression.”",
+              "explanation": "Luke 13:4, the tower that fell, describes an accident rather than harm from someone’s choice, so it matches none of the statements.",
               "left": {
                 "label": "Statement",
                 "items": [
@@ -2369,7 +2367,6 @@
                 "gospel-topics-abuse"
               ],
               "hints": [
-                "For each statement, look for the source that speaks to it most directly.",
                 "Gospel Topics gives clear counsel to people who are being abused, and says what the Lord expects of everyone else. Find both.",
                 "Being hurt by someone else’s choice doesn’t mean you deserved it, hiding abuse is the opposite of what Gospel Topics says to do, and the Lord stayed with Joseph."
               ],

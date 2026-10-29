@@ -21,7 +21,7 @@ test("starting to study takes two interactions from the dashboard", async ({ pag
   // 1: the hero's primary action; 2: begin with the defaults.
   await start.click();
   await expect(page.getByRole("heading", { level: 1, name: suggested.title })).toBeVisible();
-  await page.getByRole("button", { name: "Begin the investigation" }).click();
+  await page.getByRole("region", { name: "How would you like to study?" }).getByRole("button", { name: "Begin", exact: true }).click();
   await expect(stepArticle(page, pathSteps(suggested, "quick")[0])).toBeVisible();
   await expectNoScoring(page);
 });
@@ -30,16 +30,14 @@ test("the quick or deep choice persists across reloads and is shared with Settin
   await page.goto("/");
   const length = hero(page).getByRole("group", { name: "How much time do you have?" });
   await expect(length.getByRole("radio", { name: /^Quick/ })).toBeChecked();
-  await expect(page.getByText("Chosen for a quick study.")).toBeVisible();
+  await expect(hero(page).getByText("For a quick study")).toBeVisible();
 
   await pick(length.getByRole("radio", { name: /^Deep/ }));
-  await expect(hero(page).getByText("A deep study adds deeper steps, side questions, and time to reflect.")).toBeVisible();
   await expect(hero(page).getByText("For a deep study")).toBeVisible();
-  await expect(page.getByText("Chosen for a deep study.")).toBeVisible();
 
   await page.reload();
   await expect(length.getByRole("radio", { name: /^Deep/ })).toBeChecked();
-  await expect(page.getByText("Chosen for a deep study.")).toBeVisible();
+  await expect(hero(page).getByText("For a deep study")).toBeVisible();
 
   await page.goto("/settings/study");
   await expect(page.getByRole("radio", { name: /^Deep study/ })).toBeChecked();
@@ -49,7 +47,7 @@ test("the quick or deep choice persists across reloads and is shared with Settin
   await expect(page.getByRole("group", { name: "Session" }).getByRole("radio", { name: /^Deep/ })).toBeChecked();
 });
 
-test("an investigation in progress is offered first, and others under Continue studying", async ({ page }) => {
+test("an investigation in progress is offered first, and others under Also in progress", async ({ page }) => {
   const first = await startInvestigation(page, "again-and-again", { difficulty: "easy", length: "quick" });
   await solveStep(page, pathSteps(first, "quick")[0], "easy");
   await expect(stepArticle(page, pathSteps(first, "quick")[1])).toBeVisible();
@@ -60,15 +58,15 @@ test("an investigation in progress is offered first, and others under Continue s
   await expect(focus.getByRole("heading", { level: 2 })).toHaveText(first.title);
   await expect(focus.getByText(`Step 2 of ${pathSteps(first, "quick").length}`, { exact: true })).toBeVisible();
   await expect(focus.getByText("Quick study", { exact: true })).toBeVisible();
-  // No "Continue studying" list yet: the only investigation in progress is already the hero's.
-  await expect(page.getByRole("region", { name: "Continue studying" })).toHaveCount(0);
+  // No "Also in progress" list yet: the only investigation in progress is already the hero's.
+  await expect(page.getByRole("region", { name: "Also in progress" })).toHaveCount(0);
 
-  // A second investigation becomes the most recent; the first moves to "Continue studying".
+  // A second investigation becomes the most recent; the first moves to "Also in progress".
   const second = await startInvestigation(page, "fear-god-friend", { difficulty: "medium", length: "deep" });
   await page.goto("/");
   await expect(focus.getByRole("heading", { level: 2 })).toHaveText(second.title);
   await expect(focus.getByText("Deep study", { exact: true })).toBeVisible();
-  const continuing = page.getByRole("region", { name: "Continue studying" });
+  const continuing = page.getByRole("region", { name: "Also in progress" });
   await expect(continuing.getByRole("article")).toHaveCount(1);
   await expect(continuing.getByRole("link", { name: first.title })).toBeVisible();
   await expect(continuing).toContainText(`Step 2 of ${pathSteps(first, "quick").length}`);

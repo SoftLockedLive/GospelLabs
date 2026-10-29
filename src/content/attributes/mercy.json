@@ -180,7 +180,7 @@
     {
       "type": "sort",
       "id": "mercy-or-not",
-      "prompt": "Sort each example: does it show mercy as these scriptures describe it, or not?",
+      "prompt": "Sort each example against these scriptures.",
       "sourceIds": [
         "gs-merciful-mercy",
         "john-8-3-11",

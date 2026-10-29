@@ -11,7 +11,7 @@ import { useState } from "react";
 import { useFocusMode } from "@/components/layout/focus-mode";
 import { Button } from "@/components/ui/button";
 import type { InvestigationBundle } from "@/domain/study/engine/bundle";
-import { findBranch } from "@/domain/study/engine/path";
+import { findBranch, isStepDone, stepStateAt } from "@/domain/study/engine/path";
 import type { StudyProgress } from "@/domain/study/user-data";
 import { ProgressPath } from "./progress-path";
 import { SaveStatusText, StorageNotice } from "./save-status";
@@ -33,6 +33,8 @@ export function StudyView({ bundle, progress, session, onOverview, ...stepProps 
   const [updateNoticeSeen, setUpdateNoticeSeen] = useState(false);
   const branch = progress.position.branchId ? findBranch(investigation, progress.position.branchId) : undefined;
   const branchIndex = branch ? branch.steps.findIndex((step) => step.id === progress.position.stepId) : -1;
+  // Once the side question's last step is done, the step's own "Return to the investigation" takes over from the banner's.
+  const branchFinished = !!branch && branchIndex === branch.steps.length - 1 && isStepDone(stepStateAt(progress, progress.position));
   const storageMessage = session.saveStatus.state === "error" ? session.saveStatus.message : (session.unsaved ?? session.loadError);
   useFocusMode(true);
 
@@ -85,10 +87,12 @@ export function StudyView({ bundle, progress, session, onOverview, ...stepProps 
           </p>
           <p className="mt-1.5 font-serif text-lg leading-snug text-fg sm:text-xl">{branch.question}</p>
           {branchIndex === 0 && <p className="mt-2 text-sm leading-relaxed text-muted">{branch.intro}</p>}
-          <Button variant="secondary" size="sm" onClick={() => session.dispatch({ type: "returnFromBranch" })} className="mt-4 h-11 sm:h-9">
-            <CornerDownLeft aria-hidden />
-            Return to the investigation
-          </Button>
+          {!branchFinished && (
+            <Button variant="secondary" size="sm" onClick={() => session.dispatch({ type: "returnFromBranch" })} className="mt-4 h-11 sm:h-9">
+              <CornerDownLeft aria-hidden />
+              Return to the investigation
+            </Button>
+          )}
         </section>
       )}
 

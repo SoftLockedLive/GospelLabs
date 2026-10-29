@@ -163,7 +163,7 @@
     {
       "id": "how",
       "question": "Does Alma explain how the Savior could take all of this upon Him?",
-      "answer": "No. Alma states what He would take upon Him and why: to loose the bands of death, to know how to succor His people, and to blot out their transgressions. He doesn't describe how it would be done; he says only that it would be “according to the power of his deliverance.” Where scripture is silent, it's honest to say so.",
+      "answer": "No. Alma states what He would take upon Him and why: to loose the bands of death, to know how to succor His people, and to blot out their transgressions. He doesn't describe how it would be done; he says only that it would be “according to the power of his deliverance.”",
       "sourceIds": [
         "alma-7-11-13"
       ]
@@ -191,7 +191,7 @@
         "There are three in verse 12 and two in verse 13.",
         "Each one begins with ‘that he may,’ ‘that his,’ or ‘that he might.’"
       ],
-      "explanation": "Verse 12 gives three purposes: “that he may loose the bands of death,” “that his bowels may be filled with mercy,” and “that he may know according to the flesh how to succor his people.” Verse 13 adds two: “that he might take upon him the sins of his people” and “that he might blot out their transgressions.” Every purpose is about His people.",
+      "explanation": "Verse 12 gives three purposes, and verse 13 adds two. Every purpose is about His people.",
       "passage": "alma-7-11-13",
       "chunks": [
         {
@@ -247,7 +247,7 @@
     {
       "type": "sort",
       "id": "stated-or-not",
-      "prompt": "Sort each statement: does Alma say it here, do these verses leave it unexplained, or do they say otherwise?",
+      "prompt": "Sort each statement against Alma 7:11–13.",
       "sourceIds": [
         "alma-7-11-13"
       ],
@@ -313,7 +313,7 @@
     {
       "type": "scripture-connect",
       "id": "knows-how-to-help",
-      "prompt": "Read Alma 7:12, Hebrews 2:17–18, and Doctrine and Covenants 62:1 side by side. What do they say together?",
+      "prompt": "Read Alma 7:12, Hebrews 2:17–18, and Doctrine and Covenants 62:1 side by side.",
       "sourceIds": [
         "alma-7-11-13",
         "hebrews-2-17-18",

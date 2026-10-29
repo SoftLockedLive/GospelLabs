@@ -51,7 +51,7 @@ test("a newer deployment is announced, and updating saves work before reloading"
   await expectSaved(page);
 });
 
-test("from 2.1, the notice names the new release and what changed in it", async ({ page }) => {
+test("from 2.1, the notice names the new release and its title, leaving what changed to What's new", async ({ page }) => {
   await page.goto("/");
   await page.route("**/version.json*", (route) =>
     route.fulfill({
@@ -62,6 +62,7 @@ test("from 2.1, the notice names the new release and what changed in it", async 
   await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
   const announced = page.getByRole("status").filter({ hasText: "Gospel Labs 9.9.0 is available: Something new." });
   await expect(announced).toBeVisible();
-  await expect(announced.getByRole("listitem")).toHaveText(["First change", "Second change"]);
+  // What changed is shown by What's new right after the reload, so the notice doesn't list it too.
+  await expect(announced.getByRole("listitem")).toHaveCount(0);
   await expect(announced.getByRole("button", { name: "Update now" })).toBeVisible();
 });

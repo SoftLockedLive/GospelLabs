@@ -5,7 +5,6 @@
  * counted, timed, or tracked as a streak.
  */
 import { expect, test, type Page } from "@playwright/test";
-import { CONNECT_FORMAT_LABELS } from "@/domain/study/content-schema";
 import type { DiscoveryCard, Exploration } from "@/domain/study/user-data";
 import { getSource, listConnectSessions } from "@/lib/study-content";
 import { expectNoScoring, expectStored, pick, readStore } from "./study-helpers";
@@ -18,7 +17,7 @@ const formats = (page: Page) => page.getByRole("group", { name: "Choose a way to
 
 /** Walks to the end of a session: Continue until the note appears. */
 async function readToTheEnd(page: Page) {
-  const note = page.getByRole("textbox", { name: /A private note/ });
+  const note = page.getByRole("textbox", { name: /Your note/ });
   for (let i = 0; i < 3 && !(await note.isVisible()); i++) {
     await session(page).getByRole("button", { name: "Continue", exact: true }).click();
   }
@@ -39,14 +38,13 @@ async function expectNothingCounted(page: Page) {
 test("a session opens at once; formats can be switched and another session shown; nothing is counted or timed", async ({ page }) => {
   await page.goto("/connect");
   await expect(page.getByRole("heading", { level: 1, name: "Connect with Christ" })).toBeVisible();
-  await expect(page.getByText("There’s no timer.")).toBeVisible();
   await expect(session(page)).toBeVisible();
   const first = await titleOf(page);
   expect(sessions.map((s) => s.title)).toContain(first);
 
   // Choose "See Christ": a See session appears.
   await pick(formats(page).getByRole("radio", { name: /^See Christ/ }));
-  await expect(session(page).getByText(CONNECT_FORMAT_LABELS.see, { exact: true })).toBeVisible();
+  await expect(formats(page).getByRole("radio", { name: /^See Christ/ })).toBeChecked();
   const seeTitle = await titleOf(page);
   expect(sessions.filter((s) => s.format === "see").map((s) => s.title)).toContain(seeTitle);
 
@@ -81,9 +79,9 @@ test("a private note stays on this device, and saving to the Notebook is optiona
   await expect(session(page).getByRole("heading", { level: 2 })).toHaveText(chosen.title);
   await readToTheEnd(page);
 
-  const note = page.getByRole("textbox", { name: /A private note/ });
+  const note = page.getByRole("textbox", { name: /Your note/ });
   await note.fill("He invites me to come as I am.");
-  await expect(page.getByText("Saved on this device.")).toBeVisible();
+  await expect(page.getByText("Saved", { exact: true })).toBeVisible();
   // Nothing went to the Notebook on its own.
   expect(await readStore(page, "discoveries")).toEqual([]);
 
@@ -101,7 +99,7 @@ test("a private note stays on this device, and saving to the Notebook is optiona
 
   await page.getByRole("link", { name: "Open in Notebook" }).click();
   await expect(page.getByRole("heading", { level: 1, name: card.title })).toBeVisible();
-  await expect(page.getByRole("textbox", { name: /Your notes/ })).toHaveValue("He invites me to come as I am.");
+  await expect(page.getByRole("textbox", { name: /Your note/ })).toHaveValue("He invites me to come as I am.");
   await expect(page.getByRole("complementary", { name: "Sources explored" })).toContainText(source.label);
 });
 
@@ -112,7 +110,7 @@ test("a note typed just before leaving is saved, and opening the session again i
   const id = `connect:${chosen.id}`;
   await page.goto(`/connect?session=${chosen.id}`);
   await readToTheEnd(page);
-  await page.getByRole("textbox", { name: /A private note/ }).fill("Seen, and not hurried.");
+  await page.getByRole("textbox", { name: /Your note/ }).fill("Seen, and not hurried.");
   // Leave at once, before the pause in typing that would save it.
   await page.getByRole("link", { name: "Close and return Home" }).click();
   await expect(page).toHaveURL("/");
@@ -125,7 +123,7 @@ test("a note typed just before leaving is saved, and opening the session again i
   // A backup merge keeps the more recently updated copy, so opening must not make this copy look newer than its note.
   expect(await storedSession(page, id)).toMatchObject({ firstAt: written.firstAt, updatedAt: written.updatedAt, note: "Seen, and not hurried." });
   await readToTheEnd(page);
-  await expect(page.getByRole("textbox", { name: /A private note/ })).toHaveValue("Seen, and not hurried.");
+  await expect(page.getByRole("textbox", { name: /Your note/ })).toHaveValue("Seen, and not hurried.");
 });
 
 test("a note is never saved over a session record that can't be read", async ({ page }) => {
@@ -148,7 +146,7 @@ test("a note is never saved over a session record that can't be read", async ({ 
   await page.reload();
   await readToTheEnd(page);
 
-  const note = page.getByRole("textbox", { name: /A private note/ });
+  const note = page.getByRole("textbox", { name: /Your note/ });
   await note.fill("A new thought");
   await note.blur();
   await expect(page.getByText(/Your note couldn’t be saved\. Some saved study data couldn’t be read/)).toBeVisible();

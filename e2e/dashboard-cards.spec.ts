@@ -6,7 +6,6 @@
 import { expect, test } from "@playwright/test";
 
 const CARDS = [
-  { name: "Connect with Christ", path: "/connect", tap: "Nothing to finish, nothing scored" },
   { name: "Connect with Christ (today's session)", path: "/connect", tap: /^Today · / },
   { name: "Scripture Explorer", path: "/explore", tap: "Read a passage closely" },
   { name: "Character of Christ", path: "/character", tap: "Study an attribute of the Savior" },

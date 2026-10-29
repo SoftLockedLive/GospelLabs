@@ -154,7 +154,7 @@ export function ConnectionForm({ investigation, labels, initialFromId, onSubmit,
         <Button variant="ghost" onClick={onCancel}>
           Cancel
         </Button>
-        <Button type="submit">Create connection</Button>
+        <Button type="submit">Add a connection</Button>
       </div>
     </form>
   );

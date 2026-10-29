@@ -30,9 +30,9 @@ function NotFound() {
     <EmptyState
       headingLevel={1}
       icon={FileQuestion}
-      title="Research notebook not found"
+      title="Research project not found"
       description="It may have been deleted, or it was saved in a different browser or on a different device."
-      action={<ButtonLink href="/library">Go to My Library</ButtonLink>}
+      action={<ButtonLink href="/library">Go to My research</ButtonLink>}
       className="mt-6 bg-surface"
     />
   );
@@ -51,9 +51,9 @@ function LoadedInvestigation({ id, openAt }: { id: string; openAt?: SectionId })
       <EmptyState
         headingLevel={1}
         icon={FileWarning}
-        title="This research notebook can’t be opened"
-        description="Its saved data didn’t pass validation, so it was left untouched rather than risk damaging it."
-        action={<ButtonLink href="/library">Go to My Library</ButtonLink>}
+        title="This research project can’t be opened"
+        description="Its saved data couldn’t be read. It was left as it is, not deleted."
+        action={<ButtonLink href="/library">Go to My research</ButtonLink>}
         className="mt-6 bg-surface"
       />
     );
@@ -64,13 +64,13 @@ function LoadedInvestigation({ id, openAt }: { id: string; openAt?: SectionId })
       <EmptyState
         headingLevel={1}
         icon={RefreshCw}
-        title="This research notebook was saved by a newer version"
-        description="A newer version of Gospel Labs saved it. To protect that data, this version won’t open it for editing. Reload to get the latest version."
+        title="This research project was saved by a newer version"
+        description="To protect it, this version won’t open it. Reload to get the latest version."
         action={
           <div className="flex flex-col gap-3 sm:flex-row">
             <Button onClick={() => window.location.reload()}>Reload</Button>
             <ButtonLink href="/library" variant="secondary">
-              Go to My Library
+              Go to My research
             </ButtonLink>
           </div>
         }

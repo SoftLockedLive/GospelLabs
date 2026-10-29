@@ -15,8 +15,8 @@ type Compare = ActivityOf<"compare">;
 /** Feedback for a wrong verdict, by the verdict the learner chose. */
 export const VERDICT_FEEDBACK: Record<Verdict, string> = {
   supported: "Look for the words in the sources that say this. If you can't find them, it may add something they don't say.",
-  beyond: "Look again: do the sources speak to this directly, either for it or against it?",
-  contradicted: "Look again: does anything in the sources actually say the opposite?",
+  beyond: "Do the sources speak to this directly, either for it or against it?",
+  contradicted: "Does anything in the sources actually say the opposite?",
 };
 
 const VERDICT_SET: ReadonlySet<string> = new Set(VERDICTS);

@@ -20,7 +20,7 @@ export function VocabularySection() {
   const { attribute, sources, exploration, openWord } = useAttributeStudy();
   const explored = new Set(exploration.status === "ready" ? (exploration.value?.vocabulary ?? []) : []);
   return (
-    <StudySection id="words" title="Words to know" description="Open a word to see what it means and where the meaning comes from.">
+    <StudySection id="words" title="Words to know">
       <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {attribute.vocabulary.map((word, index) => (
           <li key={word.id} className="motion-reveal" style={{ "--motion-index": index } as CSSProperties}>

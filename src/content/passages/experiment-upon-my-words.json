@@ -216,7 +216,7 @@
     {
       "type": "sort",
       "id": "faith-or-knowledge",
-      "prompt": "Sort each statement about Alma's experiment: does Alma say it, does he say it isn't so yet, or does he say otherwise?",
+      "prompt": "Sort each statement about Alma's experiment.",
       "sourceIds": [
         "alma-32-27-30"
       ],

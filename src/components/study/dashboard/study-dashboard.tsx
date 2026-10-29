@@ -2,6 +2,7 @@
 
 import { ArrowRight, DatabaseZap } from "lucide-react";
 import Link from "next/link";
+import { WelcomeCard } from "@/components/release/welcome-card";
 import { Skeleton, SkeletonText } from "@/components/ui/skeleton";
 import { inProgressInvestigations, studyPosition, suggestInvestigations } from "@/domain/study/suggestions";
 import type { StudyLength } from "@/domain/study/vocabulary";
@@ -22,7 +23,7 @@ const SUGGESTION_COUNT = 3;
 
 /**
  * The home dashboard. Content summaries come from the page; everything
- * personal (progress, discoveries, research notebooks) is read live from
+ * personal (progress, discoveries, research projects) is read live from
  * this device. Shows one clear next step, then quieter ways in.
  */
 export function StudyDashboard({ content }: { content: DashboardContent }) {
@@ -35,7 +36,7 @@ export function StudyDashboard({ content }: { content: DashboardContent }) {
 
   const storageError =
     progressState.status === "error" ? progressState.error : discoveriesState.status === "error" ? discoveriesState.error : null;
-  // Research notebooks count too: the "Continue studying" row appearing late pushed everything below it down.
+  // Research projects count too: the in-progress row appearing late pushed everything below it down.
   const loading =
     !storageError && (progressState.status === "loading" || discoveriesState.status === "loading" || researchState.status === "loading");
   const progress = progressState.status === "ready" ? progressState.value.records : [];
@@ -85,8 +86,11 @@ export function StudyDashboard({ content }: { content: DashboardContent }) {
         </div>
       )}
 
+      {/* For someone new: after the first study, so its Start button stays on a phone's first screen. */}
+      <WelcomeCard />
+
       {!loading && (othersInProgress.length > 0 || research) && (
-        <DashboardSection id="continue" title="Continue studying">
+        <DashboardSection id="continue" title={focus.kind === "continue" ? "Also in progress" : "In progress"}>
           <ContinueList items={othersInProgress} research={research} now={now} />
         </DashboardSection>
       )}
@@ -95,7 +99,6 @@ export function StudyDashboard({ content }: { content: DashboardContent }) {
         <DashboardSection
           id="suggested"
           title={focus.kind === "start" ? "Or choose another investigation" : "Start a new investigation"}
-          description={studyLength === "deep" ? "Chosen for a deep study." : "Chosen for a quick study."}
           action={
             <Link href={investigateHref()} className="inline-flex min-h-11 items-center gap-1.5 rounded-lg text-[0.9375rem] font-semibold text-accent hover:text-accent-strong">
               All investigations
@@ -126,7 +129,7 @@ export function StudyDashboard({ content }: { content: DashboardContent }) {
         </DashboardSection>
       )}
 
-      <DashboardSection id="tools" title="More ways to study" description="Read closely, study the Savior’s character, or take a quiet moment with Him.">
+      <DashboardSection id="tools" title="More ways to study">
         <StudyTools
           passages={content.passages}
           attributes={content.attributes}

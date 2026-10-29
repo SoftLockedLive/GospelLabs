@@ -355,6 +355,11 @@ export type TrailProgress = z.infer<typeof trailProgressSchema>;
 export type TrailStepProgress = z.infer<typeof trailStepProgressSchema>;
 export type Investigation = InvestigationShape;
 
+/** What a research project is called: its title, else its question. */
+export function projectTitle(investigation: Pick<Investigation, "title" | "question">): string {
+  return investigation.title.trim() || investigation.question.trim() || "Untitled project";
+}
+
 /** The challenge wording copied into a response when it is first written. */
 export type ChallengeSnapshot = Pick<ChallengeResponse, "challengeId" | "type" | "title" | "prompt">;
 

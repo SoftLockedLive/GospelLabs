@@ -47,9 +47,8 @@ export function HighlightActivity(props: Props) {
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-[0.9375rem] leading-relaxed text-muted">
-        {readOnly ? "The phrases that answer the question are marked." : "Tap each phrase that answers the question. Tap again to unmark it."}
-      </p>
+      {/* The prompt says which phrases to tap; the dotted underlines show where each one starts and ends. */}
+      {readOnly && <p className="text-[0.9375rem] leading-relaxed text-muted">The phrases that answer the question are marked.</p>}
 
       {/* Set like the printed scriptures: the reference in spaced capitals, bold verse numbers, and the learner's
           choices marked as if with a highlighter. */}

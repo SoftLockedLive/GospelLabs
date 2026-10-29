@@ -20,7 +20,7 @@ import { isComplete, parseResponse } from "@/domain/study/activities";
 import { ACTIVITY_TYPE_LABELS, type Activity, type CheckedActivity as CheckedActivityType, type Source } from "@/domain/study/content-schema";
 import { evidencePointer, helpOptions, hintsOf } from "@/domain/study/engine/hints";
 import { DIFFICULTY_LABELS } from "@/domain/study/vocabulary";
-import { ASSIST_SOURCE_NOTE, type AssistResponse } from "@/lib/assist";
+import type { AssistResponse } from "@/lib/assist";
 import { cn } from "@/lib/cn";
 import { ProvenanceLabel } from "../shared/provenance";
 import {
@@ -93,7 +93,19 @@ function Body(props: BodyProps<CheckedActivityType, unknown>) {
 
 type CheckedProps = Omit<ActivityRendererProps, "activity"> & { activity: CheckedActivityType };
 
-function CheckedActivityView({ activity, sources, difficulty, initialState, onStateChange, onComplete, allowSkip, compact, moreHelp, evidenceElsewhere }: CheckedProps) {
+function CheckedActivityView({
+  activity,
+  sources,
+  difficulty,
+  initialState,
+  onStateChange,
+  onComplete,
+  allowSkip,
+  compact,
+  hideTypeLabel,
+  moreHelp,
+  evidenceElsewhere,
+}: CheckedProps) {
   const [state, setState] = useState<ActivityState>(() => restoreActivityState(activity, initialState));
   const [checked, setChecked] = useState<CheckedResponse | null>(() => restoredCheck(activity, restoreActivityState(activity, initialState)));
   const [extraHelp, setExtraHelp] = useState<AssistResponse | null>(null);
@@ -112,6 +124,7 @@ function CheckedActivityView({ activity, sources, difficulty, initialState, onSt
   const showSummary = !!checked && (finished !== null || staleWrong);
 
   const evidence = activityEvidence(activity, sources);
+  const kicker = [hideTypeLabel ? null : ACTIVITY_TYPE_LABELS[activity.type], difficulty ? DIFFICULTY_LABELS[difficulty] : null].filter(Boolean).join(" · ");
 
   function update(next: ActivityState) {
     setState(next);
@@ -187,11 +200,11 @@ function CheckedActivityView({ activity, sources, difficulty, initialState, onSt
   return (
     <section aria-labelledby={promptId} className={cn("flex min-w-0 flex-col", compact ? "gap-4" : "gap-6")}>
       <header>
-        <p className="kicker text-muted">
-          {ACTIVITY_TYPE_LABELS[activity.type]}
-          {difficulty && <> · {DIFFICULTY_LABELS[difficulty]}</>}
-        </p>
-        <h3 id={promptId} className={cn("mt-1.5 font-bold text-fg", compact ? "text-base leading-relaxed" : "text-[1.0625rem] leading-[1.625rem] sm:text-lg")}>
+        {kicker && <p className="kicker text-muted">{kicker}</p>}
+        <h3
+          id={promptId}
+          className={cn("font-bold text-fg", kicker && "mt-1.5", compact ? "text-base leading-relaxed" : "text-[1.0625rem] leading-[1.625rem] sm:text-lg")}
+        >
           {activity.prompt}
         </h3>
       </header>
@@ -232,11 +245,7 @@ function CheckedActivityView({ activity, sources, difficulty, initialState, onSt
               <Compass aria-hidden className="mt-1 size-4 shrink-0 text-muted" />
               <span className="flex flex-col gap-1.5">
                 <span>{extraHelp.text}</span>
-                <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-subtle">
-                  <ProvenanceLabel provenance={extraHelp.provenance} />
-                  <span aria-hidden>·</span>
-                  {ASSIST_SOURCE_NOTE[extraHelp.provenance === "ai" ? "ai" : "local"]}
-                </span>
+                <ProvenanceLabel provenance={extraHelp.provenance} />
               </span>
             </li>
           )}
@@ -245,18 +254,12 @@ function CheckedActivityView({ activity, sources, difficulty, initialState, onSt
 
       {!finished && (
         <div className="flex flex-col gap-3">
-          {/* Only once "Show me" is offered: before that, the choices are Check, a hint, or quietly moving on. */}
-          {help.canReveal && (
-            <p className="text-sm leading-relaxed text-muted">
-              You can keep looking, see the answer with an explanation{help.canSkip ? ", or continue and come back later" : ""}.
-            </p>
-          )}
           {(help.canReveal || (help.hintsExhausted && !extraHelp)) && (
             <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
               {help.canReveal && (
                 <Button variant="secondary" size="lg" onClick={onReveal} className="w-full sm:w-auto">
                   <Eye aria-hidden />
-                  Show me
+                  Show me the answer
                 </Button>
               )}
               {help.hintsExhausted && !extraHelp && (
@@ -267,8 +270,7 @@ function CheckedActivityView({ activity, sources, difficulty, initialState, onSt
               )}
             </div>
           )}
-          {staleWrong && <p className="text-sm text-muted">Change your answer, then check again.</p>}
-          {!ready && !checked && <p className="text-sm text-muted">{incompleteNote(activity)}</p>}
+          {!ready && !checked && incompleteNote(activity) && <p className="text-sm text-muted">{incompleteNote(activity)}</p>}
           {/* Check and a hint stay in reach at the bottom of a phone screen while the learner reads and taps; the
               tab bar is hidden during a step, so the bar sits on the bottom edge. In embedded activities (and from
               `sm` up) it's an ordinary row. */}
@@ -305,7 +307,7 @@ function CheckedActivityView({ activity, sources, difficulty, initialState, onSt
               everything else) so it doesn't tempt anyone before they've tried. Still 44px tall on touch screens. */}
           {help.canSkip && (
             <Button variant="ghost" onClick={onSkip} className="self-center sm:self-start">
-              Continue anyway
+              Skip this step
               <ArrowRight aria-hidden />
             </Button>
           )}
@@ -321,18 +323,18 @@ function CheckedActivityView({ activity, sources, difficulty, initialState, onSt
   );
 }
 
-/** What "Check" is waiting for, in plain words. */
-function incompleteNote(activity: CheckedActivityType): string {
+/** What "Check" is waiting for, in plain words. Clues have none: their question says what it's waiting for. */
+function incompleteNote(activity: CheckedActivityType): string | null {
   switch (activity.type) {
     case "evidence-connect":
     case "vocab-match":
-      return "Check becomes available once everything is matched.";
+      return "Match every item to check.";
     case "sort":
-      return "Check becomes available once every item is placed.";
+      return "Place every item to check.";
     case "compare":
-      return "Check becomes available once every perspective has a verdict.";
+      return "Answer every statement to check.";
     case "clue":
-      return "Examine the clues, then choose an answer.";
+      return null;
     case "build-principle":
       return "Add at least two pieces to check your principle.";
     case "highlight":
@@ -356,11 +358,6 @@ function FinishedPanel({ ref, revealed, children }: { ref: Ref<HTMLDivElement>; 
         {revealed ? <Eye aria-hidden className="size-5 text-accent" /> : <CircleCheck aria-hidden className="size-5 text-green" />}
         {revealed ? "Here is the answer, and why" : "That fits the evidence"}
       </p>
-      {revealed && (
-        <p className="mt-1.5 text-sm leading-relaxed text-muted">
-          Because you chose to see the answer, this is saved as “Suggested by Gospel Labs” rather than “You discovered.”
-        </p>
-      )}
       {revealed ? (
         <Explanation>{children}</Explanation>
       ) : (

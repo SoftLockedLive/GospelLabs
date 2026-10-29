@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * One step of an investigation: its phase and method (from `sm` up), framing,
+ * One step of an investigation: its method of learning (from `sm` up), framing,
  * the activity (at the learner's difficulty), and once it's done, what it
  * brings out, the concepts it touched, any side question it opens, and the
  * way on.
@@ -54,6 +54,8 @@ export function StepView(props: StepViewProps) {
   const ref = progress.position;
   const key = refKey(ref);
   const headingRef = useRef<HTMLHeadingElement>(null);
+  // The step that says "Your place is saved": the first one finished on this visit, so it isn't repeated on every step.
+  const [stopNoteAt, setStopNoteAt] = useState<string | null>(null);
 
   // A new step: bring its heading into view and give it focus, so keyboard and screen reader users start there.
   useEffect(() => {
@@ -63,7 +65,8 @@ export function StepView(props: StepViewProps) {
 
   const step = findStep(investigation, ref);
   if (!step) return null;
-  const { activity, difficulty } = resolveActivity(step, stepDifficulty(progress, ref));
+  // The level is shown in the study bar, so the activity isn't told it (it would repeat it in its label).
+  const { activity } = resolveActivity(step, stepDifficulty(progress, ref));
   const state = stepStateAt(progress, ref);
   const status = statusOf(state);
   const done = isStepDone(state);
@@ -79,6 +82,8 @@ export function StepView(props: StepViewProps) {
   const hasEvidence = evidence.length + stepSources.length > 0;
   const branches = !inBranch && done ? branchesOffered(investigation, progress, step, preferences.activity) : [];
   const branch = ref.branchId ? findBranch(investigation, ref.branchId) : undefined;
+  const canStopHere = done && !isLast && !inBranch && !!props.saved;
+  if (canStopHere && stopNoteAt === null) setStopNoteAt(key);
 
   const initialState: Partial<ActivityState> | undefined = state && {
     attempts: state.attempts,
@@ -116,7 +121,7 @@ export function StepView(props: StepViewProps) {
         {/* Set like a chapter of the printed scriptures: the count in spaced capitals, a serif title, and the
             introduction in italics like a chapter summary. */}
         <header className="motion-reveal flex flex-col gap-3">
-          <StepTags phase={step.phase} method={step.method} />
+          <StepTags method={step.method} />
           {!inBranch && (
             <p className="scripture-caps text-center text-muted">
               Step {index + 1} of {steps.length}
@@ -137,7 +142,6 @@ export function StepView(props: StepViewProps) {
             key={`${key}:${activity.id}`}
             activity={activity}
             sources={sources}
-            difficulty={difficulty}
             initialState={initialState}
             allowSkip
             reflectionInput={preferences.activity.showReflections}
@@ -158,7 +162,7 @@ export function StepView(props: StepViewProps) {
 
         {status === "skipped" && (
           <p className="border-l-2 border-line-strong py-1 pl-4 text-sm leading-relaxed text-muted">
-            You moved on from this step. You can try it again here any time.
+            You skipped this step. You can still try it here.
           </p>
         )}
 
@@ -206,7 +210,7 @@ export function StepView(props: StepViewProps) {
 
         {done && !inBranch && isLast && !completion.complete && remaining.length > 0 && (
           <section aria-label="Steps still open" className="border-t border-line pt-5">
-            <p className="text-sm leading-relaxed text-fg">A few steps on this path are still open. Finish them (or move past them) to complete the investigation.</p>
+            <p className="text-sm leading-relaxed text-fg">Finish or skip these steps to complete the investigation.</p>
             <ul className="mt-3 flex flex-wrap gap-2">
               {remaining.map((s) => (
                 <li key={s.id}>
@@ -220,11 +224,11 @@ export function StepView(props: StepViewProps) {
         )}
 
         <nav aria-label="Step navigation" className="flex flex-col-reverse gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
-          {/* At the end of a one-step side question, "Return to the investigation" (below) already goes back. */}
-          {(index > 0 || inBranch) && !(inBranch && index === 0 && done && isLast) ? (
+          {/* On a side question's first step, the side-question banner's "Return to the investigation" is the way back. */}
+          {index > 0 ? (
             <Button variant="ghost" size="lg" onClick={() => dispatch({ type: "previous" })} className="w-full sm:w-auto">
-              {inBranch && index === 0 ? <CornerDownLeft aria-hidden /> : <ArrowLeft aria-hidden />}
-              {inBranch && index === 0 ? "Back to the investigation" : "Previous step"}
+              <ArrowLeft aria-hidden />
+              Previous step
             </Button>
           ) : (
             <span aria-hidden className="hidden sm:block" />
@@ -248,9 +252,7 @@ export function StepView(props: StepViewProps) {
             ))}
         </nav>
         {/* Short sessions are fine: say so where someone might stop, rather than making a whole investigation feel required. */}
-        {done && !isLast && !inBranch && props.saved && (
-          <p className="-mt-2 text-center text-sm text-muted sm:text-right">A good place to stop if you need to. Your place is saved for next time.</p>
-        )}
+        {canStopHere && stopNoteAt === key && <p className="-mt-2 text-center text-sm text-muted sm:text-right">Your place is saved.</p>}
       </div>
       <EvidenceAside sources={evidence} also={stepSources} />
     </article>

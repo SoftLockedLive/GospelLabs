@@ -215,7 +215,7 @@
     {
       "type": "scripture-connect",
       "id": "grace-in-weakness",
-      "prompt": "Read Ether 12:27 beside 2 Corinthians 12:9–10 and Jacob 4:7. How do they fit together?",
+      "prompt": "Read Ether 12:27 beside 2 Corinthians 12:9–10 and Jacob 4:7.",
       "sourceIds": [
         "ether-12-25-27",
         "2-corinthians-12-9-10",

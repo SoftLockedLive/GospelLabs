@@ -11,7 +11,7 @@ test("connect evidence, edit and delete connections, and keep them consistent", 
   const form = connectionForm(page);
   await openActivity(page, "Connections");
   await expect(area).toContainText("Add one more piece of evidence");
-  await expect(area.getByRole("button", { name: "Create connection" })).toHaveCount(0);
+  await expect(area.getByRole("button", { name: "Add a connection" })).toHaveCount(0);
 
   await addEvidence(page, "Mark 8:34", "Whosoever will come after me, let him deny himself.");
   await addEvidence(page, "Alma 37:37", "Counsel with the Lord in all thy doings.");
@@ -19,8 +19,8 @@ test("connect evidence, edit and delete connections, and keep them consistent", 
   await expect(area).toContainText("No connections yet");
 
   // Create: nothing is preselected, so the form asks for each choice.
-  await area.getByRole("button", { name: "Create connection" }).click();
-  await form.getByRole("button", { name: "Create connection" }).click();
+  await area.getByRole("button", { name: "Add a connection" }).click();
+  await form.getByRole("button", { name: "Add a connection" }).click();
   await expect(form).toContainText("Choose the first piece of evidence.");
   await expect(form).toContainText("Choose how they relate.");
   await form.getByRole("combobox", { name: "First piece of evidence" }).selectOption({ label: "E1 · Luke 9:23" });
@@ -30,7 +30,7 @@ test("connect evidence, edit and delete connections, and keep them consistent", 
   await form.getByRole("textbox", { name: "Explanation" }).fill("Both describe following Him daily.");
   // Focus stays where the user is working; the form doesn't pull it back to the first field.
   await expect(form.getByRole("textbox", { name: "Explanation" })).toBeFocused();
-  await form.getByRole("button", { name: "Create connection" }).click();
+  await form.getByRole("button", { name: "Add a connection" }).click();
 
   const list = area.getByRole("list", { name: "Connections" });
   const created = list.getByRole("article", { name: "E1 Luke 9:23 supports E2 Mark 8:34" });
@@ -39,11 +39,11 @@ test("connect evidence, edit and delete connections, and keep them consistent", 
   await expectSaved(page);
 
   // The same pair can't be connected twice, in either direction.
-  await area.getByRole("button", { name: "Create connection" }).click();
+  await area.getByRole("button", { name: "Add a connection" }).click();
   await form.getByRole("combobox", { name: "First piece of evidence" }).selectOption({ label: "E2 · Mark 8:34" });
   await expect(form.getByRole("option", { name: "E1 · Luke 9:23 (already connected)" })).toBeDisabled();
   await form.getByRole("button", { name: "Cancel" }).click();
-  await expect(area.getByRole("button", { name: "Create connection" })).toBeFocused();
+  await expect(area.getByRole("button", { name: "Add a connection" })).toBeFocused();
 
   // Start from an evidence card: it becomes the first card, and Connections opens.
   await openActivity(page, "Evidence");
@@ -55,7 +55,7 @@ test("connect evidence, edit and delete connections, and keep them consistent", 
   await expect(form.getByRole("combobox", { name: "Second piece of evidence" })).toBeFocused();
   await form.locator("label").filter({ hasText: "Raises a question" }).click();
   await form.getByRole("combobox", { name: "Second piece of evidence" }).selectOption({ label: "E1 · Luke 9:23" });
-  await form.getByRole("button", { name: "Create connection" }).click();
+  await form.getByRole("button", { name: "Add a connection" }).click();
   await expect(list.getByRole("article", { name: "E3 Alma 37:37 raises a question about E1 Luke 9:23" })).toBeVisible();
   await openActivity(page, "Evidence");
   await expect(page.getByRole("article", { name: "Luke 9:23", exact: true })).toContainText("In 2 connections");
@@ -119,5 +119,5 @@ test("a new investigation explains that connections need two pieces of evidence"
   await goToSection(page, "Research");
   await openActivity(page, "Connections");
   await expect(connectionsArea(page)).toContainText("Add at least two pieces of evidence");
-  await expect(connectionsArea(page).getByRole("button", { name: "Create connection" })).toHaveCount(0);
+  await expect(connectionsArea(page).getByRole("button", { name: "Add a connection" })).toHaveCount(0);
 });

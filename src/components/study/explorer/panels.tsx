@@ -38,7 +38,7 @@ export function ThemesPanel({ passage, themes, active, onSelect, tagged }: Theme
   return (
     <div className="flex flex-col gap-3">
       <p className="text-sm leading-relaxed text-muted">
-        Choose a theme to see where it appears in the passage. When you save a highlight, you can tag it with a theme.
+        Choose a theme to see where it appears.
       </p>
       <ul className="flex flex-col gap-2.5">
         {passage.themes.map((item) => {
@@ -94,7 +94,7 @@ export function ThemesPanel({ passage, themes, active, onSelect, tagged }: Theme
       {active && (
         <Button variant="ghost" size="sm" className="h-11 self-start sm:h-8" onClick={() => onSelect(null)}>
           <Eye aria-hidden />
-          Show the whole passage evenly
+          Show all verses
         </Button>
       )}
     </div>
@@ -115,9 +115,6 @@ export function KeyPhrasesPanel({ passage, sources, active, onShow, onHighlight 
   const reference = chapterLabel(sources[passage.sourceId]?.label ?? "");
   return (
     <div className="flex flex-col gap-3">
-      <p className="text-sm leading-relaxed text-muted">
-        Significant words and phrases. Open one to see what it can mean and where else scripture uses it.
-      </p>
       <ul className="flex flex-col gap-2.5">
         {passage.keyPhrases.map((phrase) => {
           const references = lookup(sources, phrase.sourceIds);

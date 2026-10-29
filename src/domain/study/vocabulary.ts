@@ -210,10 +210,11 @@ export const isSymmetricRelation = (relation: Relation) => relation === "relates
 export const VERDICTS = ["supported", "beyond", "contradicted"] as const;
 export type Verdict = (typeof VERDICTS)[number];
 
+/** In plain words: "beyond" is a statement that adds something the sources don't say. */
 export const VERDICT_LABELS: Record<Verdict, string> = {
-  supported: "Supported by these sources",
-  beyond: "Goes beyond these sources",
-  contradicted: "Contradicted by these sources",
+  supported: "The sources support it",
+  beyond: "The sources don’t say it",
+  contradicted: "The sources contradict it",
 };
 
 /**

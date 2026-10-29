@@ -8,7 +8,7 @@ export default function NotFound() {
     <StatusPage
       icon={Compass}
       title="Page not found"
-      description="This page doesn’t exist. It may have been moved, or the link may be incomplete. Nothing you’ve saved is affected."
+      description="The link may be old or mistyped."
       actions={
         <>
           <ButtonLink href="/">Back to Home</ButtonLink>

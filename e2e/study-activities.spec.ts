@@ -75,8 +75,10 @@ for (const { type, investigation: id, difficulty, step: stepIndex = 0 } of CASES
       await expect(readMore).toHaveCount(0);
     }
     await expect(article.getByRole("button", { name: "Next step" })).toBeVisible();
-    // Stopping here is fine, and the learner is told so.
-    await expect(article.getByText("A good place to stop if you need to. Your place is saved for next time.")).toBeVisible();
+    // Stopping here is fine: the first step finished on a visit says so, and later ones don't repeat it.
+    const stopNote = article.getByText("Your place is saved.", { exact: true });
+    if (stepIndex === 0) await expect(stopNote).toBeVisible();
+    else await expect(stopNote).toHaveCount(0);
   });
 }
 
@@ -199,7 +201,7 @@ test("an answer can be changed before checking, and Check waits until every item
   await group.getByRole("radio", { name: other.label, exact: true }).check();
   await expect(section.getByText(`1 of ${activity.items.length} placed`)).toBeVisible();
   await expect(checkButton(section)).toBeDisabled();
-  await expect(section.getByText("Check becomes available once every item is placed.")).toBeVisible();
+  await expect(section.getByText("Place every item to check.")).toBeVisible();
   // Changing the choice moves it, without counting twice.
   await group.getByRole("radio", { name: right.label, exact: true }).check();
   await expect(group.getByRole("radio", { name: other.label, exact: true })).not.toBeChecked();

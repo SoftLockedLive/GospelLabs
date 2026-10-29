@@ -105,9 +105,7 @@ export function NodePanel({ graph, node, cardsById, isNew, onClose, onNavigate, 
 
         <PanelSection title="In your Notebook">
           {cards.length === 0 ? (
-            <p className="text-sm text-muted">
-              Not part of any saved discovery right now. It&rsquo;s here because of a connection you made.
-            </p>
+            <p className="text-sm text-muted">Only here because of a connection you made.</p>
           ) : (
             <ul className="flex flex-col gap-1.5">
               {cards.map((card) => {
@@ -145,7 +143,7 @@ export function NodePanel({ graph, node, cardsById, isNew, onClose, onNavigate, 
         >
           {relationships.length === 0 ? (
             <p className="text-sm text-muted">
-              No relationships recorded yet. Use <span className="text-fg">Connect</span> to add one in your own words.
+              No connections yet. Use <span className="text-fg">Connect</span> to add one.
             </p>
           ) : (
             <ul className="flex flex-col gap-3">
@@ -168,9 +166,6 @@ export function NodePanel({ graph, node, cardsById, isNew, onClose, onNavigate, 
 
         {explored.length > 0 && (
           <PanelSection title={node.origins.length > 0 ? "Explored here" : "Explored in"}>
-            <p className="-mt-1 mb-2 text-xs leading-relaxed text-subtle">
-              Studied together in the same discovery. This isn&rsquo;t a stated relationship.
-            </p>
             <ul className="flex flex-wrap gap-2">
               {explored.map((edge) => {
                 const other = graph.nodeByRef.get(otherEnd(edge, node.ref));
@@ -323,7 +318,7 @@ function RelationshipItem({ graph, edge, cardsById, current, onNavigate, onEdit,
 function evidenceNote(edge: GraphEdge, note: string): string {
   if (note.trim()) return note;
   if (edge.relation === "rests-on" && edge.to.startsWith("question:primary-")) {
-    return "The investigation names this as the primary question it ultimately rests on.";
+    return "The question beneath this investigation.";
   }
   return "";
 }

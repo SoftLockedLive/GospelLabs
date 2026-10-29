@@ -66,26 +66,16 @@ export function JournalView({ places }: { places: JournalPlacesData }) {
   return (
     <div className="flex flex-col gap-8">
       <section aria-labelledby="journal-write" className="flex flex-col gap-3">
-        <div>
-          <h2 id="journal-write" className="text-heading text-fg">
-            Write
-          </h2>
-          <p className="mt-1 text-[0.9375rem] leading-relaxed text-muted">
-            A thought, a question, or a tender mercy: a way you noticed the Lord in your day.
-          </p>
-        </div>
+        <h2 id="journal-write" className="text-heading text-fg">
+          Write
+        </h2>
         <JournalComposer />
       </section>
 
       <section aria-labelledby="journal-all" className="flex flex-col gap-4 border-t border-line pt-6">
-        <div>
-          <h2 id="journal-all" className="text-heading text-fg">
-            Everything you&rsquo;ve written
-          </h2>
-          <p className="mt-1 text-[0.9375rem] leading-relaxed text-muted">
-            Your journal, and your notes and reflections from studying, each linked to where you wrote it.
-          </p>
-        </div>
+        <h2 id="journal-all" className="text-heading text-fg">
+          Everything you&rsquo;ve written
+        </h2>
 
         {sources.status === "loading" && (
           <div role="status" aria-label="Loading your journal" className="flex flex-col gap-3">
@@ -105,7 +95,7 @@ export function JournalView({ places }: { places: JournalPlacesData }) {
             )}
             {items.length === 0 ? (
               <p className="rounded-xl bg-surface-sunken px-5 py-6 text-[0.9375rem] leading-relaxed text-muted">
-                Nothing yet. What you write above, and the notes and reflections you write while you study, will gather here.
+                Nothing yet. Notes you write while studying show up here too.
               </p>
             ) : (
               <>
@@ -121,7 +111,7 @@ export function JournalView({ places }: { places: JournalPlacesData }) {
                   )}
                 </div>
                 {results.length === 0 ? (
-                  <p className="rounded-xl bg-surface-sunken px-5 py-6 text-[0.9375rem] text-muted">Nothing matches. Try different words.</p>
+                  <p className="rounded-xl bg-surface-sunken px-5 py-6 text-[0.9375rem] text-muted">Nothing matches.</p>
                 ) : (
                   <div className="flex flex-col gap-8">
                     {groups.map((group) => (
@@ -305,7 +295,7 @@ function DeleteEntryDialog({ open, id, onClose }: { open: boolean; id: string; o
       open={open}
       onClose={onClose}
       title="Delete this entry?"
-      description="It’s removed from this device. This can’t be undone."
+      description="This can’t be undone."
       footer={
         <>
           <Button variant="secondary" data-autofocus onClick={onClose}>

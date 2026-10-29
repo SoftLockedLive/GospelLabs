@@ -15,8 +15,8 @@ import {
 import { updatePreferences, usePreferences, type Preferences } from "@/lib/preferences";
 
 const LENGTH_DESCRIPTIONS: Record<StudyLength, string> = {
-  quick: "Follows each investigation’s main path.",
-  deep: "Adds deeper steps, side questions, and time to reflect.",
+  quick: "Just the key steps.",
+  deep: "Every step, plus side questions.",
 };
 
 type ActivityOption = keyof Preferences["activity"];
@@ -25,17 +25,17 @@ const ACTIVITY_OPTIONS: { key: ActivityOption; label: string; description: strin
   {
     key: "offerBranches",
     label: "Offer side questions",
-    description: "Related questions you can explore during an investigation before returning to the main path.",
+    description: "Short detours that bring you right back.",
   },
   {
     key: "showReflections",
-    label: "Show reflection prompts",
-    description: "Optional places to write what you’re thinking. Never required, and never evaluated.",
+    label: "Offer a place to write",
+    description: "During reflections.",
   },
   {
     key: "suggestDifficulty",
     label: "Suggest a difficulty",
-    description: "A light suggestion to try another level when activities feel too easy or too hard. You always choose.",
+    description: "Suggests another level when activities seem too easy or too hard.",
   },
 ];
 
@@ -71,8 +71,7 @@ export function StudyPreferences() {
       <fieldset aria-describedby={difficultyHelpId}>
         <legend className="mb-1 text-sm font-medium text-fg">Default difficulty</legend>
         <HelpText id={difficultyHelpId} icon={false} className="mb-3">
-          Difficulty changes the kind of thinking an activity asks for, not how many questions there are. A new
-          investigation opens at the level you last started at, and you can change it at any step.
+          Higher levels ask for different thinking, not more questions.
         </HelpText>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {DIFFICULTIES.map((difficulty, index) => (

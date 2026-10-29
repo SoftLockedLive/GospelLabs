@@ -54,7 +54,7 @@ export function CardNotes({ card, onUnsavedChange }: CardNotesProps) {
     <div className="flex flex-col gap-2">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <label htmlFor={fieldId} className="flex items-baseline gap-2 text-sm font-medium text-fg">
-          Your notes
+          Your note
           <span className="text-xs font-normal text-subtle">Optional</span>
         </label>
         <SaveState status={status} />
@@ -64,7 +64,7 @@ export function CardNotes({ card, onUnsavedChange }: CardNotesProps) {
         aria-describedby={hintId}
         rows={4}
         value={value}
-        placeholder="Anything you’d like to remember about this discovery…"
+        placeholder="Anything you want to remember"
         onChange={(event) => {
           setDraft(event.target.value);
           autosave.change(event.target.value);
@@ -72,7 +72,7 @@ export function CardNotes({ card, onUnsavedChange }: CardNotesProps) {
         onBlur={() => void autosave.flush()}
       />
       <p id={hintId} className="text-xs leading-relaxed text-subtle">
-        Only you see these, on this device. They&rsquo;re saved automatically, and shown in your journal too.
+        Shows up in your journal too.
       </p>
       {status.state === "deleted" && (
         <p role="alert" className="flex items-start gap-1.5 text-sm text-danger">

@@ -26,12 +26,12 @@ export function DifficultySuggestionBanner({ suggestion, onAccept, onDismiss }: 
         <Lightbulb aria-hidden className="mt-0.5 size-4 shrink-0 text-amber" />
         <span>
           {suggestion.direction === "up"
-            ? `Recent steps have come together readily. ${next} asks you to ${what}. Would you like to try it for the steps ahead?`
-            : `${next} asks you to ${what}, which can be a good way into the steps ahead. Would you like to switch?`}
+            ? `Recent steps came together quickly. ${next} asks you to ${what}.`
+            : `${next} asks you to ${what}, which can be a good way into the next steps.`}
         </span>
       </p>
       <p className="mt-1.5 pl-6.5 text-xs text-subtle">
-        Steps you&rsquo;ve finished stay as they are. You can turn these suggestions off in{" "}
+        Turn these off in{" "}
         <Link href="/settings/study" className="text-accent hover:underline">
           Settings
         </Link>

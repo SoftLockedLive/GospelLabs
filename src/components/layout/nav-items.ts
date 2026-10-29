@@ -82,15 +82,15 @@ export const QUESTION_BANK_ITEM: NavItem = {
   href: "/questions",
   label: "Question Bank",
   icon: BookOpen,
-  description: "Curated questions to research on your own",
+  description: "Questions to research on your own",
 };
 
 export const LIBRARY_ITEM: NavItem = {
   href: "/library",
-  label: "My Library",
+  label: "My research",
   icon: Library,
   matches: ["/investigations"],
-  description: "Your research notebooks",
+  description: "Your research projects",
 };
 
 export const SETTINGS_ITEM: NavItem = {

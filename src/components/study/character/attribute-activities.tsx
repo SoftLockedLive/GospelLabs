@@ -30,8 +30,7 @@ export function ActivitiesSection() {
   return (
     <StudySection
       id="activities"
-      title="Look closer"
-      description="Each activity asks you to read the sources carefully. There’s no score, and you can always see the answer and continue."
+      title="Activities"
     >
       {exploration.status === "loading" ? (
         <LoadingRegion label="Loading activities" className="flex flex-col gap-5">
@@ -90,15 +89,12 @@ function ActivityPanel({ activity, number, doneBefore }: { activity: Activity; n
       )}
 
       {active ? (
-        // The renderer shows the activity type and its prompt as the heading.
-        <ActivityRenderer key={attempt} activity={activity} sources={sources} compact onComplete={(result) => void handleComplete(result)} />
+        // The renderer shows the prompt as the heading; the tab above already names the activity's type.
+        <ActivityRenderer key={attempt} activity={activity} sources={sources} compact hideTypeLabel onComplete={(result) => void handleComplete(result)} />
       ) : (
         <div className="flex flex-col items-start gap-3">
-          <div>
-            <p className="kicker text-muted">{ACTIVITY_TYPE_LABELS[activity.type]}</p>
-            <h3 className="mt-2 text-base leading-relaxed font-medium text-fg">{activity.prompt}</h3>
-          </div>
-          <p className="text-sm leading-relaxed text-muted">You’ve completed this activity before. You’re welcome to work through it again.</p>
+          {/* The tab above already names the activity's type. */}
+          <h3 className="text-base leading-relaxed font-medium text-fg">{activity.prompt}</h3>
           <Button variant="secondary" onClick={restart}>
             <RotateCcw aria-hidden />
             Do it again
@@ -120,7 +116,7 @@ function FinishedNote({ status, onAgain }: { status: Extract<SessionStatus, { ki
             <>
               Added to{" "}
               <Link href={notebookHref(status.cardId)} className="font-medium text-accent underline-offset-2 hover:underline">
-                your Notebook card
+                your Discovery Card
               </Link>
               {status.demonstrated ? ", including what you worked out." : "."}
             </>

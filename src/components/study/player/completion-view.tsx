@@ -10,7 +10,7 @@
  * learner worked out is labeled "You discovered"; what was shown or explained
  * is labeled "Suggested by Gospel Labs". No scores.
  */
-import { ArrowLeft, BookMarked, Check, ChevronDown, CircleCheck, ListChecks, Network } from "lucide-react";
+import { BookMarked, Check, ChevronDown, CircleCheck, ListChecks, Network } from "lucide-react";
 import { useEffect, useId, useState, type ReactNode } from "react";
 import { ArtImage } from "@/components/ui/art-image";
 import { ButtonLink, Button } from "@/components/ui/button";
@@ -20,7 +20,7 @@ import type { CardConnection, DiscoveryCard, StudyProgress } from "@/domain/stud
 import { RELATION_PHRASES } from "@/domain/study/vocabulary";
 import type { StudyAssistant } from "@/lib/assist";
 import { cn } from "@/lib/cn";
-import { investigateHref, mapHref, notebookHref } from "@/lib/routes";
+import { mapHref, notebookHref } from "@/lib/routes";
 import { ProvenanceLabel, SourceKindBadge } from "../shared/provenance";
 import type { SaveStatus } from "./debounced-saver";
 import { SaveStatusText, StorageNotice } from "./save-status";
@@ -90,7 +90,7 @@ export function CompletionView({ investigation, progress, card, saved, saveError
   const bigIdeaId = useId();
   const { discovery } = investigation;
   // The first key idea is the clearest one-line answer (a summary's first sentence often only sets up the question).
-  const [bigIdea] = discovery.keyIdeas;
+  const [bigIdea, ...otherKeyIdeas] = discovery.keyIdeas;
   const demonstratedConcepts = card.concepts.filter((concept) => concept.demonstrated);
   const suggestedConcepts = card.concepts.filter((concept) => !concept.demonstrated);
   const demonstrated = card.connections.filter((connection) => connection.provenance === "demonstrated");
@@ -156,7 +156,7 @@ export function CompletionView({ investigation, progress, card, saved, saveError
             )}
             {suggestedConcepts.length > 0 && (
               <div className="flex flex-col gap-2">
-                <ProvenanceLabel provenance="suggested" />
+                <span className="text-xs font-medium text-muted">Shown along the way</span>
                 <ul aria-label="Concepts shown along the way" className="flex flex-wrap gap-2">
                   {suggestedConcepts.map((concept) => (
                     <li key={concept.ref} className="rounded-full border border-line-strong px-3 py-1 text-xs font-medium text-muted">
@@ -192,10 +192,6 @@ export function CompletionView({ investigation, progress, card, saved, saveError
           <Network aria-hidden />
           Open your Map
         </ButtonLink>
-        <ButtonLink href={investigateHref()} variant="ghost" size="lg" className="w-full sm:w-auto">
-          <ArrowLeft aria-hidden />
-          Back to investigations
-        </ButtonLink>
         <Button variant="ghost" size="lg" onClick={onReviewSteps} className="w-full sm:w-auto">
           Look back through the steps
         </Button>
@@ -206,7 +202,6 @@ export function CompletionView({ investigation, progress, card, saved, saveError
         <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-xl border border-line-strong px-5 py-3 transition-colors select-none hover:bg-surface-raised [&::-webkit-details-marker]:hidden">
           <span className="flex min-w-0 flex-col">
             <span className="text-base font-semibold text-fg">See everything you found</span>
-            <span className="text-sm text-muted">The full summary, connections, sources, and questions</span>
           </span>
           <ChevronDown aria-hidden className="size-5 shrink-0 text-subtle transition-transform duration-200 group-open/everything:rotate-180" />
         </summary>
@@ -214,15 +209,20 @@ export function CompletionView({ investigation, progress, card, saved, saveError
         <div className="mt-6 flex flex-col gap-6">
           <Section title="What the evidence shows" aside={<ProvenanceLabel provenance="suggested" />}>
             <p className="font-serif text-[1.05rem] leading-relaxed text-fg">{card.summary}</p>
-            <h3 className="mt-5 kicker text-muted">Key ideas</h3>
-            <ul className="mt-2 flex flex-col gap-2">
-              {discovery.keyIdeas.map((idea) => (
-                <li key={idea} className="flex gap-2.5 text-sm leading-relaxed text-fg">
-                  <ListChecks aria-hidden className="mt-0.5 size-4 shrink-0 text-muted" />
-                  {idea}
-                </li>
-              ))}
-            </ul>
+            {/* The first key idea is already on the card above, as the big idea. */}
+            {otherKeyIdeas.length > 0 && (
+              <>
+                <h3 className="mt-5 kicker text-muted">Key ideas</h3>
+                <ul className="mt-2 flex flex-col gap-2">
+                  {otherKeyIdeas.map((idea) => (
+                    <li key={idea} className="flex gap-2.5 text-sm leading-relaxed text-fg">
+                      <ListChecks aria-hidden className="mt-0.5 size-4 shrink-0 text-muted" />
+                      {idea}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
           </Section>
 
           <Section
@@ -235,11 +235,11 @@ export function CompletionView({ investigation, progress, card, saved, saveError
 
           {/* The concepts are on the card above; these are the connections between them, with their evidence. */}
           {(demonstrated.length > 0 || nothingDemonstrated) && (
-            <Section title="What you discovered" aside={<ProvenanceLabel provenance="demonstrated" />}>
+            // The heading already says who found these, so it carries no "You discovered" label as well.
+            <Section title="What you discovered">
               {demonstrated.length === 0 ? (
                 <p className="text-sm leading-relaxed text-muted">
-                  This time, the answers were shown to you along the way, so what this investigation connects is saved as suggested. Study it again
-                  whenever you like and work it out for yourself.
+                  You saw the answers this time, so these are saved as suggested. Study it again to work them out yourself.
                 </p>
               ) : (
                 <ul aria-label="Connections" className="flex flex-col gap-2.5">
@@ -282,10 +282,10 @@ export function CompletionView({ investigation, progress, card, saved, saveError
           </label>
           {card.notes && <SaveStatusText status={noteStatus} />}
         </div>
-        <p className="mt-1 text-sm text-muted">Anything you want to remember. It&rsquo;s saved on your Discovery Card, on this device only.</p>
         <Textarea
           id={`${noteId}-field`}
           rows={3}
+          placeholder="Anything you want to remember"
           value={card.notes}
           onChange={(event) => onNoteChange(event.target.value)}
           className="mt-3 font-serif text-base leading-relaxed"

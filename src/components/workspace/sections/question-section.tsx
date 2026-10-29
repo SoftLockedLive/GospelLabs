@@ -24,7 +24,7 @@ export function QuestionSection({ investigation, actions, sourceQuestion, onNavi
       )}
       {sourceQuestion && <StartingPoints question={sourceQuestion} />}
 
-      <Field label="Question" hint="Phrase it in your own words. A good question is one you genuinely want answered.">
+      <Field label="Question">
         {(props) => (
           <Textarea
             {...props}
@@ -41,7 +41,7 @@ export function QuestionSection({ investigation, actions, sourceQuestion, onNavi
           {(props) => (
             <Input
               {...props}
-              placeholder="A short name for this notebook"
+              placeholder="A short name for this project"
               value={investigation.title}
               onChange={(event) => actions.setText("title", event.target.value)}
             />
@@ -63,7 +63,6 @@ export function QuestionSection({ investigation, actions, sourceQuestion, onNavi
         {(props) => (
           <Textarea
             {...props}
-            placeholder="Background, circumstances, or prior understanding"
             value={investigation.context}
             onChange={(event) => actions.setText("context", event.target.value)}
           />

@@ -196,7 +196,7 @@ export function researchDiscoveries(investigations: readonly Investigation[], qu
   const terms = searchTerms(query);
   const entries: ResearchDiscovery[] = [];
   for (const investigation of investigations) {
-    const investigationTitle = investigation.title.trim() || investigation.question.trim() || "Untitled notebook";
+    const investigationTitle = investigation.title.trim() || investigation.question.trim() || "Untitled project";
     for (const highlight of investigation.discoveryHighlights) {
       if (!highlight.title.trim() && !highlight.insight.trim()) continue;
       if (terms.length && !matchesTerms(normalizeText([highlight.title, highlight.insight, investigationTitle].join("\n")), terms)) continue;

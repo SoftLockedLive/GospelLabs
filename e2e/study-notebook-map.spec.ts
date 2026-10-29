@@ -51,7 +51,7 @@ async function finishWithOneStepShown(page: Page) {
 /** Saves the Scripture Explorer passage as its own card (nothing highlighted). */
 async function savePassage(page: Page) {
   await page.goto(`/explore/${PASSAGE}`);
-  const save = page.getByRole("region", { name: "Save to Notebook" });
+  const save = page.getByRole("region", { name: "Keep what you’ve studied" });
   await save.getByRole("button", { name: "Save to Notebook" }).click();
   await expect(save.getByText("Saved to your Notebook.")).toBeVisible();
 }
@@ -60,7 +60,7 @@ const sentence = (connection: Pick<DiscoveryCard["connections"][number], "from" 
   `${connection.from.label} ${RELATION_PHRASES[connection.relation]} ${connection.to.label}`;
 
 async function openListView(page: Page) {
-  await pick(page.getByRole("group", { name: "View as" }).getByRole("radio", { name: "List view" }));
+  await pick(page.getByRole("group", { name: "View as" }).getByRole("radio", { name: "List", exact: true }));
 }
 
 /** Every node label shown in the Map's List view. */
@@ -117,7 +117,7 @@ test("a finished investigation's card shows its sources, concepts, connections, 
   expect(discovered.length).toBeGreaterThan(0);
   for (const concept of card.concepts) await expect(concepts.getByText(concept.label, { exact: true })).toBeVisible();
   await expect(concepts.getByText("You discovered")).toBeVisible();
-  if (shown.length) await expect(concepts.getByText("Suggested by Gospel Labs")).toBeVisible();
+  if (shown.length) await expect(concepts.getByText("Shown along the way")).toBeVisible();
 
   // Connections, each with who established it.
   const connections = detail.getByRole("region", { name: "Connections" }).getByRole("article");
@@ -146,7 +146,7 @@ test("a finished investigation's card shows its sources, concepts, connections, 
 test("notes on a Discovery Card save automatically and persist", async ({ page }) => {
   const card = await finishWithOneStepShown(page);
   await page.goto(`/notebook?card=${card.id}`);
-  const notes = page.getByRole("textbox", { name: /Your notes/ });
+  const notes = page.getByRole("textbox", { name: /Your note/ });
   await notes.fill("Luke 13 and John 9 say the same thing twice: not worse sinners.");
   await expect(page.getByRole("region", { name: "Notes" }).getByText("Saved", { exact: true })).toBeVisible();
   await page.reload();
@@ -200,7 +200,7 @@ test("a personal connection can be created, edited, and deleted, and is labeled 
 
   await page.getByRole("button", { name: "Add a connection" }).click();
   const dialog = page.getByRole("dialog", { name: "Connect two things on your Map" });
-  await expect(dialog).toContainText("Connections you add are your own interpretation");
+  await expect(dialog).toContainText("In your own words.");
   // Nothing chosen and no note: each problem is named.
   await dialog.getByRole("button", { name: "Add connection" }).click();
   await expect(dialog.getByText("Choose where the connection starts.")).toBeVisible();
@@ -289,7 +289,7 @@ test("deleting a card removes the Map nodes only it supported, and keeps the lea
   await page.goto(`/notebook?card=${card.id}`);
   await page.getByRole("button", { name: "Delete" }).click();
   const confirm = page.getByRole("dialog", { name: "Delete this discovery?" });
-  await expect(confirm).toContainText("connections you made yourself on the Map are kept");
+  await expect(confirm).toContainText("your own Map connections are kept");
   await confirm.getByRole("button", { name: "Delete discovery" }).click();
   await expect(page).toHaveURL("/notebook");
   await expect(page.getByText(`Deleted “${inv.title}”`)).toBeAttached();
@@ -313,7 +313,7 @@ test("a note typed on a card deleted elsewhere stays in the field, says it wasn'
 
   // Another tab (or another version of the app) deletes the card; this page hasn't heard yet.
   await deleteStoredRecord(page, "discoveries", card.id);
-  const notes = page.getByRole("textbox", { name: /Your notes/ });
+  const notes = page.getByRole("textbox", { name: /Your note/ });
   await notes.fill("Written after it was deleted.");
   await expect(page.getByRole("alert").filter({ hasText: "This card was deleted, so your note wasn’t saved." })).toBeVisible();
   await expect(notes).toHaveValue("Written after it was deleted.");

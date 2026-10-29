@@ -142,7 +142,7 @@ export function PassageText({
   return (
     <div className={className}>
       <p id={instructionsId} className="sr-only">
-        Select words to highlight. Arrow keys move between words; Up and Down move between verses. Enter selects a word or extends the
+        Arrow keys move between words; Up and Down move between verses. Enter selects a word or extends the
         selection to it, Shift with Left or Right extends the selection, and Escape clears it.
       </p>
       <div

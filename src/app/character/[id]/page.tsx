@@ -59,7 +59,7 @@ export default async function AttributePage({ params }: AttributePageProps) {
     { href: "#scriptures", label: "Scriptures" },
     { href: "#savior", label: "The Savior’s life" },
     ...(links.length ? [{ href: "#related", label: "Connections" }] : []),
-    { href: "#activities", label: "Look closer" },
+    { href: "#activities", label: "Activities" },
   ];
 
   return (

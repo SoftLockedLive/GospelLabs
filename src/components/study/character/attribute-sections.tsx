@@ -9,7 +9,7 @@
  * sits beside the definition, and any item that is itself a safety note stays
  * visible in its list.
  */
-import { ArrowRight, Lightbulb, Scale, ShieldCheck } from "lucide-react";
+import { ArrowRight, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { ProvenanceLabel } from "@/components/study/shared/provenance";
@@ -55,6 +55,14 @@ export function StudySection({
 
 const stagger = (index: number) => ({ "--motion-index": index }) as CSSProperties;
 
+/**
+ * Lists whose notes are all Gospel Labs' own show "Suggested by Gospel Labs" once, under the section heading;
+ * each note still says so to screen readers, which may land on it alone.
+ */
+function SuggestedForScreenReaders() {
+  return <span className="sr-only"> ({PROVENANCE_LABELS.suggested})</span>;
+}
+
 export function DefinitionSection({ attribute, sources }: { attribute: ChristAttribute; sources: Sources }) {
   return (
     <StudySection id="definition" title={`What ${attribute.name.toLowerCase()} means`}>
@@ -94,23 +102,17 @@ export function ContrastsSection({ attribute, sources }: { attribute: ChristAttr
   const safety = attribute.contrasts.map((contrast) => isSafetyNote(`${contrast.title} ${contrast.explanation}`, contrast.sourceIds));
   const shown = safety.filter(Boolean).length;
   return (
-    <StudySection
-      id="contrasts"
-      title="Not to be confused with"
-      description="Ideas that are easy to mix up with this attribute, and what the sources say about the difference."
-    >
+    <StudySection id="contrasts" title="Not to be confused with" description={<ProvenanceLabel provenance="suggested" />}>
       <PhoneCollapse sectionId="contrasts" hidden={safety.length - shown} someShown={shown > 0} noun={["idea", "ideas"]}>
         <ul className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           {attribute.contrasts.map((contrast, index) => (
             <li key={contrast.id} className={cn("motion-reveal", !safety[index] && COLLAPSES_ON_PHONES)} style={stagger(index)}>
               <article className="flex h-full flex-col gap-3 rounded-xl border border-line bg-surface p-5">
-                <p className="inline-flex w-fit items-center gap-1.5 rounded-full border border-amber/30 bg-amber-soft px-2.5 py-0.5 text-xs font-medium text-amber">
-                  <Scale aria-hidden className="size-3.5" />
-                  Not the same as: {contrast.term}
-                </p>
                 <h3 className="text-base font-semibold tracking-tight text-fg">{contrast.title}</h3>
-                <p className="text-sm leading-relaxed text-fg">{contrast.explanation}</p>
-                <ProvenanceLabel provenance="suggested" />
+                <p className="text-sm leading-relaxed text-fg">
+                  {contrast.explanation}
+                  <SuggestedForScreenReaders />
+                </p>
                 <SourceCitations sourceIds={contrast.sourceIds} sources={sources} className="mt-auto pt-1" />
               </article>
             </li>
@@ -126,17 +128,17 @@ export function ScripturesSection({ attribute, sources }: { attribute: ChristAtt
   const safety = items.map((item) => isSafetyNote(item.note));
   const shown = safety.filter(Boolean).length;
   return (
-    <StudySection id="scriptures" title="In the scriptures">
+    <StudySection id="scriptures" title="In the scriptures" description={<ProvenanceLabel provenance="suggested" />}>
       <PhoneCollapse sectionId="scriptures" hidden={items.length - shown} someShown={shown > 0} noun={["passage", "passages"]}>
         <ul className="flex flex-col gap-5">
           {items.map((item, index) => {
             const source = sources[item.sourceId]!;
             return (
               <li key={item.sourceId} className={cn("motion-reveal flex flex-col gap-2", !safety[index] && COLLAPSES_ON_PHONES)} style={stagger(index)}>
-                <div className="flex flex-col gap-1">
-                  <p className="max-w-3xl text-sm leading-relaxed text-fg">{item.note}</p>
-                  <ProvenanceLabel provenance="suggested" />
-                </div>
+                <p className="max-w-3xl text-sm leading-relaxed text-fg">
+                  {item.note}
+                  <SuggestedForScreenReaders />
+                </p>
                 <SourceCard source={source} collapsibleText />
               </li>
             );
@@ -152,11 +154,7 @@ export function SaviorExamplesSection({ attribute, sources }: { attribute: Chris
   const safety = examples.map((example) => isSafetyNote(`${example.title} ${example.note}`));
   const shown = safety.filter(Boolean).length;
   return (
-    <StudySection
-      id="savior"
-      title="From the Savior’s life"
-      description={`Accounts of Jesus Christ that show ${attribute.name.toLowerCase()}.`}
-    >
+    <StudySection id="savior" title="From the Savior’s life" description={<ProvenanceLabel provenance="suggested" />}>
       <PhoneCollapse sectionId="savior" hidden={examples.length - shown} someShown={shown > 0} noun={["account", "accounts"]}>
         <ul className="flex flex-col gap-5">
           {examples.map((example, index) => {
@@ -166,10 +164,9 @@ export function SaviorExamplesSection({ attribute, sources }: { attribute: Chris
                 <article className="flex flex-col gap-4 rounded-2xl border border-sacred-line bg-sacred p-4 sm:p-6">
                   <div className="flex flex-col gap-2">
                     <h3 className="font-serif text-lg leading-snug text-sacred-fg">{example.title}</h3>
-                    <p className="max-w-3xl text-sm leading-relaxed text-sacred-fg">{example.note}</p>
-                    <p className="inline-flex items-center gap-1.5 text-xs font-medium text-sacred-muted">
-                      <Lightbulb aria-hidden className="size-3.5" />
-                      {PROVENANCE_LABELS.suggested}
+                    <p className="max-w-3xl text-sm leading-relaxed text-sacred-fg">
+                      {example.note}
+                      <SuggestedForScreenReaders />
                     </p>
                   </div>
                   <SourceCard source={source} headingLevel="h4" collapsibleText />
@@ -202,7 +199,7 @@ export function RelatedSection({
     <StudySection
       id="related"
       title="How it connects"
-      description="Other attributes the sources link with this one. These links also appear on your Map."
+      description="Other attributes the sources link with this one."
     >
       <PhoneCollapse sectionId="related" hidden={links.length - shown} someShown={shown > 0} noun={["connection", "connections"]}>
         <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">

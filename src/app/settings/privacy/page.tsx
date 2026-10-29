@@ -6,15 +6,15 @@ export const metadata: Metadata = { title: "Privacy" };
 const PRIVACY_POINTS = [
   "No account or sign-in. Gospel Labs doesn’t know who you are.",
   "No analytics, advertising, or tracking of any kind.",
-  "No AI. Your answers, reflections, journal, and notes are never sent to a model or a server, and no AI features are turned on.",
-  "Your research notebooks, investigation progress, Discovery Cards, journal, Map connections, notes, highlights, and preferences are stored only in this browser, on this device, and are included in your backups. Nothing goes to a cloud service.",
+  "No AI. Nothing you write is sent to an AI or a server.",
+  "Everything you save stays in this browser, on this device, and is included in your backups. Nothing goes to a cloud service.",
   "Progress records what you’ve studied, never scores, streaks, or how spiritual you are.",
   "Clearing this site’s data in your browser deletes everything you’ve saved here, so export backups regularly.",
 ];
 
 export default function PrivacySettingsPage() {
   return (
-    <SettingsPage title="Privacy" description="Gospel Labs is designed to keep your personal study private.">
+    <SettingsPage title="Privacy" description="Your personal study stays private.">
       <ul className="flex list-disc flex-col gap-3 pl-5 text-base leading-relaxed text-fg marker:text-muted">
         {PRIVACY_POINTS.map((point) => (
           <li key={point}>{point}</li>

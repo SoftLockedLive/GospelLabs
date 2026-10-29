@@ -79,11 +79,10 @@ export function SaveDiscovery({ bundle, exploration, explorationReady, beforeSav
         <div className="max-w-xl">
           <h2 id="save-heading" className="flex items-center gap-2 text-base font-semibold tracking-tight text-fg">
             <NotebookPen aria-hidden className="size-4 text-accent" />
-            Save to Notebook
+            Keep what you’ve studied
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted">
-            Keeps this passage as one Discovery Card: your highlights and notes, the themes you worked with, and the connections the
-            passage supports. Saving again updates the same card, and anything you&rsquo;ve written on it in your Notebook stays.
+            Saving again updates the same card and keeps your notes.
           </p>
           <ul className="mt-4 grid grid-cols-1 gap-2 text-sm sm:grid-cols-3">
             <SaveStat value={preview.highlights.length} label={preview.highlights.length === 1 ? "highlight" : "highlights"} />
@@ -99,9 +98,7 @@ export function SaveDiscovery({ bundle, exploration, explorationReady, beforeSav
             />
           </ul>
           <p className="mt-3 text-xs leading-relaxed text-subtle">
-            Themes and connections you haven&rsquo;t worked with are saved as{" "}
-            <ProvenanceLabel provenance="suggested" className="align-middle" />. Tag highlights with themes, or complete activities, to
-            mark them <ProvenanceLabel provenance="demonstrated" className="align-middle" />.
+            Tag highlights with themes or finish activities to mark them <ProvenanceLabel provenance="demonstrated" className="align-middle" />.
           </p>
         </div>
 
@@ -113,7 +110,7 @@ export function SaveDiscovery({ bundle, exploration, explorationReady, beforeSav
             onClick={() => void save()}
           >
             {existing || state.kind === "saved" ? <RefreshCw aria-hidden /> : <BookmarkPlus aria-hidden />}
-            <span className="whitespace-normal">{existing || state.kind === "saved" ? "Update Notebook card" : "Save to Notebook"}</span>
+            <span className="whitespace-normal">{existing || state.kind === "saved" ? "Update Discovery Card" : "Save to Notebook"}</span>
           </Button>
           {existing && state.kind !== "saved" && (
             <p className="text-xs text-subtle lg:text-right">

@@ -66,10 +66,10 @@ export function QuestionCard({ question }: { question: CuratedQuestion }) {
           href={newInvestigationHref(question.id)}
           variant="secondary"
           size="sm"
-          aria-label={`Start a research notebook: ${question.question}`}
+          aria-label={`Start a research project: ${question.question}`}
         >
           <NotebookTabs aria-hidden />
-          Start a research notebook
+          Start a research project
         </ButtonLink>
       </CardFooter>
     </Card>

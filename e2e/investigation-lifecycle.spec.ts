@@ -1,38 +1,38 @@
 import { expect, test } from "@playwright/test";
-import { createInvestigation, expectSaved, goToSection, libraryItem } from "./helpers";
+import { addEvidenceButton, createInvestigation, expectSaved, goToSection, libraryItem } from "./helpers";
 
 test("create, edit, resume, conclude, and reopen an investigation", async ({ page }) => {
   // Create from the dashboard.
   await page.goto("/");
-  await page.getByRole("link", { name: "New research notebook" }).click();
-  await expect(page.getByText(/Not saved yet/)).toBeVisible();
+  await page.getByRole("link", { name: "New research project" }).click();
+  await expect(page.getByText("Saves when you start typing")).toBeVisible();
   await page.getByRole("textbox", { name: "Question", exact: true }).fill("What does it mean to take up the cross?");
   await page.getByRole("textbox", { name: "Title" }).fill("Taking up the cross");
   await expectSaved(page);
   await expect(page).toHaveURL(/\/investigations\/view\?id=/);
 
-  // Edit: hypothesis, evidence, and a claim linked to that evidence.
+  // Edit: hypothesis, evidence, and a key point linked to that evidence.
   await goToSection(page, "Hypothesis");
   await page.getByRole("button", { name: "Add a hypothesis" }).click();
   await page.getByRole("textbox", { name: "Hypothesis 1" }).fill("It means choosing discipleship every day.");
 
   await goToSection(page, "Research");
-  await page.getByRole("button", { name: "Add evidence", exact: true }).first().click();
+  await addEvidenceButton(page).click();
   await page.getByRole("textbox", { name: "Source title or reference" }).fill("Luke 9:23");
   await page.getByRole("textbox", { name: "Observation" }).fill("Jesus says to take up the cross daily.");
   await page.locator("form").getByRole("button", { name: "Add evidence" }).click();
 
   await goToSection(page, "Analysis");
-  await page.getByRole("button", { name: "Add a claim" }).click();
-  await page.getByRole("textbox", { name: "Claim 1" }).fill("Discipleship is described as daily.");
+  await page.getByRole("button", { name: "Add a key point" }).click();
+  await page.getByRole("textbox", { name: "Point 1" }).fill("Discipleship is described as daily.");
   await page.getByRole("button", { name: "Link evidence" }).click();
   await page.getByRole("checkbox", { name: /E1/ }).check();
   await page.getByRole("button", { name: "Done" }).click();
-  await expect(page.getByRole("list", { name: "Evidence linked to claim 1" })).toContainText("Luke 9:23");
+  await expect(page.getByRole("list", { name: "Evidence linked to point 1" })).toContainText("Luke 9:23");
 
   // Leave immediately after typing: the pending edit must still be saved.
   await page.getByRole("textbox", { name: "Analysis notes" }).fill("Typed just before leaving");
-  await page.locator("main").getByRole("link", { name: "My Library" }).click();
+  await page.locator("main").getByRole("link", { name: "My research" }).click();
 
   // Resume from the library, where it reopens at the last section with every edit.
   const item = libraryItem(page, "Taking up the cross");
@@ -40,7 +40,7 @@ test("create, edit, resume, conclude, and reopen an investigation", async ({ pag
   await item.getByRole("link", { name: /^Resume/ }).click();
   await expect(page.getByRole("heading", { level: 2, name: "Analysis" })).toBeVisible();
   await expect(page.getByRole("textbox", { name: "Analysis notes" })).toHaveValue("Typed just before leaving");
-  await expect(page.getByRole("textbox", { name: "Claim 1" })).toHaveValue("Discipleship is described as daily.");
+  await expect(page.getByRole("textbox", { name: "Point 1" })).toHaveValue("Discipleship is described as daily.");
 
   // Conclude.
   await goToSection(page, "Conclusion");
@@ -67,7 +67,7 @@ test("create, edit, resume, conclude, and reopen an investigation", async ({ pag
 
 test("start from a curated question and keep editing after the first save", async ({ page }) => {
   await page.goto("/questions/meaningful-prayer");
-  await page.getByRole("link", { name: "Start a research notebook" }).click();
+  await page.getByRole("link", { name: "Start a research project" }).click();
   const question = "What makes prayer meaningful rather than routine?";
   await expect(page.getByRole("textbox", { name: "Question", exact: true })).toHaveValue(question);
 
@@ -101,14 +101,14 @@ test("delete asks for confirmation", async ({ page }) => {
   const item = libraryItem(page, "Short-lived");
 
   await item.getByRole("button", { name: "Delete Short-lived" }).click();
-  const dialog = page.getByRole("dialog", { name: "Delete this research notebook?" });
+  const dialog = page.getByRole("dialog", { name: "Delete this research project?" });
   await expect(dialog).toContainText("1 evidence card");
   await dialog.getByRole("button", { name: "Cancel" }).click();
   await expect(item).toBeVisible();
 
   await item.getByRole("button", { name: "Delete Short-lived" }).click();
-  await dialog.getByRole("button", { name: "Delete notebook" }).click();
-  await expect(page.getByText("No research notebooks yet")).toBeVisible();
+  await dialog.getByRole("button", { name: "Delete project" }).click();
+  await expect(page.getByText("No research projects yet")).toBeVisible();
 });
 
 test("an untouched draft is not saved", async ({ page }) => {
@@ -117,5 +117,5 @@ test("an untouched draft is not saved", async ({ page }) => {
     "What makes prayer meaningful rather than routine?",
   );
   await page.goto("/library");
-  await expect(page.getByText("No research notebooks yet")).toBeVisible();
+  await expect(page.getByText("No research projects yet")).toBeVisible();
 });

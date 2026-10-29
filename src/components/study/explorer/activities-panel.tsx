@@ -8,7 +8,7 @@ import { CircleCheck, Eye } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { ActivityRenderer } from "@/components/study/activities/activity-renderer";
 import type { ActivityResult, ActivityState } from "@/components/study/activities/types";
-import { ACTIVITY_TYPE_LABELS, type ExplorerPassage, type Source } from "@/domain/study/content-schema";
+import type { ExplorerPassage, Source } from "@/domain/study/content-schema";
 import type { StoredActivityState } from "@/domain/study/explorer";
 
 interface ActivitiesPanelProps {
@@ -26,22 +26,16 @@ export function ActivitiesPanel({ passage, sources, states, completed, onStateCh
   }
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-sm leading-relaxed text-muted">
-        Optional ways to look closer. Nothing is scored: work at your own pace, use hints, or show the answer whenever you like.
-      </p>
       <ol className="flex flex-col gap-5">
-        {passage.activities.map((activity, index) => {
+        {passage.activities.map((activity) => {
           const state = states[activity.id];
           const done = completed.includes(activity.id);
           return (
             <li key={activity.id} className="rounded-xl border border-line bg-surface p-4 sm:p-5">
-              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                <h3 className="text-sm font-semibold text-fg">
-                  <span className="mr-2 font-semibold tabular-nums text-muted">{`${index + 1}.`}</span>
-                  {ACTIVITY_TYPE_LABELS[activity.type]}
-                </h3>
-                {done &&
-                  (state?.revealed ? (
+              {/* The renderer names the activity's type above its prompt. */}
+              {done && (
+                <div className="mb-3 flex">
+                  {state?.revealed ? (
                     <Badge>
                       <Eye aria-hidden />
                       Answer shown
@@ -51,8 +45,9 @@ export function ActivitiesPanel({ passage, sources, states, completed, onStateCh
                       <CircleCheck aria-hidden />
                       Completed
                     </Badge>
-                  ))}
-              </div>
+                  )}
+                </div>
+              )}
               <ActivityRenderer
                 activity={activity}
                 sources={sources}

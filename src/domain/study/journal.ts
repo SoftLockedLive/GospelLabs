@@ -176,17 +176,18 @@ export const JOURNAL_SOURCES = [
 ] as const;
 export type JournalSource = (typeof JOURNAL_SOURCES)[number];
 
+/** What an item is. Plain notes just say "Note": the item's link already names the place ("In Charity · Character of Christ"). */
 export const JOURNAL_SOURCE_LABELS: Record<JournalSource, string> = {
   entry: "Journal entry",
   reflection: "Reflection",
-  "card-note": "Discovery Card note",
+  "card-note": "Note",
   "card-highlight": "Highlight note",
-  "attribute-note": "Character of Christ note",
-  "passage-note": "Scripture Explorer note",
-  "connect-note": "Connect with Christ note",
+  "attribute-note": "Note",
+  "passage-note": "Note",
+  "connect-note": "Note",
   "passage-highlight": "Highlight note",
   "map-connection": "Map connection",
-  "research-note": "Research notebook",
+  "research-note": "Research note",
 };
 
 export const JOURNAL_GROUPS = ["entries", "study"] as const;
@@ -504,7 +505,7 @@ interface ResearchPart {
  * the others are dated by the notebook's last change.
  */
 function researchItems(investigation: Investigation): StudyWritingItem[] {
-  const notebook = investigation.title.trim() || investigation.question.trim() || "Untitled notebook";
+  const notebook = investigation.title.trim() || investigation.question.trim() || "Untitled project";
   const prompts = new Map(COME_UNTO_CHRIST_PROMPTS.map((prompt) => [prompt.id, prompt.question]));
   const parts: ResearchPart[] = [
     // Answers to prompts this version doesn't know (from a newer one) are the learner's words too.

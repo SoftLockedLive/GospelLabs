@@ -249,7 +249,7 @@
     {
       "type": "sort",
       "id": "compassion-or-not",
-      "prompt": "Sort each response to someone who is hurting: does it show compassion as the scriptures describe it, or does it fall short?",
+      "prompt": "Sort each response to someone who is hurting.",
       "sourceIds": [
         "gs-compassion",
         "mosiah-18-8-9",

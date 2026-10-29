@@ -117,8 +117,7 @@ export function DataManagement() {
       <div>
         <ul className="flex flex-col divide-y divide-line">
           <DataAction
-            title="Export backup"
-            description="Download everything as a file: your research notebooks, investigation progress, Discovery Cards, journal, Map connections, what you’ve saved in Scripture Explorer and Character of Christ, and your preferences. Keep it somewhere safe."
+            description="Save a copy of everything to a file. Keep it somewhere safe."
             action={
               <Button variant="secondary" size="md" onClick={exportData} disabled={exporting || unavailable}>
                 <Download aria-hidden />
@@ -127,8 +126,7 @@ export function DataManagement() {
             }
           />
           <DataAction
-            title="Import backup"
-            description="Restore from a backup file, including files from Gospel Labs 1.x. You’ll see what would change and choose whether to merge or replace before anything changes."
+            description="Restore from a backup file. You’ll see what will change before anything does."
             action={
               <>
                 <input
@@ -148,8 +146,7 @@ export function DataManagement() {
             }
           />
           <DataAction
-            title="Delete all data"
-            description="Permanently remove your research notebooks, investigation progress, Discovery Cards, journal, Map connections, and everything else you’ve saved from this device. Preferences are kept."
+            description="Permanently remove your research projects, investigation progress, Discovery Cards, journal, Map connections, and everything else you’ve saved from this device. Preferences are kept."
             action={
               <Button
                 variant="danger"
@@ -201,12 +198,12 @@ export function DataManagement() {
   );
 }
 
-function DataAction({ title, description, action }: { title: string; description: string; action: ReactNode }) {
+/** One action: what it does, then its button, whose label names it. */
+function DataAction({ description, action }: { description: string; action: ReactNode }) {
   return (
     <li className="flex flex-col gap-3 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-center">
       <div className="min-w-0 flex-1">
-        <p className="text-sm font-medium text-fg">{title}</p>
-        <p className="mt-0.5 text-sm text-muted">{description}</p>
+        <p className="text-sm text-muted">{description}</p>
       </div>
       <div className="flex items-center gap-2">{action}</div>
     </li>

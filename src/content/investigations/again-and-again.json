@@ -25,7 +25,7 @@
     "quick": 10,
     "deep": 35
   },
-  "intro": "This is a common question, and it comes in many forms. Some people worry that God’s patience runs out, that being imperfect means they are always sinning, or that they can never know whether they’ve been forgiven. This investigation reads a parable about a son who came home, the Lord’s own answer to how often He forgives, what scripture and Church resources say about weakness and sin, and how people in the scriptures came to know they were forgiven. It can’t tell you whether you are forgiven. It can show you what the Lord has promised.",
+  "intro": "Some people worry that being imperfect means they are always sinning, or that they can never know whether they’ve been forgiven. This investigation can’t tell you whether you are forgiven. It can show you what the Lord has promised.",
   "sources": [
     {
       "id": "luke-15-17-24",
@@ -445,7 +445,7 @@
         "easy": {
           "type": "highlight",
           "id": "son-highlight",
-          "prompt": "The son rehearsed what he would say to his father. Tap the two phrases that show how he expected to be received.",
+          "prompt": "Tap the two phrases that show how the son expected his father to receive him.",
           "sourceIds": [
             "luke-15-17-24"
           ],
@@ -506,7 +506,7 @@
         "medium": {
           "type": "clue",
           "id": "son-clue",
-          "prompt": "The order of events in this story matters. Examine each clue, then decide what it suggests.",
+          "prompt": "What does the order of events in this story suggest?",
           "sourceIds": [
             "luke-15-17-24"
           ],
@@ -544,7 +544,7 @@
           ],
           "question": {
             "id": "son-order",
-            "prompt": "What does the order of events suggest?",
+            "prompt": "Which answer fits the clues best?",
             "options": [
               {
                 "id": "welcomed",
@@ -579,7 +579,6 @@
             "luke-15-17-24"
           ],
           "hints": [
-            "For each statement, look for exact words in verses 17–24 that support it, leave it open, or say the opposite.",
             "Two statements are interpretations that many readers hold but that these verses don’t state outright.",
             "The father’s words in verse 24 contradict the idea that his son was no longer a son, and verse 17 shows real consequences."
           ],
@@ -758,7 +757,7 @@
         "easy": {
           "type": "highlight",
           "id": "often-highlight",
-          "prompt": "The Lord answered Alma’s question about people who had sinned. Tap the phrase that says how often He will forgive, and the phrase that describes how a person repents.",
+          "prompt": "Tap the phrase in the Lord’s answer to Alma that says how often He will forgive, and the phrase that describes how a person repents.",
           "sourceIds": [
             "mosiah-26-29-30"
           ],
@@ -807,7 +806,7 @@
         "medium": {
           "type": "vocab-match",
           "id": "often-vocab",
-          "prompt": "Match each phrase from these verses with its meaning. Read the example beside each one first.",
+          "prompt": "Read the example beside each phrase, then match it with its meaning.",
           "sourceIds": [
             "mosiah-26-29-30",
             "moroni-6-8",
@@ -815,7 +814,6 @@
             "luke-17-3-4"
           ],
           "hints": [
-            "Read each phrase in its verse before choosing.",
             "‘Sincerity of his heart’ is about being honest and genuine; ‘real intent’ is about truly meaning to follow through.",
             "Two meanings on the list describe limits that none of these verses set."
           ],
@@ -876,7 +874,7 @@
         "hard": {
           "type": "scripture-connect",
           "id": "often-connect",
-          "prompt": "Read the four passages side by side. Two are about how disciples forgive one another; two are about how the Lord and His Church forgive.",
+          "prompt": "Read the four passages side by side: two are about how disciples forgive one another, and two are about how the Lord and His Church forgive.",
           "sourceIds": [
             "matthew-18-21-22",
             "luke-17-3-4",
@@ -970,7 +968,7 @@
         "complex": {
           "type": "compare",
           "id": "often-compare",
-          "prompt": "Weigh each statement against these passages. Some of these are common fears.",
+          "prompt": "Weigh each statement against these passages.",
           "sourceIds": [
             "mosiah-26-29-30",
             "moroni-6-8",
@@ -983,7 +981,7 @@
             "One fear adds a conclusion the verses never draw. Another statement uses a passage about forgiving others as if it were about God.",
             "‘Real intent’ describes the repentance, not a promise never to struggle again, so the fear about earlier repentance goes beyond these verses."
           ],
-          "explanation": "The Lord’s own words contradict the fear that forgiveness runs out: “as often as my people repent.” They also contradict the idea that change doesn’t matter, because forgiveness is tied to sincere repentance, and D&C 58:43 adds that a person who repents “will confess them and forsake them.” The fear that a later mistake cancels an earlier repentance goes beyond these verses: they ask for “real intent” and nowhere say that a later struggle proves it was fake. Sincerity and forsaking sin both matter. Reading carefully also means noticing which passages are about forgiving others and which are about the Lord.",
+          "explanation": "The Lord’s own words contradict the fear that forgiveness runs out: “as often as my people repent.” They also contradict the idea that change doesn’t matter, because forgiveness is tied to sincere repentance, and D&C 58:43 adds that a person who repents “will confess them and forsake them.” The fear that a later mistake cancels an earlier repentance goes beyond these verses: they ask for “real intent” and nowhere say that a later struggle proves it was fake. Sincerity and forsaking sin both matter.",
           "perspectives": [
             {
               "id": "limit",
@@ -1067,7 +1065,7 @@
       "title": "Weakness and sin",
       "phase": "discover",
       "method": "analytical",
-      "intro": "Some people wonder whether being imperfect means they are always sinning. Scripture and Church resources speak about weakness and about sin in different ways. Look closely at what each source says.",
+      "intro": "Some people wonder whether being imperfect means they are always sinning. Scripture and Church resources speak about weakness and about sin in different ways.",
       "sourceIds": [
         "ether-12-27",
         "gs-sin",
@@ -1080,7 +1078,7 @@
         "easy": {
           "type": "sort",
           "id": "weakness-sort",
-          "prompt": "Sort each example using the Guide to the Scriptures’ definition of sin, “Willful disobedience to God’s commandments.” Is it sin, or not sin in itself?",
+          "prompt": "Sort each example using the Guide to the Scriptures’ definition of sin, “Willful disobedience to God’s commandments.”",
           "sourceIds": [
             "ether-12-27",
             "gs-sin",
@@ -1093,7 +1091,7 @@
             "Being tempted isn’t the same as giving in. Look at Hebrews 4:15.",
             "Five examples aren’t willful disobedience; three are choices against what the person knows is right."
           ],
-          "explanation": "These sources suggest the difference is choice. The Lord says, “I give unto men weakness that they may be humble”: weakness is part of the mortal condition. The Guide to the Scriptures defines sin as “willful disobedience to God’s commandments.” Being tempted isn’t sin either: the Savior “was in all points tempted like as we are, yet without sin.” Real life isn’t always this tidy, and these sources don’t sort every case, but the distinction helps: weakness is something to bring to the Lord for strength, and sin is something to repent of.",
+          "explanation": "These sources suggest the difference is choice. The Lord says, “I give unto men weakness that they may be humble”: weakness is part of the mortal condition. Real life isn’t always this tidy, and these sources don’t sort every case, but the distinction helps: weakness is something to bring to the Lord for strength, and sin is something to repent of.",
           "categories": [
             {
               "id": "weakness",
@@ -1174,7 +1172,7 @@
             "One source on the right is about temptation, and no statement here matches it.",
             "Weakness given: Ether 12:27. A definition: Guide to the Scriptures. None of us perfect: Gospel Topics. Not yet: President Nelson. Confessing: 1 John 1:8–9."
           ],
-          "explanation": "Ether 12:27 says the Lord gives weakness “that they may be humble.” The Guide to the Scriptures defines sin as willful disobedience. Gospel Topics says God “knew that none of us would be perfect” and gave us His Son. President Nelson taught that the Lord “does not expect perfection from us at this point in our eternal progression.” And John writes that all of us have sins to confess, and that “he is faithful and just to forgive us our sins.”",
+          "explanation": "Hebrews 4:15 is about temptation, so it matches none of the statements.",
           "left": {
             "label": "Statement",
             "items": [
@@ -1271,7 +1269,7 @@
         "hard": {
           "type": "compare",
           "id": "weakness-compare",
-          "prompt": "A common question is whether being imperfect is itself a sin. Weigh each statement against these sources.",
+          "prompt": "Weigh each statement against these sources.",
           "sourceIds": [
             "ether-12-27",
             "gs-sin",
@@ -1281,7 +1279,7 @@
           ],
           "hints": [
             "Check each statement against the definition of sin and against what Ether 12:27 says about weakness.",
-            "One statement adds a conclusion about faith that the sources never draw. That’s a ‘goes beyond.’",
+            "One statement adds a conclusion about faith that the sources never draw.",
             "Imperfection isn’t the same as willful disobedience; repentance is described as a process; and the Lord promises to make weak things strong without saying how soon."
           ],
           "explanation": "These sources suggest that being imperfect isn’t the same as sinning: the Lord gives weakness, while sin is “willful disobedience.” That doesn’t make weakness unimportant, because the Lord promises to “make weak things become strong,” though He doesn’t say how soon. Everyone does sin and need to repent, and President Nelson calls repentance “a process,” so repenting daily isn’t failure. These sources don’t sort every passing feeling into weakness or sin. When it’s unclear, a person can simply bring it to Heavenly Father in prayer.",
@@ -1326,7 +1324,7 @@
         "complex": {
           "type": "build-principle",
           "id": "weakness-principle",
-          "prompt": "Build a principle that brings these sources together. Leave out the fragments that the sources contradict.",
+          "prompt": "Build a principle that brings these sources together, leaving out the pieces they contradict.",
           "sourceIds": [
             "ether-12-27",
             "gs-sin",
@@ -1338,7 +1336,7 @@
           "hints": [
             "Begin with what the Lord says about weakness, then add the Guide to the Scriptures’ definition of sin.",
             "Then add what the Savior offers for each: Ether 12:27 speaks of grace, and 1 John 1:9 speaks of forgiveness.",
-            "Five fragments make the statement. The three left over are each contradicted by President Nelson, Hebrews 4:15, or Ether 12:27."
+            "Five pieces make the statement. The three left over are each contradicted by President Nelson, Hebrews 4:15, or Ether 12:27."
           ],
           "explanation": "Ether 12:27 says the Lord gives weakness “that they may be humble” and that “my grace is sufficient for all men that humble themselves before me.” The Guide to the Scriptures defines sin as willful disobedience, which we confess and He forgives (1 John 1:9), and Gospel Topics says, “We can repent daily of even minor mistakes to help us continually grow closer to God.” President Nelson’s teaching that the Lord “does not expect perfection from us at this point” rules out waiting to be perfect first, Hebrews 4:15 rules out treating temptation as sin, and Ether 12:27 rules out the idea that weakness needs no help.",
           "fragments": [
@@ -1441,7 +1439,7 @@
       "title": "How does God show forgiveness?",
       "phase": "discover",
       "method": "analytical",
-      "intro": "A common question is how God shows that we’ve been forgiven. The scriptures describe several people who received a remission of their sins, and their experiences weren’t identical. Notice what each received, and what each one’s assurance rested on.",
+      "intro": "The scriptures describe several people who received a remission of their sins, and their experiences weren’t identical. Notice what each received, and what each one’s assurance rested on.",
       "sourceIds": [
         "enos-1-5-8",
         "mosiah-4-2-3",
@@ -1464,7 +1462,7 @@
             "One experience on the right isn’t in any of these passages.",
             "Enos: a voice. Benjamin’s people: the Spirit, joy, and peace. Alma: mercy and relief from torment. Anyone who repents: the Lord remembers no more."
           ],
-          "explanation": "Enos heard a voice and “knew that God could not lie.” King Benjamin’s people felt the Spirit and were “filled with joy,” with “peace of conscience.” Alma cried to Jesus for mercy and was “harrowed up by the memory of my sins no more.” And to anyone who has repented, the Lord promises, “I, the Lord, remember them no more.” No one in these passages is promised never to be tempted again.",
+          "explanation": "No one in these passages is promised never to be tempted again.",
           "left": {
             "label": "Who",
             "items": [
@@ -1701,7 +1699,7 @@
           "hints": [
             "Start with what the accounts show about variety.",
             "Then name what every account centers on, and the promise in D&C 58:42.",
-            "Five fragments make the statement. The others require a feeling, require forgetting, or set a limit, and the passages support none of those."
+            "Five pieces make the statement. The others require a feeling, require forgetting, or set a limit, and the passages support none of those."
           ],
           "explanation": "Enos, Benjamin’s people, and Alma each experienced forgiveness differently, but each turned to Jesus Christ, and the Lord’s promise in D&C 58:42 doesn’t depend on any one experience: “I, the Lord, remember them no more.” No passage requires a strong feeling, requires forgetting, or sets a number of times after which forgiveness stops.",
           "fragments": [
@@ -1805,7 +1803,7 @@
         "easy": {
           "type": "sort",
           "id": "trying-sort",
-          "prompt": "Nephi’s prayer moves between two kinds of statements. Sort each line: is Nephi grieving over his sins, or turning toward trust and change?",
+          "prompt": "Sort each line of Nephi’s prayer.",
           "sourceIds": [
             "2-nephi-4-17-19",
             "2-nephi-4-28-30"
@@ -1880,7 +1878,7 @@
         "medium": {
           "type": "clue",
           "id": "trying-clue",
-          "prompt": "Examine each clue, then decide what they suggest about someone who keeps struggling with the same sin.",
+          "prompt": "What do these clues suggest about someone who keeps struggling with the same sin?",
           "sourceIds": [
             "2-nephi-4-17-19",
             "2-nephi-4-28-30",
@@ -1927,7 +1925,7 @@
           ],
           "question": {
             "id": "trying-meaning",
-            "prompt": "What do these clues suggest about someone who keeps struggling with the same sin?",
+            "prompt": "Which answer fits the clues best?",
             "options": [
               {
                 "id": "keep-turning",
@@ -2060,7 +2058,6 @@
             "renlund-keep-on-trying-2015"
           ],
           "hints": [
-            "Look for the source that speaks most directly to each statement.",
             "Two statements treat patience as if effort didn’t matter, or effort as if change had to be instant. Mosiah 4:27 balances both.",
             "Every statement but one is contradicted; the supported one combines Nephi’s grief with his resolve."
           ],
@@ -2146,7 +2143,6 @@
       "title": "Coming back to Him",
       "phase": "understand",
       "method": "divine",
-      "intro": "These questions are for you alone, if you’d like to think or write about them. Nothing you write is checked or shared.",
       "sourceIds": [
         "luke-15-17-24",
         "mosiah-26-29-30",
@@ -2168,7 +2164,7 @@
           "What is one small way to be “a little better” tomorrow than today?"
         ]
       },
-      "insight": "Jesus Christ’s invitation doesn’t run out. Every return is a chance to receive His mercy for sins and His strength for weakness. Reflection is personal and optional.",
+      "insight": "Jesus Christ’s invitation doesn’t run out. Every return is a chance to receive His mercy for sins and His strength for weakness.",
       "concepts": [
         "jesus-christ",
         "repentance",
@@ -2181,14 +2177,14 @@
     {
       "id": "am-i-good-enough",
       "question": "Am I good enough?",
-      "intro": "Many people wonder whether they are good enough. This branch can’t answer that for you: questions about your own worthiness are best talked through with a parent and your bishop. Here, look at what scripture and Church resources say about where the goodness we hope for comes from.",
+      "intro": "This side question can’t answer that for you: questions about your own worthiness are best talked through with a parent and your bishop. Here, look at what scripture and Church resources say about where the goodness we hope for comes from.",
       "steps": [
         {
           "id": "perfect-in-christ",
           "title": "“Perfect in Christ”",
           "phase": "discover",
           "method": "academic",
-          "intro": "Moroni’s closing words in the Book of Mormon include an invitation to be perfect. Read closely to see how, and in whom, that perfection comes.",
+          "intro": "Moroni’s closing words in the Book of Mormon include an invitation to be perfect.",
           "sourceIds": [
             "moroni-10-32",
             "gospel-topics-grace",
@@ -2198,7 +2194,7 @@
             "medium": {
               "type": "highlight",
               "id": "perfect-highlight",
-              "prompt": "Moroni invites us to become perfect. Tap the phrases that say how, or in whom, that perfection comes.",
+              "prompt": "Tap the phrases where Moroni says how, or in whom, perfection comes.",
               "sourceIds": [
                 "moroni-10-32"
               ],
@@ -2333,7 +2329,7 @@
             "medium": {
               "type": "clue",
               "id": "after-clue",
-              "prompt": "Examine each clue, then decide how these sources fit together.",
+              "prompt": "How do these sources fit together?",
               "sourceIds": [
                 "2-nephi-25-23",
                 "bd-grace",
@@ -2373,7 +2369,7 @@
               ],
               "question": {
                 "id": "after-meaning",
-                "prompt": "What do these sources say together?",
+                "prompt": "Which answer fits the clues best?",
                 "options": [
                   {
                     "id": "along",
@@ -2403,7 +2399,7 @@
             "hard": {
               "type": "build-principle",
               "id": "after-principle",
-              "prompt": "Build a statement that brings together what 2 Nephi 25:23, the Bible Dictionary, and President Uchtdorf say. Some fragments lean too far one way or the other.",
+              "prompt": "Build a statement that brings together what 2 Nephi 25:23, the Bible Dictionary, and President Uchtdorf say. Some pieces lean too far one way or the other.",
               "sourceIds": [
                 "2-nephi-25-23",
                 "bd-grace",
@@ -2412,7 +2408,7 @@
               "hints": [
                 "Start with what saves, according to Nephi.",
                 "Then add what the Bible Dictionary says about effort and about what grace does, and what President Uchtdorf says about the word ‘after.’",
-                "Four fragments make the statement. The rest make grace wait until we’re perfect, deny that effort matters, or limit salvation to the most capable."
+                "Four pieces make the statement. The rest make grace wait until we’re perfect, deny that effort matters, or limit salvation to the most capable."
               ],
               "explanation": "Nephi says “it is by grace that we are saved.” The Bible Dictionary affirms that effort matters (“total effort on the part of the recipient”) and that grace is “divine means of help or strength.” President Uchtdorf adds that “after” does not equal “because”: we aren’t saved because of all that we can do. These sources emphasize different sides of Nephi’s phrase; this statement keeps both without deciding its exact meaning.",
               "fragments": [
@@ -2477,14 +2473,13 @@
     {
       "id": "how-to-repent",
       "question": "What does repenting actually involve?",
-      "intro": "People often wonder what repenting actually involves, and what to say when they pray about it. Gospel Topics describes repentance as a process with several parts, and the scriptures record what people actually said when they prayed for mercy.",
+      "intro": "Gospel Topics describes repentance as a process with several parts, and the scriptures record what people actually said when they prayed for mercy.",
       "steps": [
         {
           "id": "parts-of-repentance",
           "title": "The parts of repentance",
           "phase": "evidence",
           "method": "academic",
-          "intro": "Read the “Process of Repentance” section of the Gospel Topics article, and the short prayers for mercy in Alma 36 and Mosiah 4.",
           "sourceIds": [
             "gospel-topics-repentance",
             "dc-58-42-43",
@@ -2552,7 +2547,7 @@
             "hard": {
               "type": "compare",
               "id": "repent-compare",
-              "prompt": "A common question is whether there’s a right way to repent, and what to say in prayer. Weigh each statement against these sources.",
+              "prompt": "Weigh each statement against these sources.",
               "sourceIds": [
                 "gospel-topics-repentance",
                 "alma-36-17-21",

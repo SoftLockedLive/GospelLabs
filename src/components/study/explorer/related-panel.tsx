@@ -6,12 +6,11 @@
  */
 import { Columns2, X } from "lucide-react";
 import { useEffect, useRef } from "react";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ProvenanceLabel } from "@/components/study/shared/provenance";
 import { SourceCard, SourceLink, VerseText } from "@/components/study/shared/source-card";
 import type { ExplorerPassage, Source } from "@/domain/study/content-schema";
-import { RELATION_LABELS, RELATION_PHRASES } from "@/domain/study/vocabulary";
+import { PROVENANCE_LABELS, RELATION_LABELS, RELATION_PHRASES } from "@/domain/study/vocabulary";
 
 type Sources = Readonly<Record<string, Source>>;
 
@@ -26,23 +25,21 @@ export function RelatedPanel({ passage, sources, comparing, onCompare }: Related
   const current = sources[passage.sourceId];
   return (
     <div className="flex flex-col gap-3">
-      <p className="text-sm leading-relaxed text-muted">
-        Other scriptures that teach, support, or illustrate what {current?.label ?? "this passage"} says. Compare any of them side by side.
-      </p>
+      {/* One label for the panel: every note below is Gospel Labs' own. Screen readers still hear it with each note. */}
+      <ProvenanceLabel provenance="suggested" />
       <ul className="flex flex-col gap-4">
         {passage.related.map((related) => {
           const source = sources[related.sourceId];
           if (!source) return null;
           return (
             <li key={related.sourceId} className="flex flex-col gap-2">
-              <div className="flex flex-wrap items-center gap-2">
-                <Badge tone="accent">{RELATION_LABELS[related.relation]}</Badge>
-                <span className="text-xs text-subtle">
-                  {source.label} {RELATION_PHRASES[related.relation]} {current?.label ?? "this passage"}
-                </span>
-              </div>
-              <p className="text-sm leading-relaxed text-fg">{related.note}</p>
-              <ProvenanceLabel provenance="suggested" />
+              <p className="text-xs font-medium text-muted">
+                {source.label} {RELATION_PHRASES[related.relation]} {current?.label ?? "this passage"}
+              </p>
+              <p className="text-sm leading-relaxed text-fg">
+                {related.note}
+                <span className="sr-only"> ({PROVENANCE_LABELS.suggested})</span>
+              </p>
               <SourceCard source={source} headingLevel="h4" className="p-3.5 sm:p-4" />
               {source.verses && current?.verses && (
                 <Button

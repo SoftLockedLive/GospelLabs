@@ -16,13 +16,12 @@ export function ComeUntoChrist({ investigation, actions }: { investigation: Inve
       aria-labelledby="come-unto-christ-heading"
       className="rounded-xl border border-accent/25 bg-linear-to-b from-accent-soft to-transparent p-4 sm:p-6"
     >
-      <p className="kicker text-muted">Reflection · optional</p>
+      <p className="kicker text-muted">Reflection</p>
       <h3 id="come-unto-christ-heading" className="mt-1.5 text-lg font-semibold tracking-tight text-fg">
         Come unto Christ
       </h3>
       <p className="mt-1.5 text-sm leading-relaxed text-muted">
-        A few questions to connect what you&rsquo;ve studied with your understanding of Jesus Christ and how you follow
-        Him. Answer any, all, or none. Your words stay on this device, and Gospel Labs never evaluates them.
+        Connect what you&rsquo;ve studied with Jesus Christ and how you follow Him. Answer any, all, or none.
       </p>
 
       <div className="mt-6 flex flex-col gap-6">

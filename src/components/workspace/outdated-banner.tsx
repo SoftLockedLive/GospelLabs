@@ -13,7 +13,7 @@ export function OutdatedBanner({ onLoadLatest }: { onLoadLatest: () => void }) {
       <p className="flex items-start gap-2">
         <RefreshCw aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />
         <span>
-          <strong className="font-semibold">This research notebook was updated in another tab or window.</strong> Load the
+          <strong className="font-semibold">This project was updated in another tab or window.</strong> Load the
           latest version before you keep working, so neither copy overwrites the other.
         </span>
       </p>

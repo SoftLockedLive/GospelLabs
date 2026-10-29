@@ -50,7 +50,7 @@ export function ClaimList({
             <ClaimItem
               key={claim.id}
               claim={claim}
-              label={`Claim ${index + 1}`}
+              label={`Point ${index + 1}`}
               placeholder={placeholder}
               evidence={investigation.evidence}
               labels={labels}
@@ -65,7 +65,7 @@ export function ClaimList({
       <div>
         <Button variant="secondary" size="sm" onClick={() => setFocusId(actions.addClaim(section))}>
           <Plus aria-hidden />
-          {claims.length === 0 ? "Add a claim" : "Add another claim"}
+          {claims.length === 0 ? "Add a key point" : "Add another key point"}
         </Button>
       </div>
     </section>

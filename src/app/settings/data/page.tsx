@@ -8,7 +8,7 @@ export default function DataSettingsPage() {
   return (
     <SettingsPage
       title="Backup and data"
-      description="Everything you save is kept only on this device. Export a backup now and then, so you have a copy if the browser’s data is cleared."
+      description="Everything you save is kept only on this device. Export a backup now and then."
     >
       <DataManagement />
     </SettingsPage>

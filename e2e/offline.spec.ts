@@ -17,7 +17,7 @@ test("keeps working offline after the first visit", async ({ page, context, brow
   // The app shell loads from the cache and says what needs a connection.
   await page.goto("/library");
   await expect(page.getByText("You’re offline.")).toBeVisible();
-  await expect(page.getByText("Links to ChurchofJesusChrist.org need an internet connection.")).toBeVisible();
+  await expect(page.getByText("Links to ChurchofJesusChrist.org won’t open.")).toBeVisible();
 
   // Saved investigations open and keep saving.
   await libraryItem(page, "Studied offline").getByRole("link", { name: /^Resume/ }).click();

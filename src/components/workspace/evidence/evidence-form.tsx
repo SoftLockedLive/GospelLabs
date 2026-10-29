@@ -92,12 +92,7 @@ export function EvidenceForm({ heading, initial, submitLabel, onSubmit, onCancel
         </Field>
       </div>
 
-      <Field
-        label="Link"
-        optional
-        error={errors.sourceUrl}
-        hint="A link you add yourself. Gospel Labs doesn’t check or verify it."
-      >
+      <Field label="Link" optional error={errors.sourceUrl}>
         {(props) => (
           <Input
             {...props}
@@ -123,7 +118,7 @@ export function EvidenceForm({ heading, initial, submitLabel, onSubmit, onCancel
         )}
       </Field>
 
-      <Field label="Relevance" optional hint="How does this bear on your question? You can add this later.">
+      <Field label="Relevance" optional hint="How does this help answer your question?">
         {(props) => (
           <Textarea
             {...props}

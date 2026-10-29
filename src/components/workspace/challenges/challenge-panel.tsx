@@ -138,7 +138,7 @@ export function ChallengePanel({ investigation, actions }: ChallengePanelProps) 
           )}
         </div>
         <p className="mt-1 text-xs leading-relaxed text-subtle">
-          Optional ways to look closer at your question. Take one, skip it, or try another. Nothing here is graded.
+          Optional ways to look closer at your question. Nothing here is graded.
         </p>
       </div>
 
@@ -151,11 +151,7 @@ export function ChallengePanel({ investigation, actions }: ChallengePanelProps) 
             <ChallengeText key={shown.challengeId} challenge={shown} />
           </div>
 
-          <Field
-            className="mt-5"
-            label="Your response"
-            hint="Saved with this notebook as you type. Your words are your own; they’re never graded."
-          >
+          <Field className="mt-5" label="Your response">
             {(props) => (
               <Textarea
                 {...props}

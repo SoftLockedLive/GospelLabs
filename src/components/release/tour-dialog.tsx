@@ -22,7 +22,7 @@ export const TOUR_STEPS: readonly TourStep[] = [
     icon: Compass,
     label: "Investigate",
     title: "Start with a real question",
-    text: "Guided investigations take questions people really ask and look at them with the scriptures. You work through short, hands-on activities and choose how deep to go. Hints point you back to the verses, and nothing is scored.",
+    text: "Take a question people really ask and search the scriptures for answers, one short activity at a time. Hints point you to the verses. Nothing is scored.",
   },
   {
     icon: BookOpenText,
@@ -34,19 +34,19 @@ export const TOUR_STEPS: readonly TourStep[] = [
     icon: HandHeart,
     label: "Character of Christ",
     title: "Come to know His character",
-    text: "Study attributes of the Savior through scripture, words to know, and accounts from His life. It helps you learn about Him; it never measures you.",
+    text: "Study attributes of the Savior through scripture, words to know, and accounts from His life.",
   },
   {
     icon: Sunrise,
     label: "Connect with Christ",
     title: "Time with the Savior",
-    text: "A few quiet minutes with the Savior: see Him in an account from His life, think through a question about His teachings, or reflect on a verse. Nothing to finish, nothing scored.",
+    text: "A few quiet minutes with the Savior: see Him in an account from His life, think through a question about His teachings, or reflect on a verse.",
   },
   {
     icon: NotebookPen,
     label: "Notebook and Map",
     title: "Keep what you discover",
-    text: "Finishing an investigation adds a Discovery Card to your Notebook, along with anything else you choose to save. Your Map grows from what you’ve studied.",
+    text: "Finishing an investigation adds a Discovery Card to your Notebook, along with anything else you choose to save. Your Map shows how your discoveries connect.",
   },
   {
     icon: ShieldCheck,

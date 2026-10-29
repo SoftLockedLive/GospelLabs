@@ -2,7 +2,7 @@ import { ChevronDown, FileText, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { StatusBadge } from "@/components/ui/badge";
 import { Button, ButtonLink } from "@/components/ui/button";
-import type { Investigation } from "@/domain/investigation";
+import { projectTitle, type Investigation } from "@/domain/investigation";
 import { findTrailProgress } from "@/domain/investigation-reducer";
 import { getSection } from "@/domain/sections";
 import { getTrailForQuestion } from "@/lib/discovery-trails";
@@ -15,7 +15,7 @@ interface LibraryItemProps {
 }
 
 export function LibraryItem({ investigation, onDelete }: LibraryItemProps) {
-  const title = investigation.title.trim() || "Untitled notebook";
+  const title = projectTitle(investigation);
   const section = getSection(investigation.currentSection);
   const { evidence } = investigation;
   const headingId = `library-item-${investigation.id}`;
@@ -82,7 +82,7 @@ export function LibraryItem({ investigation, onDelete }: LibraryItemProps) {
                 href={investigationHref(investigation.id, "research")}
                 className="inline-block rounded-sm py-1 text-xs text-accent hover:underline"
               >
-                Open notebook
+                Open evidence
               </Link>
             </li>
           </ul>

@@ -18,7 +18,12 @@ const literata = Literata({
   display: "swap",
 });
 
+/** What a shared link shows (Open Graph, and Twitter/X, which copies it). */
+const PREVIEW_DESCRIPTION = "Study the scriptures and come to know Jesus Christ, one real gospel question at a time.";
+
 export const metadata: Metadata = {
+  // Absolute URLs for the preview image and other metadata links.
+  metadataBase: new URL("https://gospellabs.softlockedlive.com"),
   title: {
     default: "Gospel Labs",
     template: "%s · Gospel Labs",
@@ -29,6 +34,14 @@ export const metadata: Metadata = {
   manifest: "/manifest.webmanifest",
   appleWebApp: { capable: true, title: "Gospel Labs", statusBarStyle: "default" },
   formatDetection: { telephone: false },
+  // The image is src/app/opengraph-image.png (its alt text is beside it), so Next.js adds og:image and twitter:image.
+  openGraph: {
+    type: "website",
+    siteName: "Gospel Labs",
+    title: "Gospel Labs",
+    description: PREVIEW_DESCRIPTION,
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {

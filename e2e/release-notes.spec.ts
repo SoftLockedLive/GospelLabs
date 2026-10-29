@@ -27,7 +27,7 @@ const WELCOME = "gospel-labs:welcome";
 const AXE_PATH = join(process.cwd(), "node_modules", "axe-core", "axe.min.js");
 
 const welcome = (page: Page) => page.getByRole("region", { name: "Welcome to Gospel Labs" });
-const whatsNew = (page: Page) => page.getByRole("complementary", { name: /Gospel Labs has been updated/ });
+const whatsNew = (page: Page) => page.getByRole("complementary", { name: /^What’s new in / });
 const stored = (page: Page, key: string) => page.evaluate((k) => localStorage.getItem(k), key);
 const since = (version: string) => ANNOUNCED.filter((release) => compareVersions(release.version, version) > 0);
 
@@ -81,7 +81,7 @@ async function expectNoViolations(page: Page, where: string, include: Locator) {
   expect(violations, `Accessibility violations in ${where}`).toEqual([]);
 }
 
-test("a new learner gets the welcome, a tour, a theme choice, the version, and how to report a bug, but not What's new", async ({ page }) => {
+test("a new learner gets the welcome, a tour, and a theme choice, but not What's new", async ({ page }) => {
   await page.goto("/");
   await expect(welcome(page)).toBeVisible();
   await expect(whatsNew(page)).toHaveCount(0);
@@ -89,11 +89,8 @@ test("a new learner gets the welcome, a tour, a theme choice, the version, and h
   expect(await stored(page, LAST_SEEN)).toBe(RELEASE);
   expect(await stored(page, WELCOME)).toBe("pending");
 
-  // The version, and a bug report that opens an email with the version filled in.
-  await expect(welcome(page)).toContainText(`You’re using Gospel Labs ${displayVersion(RELEASE)}.`);
-  const bug = await welcome(page).getByRole("link", { name: "Report a bug" }).getAttribute("href");
-  expect(bug).toMatch(/^mailto:gospellabs@proton\.me\?/);
-  expect(decodeURIComponent(bug ?? "")).toContain(`App version: ${RELEASE}`);
+  // The welcome comes after the first study, so its Start button is still on the first screen.
+  await expect(page.getByRole("link", { name: "Start this investigation" })).toBeInViewport();
 
   // Choosing a look applies at once: until then the device decides, and Evening is one tap away.
   const looks = welcome(page).getByRole("group", { name: "Choose your look" });
@@ -129,7 +126,7 @@ test("someone returning from 1.1 sees what changed in every release since, on wh
   await page.goto("/investigate");
   const card = whatsNew(page);
   await expect(card).toBeVisible();
-  await expect(card.getByRole("heading", { level: 2 })).toHaveText(`Gospel Labs has been updated to ${displayVersion(RELEASE)}`);
+  await expect(card.getByRole("heading", { level: 2 })).toHaveText(`What’s new in ${displayVersion(RELEASE)}`);
   await expect(card).toContainText(`${displayVersion(LATEST.version)} · ${LATEST.title}`);
   for (const highlight of LATEST.highlights) await expect(card).toContainText(highlight);
   // A major update with a new look offers a darker one right here.
@@ -137,7 +134,7 @@ test("someone returning from 1.1 sees what changed in every release since, on wh
 
   // Earlier releases since 1.1 are one click away; 1.1 itself isn't repeated.
   const earlier = since("1.1.0").slice(1);
-  await card.getByText(`Earlier: ${earlier.map((r) => displayVersion(r.version)).join(", ")}`).click();
+  await card.getByText("Earlier updates").click();
   for (const release of earlier) await expect(card).toContainText(`${displayVersion(release.version)} · ${release.title}`);
   await expect(card).not.toContainText(`${displayVersion("1.1.0")} ·`);
   // 2.0 was a major update, so the tour is offered.

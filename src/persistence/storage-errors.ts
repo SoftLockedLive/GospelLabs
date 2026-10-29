@@ -11,7 +11,7 @@ const MESSAGES: Record<StorageErrorKind, string> = {
   quota: "Your device is out of storage space for Gospel Labs. Free up space, then try again.",
   version:
     "Your saved data was created by a newer version of Gospel Labs. Reload the page to get the latest version.",
-  "invalid-data": "This data didn't pass validation, so it wasn't saved.",
+  "invalid-data": "This data looks damaged, so it wasn't saved.",
   unknown: "Something went wrong while accessing saved data. Try again.",
 };
 

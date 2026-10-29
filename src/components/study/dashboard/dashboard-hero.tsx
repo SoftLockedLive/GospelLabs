@@ -27,11 +27,6 @@ const LENGTH_OPTIONS: readonly SegmentedOption<StudyLength>[] = [
   { value: "deep", label: "Deep", detail: studyLengthMinutes("deep"), icon: Footprints },
 ];
 
-const LENGTH_HELP: Record<StudyLength, string> = {
-  quick: "A quick study follows an investigation’s main path.",
-  deep: "A deep study adds deeper steps, side questions, and time to reflect.",
-};
-
 /** The 1200 file on wide screens, the 600 file on phones (a 2× phone still gets the 1200 one). */
 const HERO_SIZES = "(min-width: 80rem) 30rem, (min-width: 40rem) 40rem, 100vw";
 
@@ -51,10 +46,10 @@ export function DashboardHero({ now, length, onLengthChange, focus }: DashboardH
   return (
     <section
       aria-labelledby="dashboard-title"
-      className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] xl:gap-x-12 xl:gap-y-8"
+      className="grid grid-cols-1 gap-4 sm:gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] xl:gap-x-12 xl:gap-y-8"
     >
       <div className="min-w-0 xl:col-start-1 xl:row-start-1 xl:self-end">
-        <Wordmark className="mb-5 flex lg:hidden" />
+        <Wordmark className="mb-4 flex sm:mb-5 lg:hidden" />
         {/* The hour is only known in the browser; the line keeps its height until then. */}
         <p className="kicker min-h-5 text-muted">
           {now && (
@@ -86,15 +81,12 @@ export function DashboardHero({ now, length, onLengthChange, focus }: DashboardH
           <ArtImage use="connect" ratio="square" decorative sizes="4rem" className="size-14 shrink-0 rounded-lg" />
           <span className="min-w-0 flex-1">
             <span className="block font-semibold">Only a few minutes?</span>
-            <span className="block text-sm text-sacred-muted">Spend them with the Savior in Connect with Christ.</span>
+            <span className="block text-sm text-sacred-muted">Try Connect with Christ.</span>
           </span>
           <ChevronRight aria-hidden className="size-5 shrink-0 text-sacred-muted transition-transform group-hover:translate-x-0.5" />
         </Link>
         <div>
           <SegmentedControl label="How much time do you have?" showLabel options={LENGTH_OPTIONS} value={length} onChange={onLengthChange} />
-          <p className="mt-2 text-sm leading-relaxed text-muted" aria-live="polite">
-            {LENGTH_HELP[length]}
-          </p>
         </div>
       </div>
     </section>
@@ -110,7 +102,7 @@ function FocusCard({ focus, length }: { focus: HeroFocus; length: StudyLength })
       ) : (
         <ArtImage key={art} use={art} priority sizes={HERO_SIZES} />
       )}
-      <div className="p-5 sm:p-6">
+      <div className="px-5 pt-4 pb-5 sm:p-6">
         {focus.kind === "loading" && <FocusSkeleton />}
         {focus.kind === "continue" && <ContinueFocus {...focus} />}
         {focus.kind === "start" && <StartFocus suggestion={focus.suggestion} length={length} />}
@@ -154,7 +146,7 @@ function ContinueFocus({ investigation, progress, position }: Extract<HeroFocus,
         </div>
         <ProgressPath steps={pathFromCounts(position.total, Math.max(position.step - 1, 0))} label={`Step ${position.step} of ${position.total}`} />
       </div>
-      <ButtonLink href={resumeInvestigationHref(investigation.id)} size="lg" className="mt-5 w-full">
+      <ButtonLink href={resumeInvestigationHref(investigation.id)} size="lg" className="mt-4 w-full sm:mt-5">
         Continue studying
         <ArrowRight aria-hidden />
       </ButtonLink>
@@ -168,12 +160,12 @@ function StartFocus({ suggestion, length }: { suggestion: Suggestion; length: St
   return (
     <div className="motion-reveal">
       <FocusTitle kicker={length === "deep" ? "For a deep study" : "For a quick study"} investigation={investigation} />
-      <p className="mt-3 text-sm text-muted">
+      <p className="mt-2 text-sm text-muted sm:mt-3">
         <span className="sr-only">Time: </span>About {minutesFor(investigation, length)} min
         <span aria-hidden className="mx-1.5">
           ·
         </span>
-        <span className="sr-only">Steps: </span>
+        <span className="sr-only">, </span>
         {steps} {steps === 1 ? "step" : "steps"}
         {reason.kind === "related" && (
           <>
@@ -184,7 +176,7 @@ function StartFocus({ suggestion, length }: { suggestion: Suggestion; length: St
           </>
         )}
       </p>
-      <ButtonLink href={studyInvestigationHref(investigation.id)} size="lg" className="mt-5 w-full">
+      <ButtonLink href={studyInvestigationHref(investigation.id)} size="lg" className="mt-4 w-full sm:mt-5">
         Start this investigation
         <ArrowRight aria-hidden />
       </ButtonLink>
@@ -199,7 +191,7 @@ function BrowseFocus({ hasInvestigations }: { hasInvestigations: boolean }) {
         <p className="kicker text-muted">Investigate</p>
         <h2 className="mt-1.5 font-serif text-[1.375rem] leading-[1.75rem] font-medium text-fg sm:text-2xl">Find your next question</h2>
         <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">
-          Browse every investigation, revisit one you&rsquo;ve finished at a new depth, or explore a passage of scripture.
+          Study one again at a new depth, or find a new question.
         </p>
         <ButtonLink href={investigateHref()} size="lg" className="mt-5 w-full">
           Browse investigations
@@ -208,7 +200,7 @@ function BrowseFocus({ hasInvestigations }: { hasInvestigations: boolean }) {
       </div>
     );
   }
-  // Guided investigations aren't published yet: offer the research notebook instead.
+  // Guided investigations aren't published yet: offer a research project instead.
   return (
     <div className="motion-reveal">
       <p className="kicker text-muted">Research</p>
@@ -217,7 +209,7 @@ function BrowseFocus({ hasInvestigations }: { hasInvestigations: boolean }) {
         Gather what the scriptures and Church resources say, and reach your own understanding at your own pace.
       </p>
       <ButtonLink href={newInvestigationHref()} size="lg" className="mt-5 w-full">
-        Start a research notebook
+        Start a research project
         <ArrowRight aria-hidden />
       </ButtonLink>
       <Link href="/questions" className="mt-3 flex min-h-11 items-center justify-center gap-2 rounded-lg text-sm font-semibold text-accent hover:text-accent-strong">

@@ -38,7 +38,7 @@ export function InvestigationCard({ suggestion, length, index = 0 }: { suggestio
           <span aria-hidden className="mx-1.5">
             ·
           </span>
-          <span className="sr-only">Steps: </span>
+          <span className="sr-only">, </span>
           {steps} {steps === 1 ? "step" : "steps"}
           <span className="hidden sm:inline">
             <span aria-hidden className="mx-1.5">

@@ -28,7 +28,7 @@ export function PrivateNote({ sessionId, value, onChange }: PrivateNoteProps) {
   return (
     <div className="flex flex-col gap-2">
       <label htmlFor={id} className="flex items-baseline gap-2 text-sm font-medium text-sacred-fg">
-        A private note
+        Your note
         <span className="text-xs font-normal text-sacred-muted">Optional</span>
       </label>
       <textarea
@@ -45,10 +45,10 @@ export function PrivateNote({ sessionId, value, onChange }: PrivateNoteProps) {
         className="w-full resize-y rounded-xl border border-sacred-line bg-surface px-3.5 py-3 font-serif text-base leading-relaxed text-fg transition-colors placeholder:text-subtle hover:border-accent/40 focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/30 focus-visible:outline-none"
       />
       <p id={`${id}-hint`} className="text-xs leading-relaxed text-sacred-muted">
-        Kept only on this device, with this session, and in your journal. You never need to write anything.
+        Shows up in your journal too.
       </p>
       <p aria-live="polite" className="min-h-4 text-xs text-sacred-muted">
-        {status.state === "saved" && "Saved on this device."}
+        {status.state === "saved" && "Saved"}
         {status.state === "error" && (
           <span className="text-danger">Your note couldn’t be saved. {status.message} Your text is still here; saving is tried again when you type or leave the field.</span>
         )}

@@ -100,7 +100,7 @@ export const emptyStudyData = (): StudyData => ({
 
 /** Words for each kind in messages: "1 Discovery Card", "Discovery Cards: 2 new". */
 export const DATA_KIND_LABELS: Record<DataKind, { one: string; many: string; heading: string }> = {
-  investigations: { one: "research notebook", many: "research notebooks", heading: "Research notebooks" },
+  investigations: { one: "research project", many: "research projects", heading: "Research projects" },
   progress: { one: "investigation", many: "investigations", heading: "Investigation progress" },
   discoveries: { one: "Discovery Card", many: "Discovery Cards", heading: "Discovery Cards" },
   personalConnections: { one: "Map connection", many: "Map connections", heading: "Your Map connections" },
@@ -128,7 +128,7 @@ export const zeroCounts = (): DataCounts => ({
 export const totalCount = (counts: DataCounts): number => DATA_KINDS.reduce((sum, kind) => sum + counts[kind], 0);
 
 /**
- * The kinds with any records, as a phrase: "2 research notebooks and 1
+ * The kinds with any records, as a phrase: "2 research projects and 1
  * Discovery Card". Returns `none` when every count is zero.
  */
 export function describeCounts(counts: DataCounts, none = "nothing"): string {
@@ -512,7 +512,7 @@ export function parseBackup(text: string): BackupParseResult {
   try {
     data = JSON.parse(text);
   } catch {
-    return fail("not-json", "The file isn't valid JSON. It may be damaged or incomplete.");
+    return fail("not-json", "This file can't be read. It may be damaged or incomplete.");
   }
 
   if (!data || typeof data !== "object" || (data as { format?: unknown }).format !== BACKUP_FORMAT) {
@@ -530,15 +530,15 @@ export function parseBackup(text: string): BackupParseResult {
       `This backup was made by a newer version of Gospel Labs (format ${version}). Update the app, then import it again.`,
     );
   }
-  if (version < 1) return fail("unsupported-version", `Backup format ${version} isn't supported.`);
+  if (version < 1) return fail("unsupported-version", "This backup is from a version of Gospel Labs this one can't read.");
   for (let from = version; from < BACKUP_VERSION; from++) {
     const migrate = MIGRATIONS[from];
-    if (!migrate) return fail("unsupported-version", `Backup format ${version} can't be upgraded.`);
+    if (!migrate) return fail("unsupported-version", "This backup is from a version of Gospel Labs this one can't read.");
     record = migrate(record);
   }
 
   const envelope = envelopeSchema.safeParse(record);
-  if (!envelope.success) return fail("malformed", "The backup doesn't contain a list of research notebooks.");
+  if (!envelope.success) return fail("malformed", "The backup doesn't contain a list of research projects.");
 
   const notes: string[] = [];
   const { records: investigations, skipped } = validateEntries<Investigation>("investigations", envelope.data.investigations);

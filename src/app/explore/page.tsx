@@ -32,15 +32,8 @@ export default function ExplorePage() {
       <PageHeader
         eyebrow="Scripture Explorer"
         title="Explore a passage"
-        description="Choose a passage and study it closely: highlight the words that stand out, follow its themes, look up key words, and connect it with related scriptures."
+        description="Choose a passage to read closely, highlight, and compare."
       />
-
-      <aside className="max-w-3xl border-l-2 border-line-strong pl-4 text-[0.9375rem] leading-relaxed text-muted">
-        <p>
-          Gospel Labs shows short passages word for word, never more than 12 verses at a time, and links each one to the full chapter on
-          ChurchofJesusChrist.org so you can read it in context. Your highlights and notes stay on this device.
-        </p>
-      </aside>
 
       {passages.length ? (
         <PassageLibrary passages={passages} />

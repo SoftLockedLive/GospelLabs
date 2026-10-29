@@ -30,7 +30,7 @@ export function ReflectionSection() {
   if (!shown && !opened.section) return null;
 
   return (
-    <StudySection id="ponder" title="Ponder" description="Optional. Nothing here is required or checked.">
+    <StudySection id="ponder" title="Ponder">
       <div className="flex flex-col gap-5 rounded-2xl border border-sacred-line bg-sacred p-5 sm:p-6">
         {preferences.activity.showReflections && attribute.reflection.length > 0 && (
           <ul className="flex flex-col gap-3">
@@ -74,7 +74,7 @@ function NoteEditor({ initialNote }: { initialNote: string }) {
   return (
     <div className="flex flex-col gap-2">
       <label htmlFor={id} className="flex items-baseline gap-2 text-sm font-medium text-sacred-fg">
-        Your private note
+        Your note
         <span className="text-xs font-normal text-sacred-muted">Optional</span>
       </label>
       <Textarea
@@ -87,12 +87,12 @@ function NoteEditor({ initialNote }: { initialNote: string }) {
         }}
         onBlur={() => void saver.flush()}
         aria-describedby={`${id}-hint ${id}-status`}
-        placeholder="Write anything you’d like to remember. Only you will see it."
+        placeholder="Write anything you’d like to remember."
         className="font-serif"
       />
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
         <p id={`${id}-hint`} className="text-sacred-muted">
-          Saved only on this device, and shown in your journal. It’s never shared or checked.
+          Shows up in your journal too.
         </p>
         <p id={`${id}-status`} role="status" className={status.state === "error" ? "font-medium text-danger" : "text-sacred-muted"}>
           {(status.state === "pending" || status.state === "saving") && "Saving…"}

@@ -28,12 +28,14 @@ export function ResearchDiscoveries({ entries, searching }: { entries: ResearchD
         <div>
           <h2 id="research-discoveries-heading" className="flex items-center gap-2 text-sm font-semibold text-fg">
             <NotebookText aria-hidden className="size-4 text-accent" />
-            From your research notebooks
+            From your research projects
             <span className="font-normal text-subtle">({entries.length})</span>
           </h2>
-          <p className="mt-1 max-w-2xl text-xs leading-relaxed text-subtle">
-            Insights you saved in your research notebooks. They stay in those notebooks (open one to edit) and
-            aren&rsquo;t added to your Map.
+          {/* Every insight here is the learner's own, so it's labeled once for the section. */}
+          <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs leading-relaxed text-subtle">
+            <ProvenanceLabel provenance="user" />
+            <span aria-hidden>·</span>
+            Open one to edit it.
           </p>
         </div>
         <Link
@@ -41,7 +43,7 @@ export function ResearchDiscoveries({ entries, searching }: { entries: ResearchD
           className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-lg text-sm font-medium text-accent hover:text-accent-strong sm:min-h-0 sm:py-1"
         >
           <Library aria-hidden className="size-4" />
-          My Library
+          My research
         </Link>
       </div>
       {entries.length === 0 ? (
@@ -53,13 +55,10 @@ export function ResearchDiscoveries({ entries, searching }: { entries: ResearchD
           {entries.map(({ investigationId, investigationTitle, highlight }) => (
             <li key={`${investigationId}-${highlight.id}`} className="min-w-0">
               <article className="group relative flex h-full flex-col rounded-xl border border-line bg-surface/70 p-4 transition-colors hover:border-accent/40">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <ProvenanceLabel provenance="user" />
-                  <time dateTime={highlight.createdAt} className="text-xs text-subtle">
-                    {formatDate(highlight.createdAt)}
-                  </time>
-                </div>
-                <h3 className="mt-2 text-sm font-medium break-words text-fg">
+                <time dateTime={highlight.createdAt} className="text-xs text-subtle">
+                  {formatDate(highlight.createdAt)}
+                </time>
+                <h3 className="mt-1.5 text-sm font-medium break-words text-fg">
                   <Link
                     href={investigationHref(investigationId, "conclusion")}
                     onClick={rememberScroll}

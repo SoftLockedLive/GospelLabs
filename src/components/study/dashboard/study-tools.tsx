@@ -31,7 +31,7 @@ export function StudyTools({ passages, attributes, connectSessions, connectExplo
         href={explorerHref()}
         art="explorer"
         title="Scripture Explorer"
-        description="Read a passage closely: its setting, its key words and phrases, and what it teaches."
+        description="Read a passage closely, phrase by phrase."
       >
         {passages.length > 0 && (
           <ul className="flex flex-col gap-1">
@@ -121,7 +121,6 @@ function ConnectCard({
             Connect with Christ
           </Link>
         </h3>
-        <p className="mt-1 text-[0.9375rem] leading-relaxed text-sacred-muted">A few quiet minutes with the Savior. Nothing to finish, nothing scored.</p>
         <div className="mt-3 border-t border-sacred-line pt-3 sm:mt-4 sm:pt-4" aria-live="polite">
           {format ? (
             <div className="motion-reveal">
@@ -140,7 +139,7 @@ function ConnectCard({
   );
 }
 
-/** The 1.x research notebook, kept as Research: ask your own question and gather evidence. */
+/** The 1.x research notebook, kept as Research (research projects): ask your own question and gather evidence. */
 export function ResearchCard() {
   return (
     <section aria-labelledby="research-heading" className="flex flex-col gap-4 border-t border-line pt-8 lg:flex-row lg:items-center lg:justify-between">
@@ -149,13 +148,13 @@ export function ResearchCard() {
           Research a question of your own
         </h2>
         <p className="mt-1 max-w-xl text-[0.9375rem] leading-relaxed text-muted">
-          The research notebook walks you from question to hypothesis, evidence, analysis, and your own conclusion.
+          Ask your own question and work out the answer from the scriptures.
         </p>
       </div>
       <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
         <Link href={newInvestigationHref()} className={buttonClasses({ variant: "secondary" })}>
           <PenLine aria-hidden />
-          New research notebook
+          New research project
         </Link>
         <Link href="/questions" className={buttonClasses({ variant: "link" })}>
           <BookOpen aria-hidden />
@@ -163,7 +162,7 @@ export function ResearchCard() {
         </Link>
         <Link href="/library" className={buttonClasses({ variant: "link" })}>
           <Library aria-hidden />
-          My Library
+          My research
         </Link>
       </div>
     </section>

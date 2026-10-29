@@ -21,7 +21,7 @@ export function SaveStatusText({ status }: { status: SaveStatus }) {
     return (
       <span className="inline-flex items-center gap-1.5 text-xs text-subtle">
         <Check aria-hidden className="size-3.5 text-green" />
-        Saved on this device
+        Saved
       </span>
     );
   }

@@ -564,9 +564,9 @@ export const CONNECT_FORMAT_LABELS: Record<ConnectFormat, string> = {
 };
 
 export const CONNECT_FORMAT_DESCRIPTIONS: Record<ConnectFormat, string> = {
-  see: "Study a short account of the Savior and what it reveals about Him.",
-  understand: "Explore a meaningful question about His teachings or character.",
-  reflect: "Read a short scripture, and contemplate or pray if you wish.",
+  see: "A moment from His life, and what it shows about Him.",
+  understand: "A question about His teachings or character.",
+  reflect: "A verse to read slowly and ponder.",
 };
 
 /** A quiet, roughly five-minute session. Nothing is scored, counted, or required. */

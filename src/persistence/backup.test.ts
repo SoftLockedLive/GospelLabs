@@ -638,7 +638,7 @@ describe("planRecords", () => {
 describe("describing counts", () => {
   it("uses singular and plural forms", () => {
     expect(countOf("discoveries", 1)).toBe("1 Discovery Card");
-    expect(countOf("investigations", 2)).toBe("2 research notebooks");
+    expect(countOf("investigations", 2)).toBe("2 research projects");
     expect(countOf("journal", 1)).toBe("1 journal entry");
     expect(countOf("journal", 3)).toBe("3 journal entries");
   });
@@ -647,10 +647,10 @@ describe("describing counts", () => {
     expect(describeCounts(zeroCounts())).toBe("nothing");
     expect(describeCounts({ ...zeroCounts(), explorations: 3 })).toBe("3 explored passages and attributes");
     expect(describeCounts({ ...zeroCounts(), investigations: 2, discoveries: 1 })).toBe(
-      "2 research notebooks and 1 Discovery Card",
+      "2 research projects and 1 Discovery Card",
     );
     expect(describeCounts({ ...zeroCounts(), investigations: 1, progress: 2, personalConnections: 1 })).toBe(
-      "1 research notebook, 2 investigations, and 1 Map connection",
+      "1 research project, 2 investigations, and 1 Map connection",
     );
     expect(describeCounts({ ...zeroCounts(), discoveries: 2, journal: 1 })).toBe("2 Discovery Cards and 1 journal entry");
   });

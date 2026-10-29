@@ -47,7 +47,8 @@ export default function CharacterPage() {
       </div>
 
       <section aria-labelledby="attributes-title" className="flex flex-col gap-5">
-        <h2 id="attributes-title" className="text-heading text-fg">
+        {/* The page description already says what the tiles are; the heading stays for screen readers. */}
+        <h2 id="attributes-title" className="sr-only">
           Attributes of the Savior
         </h2>
         {items.length > 0 ? (
@@ -69,12 +70,9 @@ export default function CharacterPage() {
         )}
         <div className="flex flex-col justify-center gap-3 text-sm leading-relaxed text-muted sm:text-base">
           <p className="text-fg">
-            A Christlike attribute is “a quality or trait of the Savior’s nature and character.” Here you can explore nine of them through
-            scripture, the teachings of prophets, and accounts from His life.
+            A Christlike attribute is “a quality or trait of the Savior’s nature and character.”
           </p>
-          <p>
-            This is a place to learn about Him. It doesn’t measure, rate, or compare anyone—these attributes “are not items on a checklist.”
-          </p>
+          <p>Nothing here measures, rates, or compares anyone—these attributes “are not items on a checklist.”</p>
           {preachMyGospel && (
             <SourceLink source={preachMyGospel}>Quoted from {preachMyGospel.label}</SourceLink>
           )}
@@ -88,7 +86,7 @@ export default function CharacterPage() {
               How they connect
             </h2>
             <p className="mt-1 text-sm leading-relaxed text-muted">
-              The scriptures and prophets often name these attributes together. Choose one to see its connections and the sources behind each.
+              The scriptures and prophets often name these attributes together.
             </p>
           </div>
           <AttributeConnections attributes={items.map(({ id, name }) => ({ id, name }))} edges={edges} sources={sources} />

@@ -21,6 +21,9 @@ const CHANGE_EVENT = "gospel-labs:release-state-change";
 
 export const CHANGELOG: Changelog = changelogSchema.parse(rawChangelog);
 
+/** When this page load began, by the same clock that stamps study records. */
+const LOADED_AT = Date.now();
+
 export type WelcomeState = "pending" | "done";
 
 function read(key: string): string | null {
@@ -87,19 +90,32 @@ export function hasChosenPreferences(raw: string | null): boolean {
   }
 }
 
+/**
+ * Explorations recorded before this page load. Opening Connect, a passage, or
+ * an attribute records one at once, so a first visit straight to one of those
+ * pages mustn't make the device look like a returning 2.0 learner's.
+ */
+export function earlierExplorations(explorations: { firstAt: string }[], loadedAt: number = LOADED_AT): number {
+  return explorations.filter((exploration) => Date.parse(exploration.firstAt) < loadedAt).length;
+}
+
 export async function readDeviceHistory(): Promise<DeviceHistory> {
-  const [research, study] = await Promise.all([
+  const study = getStudyRepository();
+  const [research, studied] = await Promise.all([
     getRepository()
       .count()
       .catch(() => 0),
-    getStudyRepository()
+    study
       .counts()
-      .then((counts) => counts.progress + counts.discoveries + counts.personalConnections + counts.explorations)
+      .then(async (counts) => {
+        const explorations = counts.explorations ? earlierExplorations((await study.explorations.readAll()).records) : 0;
+        return counts.progress + counts.discoveries + counts.personalConnections + explorations;
+      })
       .catch(() => 0),
   ]);
   return {
     hasResearch: research > 0,
-    hasStudy: study > 0,
+    hasStudy: studied > 0,
     hasPreferences: hasChosenPreferences(read(PREFERENCES_STORAGE_KEY)),
     hasTheme: read(THEME_STORAGE_KEY) !== null,
   };

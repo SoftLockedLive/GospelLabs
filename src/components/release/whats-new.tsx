@@ -103,11 +103,9 @@ export function WhatsNew() {
       <div className="motion-reveal mx-auto max-w-6xl rounded-xl border border-line-strong bg-surface p-5 sm:p-6">
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
-            <p className="kicker text-muted">What&rsquo;s new</p>
-            <h2 id="whats-new-heading" className="mt-1.5 font-serif text-xl leading-snug text-fg">
-              Gospel Labs has been updated to {displayVersion(APP_RELEASE)}
+            <h2 id="whats-new-heading" className="font-serif text-xl leading-snug text-fg">
+              What&rsquo;s new in {displayVersion(APP_RELEASE)}
             </h2>
-            <p className="mt-1 text-sm text-muted">Here&rsquo;s what changed since your last visit.</p>
           </div>
           <button
             type="button"
@@ -119,10 +117,10 @@ export function WhatsNew() {
           </button>
         </div>
 
-        <ReleaseList releases={[latest]} className="mt-4" />
+        <ReleaseList releases={[latest]} showMeta={false} className="mt-3" />
         {older.length > 0 && (
-          <Disclosure summary={`Earlier: ${older.map((release) => displayVersion(release.version)).join(", ")}`} variant="plain" className="mt-3">
-            <ReleaseList releases={older} className="mt-2 pb-1" />
+          <Disclosure summary="Earlier updates" variant="plain" className="mt-3">
+            <ReleaseList releases={older} showMeta={false} className="mt-2 pb-1" />
           </Disclosure>
         )}
 

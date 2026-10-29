@@ -5,14 +5,13 @@
  * progress stored on this device). The cards come from content summaries
  * the server page passes in; status loads in the browser.
  */
-import { Check, Compass, Footprints, Telescope } from "lucide-react";
+import { Check, Footprints, Telescope } from "lucide-react";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { ArtImage } from "@/components/ui/art-image";
 import { EmptyState } from "@/components/ui/empty-state";
 import { sessionSteps } from "@/domain/study/suggestions";
 import type { StudyProgress } from "@/domain/study/user-data";
-import { PRIMARY_QUESTION_TEXT } from "@/domain/study/vocabulary";
 import { formatDate } from "@/lib/format";
 import { studyInvestigationHref } from "@/lib/routes";
 import { useStudyProgressList } from "@/persistence/study-hooks";
@@ -28,7 +27,7 @@ export function InvestigationLibrary({ items }: { items: readonly InvestigationS
         icon={Telescope}
         headingLevel={2}
         title="Investigations are on their way"
-        description="Guided investigations are being written and checked against their sources. Until they’re ready, the Question Bank and My Library are open."
+        description="Guided investigations are being written and checked against their sources. Until they’re ready, the Question Bank and My research are open."
       />
     );
   }
@@ -80,23 +79,15 @@ function LibraryCard({ item, status, index }: { item: InvestigationSummary; stat
           </Link>
         </h2>
         <p className="mt-2 font-serif text-[1.0625rem] leading-relaxed text-fg italic">{item.question}</p>
+        {/* The primary question it rests on is on the investigation's own page: most cards share the same one. */}
         <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">{item.hook}</p>
-        {item.primaryQuestion && (
-          <p className="mt-3 flex items-start gap-2 text-sm leading-relaxed text-muted">
-            <Compass aria-hidden className="mt-0.5 size-4 shrink-0" />
-            <span>
-              <span className="sr-only">Rests on the primary question: </span>
-              {PRIMARY_QUESTION_TEXT[item.primaryQuestion]}
-            </span>
-          </p>
-        )}
         <div className="mt-auto flex flex-col gap-3 pt-5">
           <p className="text-sm text-muted">
-            <span className="sr-only">Quick study: </span>Quick {item.estimatedMinutes.quick} min · Deep {item.estimatedMinutes.deep} min
+            <span className="sr-only">Time: </span>Quick {item.estimatedMinutes.quick} min · Deep {item.estimatedMinutes.deep} min
             <span aria-hidden className="mx-1.5">
               ·
             </span>
-            <span className="sr-only">Steps: </span>
+            <span className="sr-only">, </span>
             {quickSteps} {quickSteps === 1 ? "step" : "steps"}
             {item.branches > 0 && ` · ${item.branches} side ${item.branches === 1 ? "question" : "questions"}`}
           </p>

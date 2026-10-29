@@ -148,7 +148,7 @@
     {
       "type": "sort",
       "id": "obedience-matches-or-not",
-      "prompt": "Sort each description: does it match how these scriptures and teachings describe obedience?",
+      "prompt": "Sort each description against these scriptures and teachings.",
       "sourceIds": [
         "john-14-15",
         "john-7-17",

@@ -20,7 +20,7 @@ export function ConclusionSection({ investigation, actions, onNavigate }: Sectio
           <Field
             label="What I understand now"
             optional
-            hint="Your conclusion, in your own words. It can be tentative, and you can revise it anytime. Gospel Labs never writes or evaluates it."
+            hint="It’s fine to be unsure. You can change it anytime."
           >
             {(props) => (
               <Textarea
@@ -36,8 +36,8 @@ export function ConclusionSection({ investigation, actions, onNavigate }: Sectio
             section="conclusion"
             investigation={investigation}
             actions={actions}
-            title="Supporting claims"
-            description="The key points behind your conclusion, each with the evidence that supports it."
+            title="Supporting key points"
+            description="Link each one to the evidence that supports it."
             placeholder="A point my conclusion rests on…"
             onGoToResearch={goToResearch}
           />

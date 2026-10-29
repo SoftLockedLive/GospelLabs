@@ -175,7 +175,7 @@ export function TrailStepView({
           </div>
         )}
 
-        <Field label="Your notes" hint="Saved with this notebook as you type. Write as much or as little as you like.">
+        <Field label="Your notes">
           {(props) => (
             <Textarea
               {...props}

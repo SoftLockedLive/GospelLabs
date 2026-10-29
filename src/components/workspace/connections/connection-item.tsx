@@ -108,7 +108,7 @@ export function ConnectionItem({ connection, from, to, labels, onChange, onRemov
               Swap direction
             </Button>
           )}
-          <Field label="Explanation" optional hint="Changes are saved as you make them.">
+          <Field label="Explanation" optional>
             {(props) => (
               <Textarea
                 {...props}

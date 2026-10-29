@@ -37,7 +37,6 @@ export function WriteInJournal({ link, initialKind, label = "Write in your journ
           setSaved(false);
         }}
         title="Write in your journal"
-        description="It’s saved in your Notebook, with a link back to here."
       >
         <div className="flex flex-col gap-4 px-2 pb-2">
           <JournalComposer key={String(open)} link={link} initialKind={initialKind} autoFocus onSaved={() => setSaved(true)} />

@@ -6,19 +6,17 @@ import { ButtonLink } from "@/components/ui/button";
 import { PageHeader } from "@/components/ui/page-header";
 import { newInvestigationHref } from "@/lib/routes";
 
-export const metadata: Metadata = { title: "My Library" };
+export const metadata: Metadata = { title: "My research" };
 
 export default function LibraryPage() {
   return (
     <PageContainer className="flex flex-col gap-8">
       <PageHeader
-        eyebrow="My Library"
-        title="Your research notebooks"
-        description="Every question you’ve studied, with its notes and evidence. Pick up wherever you left off."
+        title="My research"
         actions={
           <ButtonLink href={newInvestigationHref()}>
             <NotebookTabs aria-hidden />
-            New research notebook
+            New research project
           </ButtonLink>
         }
       />

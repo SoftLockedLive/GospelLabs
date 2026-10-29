@@ -33,7 +33,7 @@ export function SourceLink({ source, className, children }: { source: Pick<Sourc
     >
       {children ?? <>Read on {sourceHostLabel(source.url)}</>}
       <ExternalLink aria-hidden className="size-3.5" />
-      <span className="sr-only">(opens {source.label} in a new tab)</span>
+      <span className="sr-only">{children ? "(opens in a new tab)" : `(opens ${source.label} in a new tab)`}</span>
     </a>
   );
 }

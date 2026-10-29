@@ -172,7 +172,7 @@ describe("researchDiscoveries", () => {
 
   it("lists saved discoveries newest first, skipping empty ones", () => {
     expect(researchDiscoveries(investigations).map((d) => [d.highlight.id, d.investigationTitle])).toEqual([
-      ["h3", "Untitled notebook"],
+      ["h3", "Untitled project"],
       ["h1", "Faith and works"],
     ]);
   });

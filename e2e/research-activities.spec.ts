@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { createInvestigation, expectSaved, goToSection, openActivity } from "./helpers";
+import { addEvidenceButton, createInvestigation, expectSaved, goToSection, openActivity } from "./helpers";
 
 test("Research activities keep unsaved input, show counts, work from the keyboard, and are remembered", async ({ page }) => {
   await createInvestigation(page, "Activities"); // one evidence card, Evidence shown
@@ -9,7 +9,7 @@ test("Research activities keep unsaved input, show counts, work from the keyboar
   await expect(tabs.getByRole("tab", { name: "Connections, 0 connections" })).toBeVisible();
 
   // Start a new card, switch away, write a challenge response, and come back: the draft is still there.
-  await page.getByRole("button", { name: "Add evidence", exact: true }).first().click();
+  await addEvidenceButton(page).click();
   await page.getByRole("textbox", { name: "Source title or reference" }).fill("Moroni 7:41");
   await openActivity(page, "Challenges");
   await expect(page.getByRole("textbox", { name: "Source title or reference" })).toBeHidden();

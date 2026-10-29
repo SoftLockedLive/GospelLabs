@@ -211,7 +211,7 @@
     {
       "type": "sort",
       "id": "how-described",
-      "prompt": "Several scriptures describe how the Lord's voice came. Sort each description: is it how they describe the voice, or what they say it was not?",
+      "prompt": "Several scriptures describe how the Lord's voice came. Sort each description.",
       "sourceIds": [
         "1-kings-19-9-13",
         "helaman-5-30",

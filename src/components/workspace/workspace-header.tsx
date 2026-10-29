@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { BackLink } from "@/components/ui/back-link";
 import { StatusBadge } from "@/components/ui/badge";
-import type { Investigation } from "@/domain/investigation";
+import { projectTitle, type Investigation } from "@/domain/investigation";
 import { formatDate } from "@/lib/format";
 
 interface WorkspaceHeaderProps {
@@ -11,11 +11,11 @@ interface WorkspaceHeaderProps {
 }
 
 export function WorkspaceHeader({ investigation, saveStatus }: WorkspaceHeaderProps) {
-  const title = investigation.title.trim() || "Untitled notebook";
+  const title = projectTitle(investigation);
 
   return (
     <header className="flex flex-col gap-4">
-      <BackLink href="/library">My Library</BackLink>
+      <BackLink href="/library">My research</BackLink>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0">
           <h1 className="text-title break-words text-fg">{title}</h1>

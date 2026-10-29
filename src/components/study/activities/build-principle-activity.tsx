@@ -75,7 +75,7 @@ export function BuildPrincipleActivity(props: Props) {
           Your principle
         </h4>
         <p aria-live="polite" className={cn("mt-2 min-h-7 font-serif text-lg leading-relaxed", sentence ? "text-fg" : "text-subtle")}>
-          {sentence || "Tap the pieces below to build a statement the evidence supports."}
+          {sentence || "Tap the pieces below."}
         </p>
 
         {response.order.length > 0 && (

@@ -29,7 +29,7 @@ A release is built on a local branch named for it, for example `content-2.2.1` o
 
 ## Where the version lives
 
-- **`package.json` `version`** is the only place the number is set. npm accepts the four-part number because the package is private and never published. `next.config.ts` passes it to the app as `NEXT_PUBLIC_APP_RELEASE` (`APP_RELEASE` in `src/lib/app-version.ts`), and the app shows it in Settings › About and the welcome card, and includes it in bug-report emails.
+- **`package.json` `version`** is the only place the number is set. npm accepts the four-part number because the package is private and never published. `next.config.ts` passes it to the app as `NEXT_PUBLIC_APP_RELEASE` (`APP_RELEASE` in `src/lib/app-version.ts`), and the app shows it in Settings › About and includes it in bug-report emails.
 - **`src/content/changelog.json`** lists every release, newest first, with its date, kind (`major`, `minor`, `content`, or `patch`, which must match which number changed), a short title, and 1–8 highlights written for learners. Its newest entry must match `package.json` (enforced by `src/domain/changelog.test.ts`). It drives:
   - **What's new**, shown to returning learners after an update: every release since the one they last saw, except patches. If every unseen release is `content`, they get a one-line note instead of the full card. If only patches are unseen, they get nothing. When a `major` release is among them, the card also offers the tour.
   - **The update notice** in open tabs: `/version.json` publishes the release, its title, and its first three highlights. A tab whose release differs from the deployed one only in PATCH shows no notice; the fix arrives the next time Gospel Labs loads. (Tabs still running 2.2.0 or earlier don't know this rule, so they show the notice, with the patch's own notes.)
@@ -51,4 +51,4 @@ Each device remembers the last version it saw (`gospel-labs:last-seen-version` i
 - **Returning learners** see What's new for every release since then. Devices from before 2.1 have nothing recorded, so the version is inferred from what's stored there:
   - any 2.0 study data or study preferences → 2.0.0;
   - only 1.x research notebooks or a chosen theme → 1.1.0, so they also see the 2.0 notes.
-- **New learners** (nothing stored) get the welcome card on the dashboard instead (a tour, a theme choice, the version, and how to report a bug), never What's new.
+- **New learners** (nothing stored) get the welcome card on the dashboard instead (a tour and a theme choice), never What's new.

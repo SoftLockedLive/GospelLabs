@@ -118,7 +118,7 @@ function DiscoveryForm({
         </legend>
         {evidence.length === 0 ? (
           <p className="mt-1.5 text-xs leading-relaxed text-subtle">
-            No evidence yet. You can link evidence later by editing this discovery.
+            No evidence yet. You can link some later by editing this insight.
           </p>
         ) : (
           <ul className="mt-2 flex max-h-48 flex-col gap-1 overflow-y-auto rounded-lg border border-line p-1">

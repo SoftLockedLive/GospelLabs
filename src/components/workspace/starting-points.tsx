@@ -48,7 +48,7 @@ export function StartingPoints({ question }: { question: CuratedQuestion }) {
               ))}
             </ul>
             <p className="mt-2 text-xs text-subtle">
-              Starting points only. Record what you find as evidence in Research.
+              Record what you find as evidence in Research.
             </p>
           </div>
         )}

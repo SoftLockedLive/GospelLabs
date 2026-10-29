@@ -34,6 +34,8 @@ export function ResearchSection({ investigation, actions, sourceQuestion, onNavi
   const [editor, setEditor] = useState<Editor>(null);
   const [connectionForm, setConnectionForm] = useState<ConnectionFormRequest | null>(null);
   const addButtonRef = useRef<HTMLButtonElement>(null);
+  // With no evidence yet, the empty state's button is the only way to add some.
+  const firstAddButtonRef = useRef<HTMLButtonElement>(null);
   const { evidence, evidenceConnections, challengeResponses } = investigation;
   const labels = evidenceLabels(evidence);
   const citations = countCitations(investigation);
@@ -80,7 +82,9 @@ export function ResearchSection({ investigation, actions, sourceQuestion, onNavi
   /** Closes the form, then moves focus somewhere that still exists. */
   const closeEditor = (focusEvidenceId?: string) => {
     flushSync(() => setEditor(null));
-    const target = focusEvidenceId ? document.getElementById(`evidence-card-${focusEvidenceId}`) : addButtonRef.current;
+    const target = focusEvidenceId
+      ? document.getElementById(`evidence-card-${focusEvidenceId}`)
+      : (addButtonRef.current ?? firstAddButtonRef.current);
     target?.focus();
   };
 
@@ -117,21 +121,20 @@ export function ResearchSection({ investigation, actions, sourceQuestion, onNavi
     challenges: <ChallengePanel investigation={investigation} actions={actions} />,
     evidence: (
       <>
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-          <p className="text-sm leading-relaxed text-muted">
-            Record what each source says and why it matters to your question. Each card is your own observation.
-          </p>
-          <Button
-            ref={addButtonRef}
-            size="sm"
-            className="self-start"
-            disabled={editor?.mode === "new"}
-            onClick={() => startNew()}
-          >
-            <Plus aria-hidden />
-            Add evidence
-          </Button>
-        </div>
+        {evidence.length > 0 && (
+          <div className="flex">
+            <Button
+              ref={addButtonRef}
+              size="sm"
+              className="self-start"
+              disabled={editor?.mode === "new"}
+              onClick={() => startNew()}
+            >
+              <Plus aria-hidden />
+              Add evidence
+            </Button>
+          </div>
+        )}
 
         {otherReferences.length > 0 && (
           <SuggestedReferences references={otherReferences} evidence={evidence} onRecord={startNew} />
@@ -152,9 +155,9 @@ export function ResearchSection({ investigation, actions, sourceQuestion, onNavi
           <EmptyState
             icon={FileSearch}
             title="No evidence yet"
-            description="Each evidence card holds a source, what you observed in it, and why it’s relevant."
+            description="Record what a source says and why it matters to your question."
             action={
-              <Button variant="secondary" onClick={() => startNew()}>
+              <Button ref={firstAddButtonRef} onClick={() => startNew()}>
                 <Plus aria-hidden />
                 Add your first evidence
               </Button>

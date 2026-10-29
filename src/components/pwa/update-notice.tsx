@@ -82,7 +82,7 @@ export function UpdateNotice() {
                     {available.release ? `Gospel Labs ${available.release} is available` : "A new version of Gospel Labs is available"}
                     {available.title ? `: ${available.title}.` : "."}
                   </strong>{" "}
-                  Updating saves your work, then reloads the page.
+                  Your work is saved first.
                 </span>
               </p>
               <div className="flex gap-2">
@@ -94,13 +94,7 @@ export function UpdateNotice() {
                 </Button>
               </div>
             </div>
-            {available.highlights && (
-              <ul className="flex list-disc flex-col gap-0.5 pl-11 text-xs leading-relaxed text-muted marker:text-subtle">
-                {available.highlights.map((highlight) => (
-                  <li key={highlight}>{highlight}</li>
-                ))}
-              </ul>
-            )}
+            {/* What changed isn't listed here: What's new shows it right after the reload. */}
             {problem?.kind === "drafts" && (
               <div role="alert" className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-fg">
                 <p>

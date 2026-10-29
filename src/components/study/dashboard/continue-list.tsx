@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { ArtImage } from "@/components/ui/art-image";
 import { ProgressPath, pathFromCounts } from "@/components/ui/progress-path";
-import type { Investigation } from "@/domain/investigation";
+import { projectTitle, type Investigation } from "@/domain/investigation";
 import { studyPosition } from "@/domain/study/suggestions";
 import type { StudyProgress } from "@/domain/study/user-data";
 import { investigationHref, resumeInvestigationHref } from "@/lib/routes";
@@ -66,22 +66,22 @@ export function ContinueList({ items, research, now }: ContinueListProps) {
               <NotebookTabs className="size-6" strokeWidth={1.75} />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="text-[13px] font-semibold text-muted">Research notebook</p>
+              <p className="text-[13px] font-semibold text-muted">Research project</p>
               <h3 className="mt-0.5 truncate text-[1.0625rem] leading-snug font-bold text-fg">
                 <Link href={investigationHref(research.latest.id)} className="outline-none after:absolute after:inset-0 after:rounded-lg group-hover:underline group-hover:underline-offset-4">
-                  {research.latest.title.trim() || "Untitled notebook"}
+                  {projectTitle(research.latest)}
                 </Link>
               </h3>
               <p className="mt-0.5 text-sm text-muted">
                 {now && <>Edited {relativeDay(research.latest.updatedAt, now)} · </>}
-                {research.count === 1 ? "1 notebook" : `${research.count} notebooks`} on this device
+                {research.count === 1 ? "1 project" : `${research.count} projects`}
               </p>
             </div>
             <Link
               href="/library"
               className="relative z-10 hidden min-h-11 shrink-0 items-center rounded-lg px-3 text-sm font-semibold text-accent hover:bg-accent-soft sm:inline-flex"
             >
-              My Library
+              My research
             </Link>
             <ChevronRight aria-hidden className="size-5 shrink-0 text-muted transition-transform group-hover:translate-x-0.5 sm:hidden" />
           </article>

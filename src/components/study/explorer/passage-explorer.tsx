@@ -15,7 +15,6 @@ import { ProvenanceLabel } from "@/components/study/shared/provenance";
 import { SourceLink } from "@/components/study/shared/source-card";
 import { BackLink } from "@/components/ui/back-link";
 import { Button } from "@/components/ui/button";
-import { Eyebrow } from "@/components/ui/page-header";
 import { LoadingRegion, SkeletonText } from "@/components/ui/skeleton";
 import { Tabs } from "@/components/ui/tabs";
 import {
@@ -229,8 +228,7 @@ export function PassageExplorer({ bundle }: { bundle: PassageBundle }) {
       <BackLink href={explorerHref()}>Scripture Explorer</BackLink>
 
       <header className="max-w-3xl">
-        <Eyebrow>Scripture Explorer</Eyebrow>
-        <h1 className="text-title mt-1 text-fg">{passage.title}</h1>
+        <h1 className="text-title text-fg">{passage.title}</h1>
         <p className="mt-2 flex flex-wrap items-center gap-x-2 text-sm text-muted">
           <span className="font-medium text-fg">{reference}</span>
           {passage.context.speaker && (
@@ -263,7 +261,7 @@ export function PassageExplorer({ bundle }: { bundle: PassageBundle }) {
               <SaveStatusText status={status} />
             </div>
             <p className="mb-4 text-[0.9375rem] leading-relaxed text-muted">
-              Tap words to select a phrase, then save it as a highlight. Tap the first or last word again to shorten it.
+              Tap words to highlight them.
             </p>
             <div ref={textRef}>
               <PassageText

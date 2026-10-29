@@ -42,25 +42,27 @@ export function AboutVersion() {
             Version <span className="tabular-nums">{APP_RELEASE}</span> · build <span className="tabular-nums">{APP_VERSION}</span>
           </p>
         </div>
-        <p className="text-[0.9375rem] leading-relaxed text-muted">
-          A version has four numbers. When one goes up, the numbers after it go back to 0.
-        </p>
-        <ol aria-label={`The four numbers in ${APP_RELEASE}`} className="grid grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2">
-          {VERSION_PARTS.map((part, index) => (
-            <li key={part.name} className="flex items-start gap-3">
-              <span aria-hidden className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-surface-sunken font-serif text-xl text-fg tabular-nums">
-                {parts[index]}
-              </span>
-              <span className="min-w-0">
-                <span className="block font-semibold text-fg">
-                  {part.name}
-                  <span className="sr-only">: {parts[index]}.</span>
+        <Disclosure summary="What the numbers mean" variant="plain">
+          <p className="text-[0.9375rem] leading-relaxed text-muted">
+            A version has four numbers. When one goes up, the numbers after it go back to 0.
+          </p>
+          <ol aria-label={`The four numbers in ${APP_RELEASE}`} className="mt-3 grid grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2">
+            {VERSION_PARTS.map((part, index) => (
+              <li key={part.name} className="flex items-start gap-3">
+                <span aria-hidden className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-surface-sunken font-serif text-xl text-fg tabular-nums">
+                  {parts[index]}
                 </span>
-                <span className="block text-sm leading-relaxed text-muted">{part.meaning}</span>
-              </span>
-            </li>
-          ))}
-        </ol>
+                <span className="min-w-0">
+                  <span className="block font-semibold text-fg">
+                    {part.name}
+                    <span className="sr-only">: {parts[index]}.</span>
+                  </span>
+                  <span className="block text-sm leading-relaxed text-muted">{part.meaning}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </Disclosure>
       </section>
 
       <SettingsGroup title="What’s new">

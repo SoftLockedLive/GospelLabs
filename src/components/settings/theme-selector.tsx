@@ -74,11 +74,11 @@ export function LookChoice() {
         ))}
       </div>
       <p className="mt-2 text-sm text-muted">
-        Change it any time in{" "}
+        More looks in{" "}
         <Link href="/settings/appearance" className="text-accent underline underline-offset-2 hover:text-accent-strong">
           Settings › Appearance
         </Link>
-        , where Lab and Parchment are too.
+        .
       </p>
     </fieldset>
   );

@@ -158,9 +158,7 @@ function MatchColumns({ leftLabel, rightLabel, left, right, value, onToggle, mar
       }}
     >
       {!readOnly && (
-        <p className="mb-4 text-sm text-muted">
-          Select an item on one side, then its match on the other. Select a connected pair again to disconnect it.
-        </p>
+        <p className="mb-4 text-sm text-muted">Pick one on each side to connect them.</p>
       )}
       <div ref={boardRef} className="relative grid grid-cols-[minmax(0,1fr)_3.5rem_minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_5rem_minmax(0,1fr)]">
         <svg aria-hidden className="pointer-events-none absolute inset-0 size-full overflow-visible">
@@ -308,6 +306,7 @@ function MatchStack({ rightLabel, left, right, value, onToggle, markFor, feedbac
                 id={`${listId}-toggle`}
                 aria-expanded={isOpen}
                 aria-controls={listId}
+                aria-label={`${partner ? "Change" : "Choose a match"}: ${item.text}`}
                 onClick={() => setOpen(isOpen ? null : item.id)}
                 className="mt-3 flex min-h-11 w-full items-center justify-between rounded-lg border border-line-strong px-3 text-sm font-medium text-fg hover:bg-surface-raised"
               >

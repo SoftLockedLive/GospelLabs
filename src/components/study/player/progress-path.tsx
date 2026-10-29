@@ -18,7 +18,7 @@ const STATUS_TEXT: Record<StepStatus, string> = {
   started: "in progress",
   complete: "completed",
   revealed: "completed with the answer shown",
-  skipped: "moved on",
+  skipped: "skipped",
 };
 
 interface ProgressPathProps {
@@ -69,7 +69,7 @@ export function ProgressPath({ investigation, progress, onOpen }: ProgressPathPr
                 <StepDot n={index + 1} status={status} current={current} />
                 <span className={cn("hidden max-w-[11rem] truncate lg:inline", here && "font-medium")}>{step.title}</span>
                 <span className="sr-only">
-                  {`Step ${index + 1}: ${step.title}, ${STATUS_TEXT[status]}${here ? " (current)" : current ? " (you’ll return here)" : ""}`}
+                  {`Step ${index + 1}: ${step.title}, ${STATUS_TEXT[status]}${!here && current ? " (you’ll return here)" : ""}`}
                 </span>
               </button>
             </li>

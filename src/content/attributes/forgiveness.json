@@ -158,7 +158,7 @@
     {
       "type": "sort",
       "id": "forgiveness-what-it-asks",
-      "prompt": "Sort each statement: is it part of forgiving, as these scriptures and Church leaders teach, or something forgiving does not require?",
+      "prompt": "Sort each statement against what these scriptures and Church leaders teach about forgiving.",
       "sourceIds": [
         "gospel-topics-forgiveness",
         "dc-64-9-11",

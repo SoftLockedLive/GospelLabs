@@ -26,7 +26,7 @@
     "quick": 10,
     "deep": 35
   },
-  "intro": "Many people wonder about this, especially when they think of someone they love. It’s a tender question, and it deserves careful answers. In this investigation you’ll look at what scripture and official Church teaching actually say about life after death, the gospel taught to those who have died, ordinances for the dead, and how God judges. You’ll also notice where the sources stop, because some answers belong to God alone.",
+  "intro": "Look at what scripture and official Church teaching actually say about life after death, the gospel taught to those who have died, ordinances for the dead, and how God judges. You’ll also notice where the sources stop, because some answers belong to God alone.",
   "sources": [
     {
       "id": "gt-spirit-world",
@@ -457,7 +457,7 @@
         "easy": {
           "type": "sort",
           "id": "sort-everyone-righteous",
-          "prompt": "Sort each statement by whom these verses say it applies to: all people, or specifically the righteous.",
+          "prompt": "Sort each statement by whom these verses say it applies to.",
           "sourceIds": [
             "alma-40-11-12",
             "alma-11-42-44",
@@ -532,7 +532,7 @@
             "Two phrases come from Alma 40, one from Alma 11, and one from 1 Corinthians 15.",
             "Look for the phrase about ‘the spirit and the body’ to match the statement about resurrection bodies."
           ],
-          "explanation": "Alma learned that the spirits of all people return to God at death, and that the righteous enter “a state of rest, a state of peace.” Paul and Amulek teach that everyone will be resurrected because of Christ, with spirit and body “reunited again in its perfect form.” Death separates body and spirit for a time; it doesn’t end anyone.",
+          "explanation": "Death separates body and spirit for a time; it doesn’t end anyone.",
           "left": {
             "label": "Statement",
             "items": [
@@ -669,7 +669,7 @@
           ],
           "hints": [
             "Start with who this applies to, then what happens, then why.",
-            "Leave out any fragment that limits resurrection to some people or skips the time between death and resurrection."
+            "Leave out any piece that limits resurrection to some people or skips the time between death and resurrection."
           ],
           "explanation": "Alma 40:11 teaches that every spirit lives on and returns to God; Alma 11:44 and 1 Corinthians 15:22 teach that all will be resurrected; and both Amulek and Paul credit Jesus Christ: “the death of Christ shall loose the bands of this temporal death,” and “in Christ shall all be made alive.” Death is a separation for a time, not an ending.",
           "fragments": [
@@ -747,7 +747,7 @@
       "title": "The gospel reaches beyond death",
       "phase": "evidence",
       "method": "academic",
-      "intro": "Peter wrote that Jesus Christ Himself preached to spirits who had died. In 1918, President Joseph F. Smith saw in vision how that work was organized; his account is now Doctrine and Covenants 138. Read both closely.",
+      "intro": "Peter wrote that Jesus Christ Himself preached to spirits who had died. In 1918, President Joseph F. Smith saw in vision how that work was organized; his account is now Doctrine and Covenants 138.",
       "sourceIds": [
         "1-peter-3-18-20",
         "1-peter-4-6",
@@ -876,7 +876,7 @@
         "hard": {
           "type": "clue",
           "id": "clue-why-preach",
-          "prompt": "Why would God send His gospel to those who have died? Examine the clues.",
+          "prompt": "Why would God send His gospel to those who have died?",
           "sourceIds": [
             "1-peter-3-18-20",
             "2-nephi-26-33",
@@ -1031,7 +1031,7 @@
       "phase": "discover",
       "depth": "deep",
       "method": "analytical",
-      "intro": "A common question is whether people who die without being sealed in the temple, including those who weren’t members of the Church, are cut off from their families forever. Scripture and official Church teaching speak to this directly.",
+      "intro": "Are people who die without being sealed in the temple, including those who weren’t members of the Church, cut off from their families forever? Scripture and official Church teaching speak to this directly.",
       "sourceIds": [
         "1-corinthians-15-29",
         "dc-138-58-59",
@@ -1085,7 +1085,7 @@
         "medium": {
           "type": "sort",
           "id": "sort-taught-misunderstood",
-          "prompt": "Sort each statement: is it taught by these sources, or is it a misunderstanding they correct?",
+          "prompt": "Sort each statement against these sources.",
           "sourceIds": [
             "1-corinthians-15-29",
             "dc-138-58-59",
@@ -1155,7 +1155,7 @@
         "hard": {
           "type": "clue",
           "id": "clue-not-sealed",
-          "prompt": "Does dying without being sealed in the temple mean being cut off from family forever? Examine the clues.",
+          "prompt": "What do the clues suggest?",
           "sourceIds": [
             "family-proclamation",
             "christofferson-redemption-of-the-dead-2000",
@@ -1167,7 +1167,7 @@
             "Clue 2 describes what can happen for spirits who are waiting for the Resurrection.",
             "Clue 3 adds that each person chooses. Put clues 2 and 3 together."
           ],
-          "explanation": "The family proclamation teaches that temple ordinances make it possible “for families to be united eternally.” Elder Christofferson explains that spirits awaiting resurrection “can be bound in heaven as husband and wife and be sealed to their fathers and mothers,” and the Topics and Questions entry adds that each person chooses whether to accept the ordinances. So dying without being sealed doesn’t have to mean being separated forever: the ordinances can be offered, and the choice remains theirs.",
+          "explanation": "The family proclamation teaches that temple ordinances make it possible “for families to be united eternally.” Elder Christofferson explains that spirits awaiting resurrection “can be bound in heaven as husband and wife and be sealed to their fathers and mothers,” and the Topics and Questions entry adds that each person chooses whether to accept the ordinances.",
           "clues": [
             {
               "id": "proclamation",
@@ -1467,7 +1467,7 @@
         "easy": {
           "type": "highlight",
           "id": "highlight-desires",
-          "prompt": "Joseph marveled that Alvin was there without having been baptized. Tap the phrases in the Lord’s answer that focus on what a person does and desires.",
+          "prompt": "Tap the phrases in the Lord’s answer that focus on what a person does and desires.",
           "sourceIds": [
             "dc-137-5-10",
             "dc-138-29-34"
@@ -1548,7 +1548,7 @@
             "Two statements come from Acts 10, one from 2 Nephi 26, and two from Doctrine and Covenants 137.",
             "‘No respecter of persons’ means God doesn’t play favorites."
           ],
-          "explanation": "Peter learned that “God is no respecter of persons” and that “in every nation he that feareth him, and worketh righteousness, is accepted with him.” Nephi taught that the Lord “inviteth them all” and “denieth none that come unto him.” And the Lord told Joseph Smith that He judges “according to their works, according to the desire of their hearts,” and spoke of those who died without a knowledge of the gospel but “would have received it.”",
+          "explanation": "Peter learned that “God is no respecter of persons” and that “in every nation he that feareth him, and worketh righteousness, is accepted with him.” The Lord told Joseph Smith that He judges “according to their works, according to the desire of their hearts,” and spoke of those who died without a knowledge of the gospel but “would have received it.”",
           "left": {
             "label": "Statement",
             "items": [
@@ -1702,7 +1702,7 @@
         "complex": {
           "type": "clue",
           "id": "clue-how-judged",
-          "prompt": "Examine the clues. What can we say about how God will judge a loved one who wasn’t a member of the Church?",
+          "prompt": "What can we say about how God will judge a loved one who wasn’t a member of the Church?",
           "sourceIds": [
             "dc-137-5-10",
             "acts-10-34-35",
@@ -1822,7 +1822,7 @@
         "easy": {
           "type": "sort",
           "id": "sort-known-unknown",
-          "prompt": "Sort each statement: is it revealed in scripture or official teaching you’ve studied, or is it something not revealed that is left to God?",
+          "prompt": "Sort each statement against the scripture and official teaching you’ve studied.",
           "sourceIds": [
             "alma-40-11-12",
             "dc-138-29-34",
@@ -1968,7 +1968,7 @@
             "President Oaks distinguishes official doctrine from personal experiences and speculation.",
             "A statement about one particular person usually goes beyond what any source can tell us."
           ],
-          "explanation": "Church teaching says family relationships matter in the spirit world, and President Oaks reported Joseph Smith’s teaching that righteous family members will be together there. But no source can tell us about one person’s situation, and President Oaks warned against treating personal accounts as doctrine. His counsel for unanswered questions is to “remember that God loves His children and will surely do what is best for each of us.”",
+          "explanation": "Church teaching says family relationships matter in the spirit world, and President Oaks reported Joseph Smith’s teaching that righteous family members will be together there. But no source can tell us about one person’s situation, and President Oaks warned against treating personal accounts as doctrine.",
           "perspectives": [
             {
               "id": "definitely",
@@ -2019,7 +2019,7 @@
           ],
           "hints": [
             "Begin with what we don’t know, then list what we do know.",
-            "The extra fragments either assume the worst, take away people’s choices, or make this life unimportant."
+            "The extra pieces either assume the worst, take away people’s choices, or make this life unimportant."
           ],
           "explanation": "President Oaks taught that what we do know is that “the Father’s and the Son’s work of salvation continues” in the spirit world, and that we can trust “the Lord and His love for His children.” Nephi knew “that he loveth his children,” and the Lord judges “according to their works, according to the desire of their hearts.” Trusting Him isn’t giving up on the question; it’s placing our loved ones with the One who knows them best.",
           "fragments": [
@@ -2099,7 +2099,6 @@
       "title": "In His hands",
       "phase": "understand",
       "method": "divine",
-      "intro": "This reflection is optional and private. Write as much or as little as you like, or simply think about it.",
       "sourceIds": [
         "1-corinthians-15-20-22",
         "romans-8-38-39",
@@ -2108,7 +2107,7 @@
       "activity": {
         "type": "reflect",
         "id": "reflect-families",
-        "prompt": "If you’d like, think of someone you love who has died, or who belongs to another faith. What from this investigation would you want to remember about God’s love for them?",
+        "prompt": "Think of someone you love who has died, or who belongs to another faith. What from this investigation would you want to remember about God’s love for them?",
         "sourceIds": [
           "1-corinthians-15-20-22",
           "romans-8-38-39",
@@ -2133,7 +2132,7 @@
     {
       "id": "loved-ones-now",
       "question": "Where are loved ones who have died right now?",
-      "intro": "Many people wonder where loved ones who have died are now, and whether they are with family members who died before them. Scripture and Church teaching describe a spirit world where people await the Resurrection. Here is what they say, and what they leave open.",
+      "intro": "Scripture and Church teaching describe a spirit world where people await the Resurrection. Here is what they say, and what they leave open.",
       "steps": [
         {
           "id": "spirit-world-now",
@@ -2150,7 +2149,7 @@
             "medium": {
               "type": "clue",
               "id": "clue-spirit-world",
-              "prompt": "Examine the clues. What can we say about a loved one who has died?",
+              "prompt": "What can we say about a loved one who has died?",
               "sourceIds": [
                 "alma-40-11-12",
                 "gt-spirit-world",
@@ -2197,7 +2196,7 @@
               ],
               "question": {
                 "id": "q-now",
-                "prompt": "Based on these clues, what can we say?",
+                "prompt": "Which answer fits the clues best?",
                 "options": [
                   {
                     "id": "lives-on",

@@ -22,10 +22,10 @@
     "What does it mean to ‘fear’ someone you love?"
   ],
   "estimatedMinutes": {
-    "quick": 15,
+    "quick": 10,
     "deep": 30
   },
-  "intro": "Many people notice something real: scripture tells us to ‘fear God,’ yet the Savior calls His disciples His friends. Both teachings are in the scriptures, and sometimes they sit side by side. In this investigation you’ll look closely at what the word ‘fear’ means in different passages, read a sermon where Jesus uses it both ways, and see how love, reverence, and friendship fit together.",
+  "intro": "Scripture tells us to ‘fear God,’ yet the Savior calls His disciples His friends.",
   "sources": [
     {
       "id": "gs-fear",
@@ -448,7 +448,7 @@
         "easy": {
           "type": "sort",
           "id": "sort-three-kinds",
-          "prompt": "Sort each phrase by what it says: an invitation to fear the Lord, a call not to be afraid, or a description of friendship with God.",
+          "prompt": "Sort each phrase by what it says.",
           "sourceIds": [
             "ecclesiastes-12-13",
             "proverbs-1-7",
@@ -535,7 +535,7 @@
         "medium": {
           "type": "clue",
           "id": "clue-same-word",
-          "prompt": "Examine each clue. What do they suggest is the best way to begin making sense of the puzzle?",
+          "prompt": "What do these clues suggest is the best way to begin making sense of the puzzle?",
           "sourceIds": [
             "ecclesiastes-12-13",
             "1-john-4-16-19",
@@ -575,7 +575,7 @@
           ],
           "question": {
             "id": "q-start",
-            "prompt": "What do these clues suggest?",
+            "prompt": "Which answer fits the clues best?",
             "options": [
               {
                 "id": "two-senses",
@@ -605,7 +605,7 @@
         "hard": {
           "type": "compare",
           "id": "compare-first-ideas",
-          "prompt": "Test some common ideas against these passages. Is each one supported, does it go beyond what these passages settle, or is it contradicted?",
+          "prompt": "Test each idea against these passages.",
           "sourceIds": [
             "ecclesiastes-12-13",
             "deuteronomy-10-12",
@@ -615,10 +615,10 @@
             "hebrews-12-28"
           ],
           "hints": [
-            "For each idea, look for a verse that speaks to it. If none does, it may go beyond these sources.",
+            "For each idea, look for a verse that speaks to it. If none does, the sources may not say it.",
             "Check Hebrews 12:28 for a New Testament call to “godly fear,” John 15:14 for what friendship includes, and Deuteronomy 10:12 for how fear and love appear together."
           ],
-          "explanation": "Fearing God isn’t only an Old Testament idea: in the New Testament, Hebrews 12:28 invites believers to serve God “with reverence and godly fear.” The Savior ties friendship to doing what He commands (John 15:14), just as Ecclesiastes 12:13 ties fearing God to keeping His commandments. Deuteronomy 10:12 joins fear and love, while 1 John 4:18 says perfect love casts out the fear that “hath torment.” Whether friends of God ever feel awe in His presence isn’t settled by these passages; a later step looks at that.",
+          "explanation": "Fearing God isn’t only an Old Testament idea: in the New Testament, Hebrews 12:28 invites believers to serve God “with reverence and godly fear.” The Savior ties friendship to doing what He commands (John 15:14), just as Ecclesiastes 12:13 ties fearing God to keeping His commandments. Deuteronomy 10:12 joins fear and love, while 1 John 4:18 says perfect love casts out the fear that “hath torment.” Whether friends of God ever feel awe in His presence isn’t settled by these passages.",
           "perspectives": [
             {
               "id": "terrified",
@@ -660,7 +660,7 @@
         "complex": {
           "type": "scripture-connect",
           "id": "connect-commandments",
-          "prompt": "Read these three passages side by side and answer the questions.",
+          "prompt": "Read these three passages side by side.",
           "passages": [
             "ecclesiastes-12-13",
             "john-15-13-15",
@@ -835,7 +835,7 @@
         "medium": {
           "type": "sort",
           "id": "sort-by-sense",
-          "prompt": "Read these verses with the two meanings in mind. In each one, is ‘fear’ used in the sense of reverence and awe toward God, or in the sense of being afraid?",
+          "prompt": "Sort each verse by the meaning of ‘fear’ it uses.",
           "sourceIds": [
             "psalm-111-10",
             "hebrews-12-28",
@@ -904,7 +904,7 @@
         "hard": {
           "type": "scripture-connect",
           "id": "exodus-both-senses",
-          "prompt": "At Mount Sinai, Moses uses the word ‘fear’ twice in one sentence. Read Exodus 20:18–20 beside Genesis 3:9–10 and answer the questions.",
+          "prompt": "At Mount Sinai, Moses uses the word ‘fear’ twice in one sentence. Read Exodus 20:18–20 beside Genesis 3:9–10.",
           "passages": [
             "exodus-20-18-20",
             "genesis-3-9-10"
@@ -982,7 +982,7 @@
           "hints": [
             "Start with the fear scripture invites, then the fear it tells us to set aside.",
             "The Bible Dictionary describes the fear of the Lord as “reverence, awe, worship” and speaks of the confidence “God’s child should feel in a loving Father.”",
-            "Leave out any fragment that makes God someone to run from or that removes awe of Him altogether."
+            "Leave out any piece that makes God someone to run from or that removes awe of Him altogether."
           ],
           "explanation": "The Guide to the Scriptures describes fearing God as feeling “reverence and awe for Him” and obeying His commandments, and the Bible Dictionary calls it “an essential part of the attitude of mind in which we ought to stand toward the All-holy God.” The other kind of fear, the dread that drives people away as it drove Adam to hide, is the kind the Bible Dictionary says God has been teaching us not to have: “Ever since the Fall God has been teaching men not to fear.”",
           "fragments": [
@@ -1065,7 +1065,7 @@
       "phase": "evidence",
       "depth": "deep",
       "method": "academic",
-      "intro": "In Luke 12, with an enormous crowd gathered, the Savior speaks first to His disciples, and He addresses them as “my friends.” In four verses He tells them whom not to fear, whom to fear, and why they don’t need to be afraid. Read slowly.",
+      "intro": "In Luke 12, with an enormous crowd gathered, the Savior speaks first to His disciples, and He addresses them as “my friends.” In four verses He tells them whom not to fear, whom to fear, and why they don’t need to be afraid.",
       "sourceIds": [
         "luke-12-4-7"
       ],
@@ -1241,7 +1241,7 @@
         "hard": {
           "type": "clue",
           "id": "clue-luke-point",
-          "prompt": "Examine the clues from Luke 12:4–7. What is the Savior’s main point about fear in these verses?",
+          "prompt": "What is the Savior’s main point about fear in Luke 12:4–7?",
           "sourceIds": [
             "luke-12-4-7",
             "john-15-13-15"
@@ -1309,12 +1309,12 @@
         "complex": {
           "type": "compare",
           "id": "compare-luke-readings",
-          "prompt": "Weigh these readings of Luke 12:4–7. Which does the passage support, which go beyond it, and which does it contradict?",
+          "prompt": "Weigh these readings of Luke 12:4–7.",
           "sourceIds": [
             "luke-12-4-7"
           ],
           "hints": [
-            "For each reading, find the verse it depends on. If no verse settles it, it goes beyond the passage.",
+            "For each reading, find the verse it depends on. If no verse settles it, the passage doesn’t say it.",
             "Compare what Jesus says in verse 5 with what He concludes in verse 7. Does the comfort of verse 7 cancel the forewarning, or come alongside it?"
           ],
           "explanation": "Luke 12:4–7 clearly says not to fear people whose power ends at death, and it grounds “Fear not” in God’s personal care. It also gives a forewarning, “Fear him,” so the comfort doesn’t erase the warning. Verse 5 doesn’t name him; most readers understand him to be God, since the next verses speak of God’s care, and many read the passage as using ‘fear’ in the two senses the Guide to the Scriptures describes. That is a reading of the passage, not something it explains itself. The passage also doesn’t explain how judgment works; that would go beyond it.",
@@ -1404,7 +1404,7 @@
         "easy": {
           "type": "evidence-connect",
           "id": "connect-love-verses",
-          "prompt": "Connect each idea with the phrase that states it. One phrase comes from a different passage and won’t be used.",
+          "prompt": "Connect each idea with the phrase that states it (one phrase comes from a different passage and won’t be used).",
           "sourceIds": [
             "1-john-4-16-19",
             "moroni-8-16"
@@ -1413,7 +1413,7 @@
             "Each idea matches a different verse in 1 John 4, from verse 16 to verse 19.",
             "Verse 18 says why fear is cast out. Look for ‘because.’"
           ],
-          "explanation": "John grounds everything in who God is: “God is love” (verse 16). Love made perfect brings “boldness in the day of judgment” (verse 17). The fear it casts out is the fear that “hath torment” (verse 18). And our love is a response: “We love him, because he first loved us” (verse 19). Mormon’s words “I fear not what man can do” describe a related freedom: from the fear of people.",
+          "explanation": "Mormon’s words “I fear not what man can do” describe a related freedom: from the fear of people.",
           "left": {
             "label": "Idea",
             "items": [
@@ -1867,7 +1867,7 @@
         "easy": {
           "type": "sort",
           "id": "sort-friendship",
-          "prompt": "Sort each phrase: is it something the Lord gives or does for His friends, or something His friends do?",
+          "prompt": "Sort each phrase about the Lord and His friends.",
           "sourceIds": [
             "john-15-13-15",
             "exodus-33-11",
@@ -2002,7 +2002,7 @@
         "hard": {
           "type": "clue",
           "id": "clue-reverent-friends",
-          "prompt": "Examine the clues. What do they suggest about how reverence and friendship with God fit together?",
+          "prompt": "What do these clues suggest about how reverence and friendship with God fit together?",
           "sourceIds": [
             "john-15-13-15",
             "hebrews-12-28",
@@ -2013,7 +2013,7 @@
             "Clue 3 says what godly fear includes; clue 4 says what kind of relationship friendship with the Savior is.",
             "If His friendship is sacred, and godly fear is loving and trusting Him, how do the two relate?"
           ],
-          "explanation": "The Savior’s friends do what He commands (John 15:14), and those who serve God do so “with reverence and godly fear” (Hebrews 12:28). Elder Bednar describes godly fear as reverence, respect, and awe, and as “loving and trusting in Him.” Elder Buckner describes the Savior’s friendship as “a sacred and cherished relationship.” Taken together, these suggest reverence is how a friend responds to a holy God, not a barrier between them.",
+          "explanation": "The Savior’s friends do what He commands (John 15:14), and those who serve God do so “with reverence and godly fear” (Hebrews 12:28). Elder Bednar describes godly fear as reverence, respect, and awe, and as “loving and trusting in Him.” Elder Buckner describes the Savior’s friendship as “a sacred and cherished relationship.”",
           "clues": [
             {
               "id": "obey",
@@ -2042,7 +2042,7 @@
           ],
           "question": {
             "id": "q-fit",
-            "prompt": "What do the clues suggest together?",
+            "prompt": "Which answer fits the clues best?",
             "options": [
               {
                 "id": "part-of",
@@ -2081,8 +2081,8 @@
           ],
           "hints": [
             "Begin with the fear we don’t need to have, then the fear we’re invited to keep.",
-            "Check each fragment against a source: Luke 12:7 for not being afraid, John 15:15 for friendship, and the Guide to the Scriptures for what fearing God means.",
-            "The extra fragments make God distant, make His presence something to dread, or treat reverence as temporary."
+            "Check each piece against a source: Luke 12:7 for not being afraid, John 15:15 for friendship, and the Guide to the Scriptures for what fearing God means.",
+            "The extra pieces make God distant, make His presence something to dread, or treat reverence as temporary."
           ],
           "explanation": "Luke 12:7 and 1 John 4:18 tell us not to be afraid, because God cares for us and His love casts out tormenting fear. The Guide to the Scriptures defines fearing God as feeling “reverence and awe for Him” and obeying His commandments, and the Savior calls those who do what He commands His friends (John 15:14–15). The answer isn’t either-or: fear Him in reverence, and fear not, because He loves you and calls you His friend.",
           "fragments": [
@@ -2162,7 +2162,6 @@
       "title": "Approaching Him as a friend",
       "phase": "understand",
       "method": "divine",
-      "intro": "This reflection is optional and private. Write as much or as little as you like, or simply think about it.",
       "sourceIds": [
         "luke-12-4-7",
         "john-15-13-15",
@@ -2171,7 +2170,7 @@
       "activity": {
         "type": "reflect",
         "id": "reflect-fear-friend",
-        "prompt": "If you’d like, write about what it could look like for you to approach Heavenly Father and Jesus Christ with both reverence and the confidence of a friend.",
+        "prompt": "Write about what it could look like for you to approach Heavenly Father and Jesus Christ with both reverence and the confidence of a friend.",
         "sourceIds": [
           "luke-12-4-7",
           "john-15-13-15",
@@ -2195,7 +2194,7 @@
     {
       "id": "fear-and-judgment",
       "question": "Does fearing God mean being afraid of the Judgment?",
-      "intro": "Many people wonder what it will be like to stand before God to be judged. Elder David A. Bednar of the Quorum of the Twelve Apostles connected godly fear with the Final Judgment, and John wrote about “boldness in the day of judgment.” Look at what these sources say together.",
+      "intro": "Elder David A. Bednar of the Quorum of the Twelve Apostles connected godly fear with the Final Judgment, and John wrote about “boldness in the day of judgment.” Look at what these sources say together.",
       "steps": [
         {
           "id": "boldness-at-judgment",
@@ -2211,7 +2210,7 @@
             "medium": {
               "type": "clue",
               "id": "clue-judgment",
-              "prompt": "Examine the clues. How should a friend of God think about the Judgment?",
+              "prompt": "How should a friend of God think about the Judgment?",
               "sourceIds": [
                 "1-john-4-16-19",
                 "hebrews-4-15-16",
@@ -2308,7 +2307,7 @@
     {
       "id": "reverence-in-friendship",
       "question": "What does reverence look like in a friendship with God?",
-      "intro": "If God is our friend, how do we show reverence? Two scenes may help: Moses at the burning bush, and the Nephites meeting the risen Savior.",
+      "intro": "Two scenes may help: Moses at the burning bush, and the Nephites meeting the risen Savior.",
       "steps": [
         {
           "id": "reverence-scenes",
@@ -2324,7 +2323,7 @@
             "medium": {
               "type": "sort",
               "id": "sort-reverence-closeness",
-              "prompt": "Sort each moment from these scenes: does it show reverence and awe, or the Lord drawing people close?",
+              "prompt": "Sort each moment from these scenes.",
               "sourceIds": [
                 "exodus-3-4-6",
                 "exodus-33-11",

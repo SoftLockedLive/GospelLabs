@@ -1,19 +1,14 @@
 "use client";
 
 /**
- * The welcome for someone new to Gospel Labs, at the top of the dashboard
- * until they dismiss it: a short tour, a choice of theme, the version they're
- * using, and how to report a problem. Returning learners never see it; they
- * get What's new instead (see whats-new.tsx, which decides who is new).
+ * The welcome for someone new to Gospel Labs, on the dashboard just after its opening card (so the first study
+ * and its Start button stay on a phone's first screen) until they dismiss it: a short tour and a choice of look.
+ * Returning learners never see it; they get What's new instead (see whats-new.tsx, which decides who is new).
  */
-import { Bug, Compass, X } from "lucide-react";
-import Link from "next/link";
+import { Compass, X } from "lucide-react";
 import { useState, useSyncExternalStore } from "react";
 import { LookChoice } from "@/components/settings/theme-selector";
 import { Button } from "@/components/ui/button";
-import { displayVersion } from "@/domain/changelog";
-import { APP_RELEASE } from "@/lib/app-version";
-import { feedbackMailto } from "@/lib/feedback";
 import { readWelcome, setWelcome, subscribeToReleaseState } from "@/lib/release-state";
 import { TourDialog } from "./tour-dialog";
 
@@ -26,12 +21,13 @@ export function WelcomeCard() {
   const done = () => {
     setWelcome("done");
     // The card, and the button that was used, are about to go: keep keyboard and screen-reader users on the
-    // page by moving focus to its heading instead of letting it fall back to the document.
+    // page by moving focus to its heading instead of letting it fall back to the document. Focusing it also
+    // scrolls back up to the first study and its Start button.
     requestAnimationFrame(() => {
       const heading = document.getElementById("dashboard-title");
       if (!heading) return;
       heading.tabIndex = -1;
-      heading.focus({ preventScroll: true });
+      heading.focus();
     });
   };
 
@@ -43,8 +39,7 @@ export function WelcomeCard() {
             Welcome to Gospel Labs
           </h2>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
-            Study real gospel questions with the scriptures, come to know Jesus Christ a little better, and keep what you
-            discover. There&rsquo;s no account, and everything stays private on this device.
+            Study real gospel questions in the scriptures, and keep what you discover.
           </p>
         </div>
         <button
@@ -69,23 +64,6 @@ export function WelcomeCard() {
 
       <div className="mt-5 border-t border-line pt-4">
         <LookChoice />
-      </div>
-
-      <div className="mt-4 flex flex-col gap-2 border-t border-line pt-4 text-xs leading-relaxed text-subtle sm:flex-row sm:items-center sm:justify-between">
-        <p>
-          You&rsquo;re using Gospel Labs {displayVersion(APP_RELEASE)}.{" "}
-          <Link href="/settings/about" className="text-accent underline underline-offset-2 hover:text-accent-strong">
-            What&rsquo;s in this version
-          </Link>
-        </p>
-        <p className="flex items-center gap-1.5">
-          <Bug aria-hidden className="size-3.5" />
-          Something not working?{" "}
-          <a href={feedbackMailto("bug")} className="text-accent underline underline-offset-2 hover:text-accent-strong">
-            Report a bug
-          </a>
-          <span className="sr-only">(opens your email app)</span>
-        </p>
       </div>
 
       <TourDialog open={tour} onClose={() => setTour(false)} onFinish={done} />

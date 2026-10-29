@@ -126,16 +126,16 @@ test("study activity options: side questions and reflection prompts can be turne
   await page.goto("/settings/study");
   const options = page.getByRole("group", { name: "During activities" });
   await options.getByRole("switch", { name: /^Offer side questions/ }).click();
-  await options.getByRole("switch", { name: /^Show reflection prompts/ }).click();
+  await options.getByRole("switch", { name: /^Offer a place to write/ }).click();
   await expect(options.getByRole("switch", { name: /^Offer side questions/ })).not.toBeChecked();
-  await expect(options.getByRole("switch", { name: /^Show reflection prompts/ })).not.toBeChecked();
+  await expect(options.getByRole("switch", { name: /^Offer a place to write/ })).not.toBeChecked();
 
   // A deep session offers no side questions now.
   const inv = investigation("when-faithful-people-suffer");
   const steps = pathSteps(inv, "deep");
   await startInvestigation(page, inv.id, { difficulty: "medium", length: "deep" });
   await solveStep(page, steps[0], "medium", { next: false });
-  await expect(page.getByRole("complementary", { name: "A related question" })).toHaveCount(0);
+  await expect(page.getByRole("complementary", { name: "Side question" })).toHaveCount(0);
 
   // The closing reflection is offered to ponder, without a writing box.
   const short = investigation("again-and-again");
@@ -145,7 +145,7 @@ test("study activity options: side questions and reflection prompts can be turne
   const last = quick.at(-1)!;
   expect(activityAt(last, "easy").type).toBe("reflect");
   const article = stepArticle(page, last);
-  await expect(article.getByText("Take a quiet moment with this question. Writing prompts are turned off in Settings.")).toBeVisible();
+  await expect(article.getByText("Take a quiet moment with this question. Writing is turned off in Settings.")).toBeVisible();
   await expect(article.getByRole("textbox")).toHaveCount(0);
   await article.getByRole("button", { name: "Continue", exact: true }).click();
   await expect(article.getByRole("button", { name: "See your discovery" })).toBeEnabled();

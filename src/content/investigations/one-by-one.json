@@ -25,7 +25,7 @@
     "quick": 15,
     "deep": 30
   },
-  "intro": "Many people wonder how one Savior could suffer for every person who has ever lived. It's a question about scale, and about whether a Savior of the whole world can really be your Savior. This investigation separates three questions hidden inside it: Did His suffering reach each person? Why did He take it upon Himself? And how could it work? You'll find that the scriptures studied here answer the first two clearly, and are honest that they don't explain the third.",
+  "intro": "It's a question about scale, and about whether a Savior of the whole world can really be your Savior.",
   "sources": [
     {
       "id": "2-nephi-9-20-22",
@@ -435,7 +435,7 @@
         "easy": {
           "type": "highlight",
           "id": "obo-find-whose-pains",
-          "prompt": "In verse 21, Nephi says whose pains the Savior suffers, then says it again more specifically. Tap the two phrases where he restates it in more specific terms.",
+          "prompt": "In verse 21, Nephi says whose pains the Savior suffers. Tap the two phrases where he restates it in more specific terms.",
           "sourceIds": [
             "2-nephi-9-20-22"
           ],
@@ -496,7 +496,7 @@
         "medium": {
           "type": "evidence-connect",
           "id": "obo-match-claims",
-          "prompt": "Connect each statement with the words of scripture that support it. One piece of evidence doesn't match any statement.",
+          "prompt": "Connect each statement with the words of scripture that support it (one piece of evidence matches none).",
           "sourceIds": [
             "2-nephi-9-20-22",
             "dc-18-10-13",
@@ -507,7 +507,7 @@
             "The leftover evidence describes the Savior finishing His work, not any of these four ideas.",
             "Every person → 2 Nephi 9:21. Repent → D&C 19:16. Worth → D&C 18:10. Body and spirit → D&C 19:18."
           ],
-          "explanation": "Nephi names “the pains of every living creature.” The Lord says He suffered “for all, that they might not suffer if they would repent.” He tells us to remember that “the worth of souls is great in the sight of God.” And He describes suffering “both body and spirit.” The words “I partook and finished my preparations” are about completing the work, so they match none of the four.",
+          "explanation": "The words “I partook and finished my preparations” are about completing the work, so they match none of the four.",
           "left": {
             "label": "Statement",
             "items": [
@@ -589,7 +589,7 @@
         "hard": {
           "type": "scripture-connect",
           "id": "obo-scope-connect",
-          "prompt": "Read the three passages side by side and answer what each adds.",
+          "prompt": "Read the three passages side by side.",
           "sourceIds": [
             "2-nephi-9-20-22",
             "dc-19-16-19",
@@ -696,7 +696,7 @@
         "complex": {
           "type": "build-principle",
           "id": "obo-build-scope",
-          "prompt": "Build a statement that all three passages support together. Leave out the fragments they don't support.",
+          "prompt": "Build a statement that all three passages support together, leaving out the pieces they don't support.",
           "sourceIds": [
             "2-nephi-9-20-22",
             "dc-18-10-13",
@@ -707,7 +707,7 @@
             "Then add the purpose D&C 18:11 and 19:16 give.",
             "End with what D&C 18:10–11 connects to His suffering: the worth of souls. Leave out anything that limits who was included, makes it impersonal, or claims to explain how."
           ],
-          "explanation": "2 Nephi 9:21 gives the scope (“every living creature, both men, women, and children”). D&C 18:11 and 19:16 give the purpose (“that all men might repent and come unto him”). D&C 18:10–11 connects “the worth of souls” with the Redeemer's suffering; many read that connection as showing how much each soul is worth to God. The distractors limit His suffering to some people, which D&C 19:16 (“for all”) rules out; make it a general payment rather than for persons, which isn't how Nephi describes it; or claim the verses explain how it reached each one, which they don't.",
+          "explanation": "2 Nephi 9:21 gives the scope (“every living creature, both men, women, and children”). D&C 18:11 and 19:16 give the purpose (“that all men might repent and come unto him”). D&C 18:10–11 connects “the worth of souls” with the Redeemer's suffering; many read that connection as showing how much each soul is worth to God. The leftover pieces limit His suffering to some people, which D&C 19:16 (“for all”) rules out; make it a general payment rather than for persons, which isn't how Nephi describes it; or claim the verses explain how it reached each one, which they don't.",
           "fragments": [
             {
               "id": "scope",
@@ -785,7 +785,7 @@
         "easy": {
           "type": "sort",
           "id": "obo-sort-wrongs-hurts",
-          "prompt": "Alma and Isaiah name many things the Savior would bear. Sort each one: is it a wrong we commit, or a hurt we experience?",
+          "prompt": "Sort each thing Alma and Isaiah say the Savior would bear.",
           "sourceIds": [
             "alma-7-11-13",
             "isaiah-53-3-5"
@@ -868,9 +868,9 @@
           "hints": [
             "‘Succor’ is an action word: something someone does for another person.",
             "‘Infirmities’ are weaknesses, not wrongdoing. ‘Afflictions’ are hardships that press on a person.",
-            "Two meanings are distractors. In Alma 7 the sinless Savior suffers afflictions, so ‘punishment for sin’ doesn't fit; and succor is help in need, not help after we're already strong."
+            "Two meanings don't fit. In Alma 7 the sinless Savior suffers afflictions, so ‘punishment for sin’ doesn't fit; and succor is help in need, not help after we're already strong."
           ],
-          "explanation": "Afflictions are hardships and distress (Alma 7:11). Infirmities are weaknesses or frailties (Alma 7:12). Griefs and sorrows are deep sadness (Isaiah 53:4). To succor is to help and relieve someone in need (Alma 7:12). These meanings are plain-English glosses by Gospel Labs, not dictionary quotations. None of these words means ‘punishment.’ In Alma's list they describe what the sinless Savior would carry for us.",
+          "explanation": "Afflictions are hardships and distress (Alma 7:11). Infirmities are weaknesses or frailties (Alma 7:12). Griefs and sorrows are deep sadness (Isaiah 53:4). To succor is to help and relieve someone in need (Alma 7:12). These meanings are plain-English explanations by Gospel Labs, not dictionary quotations. None of these words means ‘punishment.’ In Alma's list they describe what the sinless Savior would carry for us.",
           "pairs": [
             {
               "id": "afflictions",
@@ -918,7 +918,7 @@
         "hard": {
           "type": "clue",
           "id": "obo-smitten-clue",
-          "prompt": "Isaiah notices a mistake people made when they saw the Savior suffer. Examine the clues, then identify the mistake.",
+          "prompt": "What mistake does Isaiah notice in the people who saw the Savior suffer?",
           "sourceIds": [
             "isaiah-53-3-5",
             "alma-7-11-13"
@@ -957,7 +957,7 @@
           ],
           "question": {
             "id": "q-mistake",
-            "prompt": "What mistake were the onlookers making?",
+            "prompt": "Which answer fits the clues best?",
             "options": [
               {
                 "id": "punished",
@@ -987,7 +987,7 @@
         "complex": {
           "type": "compare",
           "id": "obo-compare-what",
-          "prompt": "These sources include an Apostle's teaching alongside scripture. Decide whether each statement is supported by these sources, goes beyond them, or is contradicted by them. Notice which kind of source does the supporting.",
+          "prompt": "Weigh each statement against these sources, which include an Apostle's teaching alongside scripture, and notice which kind of source does the supporting.",
           "sourceIds": [
             "alma-7-11-13",
             "isaiah-53-3-5",
@@ -996,9 +996,9 @@
           "hints": [
             "Check each statement against Alma and Isaiah first, then against Elder Bednar's words.",
             "Two statements are contradicted: one by Isaiah 53:4–5, one by the purpose Alma gives in verse 12.",
-            "The statement about taking every trial away goes beyond these sources. Elder Bednar describes being strengthened to bear burdens, not burdens disappearing."
+            "For the statement about taking every trial away, the sources don't say it. Elder Bednar describes being strengthened to bear burdens, not burdens disappearing."
           ],
-          "explanation": "Scripture itself says He bore “the pains and the sicknesses of his people” and “our griefs.” Elder Bednar, an Apostle, explains Alma 7 to include “the injustices and inequities we experience.” That is a speaker's teaching that builds on scripture, and it is the only support here for the statement about unfair things. Isaiah 53:4–5 contradicts the idea that suffering proves sin: people wrongly thought Him “smitten of God.” And Alma's purpose, to “succor his people according to their infirmities,” assumes we will still have infirmities that need His help.",
+          "explanation": "Elder Bednar, an Apostle, explains Alma 7 to include “the injustices and inequities we experience.” That is a speaker's teaching that builds on scripture, and it is the only support here for the statement about unfair things.",
           "perspectives": [
             {
               "id": "pains-too",
@@ -1073,7 +1073,7 @@
       "phase": "discover",
       "depth": "deep",
       "method": "analytical",
-      "intro": "Alma doesn't only say what the Savior would take upon Him. Nearly every clause gives a reason, often beginning with “that.” The Epistle to the Hebrews makes the same point in different words. Look for why, and notice how personal the answer is.",
+      "intro": "Alma doesn't only say what the Savior would take upon Him. Nearly every clause gives a reason, often beginning with “that.” The Epistle to the Hebrews makes the same point in different words. Look for why.",
       "sourceIds": [
         "alma-7-11-13",
         "hebrews-2-17-18",
@@ -1083,7 +1083,7 @@
         "easy": {
           "type": "evidence-connect",
           "id": "obo-match-reasons",
-          "prompt": "Alma gives a reason for each thing the Savior would take upon Him. Connect each one with its reason.",
+          "prompt": "Connect each thing the Savior would take upon Him with the reason Alma gives.",
           "sourceIds": [
             "alma-7-11-13"
           ],
@@ -1092,7 +1092,7 @@
             "Death is followed by “that he may loose…”; sins are followed by “that he might blot out…”.",
             "One reason comes from Isaiah, not Alma, and isn't a reason at all."
           ],
-          "explanation": "Verse 11: He would suffer pains, afflictions, and temptations “that the word might be fulfilled.” Verse 12: He takes death “that he may loose the bands of death,” and infirmities so “that he may know according to the flesh how to succor his people.” Verse 13: He takes sins “that he might blot out their transgressions.” Isaiah's “he was despised, and we esteemed him not” describes how people treated Him, not why He suffered.",
+          "explanation": "Isaiah's “he was despised, and we esteemed him not” describes how people treated Him, not why He suffered.",
           "left": {
             "label": "He would take upon Him…",
             "items": [
@@ -1178,7 +1178,7 @@
         "medium": {
           "type": "scripture-connect",
           "id": "obo-succor-connect",
-          "prompt": "Alma 7 and Hebrews use the same word, succor (spelled “succour” in Hebrews). Compare them.",
+          "prompt": "Compare how Alma 7 and Hebrews use the same word, succor (spelled “succour” in Hebrews).",
           "sourceIds": [
             "alma-7-11-13",
             "hebrews-2-17-18",
@@ -1257,18 +1257,17 @@
         "hard": {
           "type": "compare",
           "id": "obo-compare-help",
-          "prompt": "Decide whether each statement is supported by Alma 7 and Hebrews 2 and 4, goes beyond them, or is contradicted by them.",
+          "prompt": "Weigh each statement against Alma 7 and Hebrews 2 and 4.",
           "sourceIds": [
             "alma-7-11-13",
             "hebrews-2-17-18",
             "hebrews-4-14-16"
           ],
           "hints": [
-            "For each statement, find the verse that speaks to it, then ask whether the verse agrees, disagrees, or doesn't say.",
             "Hebrews 4:15 says “yet without sin” and also “in all points tempted like as we are.” Both matter.",
             "Two are contradicted (by Hebrews 4:15 and 4:16), two are supported, and the promise about removing every temptation goes beyond these verses."
           ],
-          "explanation": "Hebrews 4:15 contradicts the worry that a sinless Savior can't understand temptation: He “was in all points tempted like as we are, yet without sin.” Hebrews 4:16 contradicts waiting until we're strong: grace is “to help in time of need.” Alma 7:12 and Hebrews 2:17–18 support that His help comes from experience. The verses promise help (succor) to those who are tempted, but they don't promise that every temptation will be removed.",
+          "explanation": "Alma 7:12 and Hebrews 2:17–18 support that His help comes from experience.",
           "perspectives": [
             {
               "id": "sinless",
@@ -1310,7 +1309,7 @@
         "complex": {
           "type": "clue",
           "id": "obo-nevertheless-clue",
-          "prompt": "Alma 7:13 contains a surprising “nevertheless.” Examine the clues, then decide which reading of it they support best.",
+          "prompt": "Which reading of the surprising “nevertheless” in Alma 7:13 do the clues support best?",
           "sourceIds": [
             "alma-7-11-13",
             "hebrews-2-17-18",
@@ -1350,7 +1349,7 @@
           ],
           "question": {
             "id": "q-nevertheless",
-            "prompt": "Which reading do these clues support best?",
+            "prompt": "Which reading fits the clues best?",
             "options": [
               {
                 "id": "experience",
@@ -1423,7 +1422,7 @@
         "easy": {
           "type": "sort",
           "id": "obo-sort-stated",
-          "prompt": "Sort each item: do these verses state it, or do they leave it unexplained?",
+          "prompt": "Sort each item against D&C 19:16–19 and Luke 22:41–44.",
           "sourceIds": [
             "dc-19-16-19",
             "luke-22-41-44"
@@ -1433,7 +1432,7 @@
             "Items that ask ‘exactly how’ or describe the inner workings of His suffering aren't answered in these verses.",
             "Four items are stated; three are about how it worked."
           ],
-          "explanation": "D&C 19 and Luke 22 state that He suffered “for all,” that it caused Him “to tremble because of pain, and to bleed at every pore,” that an angel came “strengthening him,” and that He “partook and finished.” They don't explain how one Being's suffering could include every person's pains, what form that took, or how suffering long ago reaches someone today. These passages affirm the results without explaining the mechanism.",
+          "explanation": "D&C 19 and Luke 22 state that He suffered “for all,” that it caused Him “to tremble because of pain, and to bleed at every pore,” that an angel came “strengthening him,” and that He “partook and finished.” They don't explain how one Being's suffering could include every person's pains, what form that took, or how suffering long ago reaches someone today.",
           "categories": [
             {
               "id": "stated",
@@ -1492,7 +1491,7 @@
         "medium": {
           "type": "clue",
           "id": "obo-gethsemane-clue",
-          "prompt": "These passages describe His suffering in vivid detail. Examine them, then decide what they add to the ‘how’ question.",
+          "prompt": "What do these passages add to the question of how His suffering reached each person?",
           "sourceIds": [
             "dc-19-16-19",
             "luke-22-41-44",
@@ -1503,7 +1502,7 @@
             "Read Mosiah 15:10–11 closely. What does Abinadi say He would see, and who are they? Does he describe how?",
             "The passages show the suffering was real, intense, and chosen, and that He was strengthened, but none explains the mechanism."
           ],
-          "explanation": "D&C 19:18 and Luke 22:44 show how real and intense His suffering was. Luke 22:42–43 shows He submitted (“not my will, but thine, be done”) and was strengthened by an angel. Abinadi says “he shall see his seed” and identifies them as those who believed the prophets. None of the passages explains how His suffering reached each person.",
+          "explanation": "D&C 19:18 and Luke 22:44 show how real and intense His suffering was. Luke 22:42–43 shows He submitted (“not my will, but thine, be done”) and was strengthened by an angel. Abinadi says “he shall see his seed” and identifies them as those who believed the prophets.",
           "clues": [
             {
               "id": "c-dc19",
@@ -1532,7 +1531,7 @@
           ],
           "question": {
             "id": "q-adds",
-            "prompt": "What do these passages add to the question of how His suffering reached each person?",
+            "prompt": "Which answer fits the clues best?",
             "options": [
               {
                 "id": "real-not-how",
@@ -1562,7 +1561,7 @@
         "hard": {
           "type": "compare",
           "id": "obo-compare-layers",
-          "prompt": "Decide whether each statement is supported by these scriptures (D&C 19, Luke 22, Mosiah 15), goes beyond them, or is contradicted by them. Some statements that go beyond scripture have been taught by Church leaders; the rationale will say so.",
+          "prompt": "Weigh each statement against these scriptures (D&C 19, Luke 22, Mosiah 15). Some statements that go beyond scripture have been taught by Church leaders.",
           "sourceIds": [
             "dc-19-16-19",
             "luke-22-41-44",
@@ -1573,7 +1572,7 @@
             "One statement is contradicted by the words “would that I might not drink the bitter cup, and shrink.”",
             "The ‘long line of people’ and the ‘explains how’ statements go beyond these verses."
           ],
-          "explanation": "These scriptures support that the suffering was intense (D&C 19:18) and that He submitted to the Father (Luke 22:42; D&C 19:19). They contradict the idea that it was easy for Him. They don't describe what He saw or how it worked. Elder Merrill J. Bateman taught that “instead of an impersonal mass of sin, there was a long line of people,” a picture he drew from Alma, Abinadi, and Isaiah. That is worth pondering as a Church leader's teaching, but it goes beyond what these verses state.",
+          "explanation": "Elder Merrill J. Bateman taught that “instead of an impersonal mass of sin, there was a long line of people,” a picture he drew from Alma, Abinadi, and Isaiah. That is worth pondering as a Church leader's teaching, but it goes beyond what these verses state.",
           "perspectives": [
             {
               "id": "intense",
@@ -1625,7 +1624,7 @@
           "hints": [
             "Begin with what scripture testifies, then add what leaders have taught, then name what remains unexplained.",
             "Elder Bateman called the Atonement “an intimate, personal experience.” Elder Bednar said many things about it “we simply cannot comprehend with our mortal minds.”",
-            "Leave out fragments that claim these passages explain the mechanism, treat leaders' words as scripture, or say we can't know it happened."
+            "Leave out pieces that claim these passages explain the mechanism, treat leaders' words as scripture, or say we can't know it happened."
           ],
           "explanation": "Scripture testifies that He suffered “for all” and would “know … how to succor his people.” Elder Bateman taught that it was “an intimate, personal experience in which Jesus came to know how to help each of us,” and Elder Bednar taught that “He has felt and borne our individual burdens.” Elder Bednar also said that “many things about the Atonement we simply cannot comprehend with our mortal minds.” Not knowing how something happened is different from not knowing that it happened.",
           "fragments": [
@@ -1837,7 +1836,7 @@
         "hard": {
           "type": "clue",
           "id": "obo-mercy-clue",
-          "prompt": "Examine the clues from Alma, 3 Nephi, John, and Luke. Then decide what they suggest about how He relates to each person.",
+          "prompt": "What do Alma, 3 Nephi, John, and Luke suggest about how the Savior relates to each person?",
           "sourceIds": [
             "alma-7-11-13",
             "3-nephi-17-6-9",
@@ -1885,7 +1884,7 @@
           "minRevealed": 4,
           "question": {
             "id": "q-suggest",
-            "prompt": "What do these clues suggest about how He relates to each person?",
+            "prompt": "Which answer fits the clues best?",
             "options": [
               {
                 "id": "fruit",
@@ -1915,7 +1914,7 @@
         "complex": {
           "type": "build-principle",
           "id": "obo-build-one-by-one",
-          "prompt": "Bring the whole investigation together. Build a statement the evidence supports, and leave out what it doesn't.",
+          "prompt": "Build a statement that the evidence from the whole investigation supports, and leave out what it doesn't.",
           "sourceIds": [
             "2-nephi-9-20-22",
             "alma-7-11-13",
@@ -1928,7 +1927,7 @@
             "Then add who He is: the One who suffered for all, and who knows His sheep and ministers one by one.",
             "End with the invitation: Hebrews 4:16 and 3 Nephi 11:14 both invite people to come to Him."
           ],
-          "explanation": "The statement stays inside the evidence. These passages don't explain the mechanism. They do testify that He suffered for all (2 Nephi 9:21), that He knows “how to succor his people” (Alma 7:12), and that He knows His sheep (John 10:14). He invited a multitude to “come forth unto me” (3 Nephi 11:14), and Hebrews invites us to “come boldly.” The distractors invent limits on Him that the accounts don't describe.",
+          "explanation": "The statement stays inside the evidence. These passages don't explain the mechanism. They do testify that He suffered for all (2 Nephi 9:21), that He knows “how to succor his people” (Alma 7:12), and that He knows His sheep (John 10:14). He invited a multitude to “come forth unto me” (3 Nephi 11:14), and Hebrews invites us to “come boldly.” The leftover pieces invent limits on Him that the accounts don't describe.",
           "fragments": [
             {
               "id": "silent",
@@ -2009,7 +2008,7 @@
       "activity": {
         "type": "reflect",
         "id": "obo-reflect",
-        "prompt": "The Savior who suffered “for all” invited a multitude to “arise and come forth unto me,” one by one. If you'd like, take a quiet moment with that invitation. Nothing you write is checked or shared.",
+        "prompt": "The Savior who suffered “for all” invited a multitude to “arise and come forth unto me,” one by one. Take a quiet moment with that invitation.",
         "sourceIds": [
           "alma-7-11-13",
           "3-nephi-11-14-17",
@@ -2021,7 +2020,7 @@
           "How might it change the way you see the people around you to know that He sees each of them one by one?"
         ]
       },
-      "insight": "Reflection is personal and optional. The invitation in 3 Nephi 11:14 and Hebrews 4:16 is the same: come to Him.",
+      "insight": "The invitation in 3 Nephi 11:14 and Hebrews 4:16 is the same: come to Him.",
       "concepts": []
     }
   ],
@@ -2029,7 +2028,7 @@
     {
       "id": "know-us-all",
       "question": "How can God know each of His children personally?",
-      "intro": "Some people feel almost overwhelmed by the idea that God could know each person. That's an honest reaction, and these scriptures acknowledge it: they describe things that are past human counting. Moses 1 and Psalm 147 speak of worlds, stars, and “all things”; Luke 12 and 2 Nephi 9 speak more directly of people. Read what they affirm about God's knowledge, and what reason they give for it.",
+      "intro": "These scriptures describe things that are past human counting. Moses 1 and Psalm 147 speak of worlds, stars, and “all things”; Luke 12 and 2 Nephi 9 speak more directly of people. Read what they affirm about God's knowledge, and what reason they give for it.",
       "steps": [
         {
           "id": "numbered-unto-me",
@@ -2165,7 +2164,7 @@
             "hard": {
               "type": "compare",
               "id": "obo-branch-compare",
-              "prompt": "Decide whether each statement is supported by these passages, goes beyond them, or is contradicted by them.",
+              "prompt": "Weigh each statement against these passages.",
               "sourceIds": [
                 "moses-1-33-35",
                 "luke-12-6-7",
@@ -2175,9 +2174,9 @@
               "hints": [
                 "Look for whether each passage connects God's knowledge with care, or only with counting.",
                 "Two statements are contradicted by Luke 12:6–7 and Psalm 147:3.",
-                "The statement about explaining how an infinite mind works goes beyond the passages."
+                "For the statement about explaining how an infinite mind works, the passages don't say it."
               ],
-              "explanation": "The passages affirm that God “knoweth all things” (2 Nephi 9:20) and that “all things are numbered unto me, for they are mine.” They join knowledge with care: no sparrow is forgotten, “ye are of more value,” and “he healeth the broken in heart.” They don't explain how an infinite mind attends to each person; they place the limit on human understanding: such things are “innumerable … unto man.”",
+              "explanation": "The passages don't explain how an infinite mind attends to each person; they place the limit on human understanding: such things are “innumerable … unto man.”",
               "perspectives": [
                 {
                   "id": "each",
@@ -2217,7 +2216,7 @@
               ]
             }
           },
-          "insight": "These passages don't make God's knowledge smaller to make it easier to understand. They say plainly that His creations are “innumerable … unto man,” and that “all things are numbered unto me, for they are mine and I know them.” Feeling amazed is a reasonable response. Moses 1:35 gives belonging as a reason (“for they are mine”), and Luke 12 speaks of His care for people: “ye are of more value than many sparrows.”",
+          "insight": "These passages don't make God's knowledge smaller to make it easier to understand. They say plainly that His creations are “innumerable … unto man,” and that “all things are numbered unto me, for they are mine and I know them.” Moses 1:35 gives belonging as a reason (“for they are mine”), and Luke 12 speaks of His care for people: “ye are of more value than many sparrows.”",
           "concepts": [
             "heavenly-father",
             "love-of-god",
@@ -2245,7 +2244,7 @@
       "Scripture says His suffering reached each person: “the pains of every living creature, both men, women, and children” (2 Nephi 9:21).",
       "He bore both what we do wrong and what we suffer: sins and transgressions, and also pains, sicknesses, griefs, and infirmities (Alma 7:11–13; Isaiah 53:4–5).",
       "Alma gives the reason: so He would know “according to the flesh how to succor his people according to their infirmities” (Alma 7:12).",
-      "These passages describe how intense His suffering was but don't explain how it reached each person. Saying so honestly is part of studying well.",
+      "These passages describe how intense His suffering was but don't explain how it reached each person.",
       "The risen Savior ministered to a multitude “one by one” (3 Nephi 11:15; 17:21)."
     ],
     "christConnection": "The question began with numbers: billions of people. The scriptures answer with a Person. The same Jesus who suffered “for all” (D&C 19:16) stood before a multitude and let them come “one by one” to feel the prints of the nails, then took their little children “one by one” and blessed them. Alma prophesied that His “bowels may be filled with mercy”; in 3 Nephi 17:7 the risen Lord says, “my bowels are filled with mercy.” We may not understand how He did it, but we can come to know who He is.",

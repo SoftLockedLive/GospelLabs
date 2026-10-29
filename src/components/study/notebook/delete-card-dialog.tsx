@@ -61,8 +61,7 @@ export function DeleteCardDialog({ card, open, onClose, onDeleted }: DeleteCardD
       }
     >
       <p className="text-xs leading-relaxed text-subtle">
-        What you studied stays completed, and connections you made yourself on the Map are kept. You can revisit the
-        original any time.
+        Your progress and your own Map connections are kept.
       </p>
       {error && (
         <p role="alert" className="mt-3 text-sm text-danger">

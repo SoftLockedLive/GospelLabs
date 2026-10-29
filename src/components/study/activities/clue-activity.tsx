@@ -44,11 +44,8 @@ export function ClueActivity(props: Props) {
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <p className="mb-3 flex flex-wrap items-baseline justify-between gap-2 text-sm text-muted">
-          <span>Open each clue and notice what it adds.</span>
-          <span aria-live="polite" className="font-semibold tabular-nums text-xs text-subtle">
-            {examined.size} of {activity.clues.length} examined
-          </span>
+        <p aria-live="polite" className="mb-3 text-right text-xs font-semibold tabular-nums text-subtle">
+          {examined.size} of {activity.clues.length} opened
         </p>
         <ol className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
           {activity.clues.map((clue, index) => {
@@ -111,8 +108,8 @@ export function ClueActivity(props: Props) {
             ready
               ? undefined
               : required === activity.clues.length
-                ? "Examine every clue to answer."
-                : `Examine at least ${required} clues to answer.`
+                ? "Open every clue to answer."
+                : `Open at least ${required} clues to answer.`
           }
         />
       </div>

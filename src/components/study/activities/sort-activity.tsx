@@ -36,11 +36,8 @@ export function SortActivity(props: Props) {
         </dl>
       )}
 
-      <p className="flex justify-between gap-3 text-sm text-muted">
-        <span>Choose where each one belongs.</span>
-        <span aria-live="polite" className="font-semibold tabular-nums text-xs text-subtle">
-          {placed} of {activity.items.length} placed
-        </span>
+      <p aria-live="polite" className="text-right text-xs font-semibold tabular-nums text-subtle">
+        {placed} of {activity.items.length} placed
       </p>
 
       <ul className="flex flex-col gap-3">

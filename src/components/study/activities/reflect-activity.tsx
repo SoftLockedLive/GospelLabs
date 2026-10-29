@@ -16,7 +16,17 @@ import { INITIAL_ACTIVITY_STATE, type ActivityRendererProps, type ActivityState 
 
 type Props = Omit<ActivityRendererProps, "activity"> & { activity: ActivityOf<"reflect"> };
 
-export function ReflectActivity({ activity, sources, initialState, onStateChange, onComplete, compact, reflectionInput = true, evidenceElsewhere }: Props) {
+export function ReflectActivity({
+  activity,
+  sources,
+  initialState,
+  onStateChange,
+  onComplete,
+  compact,
+  hideTypeLabel,
+  reflectionInput = true,
+  evidenceElsewhere,
+}: Props) {
   const [state, setState] = useState<ActivityState>(() => ({ ...INITIAL_ACTIVITY_STATE, ...initialState }));
   const completedRef = useRef(!!initialState?.completed);
   const promptId = useId();
@@ -39,11 +49,13 @@ export function ReflectActivity({ activity, sources, initialState, onStateChange
   return (
     <section aria-labelledby={promptId} className={cn("flex flex-col", compact ? "gap-4" : "gap-5")}>
       <header>
-        <p className="flex items-center gap-2 kicker text-muted">
-          <Feather aria-hidden className="size-3.5" />
-          Reflection · optional
-        </p>
-        <h3 id={promptId} className="mt-2 font-serif text-lg leading-relaxed text-fg sm:text-xl">
+        {!hideTypeLabel && (
+          <p className="flex items-center gap-2 kicker text-muted">
+            <Feather aria-hidden className="size-3.5" />
+            Reflection
+          </p>
+        )}
+        <h3 id={promptId} className={cn("font-serif text-lg leading-relaxed text-fg sm:text-xl", !hideTypeLabel && "mt-2")}>
           {activity.prompt}
         </h3>
       </header>
@@ -72,14 +84,13 @@ export function ReflectActivity({ activity, sources, initialState, onStateChange
             rows={4}
             value={state.reflection ?? ""}
             onChange={(event) => update({ ...state, reflection: event.target.value })}
-            placeholder="Write as much or as little as you like, or simply ponder."
             className="font-serif text-base leading-relaxed"
           />
           <p className="text-xs leading-relaxed text-subtle">Private to this device. Never checked or scored.</p>
         </div>
       ) : (
         <p className="rounded-xl border border-line bg-surface-sunken px-4 py-3 text-sm leading-relaxed text-muted">
-          Take a quiet moment with this question. Writing prompts are turned off in Settings.
+          Take a quiet moment with this question. Writing is turned off in Settings.
         </p>
       )}
 

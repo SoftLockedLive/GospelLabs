@@ -4,7 +4,7 @@
   "contentVersion": 1,
   "title": "Recognizing the Spirit",
   "question": "Why don't I feel the Spirit — and how would I recognize Him?",
-  "hook": "Many people expect a powerful feeling. Scripture describes a voice that is usually quieter, more varied, and more easily missed than that.",
+  "hook": "Many people expect a powerful feeling. Scripture describes a voice that is usually quieter, more varied, and easier to miss.",
   "theme": "The Holy Ghost",
   "tags": [
     "holy-ghost",
@@ -24,7 +24,7 @@
     "quick": 10,
     "deep": 30
   },
-  "intro": "Many people wonder why they don't seem to feel the Spirit, or how they would recognize Him if He spoke to them. Behind many of these questions is an assumption: that the Spirit always arrives as a strong, unmistakable emotion. In this investigation you'll test that assumption against scripture: Elijah on the mount, a still voice in the Book of Mormon, the Lord's words to Oliver Cowdery, and Mormon's way of judging what is of God. Scripture won't hand you a formula, and it doesn't say everyone's experiences will feel the same. But it describes how the Spirit often speaks, how to recognize Him, and what He testifies of above all.",
+  "intro": "Scripture doesn't give a formula, and it doesn't say everyone will feel the same. But it shows how the Spirit often speaks, how to recognize Him, and what He testifies of above all.",
   "sources": [
     {
       "id": "1-kings-19-11-12",
@@ -349,7 +349,7 @@
       "title": "Wind, earthquake, fire — or a still small voice?",
       "phase": "question",
       "method": "analytical",
-      "intro": "Questions about not feeling the Spirit often carry an expectation: that He always comes as a strong, unmistakable feeling. Before looking for an answer, test that expectation. Here are three scriptural accounts of how the Lord's voice and Spirit came to people, and one note from a Church manual.",
+      "intro": "Many people expect the Spirit to always come as a strong feeling you can't miss. Before looking for an answer, test that idea.",
       "sourceIds": [
         "1-kings-19-11-12",
         "helaman-5-30",
@@ -369,7 +369,7 @@
             "Each repeated phrase begins “but the Lord was not in.” One more phrase comes at the very end of verse 12.",
             "Tap the three phrases beginning “but the Lord was not in…” and the last phrase, “and after the fire a still small voice.”"
           ],
-          "explanation": "Three times the text says “the Lord was not in” the wind, the earthquake, or the fire. Then came “a still small voice.” Preach My Gospel reads this as Elijah finding that the voice of the Lord was not in the dramatic events but was “a still small voice.” The loudest moments in the account were not where the Lord was found.",
+          "explanation": "Three times the text says “the Lord was not in” the wind, the earthquake, or the fire. Then came “a still small voice.” Preach My Gospel reads this as Elijah finding that the voice of the Lord was not in the dramatic events but was “a still small voice.”",
           "passage": "1-kings-19-11-12",
           "chunks": [
             {
@@ -423,7 +423,7 @@
         "medium": {
           "type": "clue",
           "id": "four-witnesses",
-          "prompt": "Examine each clue. Then decide what the clues show together about how the Spirit can come.",
+          "prompt": "What do these clues show about how the Spirit can come?",
           "sourceIds": [
             "1-kings-19-11-12",
             "helaman-5-30",
@@ -435,7 +435,7 @@
             "One clue describes a voice that was mild yet piercing. Another describes people who received the Holy Ghost without knowing it.",
             "The answer has to fit all four clues: usually quiet, still deep, varied, and sometimes unrecognized."
           ],
-          "explanation": "Each clue adds something. Elijah found the Lord was not in the dramatic events. Helaman 5:30 describes a voice of “perfect mildness” that still pierced the soul. 3 Nephi 9:20 says people received the Holy Ghost “and they knew it not.” Preach My Gospel says the Spirit's communications “can feel different to different people.” Together they describe a Spirit who is usually quiet but not weak, and whose influence a person may not recognize at first.",
+          "explanation": "Elijah found the Lord was not in the dramatic events. Helaman 5:30 describes a voice of “perfect mildness” that still pierced the soul. 3 Nephi 9:20 says people received the Holy Ghost “and they knew it not.” Preach My Gospel says the Spirit's communications “can feel different to different people.”",
           "clues": [
             {
               "id": "elijah",
@@ -464,7 +464,7 @@
           ],
           "question": {
             "id": "together",
-            "prompt": "What do these clues show together?",
+            "prompt": "Which answer fits all four clues?",
             "options": [
               {
                 "id": "quiet-deep-varied",
@@ -477,7 +477,7 @@
               },
               {
                 "id": "always-faint",
-                "text": "Because the Spirit is quiet, His influence is always faint and easy to dismiss.",
+                "text": "Because the Spirit is quiet, His influence is always weak and easy to ignore.",
                 "feedback": "Look again at the second clue. The voice was mild, but it “did pierce even to the very soul.”"
               },
               {
@@ -494,7 +494,7 @@
         "hard": {
           "type": "compare",
           "id": "test-the-assumption",
-          "prompt": "Decide whether each statement is supported by these sources, goes beyond them, or is contradicted by them.",
+          "prompt": "Weigh each statement against these sources.",
           "sourceIds": [
             "1-kings-19-11-12",
             "helaman-5-30",
@@ -502,11 +502,10 @@
             "preach-my-gospel-2023-chapter-4"
           ],
           "hints": [
-            "For each statement, ask: do these sources say it, leave it open, or say the opposite?",
             "Watch for absolute words like ‘always’ and ‘nothing at all,’ and check them against Helaman 5:30 and 3 Nephi 9:20.",
-            "Two statements are supported, two are contradicted, and one goes beyond what 3 Nephi 9:20 actually says."
+            "Two statements are supported, two are contradicted, and one says more than 3 Nephi 9:20 does."
           ],
-          "explanation": "The sources reject the idea that the Spirit always comes as a strong emotion, but they don't swing to the opposite extreme: the Spirit can bring strong feelings, and a whisper can pierce the soul. The subtle one is 3 Nephi 9:20. It says these people didn't know they had received the Holy Ghost; it doesn't say they felt nothing. Reading carefully keeps us from adding to scripture.",
+          "explanation": "The sources reject the idea that the Spirit always comes as a strong emotion, but they don't swing to the opposite extreme: the Spirit can bring strong feelings, and a whisper can pierce the soul. The subtle one is 3 Nephi 9:20. It says these people didn't know they had received the Holy Ghost; it doesn't say they felt nothing.",
           "perspectives": [
             {
               "id": "always-strong",
@@ -548,7 +547,7 @@
         "complex": {
           "type": "scripture-connect",
           "id": "three-accounts",
-          "prompt": "Compare the three accounts side by side, then answer each question.",
+          "prompt": "Compare the three accounts side by side.",
           "sourceIds": [
             "1-kings-19-11-12",
             "helaman-5-30",
@@ -639,7 +638,7 @@
           ]
         }
       },
-      "insight": "The passages in this step describe a Spirit who usually comes quietly but not weakly, and whose influence people sometimes don't recognize at first. That doesn't explain every experience, but it does challenge the assumption that if there's no strong emotion, the Spirit isn't there.",
+      "insight": "These passages describe a Spirit who usually comes quietly but not weakly, and who isn't always recognized at first. That doesn't explain every experience, but it does challenge the idea that no strong feeling means no Spirit.",
       "concepts": [
         "holy-ghost",
         "still-small-voice"
@@ -670,7 +669,7 @@
       "title": "In your mind and in your heart",
       "phase": "evidence",
       "method": "academic",
-      "intro": "In 1829 the Lord taught Oliver Cowdery, and then Hyrum Smith, how revelation would come to them. These verses are some of the clearest descriptions in scripture of what the Spirit's voice can be like. Read them closely.",
+      "intro": "In 1829 the Lord taught Oliver Cowdery, and then Hyrum Smith, how revelation would come to them. These verses are some of the clearest descriptions in scripture of what the Spirit's voice can be like.",
       "sourceIds": [
         "dc-8-2-3",
         "dc-6-14-15",
@@ -682,7 +681,7 @@
         "easy": {
           "type": "sort",
           "id": "mind-or-heart",
-          "prompt": "Sort each phrase by what the Lord says He speaks to or affects: the mind, the heart and soul, or both.",
+          "prompt": "Sort each phrase by what the Lord says He speaks to or affects.",
           "sourceIds": [
             "dc-8-2-3",
             "dc-6-14-15",
@@ -767,18 +766,17 @@
         "medium": {
           "type": "scripture-connect",
           "id": "oliver-had-been-receiving",
-          "prompt": "Read what the Lord told Oliver Cowdery in Doctrine and Covenants 6. Answer each question from the verses.",
+          "prompt": "Read what the Lord told Oliver Cowdery in Doctrine and Covenants 6.",
           "sourceIds": [
             "dc-6-14-15",
             "dc-6-22-23",
             "bednar-spirit-of-revelation-2011"
           ],
           "hints": [
-            "Each answer is in the verses. Read them slowly.",
             "Verse 15 ends with a purpose: “that thou mayest know…”",
             "The Lord was helping Oliver recognize revelation he had already received: instruction, an enlightened mind, and peace."
           ],
-          "explanation": "Oliver had been receiving revelation all along: instruction “as often as” he inquired, an enlightened mind, and peace to his mind. The Lord told him so “that thou mayest know.” Elder David A. Bednar pointed to these verses as an example of receiving revelation without recognizing precisely how or when. Learning to recognize the Spirit can be part of what the Lord teaches us.",
+          "explanation": "Oliver had been receiving revelation the whole time: instruction “as often as” he inquired, an enlightened mind, and peace to his mind. The Lord told him so “that thou mayest know.” Elder David A. Bednar pointed to these verses as an example of receiving revelation without recognizing exactly how or when. Learning to recognize the Spirit can be part of what the Lord teaches us.",
           "passages": [
             "dc-6-14-15",
             "dc-6-22-23"
@@ -858,7 +856,7 @@
         "hard": {
           "type": "clue",
           "id": "how-revelation-comes",
-          "prompt": "Each clue is a description of revelation from these verses. Which conclusion do they best support?",
+          "prompt": "What do these descriptions of revelation show together?",
           "sourceIds": [
             "dc-8-2-3",
             "dc-6-22-23",
@@ -929,7 +927,7 @@
         "complex": {
           "type": "compare",
           "id": "weigh-the-descriptions",
-          "prompt": "Weigh each statement against Doctrine and Covenants 6, 8, 9, and 11. Is it supported, does it go beyond these verses, or is it contradicted?",
+          "prompt": "Weigh each statement against Doctrine and Covenants 6, 8, 9, and 11.",
           "sourceIds": [
             "dc-8-2-3",
             "dc-6-14-15",
@@ -942,7 +940,7 @@
             "For the ‘burning’ statement, ask whether D&C 9:8 actually describes what the burning feels like.",
             "Two statements are supported, one is contradicted by D&C 6:14–15, and two claim more than these verses say."
           ],
-          "explanation": "The verses clearly teach that revelation can come as thoughts in the mind and that God asks us to study things out. They contradict the idea that we always recognize revelation at the time, since Oliver had to be told. Two statements go beyond the text: D&C 9:8 doesn't describe what the burning feels like, and none of these verses claims to list every way the Spirit speaks. Keeping those lines clear helps us avoid turning one description into a rule.",
+          "explanation": "The verses clearly teach that revelation can come as thoughts in the mind and that God asks us to study things out. They contradict the idea that we always recognize revelation at the time, since Oliver had to be told. Two statements go beyond the text: D&C 9:8 doesn't describe what the burning feels like, and none of these verses claims to list every way the Spirit speaks.",
           "perspectives": [
             {
               "id": "literal-heat",
@@ -1076,7 +1074,7 @@
         "medium": {
           "type": "sort",
           "id": "apply-mormons-test",
-          "prompt": "Mormon gave a way to judge (Moroni 7:16–17). Sort each thought by where his test points.",
+          "prompt": "Sort each thought using Mormon's test (Moroni 7:16–17).",
           "sourceIds": [
             "moroni-7-12-17",
             "dc-11-12-13"
@@ -1086,7 +1084,7 @@
             "Moroni 7:13 and 16 describe what invites to do good, to love and serve God, and to believe in Christ. Verse 17 describes the opposite.",
             "Thoughts that lead toward kindness, prayer, gratitude, and Christ belong in the first group. Thoughts that lead to cruelty or away from God belong in the second."
           ],
-          "explanation": "Mormon's test looks at direction: what does the thought invite and persuade you to do? Whatever leads to doing good, loving and serving God, and believing in Christ “is inspired of God” (Moroni 7:13). Whatever persuades to do evil or to turn from Christ is not (verse 17). Notice that a discouraging thought like ‘God has given up on you’ fails the test: it pulls a person away from Him.",
+          "explanation": "Mormon's test looks at direction: what does the thought invite and persuade you to do? Notice that a discouraging thought like ‘God has given up on you’ fails the test: it pulls a person away from Him.",
           "categories": [
             {
               "id": "of-god",
@@ -1141,7 +1139,7 @@
         "hard": {
           "type": "scripture-connect",
           "id": "direction-and-fruit",
-          "prompt": "Compare Mormon's test, the Lord's words to Hyrum Smith, and Paul's list. Answer each question.",
+          "prompt": "Compare Mormon's test, the Lord's words to Hyrum Smith, and Paul's list.",
           "sourceIds": [
             "moroni-7-12-17",
             "galatians-5-22-23",
@@ -1233,7 +1231,7 @@
         "complex": {
           "type": "clue",
           "id": "how-to-recognize",
-          "prompt": "Examine all five clues, from scripture and from Preach My Gospel. Then choose the approach to recognizing the Spirit that fits them best.",
+          "prompt": "How should a person recognize the Spirit, according to these clues from scripture and Preach My Gospel?",
           "sourceIds": [
             "moroni-7-12-17",
             "galatians-5-22-23",
@@ -1364,7 +1362,7 @@
             "John 15:26 ends with three words about the Savior.",
             "One evidence item, 1 Kings 19:12, describes how the Lord's voice came to Elijah. It matches none of these roles."
           ],
-          "explanation": "The Savior described the Holy Ghost as a teacher and a witness: He teaches, brings the Savior's words to remembrance, and testifies of Christ (John 14:26; 15:26). Moroni promised that by His power we “may know the truth of all things” (Moroni 10:5), and Gospel Topics summarizes that He “witnesses of the Father and the Son.”",
+          "explanation": "The Savior described the Holy Ghost as a teacher and a witness: He teaches, brings the Savior's words to remembrance, and testifies of Christ (John 14:26; 15:26).",
           "left": {
             "label": "What the Holy Ghost does",
             "items": [
@@ -1509,11 +1507,10 @@
             "nelson-revelation-for-our-lives-2018"
           ],
           "hints": [
-            "Check each statement against the exact wording of the sources.",
             "Moroni 10:4 sets conditions for asking. Does it describe the experience itself?",
             "Two statements are supported, two are contradicted, and one goes beyond what Moroni 10:4 describes."
           ],
-          "explanation": "The sources agree that the Holy Ghost testifies of Jesus Christ and that honest seekers can feel His influence. Moroni's promise has conditions (a sincere heart, real intent, and faith in Christ), but it doesn't describe how the witness will feel or when it will come. That silence matters: it leaves room for the many ways, and the varied timing, in which the Spirit speaks.",
+          "explanation": "Moroni's promise has conditions (a sincere heart, real intent, and faith in Christ), but it doesn't describe how the witness will feel or when it will come. That silence matters: it leaves room for the many ways, and the varied timing, in which the Spirit speaks.",
           "perspectives": [
             {
               "id": "most-important",
@@ -1555,7 +1552,7 @@
         "complex": {
           "type": "build-principle",
           "id": "principle-recognize-him",
-          "prompt": "Build a principle that draws together this whole investigation. Leave out any fragment the sources don't support.",
+          "prompt": "Build a principle that draws together this whole investigation, leaving out any piece the sources don't support.",
           "sourceIds": [
             "1-kings-19-11-12",
             "dc-8-2-3",
@@ -1566,9 +1563,9 @@
           "hints": [
             "Begin with how the Spirit often speaks.",
             "Then add how to recognize Him (Moroni 7; Galatians 5) and what He testifies of (John 15:26).",
-            "Leave out the fragments about strong emotion and never doubting. The sources in this investigation teach neither."
+            "Leave out the pieces about strong emotion and never doubting. The sources in this investigation teach neither."
           ],
-          "explanation": "This principle gathers each step: the still small voice and revelation to mind and heart (1 Kings 19; D&C 8), Mormon's test and Paul's fruit (Moroni 7; Galatians 5), and the Savior's promise that the Comforter “shall testify of me” (John 15:26). The last fragment is an inference rather than a quotation: if the Spirit's central work is to testify of Christ, then drawing near to the Savior and learning His Spirit's voice go together. ‘Above all’ reflects President Nelson's teaching that this is the most important truth the Holy Ghost will ever witness.",
+          "explanation": "This principle gathers each step: the still small voice and revelation to mind and heart (1 Kings 19; D&C 8), Mormon's test and Paul's fruit (Moroni 7; Galatians 5), and the Savior's promise that the Comforter “shall testify of me” (John 15:26). The last piece is an inference rather than a quotation: if the Spirit's central work is to testify of Christ, then drawing near to the Savior and learning His Spirit's voice go together. ‘Above all’ reflects President Nelson's teaching that this is the most important truth the Holy Ghost will ever witness.",
           "fragments": [
             {
               "id": "quietly",
@@ -1718,7 +1715,7 @@
             "For the cloudy morning, compare his talk with D&C 6:14–15.",
             "Two statements are contradicted, two are supported, and one adds a timeline the sources don't give."
           ],
-          "explanation": "Elder Bednar taught that dramatic revelation is real but rare, that most revelation comes gradually, and that we can receive it without recognizing exactly when. To people who worry that they lack strong spiritual experiences he said they are “quite normal,” and counseled, “Just keep pressing forward obediently and with faith in the Savior.” He didn't put a timeline on gradual answers.",
+          "explanation": "Elder Bednar taught that dramatic revelation is real but rare, that most revelation comes gradually, and that we can receive it without recognizing exactly when. To people who worry that they lack strong spiritual experiences he said they are “quite normal,” and counseled, “Just keep pressing forward obediently and with faith in the Savior.”",
           "perspectives": [
             {
               "id": "something-wrong",
@@ -1788,7 +1785,7 @@
       "activity": {
         "type": "reflect",
         "id": "reflect-listen",
-        "prompt": "The Comforter is sent in the Savior's name and testifies of Him. If you'd like, write about one way you could make room this week to notice the Spirit's quiet voice, or to “put your trust in that Spirit which leadeth to do good.”",
+        "prompt": "The Comforter is sent in the Savior's name and testifies of Him. Write one thing you could do this week to notice the Spirit's quiet voice, or to “put your trust in that Spirit which leadeth to do good.”",
         "sourceIds": [
           "john-14-26-27",
           "dc-11-12-13",
@@ -1801,7 +1798,7 @@
           "Ask Heavenly Father, in the name of Jesus Christ, to help you recognize His Spirit."
         ]
       },
-      "insight": "Recognizing the Spirit is learned over time, and it centers on Jesus Christ, in whose name the Comforter is sent. Reflection here is always optional and never checked.",
+      "insight": "Recognizing the Spirit is learned over time, and it centers on Jesus Christ, in whose name the Comforter is sent.",
       "concepts": [
         "holy-ghost",
         "jesus-christ"
@@ -1812,7 +1809,7 @@
     {
       "id": "spirit-thoughts-or-inspiration",
       "question": "How can I tell my own thoughts from the Spirit?",
-      "intro": "A common question is how to tell whether a thought is your own or from God. Scripture doesn't give a test that sorts every thought by where it came from. But it says a good deal about how revelation can sound, and it gives a way to judge what a thought invites you to do.",
+      "intro": "Scripture doesn't give a test that sorts every thought by where it came from. But it says a good deal about how revelation can sound, and it gives a way to judge what a thought invites you to do.",
       "returnNote": "Back to the main investigation: next, see what the Spirit testifies of above all.",
       "steps": [
         {
@@ -1831,7 +1828,7 @@
             "medium": {
               "type": "scripture-connect",
               "id": "voice-in-the-mind",
-              "prompt": "Read how the Lord's voice came to Enos and what He told Oliver Cowdery, then Mormon's words about good things. Answer each question.",
+              "prompt": "Read how the Lord's voice came to Enos and what He told Oliver Cowdery, then Mormon's words about good things.",
               "sourceIds": [
                 "enos-1-10",
                 "dc-8-2-3",
@@ -1935,7 +1932,7 @@
                 "Look for President Dallin H. Oaks's counsel in Preach My Gospel about what to do when no guidance comes.",
                 "Three statements are supported, one is contradicted by President Oaks's counsel, and one claims more than scripture gives."
               ],
-              "explanation": "The sources give real help without a formula: judge by direction (Moroni 7), check impressions against scripture and living prophets, study things out yourself, and, when no clear guidance comes, act on your best judgment. Notice that President Oaks didn't treat uncertainty as failure. He said Heavenly Father leaves many decisions to us. That can take a lot of pressure off the question ‘Was that me or God?’",
+              "explanation": "The sources give real help without a formula: judge by direction (Moroni 7), check impressions against scripture and living prophets, study things out yourself, and, when no clear guidance comes, act on your best judgment. Notice that President Oaks didn't treat uncertainty as failure. He said Heavenly Father leaves many decisions to us.",
               "perspectives": [
                 {
                   "id": "safe-to-act",
@@ -1997,7 +1994,7 @@
     {
       "id": "spirit-highs-and-lows",
       "question": "Why do spiritual feelings seem to come and go?",
-      "intro": "Many people notice that spiritual feelings rise and fall over time. That's an honest and common experience. Scripture doesn't explain every reason feelings rise and fall, and this side question won't pretend it does. But the sources do say some things that may help.",
+      "intro": "Scripture doesn't explain every reason feelings rise and fall. But the sources do say some things that may help.",
       "returnNote": "If low times feel heavy or last a long time, it can help to talk with a parent, leader, or counselor you trust. You don't have to sort it out alone.",
       "steps": [
         {
@@ -2015,7 +2012,7 @@
             "medium": {
               "type": "clue",
               "id": "a-low-season",
-              "prompt": "Examine each clue, then choose the conclusion they support about a ‘low’ season.",
+              "prompt": "What do these clues suggest about a ‘low’ season?",
               "sourceIds": [
                 "preach-my-gospel-2023-chapter-4",
                 "john-3-8",
@@ -2055,7 +2052,7 @@
               ],
               "question": {
                 "id": "low-season-conclusion",
-                "prompt": "What do these clues suggest about a ‘low’ season?",
+                "prompt": "Which answer fits the clues best?",
                 "options": [
                   {
                     "id": "not-proof",
@@ -2102,7 +2099,7 @@
             "easy": {
               "type": "sort",
               "id": "invite-or-control",
-              "prompt": "A common question is how to invite the Spirit into everyday life. Sort each item: something these sources invite you to do, or something they say isn't yours to control.",
+              "prompt": "Sort each item using these sources.",
               "sourceIds": [
                 "preach-my-gospel-2023-chapter-4",
                 "nelson-revelation-for-our-lives-2018",

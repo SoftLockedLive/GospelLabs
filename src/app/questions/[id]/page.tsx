@@ -53,7 +53,7 @@ export default async function QuestionDetailPage({ params }: PageProps<"/questio
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
           <ButtonLink href={newInvestigationHref(question.id)} size="lg">
             <NotebookTabs aria-hidden />
-            Start a research notebook
+            Start a research project
           </ButtonLink>
           <RandomQuestionButton
             questionIds={QUESTION_BANK.map((q) => q.id)}
@@ -72,8 +72,7 @@ export default async function QuestionDetailPage({ params }: PageProps<"/questio
                 Suggested references
               </h2>
               <p className="mt-1.5 mb-5 text-sm leading-relaxed text-muted">
-                Starting points for your own study. They aren&rsquo;t answers, and they become evidence only once
-                you&rsquo;ve read them and recorded what you observed.
+                Places to start reading. They aren&rsquo;t answers.
               </p>
               <ReferenceList references={question.suggestedReferences} />
             </CardContent>
@@ -106,8 +105,7 @@ export default async function QuestionDetailPage({ params }: PageProps<"/questio
                 ))}
               </ol>
               <p className="mt-5 text-xs leading-relaxed text-subtle">
-                Start a research notebook to take the trail. You&rsquo;ll find it in the notebook&rsquo;s Research section,
-                and your notes are saved with that notebook on this device.
+                Start a research project to take this trail. It&rsquo;s in the Research step.
               </p>
             </CardContent>
           </Card>

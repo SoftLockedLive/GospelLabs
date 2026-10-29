@@ -45,10 +45,15 @@ export function WordsInStep({ concepts, assistant }: { concepts: readonly Bundle
           </div>
         ))}
       </dl>
+      {/* The label already names Gospel Labs; only AI text needs saying so as well. */}
       <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-subtle">
         <ProvenanceLabel provenance="suggested" />
-        <span aria-hidden>·</span>
-        {ASSIST_SOURCE_NOTE[assistant.kind]}
+        {assistant.kind === "ai" && (
+          <>
+            <span aria-hidden>·</span>
+            {ASSIST_SOURCE_NOTE.ai}
+          </>
+        )}
       </p>
     </Disclosure>
   );
@@ -61,7 +66,7 @@ export function StepConceptList({ concepts, demonstrated }: { concepts: readonly
     <div className="flex flex-col gap-2">
       <div className="flex flex-wrap items-center gap-2">
         <span className="kicker text-muted">Concepts</span>
-        <ProvenanceLabel provenance={demonstrated ? "demonstrated" : "suggested"} />
+        {demonstrated && <ProvenanceLabel provenance="demonstrated" />}
       </div>
       <ul className="flex flex-wrap gap-2">
         {concepts.map((concept) => (

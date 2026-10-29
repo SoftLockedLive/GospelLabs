@@ -122,7 +122,7 @@ function LoadedCard({ card, onDeleted, onUnsavedNotesChange, gone }: LoadedCardP
               </ButtonLink>
             )}
             {!gone && (
-              <Button variant="ghost" className="text-danger hover:text-danger" onClick={() => setConfirmingDelete(true)}>
+              <Button variant="ghost" className="text-danger hover:text-danger" aria-label="Delete this discovery" onClick={() => setConfirmingDelete(true)}>
                 <Trash2 aria-hidden />
                 Delete
               </Button>
@@ -158,7 +158,7 @@ function LoadedCard({ card, onDeleted, onUnsavedNotesChange, gone }: LoadedCardP
             <Section id="card-concepts" title="Concepts">
               <div className="flex flex-col gap-4">
                 {discovered.length > 0 && (
-                  <ConceptGroup provenance="demonstrated" hint="You worked these out yourself.">
+                  <ConceptGroup provenance="demonstrated">
                     {discovered.map((concept) => (
                       <li key={concept.ref} className="max-w-full">
                         <ConceptChip concept={concept} linked />
@@ -167,7 +167,7 @@ function LoadedCard({ card, onDeleted, onUnsavedNotesChange, gone }: LoadedCardP
                   </ConceptGroup>
                 )}
                 {suggested.length > 0 && (
-                  <ConceptGroup provenance="suggested" hint="Shown to you along the way, for example when you chose “Show me”.">
+                  <ConceptGroup provenance="suggested">
                     {suggested.map((concept) => (
                       <li key={concept.ref} className="max-w-full">
                         <ConceptChip concept={concept} linked />
@@ -283,12 +283,15 @@ function Section({
   );
 }
 
-function ConceptGroup({ provenance, hint, children }: { provenance: "demonstrated" | "suggested"; hint: string; children: ReactNode }) {
+function ConceptGroup({ provenance, children }: { provenance: "demonstrated" | "suggested"; children: ReactNode }) {
   return (
     <div className="flex flex-col gap-2">
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <ProvenanceLabel provenance={provenance} className="text-sm" />
-        <span className="text-xs text-subtle">{hint}</span>
+        {provenance === "demonstrated" ? (
+          <ProvenanceLabel provenance="demonstrated" className="text-sm" />
+        ) : (
+          <span className="text-sm font-medium text-muted">Shown along the way</span>
+        )}
       </div>
       <ul className="flex flex-wrap gap-2">{children}</ul>
     </div>
@@ -303,10 +306,12 @@ function ConnectionItem({ connection, card }: { connection: CardConnection; card
         <ProvenanceLabel provenance={connection.provenance} />
         <Link
           href={mapHref(connection.from.ref)}
+          // Named apart from the card's own "See on Map" link, which a screen reader would otherwise hear repeated.
+          aria-label={`See on Map: ${connection.from.label}`}
           className="inline-flex min-h-11 items-center gap-1 rounded-md text-xs text-muted hover:text-accent sm:min-h-0"
         >
           <MapIcon aria-hidden className="size-3.5" />
-          On your Map
+          See on Map
         </Link>
       </div>
       <p className="mt-2 leading-relaxed text-fg">

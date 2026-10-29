@@ -46,14 +46,14 @@ test("the overview shows the nine attributes without scores, percentages, or ran
   }
 });
 
-test("opening a word records that it was explored, and finishing an activity adds it to the Notebook card", async ({ page }) => {
+test("opening a word records that it was explored, and finishing an activity adds it to the Discovery Card", async ({ page }) => {
   await page.goto(`/character/${meekness.id}`);
   await expect(page.getByRole("heading", { level: 1, name: meekness.name })).toBeVisible();
 
   // "Try an activity", near the top, goes straight to the activities.
   await page.getByRole("link", { name: "Try an activity" }).click();
   await expect(page).toHaveURL(/#activities$/);
-  await expect(page.getByRole("heading", { level: 2, name: "Look closer" })).toBeInViewport();
+  await expect(page.getByRole("heading", { level: 2, name: "Activities", exact: true })).toBeInViewport();
 
   // Open a word: its meaning appears, and the page notes that one word was explored.
   const [word] = meekness.vocabulary;
@@ -71,13 +71,13 @@ test("opening a word records that it was explored, and finishing an activity add
   // Work the vocabulary-matching activity.
   await page.goto(`/character/${meekness.id}`);
   const activity = meekness.activities.find((a) => a.type === "vocab-match")!;
-  const lookCloser = page.getByRole("region", { name: "Look closer" });
-  await lookCloser.getByRole("tablist", { name: `${meekness.name} activities` }).getByRole("tab", { name: "Vocabulary Matching" }).click();
-  const panel = lookCloser.getByRole("tabpanel", { name: "Vocabulary Matching" });
+  const activities = page.getByRole("region", { name: "Activities", exact: true });
+  await activities.getByRole("tablist", { name: `${meekness.name} activities` }).getByRole("tab", { name: "Vocabulary Matching" }).click();
+  const panel = activities.getByRole("tabpanel", { name: "Vocabulary Matching" });
   await solveActivity(page, panel, activity);
-  await expect(panel.getByRole("status").filter({ hasText: "Added to your Notebook card" })).toBeVisible();
+  await expect(panel.getByRole("status").filter({ hasText: "Added to your Discovery Card" })).toBeVisible();
   await expect(page.getByText("Explored · 1 word · 1 activity", { exact: true })).toBeVisible();
-  await expect(lookCloser.getByRole("tab", { name: "Vocabulary Matching (completed)" })).toBeVisible();
+  await expect(activities.getByRole("tab", { name: "Vocabulary Matching (completed)" })).toBeVisible();
 
   const [card] = await readStore<DiscoveryCard>(page, "discoveries");
   expect(card.origin).toMatchObject({ kind: "attribute", contentId: meekness.id });
@@ -86,7 +86,7 @@ test("opening a word records that it was explored, and finishing an activity add
 
   // "Keep what you've studied" now offers to update the card and to open it.
   const keep = page.getByRole("region", { name: "Keep what you’ve studied" });
-  await keep.getByRole("button", { name: "Update Notebook card" }).click();
+  await keep.getByRole("button", { name: "Update Discovery Card" }).click();
   await expect(keep.getByText("Saved to your Notebook.")).toBeVisible();
   expect((await readStore<DiscoveryCard>(page, "discoveries")).map((c) => c.id)).toEqual([card.id]);
   await keep.getByRole("link", { name: "Open in Notebook" }).click();
@@ -149,7 +149,7 @@ test("a saved record that can't be read is left untouched, and the page says why
 
   // The note isn't offered for editing: without the saved one, a note typed now would replace it.
   await expect(page.getByText(/Your note can’t be loaded right now/)).toBeVisible();
-  await expect(page.getByRole("textbox", { name: /Your private note/ })).toHaveCount(0);
+  await expect(page.getByRole("textbox", { name: /Your note/ })).toHaveCount(0);
   // Opening a word would be recorded, but the record can't be read: nothing is written, and the page says so.
   await page.getByRole("region", { name: "Words to know" }).getByRole("button", { name: meekness.vocabulary[0].term }).click();
   await expect(page.getByText(/Couldn’t save on this device\. Some saved study data couldn’t be read/)).toBeVisible();

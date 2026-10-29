@@ -22,10 +22,10 @@
     "Why do we pray to the Father in the name of the Son?"
   ],
   "estimatedMinutes": {
-    "quick": 15,
+    "quick": 10,
     "deep": 35
   },
-  "intro": "Many people wonder why Jesus Christ is at the heart of everything the gospel teaches. This investigation lets the scriptures answer. You'll read how the Savior Himself defined His gospel, why witnesses on two continents said there is no other name, how the Son's role fits within the Father's plan, and how the other principles of the gospel connect to Him.",
+  "intro": "Let the scriptures answer: how the Savior Himself defined His gospel, why witnesses on two continents said there is no other name, how the Son's role fits within the Father's plan, and how the other principles of the gospel connect to Him.",
   "sources": [
     {
       "id": "3-nephi-27-13-21",
@@ -551,7 +551,7 @@
         "easy": {
           "type": "sort",
           "id": "cc-sort-gospel",
-          "prompt": "In 3 Nephi 27:13–21 the Savior defines His gospel. As a study aid, sort each phrase: is it about what He did (or will do), or about what He invites us to do? The Savior doesn't divide His words into these two lists; the sort is a way to see their shape.",
+          "prompt": "Sort each phrase from 3 Nephi 27:13–21. The Savior doesn't divide His words into these two lists; the sort is a way to see their shape.",
           "sourceIds": [
             "3-nephi-27-13-21"
           ],
@@ -625,7 +625,7 @@
         "medium": {
           "type": "clue",
           "id": "cc-gospel-clue",
-          "prompt": "The Lord defines “the gospel” in two revelations given centuries apart. Examine the clues, then decide what the gospel is mainly about.",
+          "prompt": "Both times the Lord defines the gospel, what is it mainly about?",
           "sourceIds": [
             "3-nephi-27-13-21",
             "dc-76-40-42"
@@ -664,7 +664,7 @@
           ],
           "question": {
             "id": "q-about",
-            "prompt": "Both times the Lord defines the gospel, what is it mainly about?",
+            "prompt": "Which answer fits the clues best?",
             "options": [
               {
                 "id": "christ",
@@ -694,13 +694,12 @@
         "hard": {
           "type": "compare",
           "id": "cc-compare-gospel",
-          "prompt": "Decide whether each statement is supported by 3 Nephi 27:13–21 and D&C 76:40–42, goes beyond them, or is contradicted by them.",
+          "prompt": "Weigh each statement against 3 Nephi 27:13–21 and D&C 76:40–42.",
           "sourceIds": [
             "3-nephi-27-13-21",
             "dc-76-40-42"
           ],
           "hints": [
-            "For each statement, find the verse that speaks to it.",
             "3 Nephi 27:13–15 mentions the Father three times. 3 Nephi 27:21 says “ye know the things that ye must do.”",
             "Three statements are contradicted, two are supported, and the one about ‘every detail’ goes beyond these verses."
           ],
@@ -753,7 +752,7 @@
         "complex": {
           "type": "scripture-connect",
           "id": "cc-two-definitions",
-          "prompt": "Read the two definitions side by side and answer what each shows.",
+          "prompt": "Read the two definitions side by side.",
           "sourceIds": [
             "3-nephi-27-13-21",
             "dc-76-40-42"
@@ -900,7 +899,7 @@
         "easy": {
           "type": "evidence-connect",
           "id": "cc-match-name",
-          "prompt": "Connect each statement with the words of scripture that support it. One piece of evidence doesn't match any statement.",
+          "prompt": "Connect each statement with the words of scripture that support it (one piece of evidence matches none).",
           "sourceIds": [
             "acts-4-10-12",
             "mosiah-3-17",
@@ -912,7 +911,7 @@
             "One piece of evidence is about keeping the law of Moses, which none of the statements mention.",
             "Healed → Acts 4:10. Way or means → Mosiah 3:17. Father → John 14:6. Children → 2 Nephi 25:26."
           ],
-          "explanation": "Peter says the healed man stood “whole” by the power of the crucified and risen Jesus. Mosiah 3:17 says there is no other “way nor means” of salvation. John 14:6 names the Father as where the way leads. 2 Nephi 25:26 explains why Nephi's people spoke of Christ: so their children would know where to look for forgiveness. The line about keeping the law of Moses is context for verse 26, not a match for any statement.",
+          "explanation": "The line about keeping the law of Moses is context for verse 26, not a match for any statement.",
           "left": {
             "label": "Statement",
             "items": [
@@ -1068,7 +1067,7 @@
         "hard": {
           "type": "clue",
           "id": "cc-source-clue",
-          "prompt": "Nephi explains why his people spoke of Christ so constantly. Examine the clues, then identify his reason.",
+          "prompt": "Why did Nephi's people make Christ the center of everything they said and wrote?",
           "sourceIds": [
             "2-nephi-25-23-26",
             "mosiah-3-17"
@@ -1107,7 +1106,7 @@
           ],
           "question": {
             "id": "q-reason",
-            "prompt": "Why did Nephi's people make Christ the center of everything they said and wrote?",
+            "prompt": "Which reason fits the clues best?",
             "options": [
               {
                 "id": "source",
@@ -1137,7 +1136,7 @@
         "complex": {
           "type": "compare",
           "id": "cc-compare-exclusive",
-          "prompt": "Some people raise hard questions about ‘no other name.’ Decide whether each statement is supported by these passages, goes beyond them, or is contradicted by them.",
+          "prompt": "Weigh each statement against these passages.",
           "sourceIds": [
             "acts-4-10-12",
             "mosiah-3-17",
@@ -1295,7 +1294,7 @@
         "medium": {
           "type": "scripture-connect",
           "id": "cc-father-son-connect",
-          "prompt": "Read John 3, Moses 1, and 3 Nephi 27 together. How do the Father and the Son work together?",
+          "prompt": "How do the Father and the Son work together in John 3, Moses 1, and 3 Nephi 27?",
           "sourceIds": [
             "john-3-16-17",
             "moses-1-39",
@@ -1369,7 +1368,7 @@
         "hard": {
           "type": "clue",
           "id": "cc-premortal-clue",
-          "prompt": "Examine scripture, the Apostles' testimony, and Gospel Topics. Then decide what they suggest about why the Son is at the center of the Father's plan.",
+          "prompt": "What do scripture, the Apostles' testimony, and Gospel Topics suggest about why the Son is at the center of the Father's plan?",
           "sourceIds": [
             "moses-4-1-2",
             "john-17-1-3",
@@ -1410,7 +1409,7 @@
           ],
           "question": {
             "id": "q-center",
-            "prompt": "What do these sources suggest about why the Son is at the center of the Father's plan?",
+            "prompt": "Which answer fits the clues best?",
             "options": [
               {
                 "id": "honors",
@@ -1440,7 +1439,7 @@
         "complex": {
           "type": "build-principle",
           "id": "cc-build-sent",
-          "prompt": "Build a principle that John 3, Moses 1, Moses 4, and 3 Nephi 27 support together. Leave out the fragments they don't support.",
+          "prompt": "Build a principle that John 3, Moses 1, Moses 4, and 3 Nephi 27 support together, leaving out the pieces they don't support.",
           "sourceIds": [
             "john-3-16-17",
             "moses-1-39",
@@ -1451,9 +1450,9 @@
           "hints": [
             "Start with the claim of this investigation: Jesus Christ is at the center.",
             "Add the Father's reason for sending Him (John 3:16) and the Son's purpose (3 Nephi 27:13; Moses 1:39).",
-            "End with whose glory the Son seeks (Moses 4:2). Leave out fragments that set the Father and Son against each other."
+            "End with whose glory the Son seeks (Moses 4:2). Leave out pieces that set the Father and Son against each other."
           ],
-          "explanation": "John 3:16 gives the Father's love as the reason He gave His Son. 3 Nephi 27:13 and Moses 1:39 show the Son came to do the Father's will, whose work is our immortality and eternal life. In Moses 4:2 the Son gives the glory to the Father, and Gospel Topics says Latter-day Saints acknowledge the Father as “the ultimate object of their worship.” Gospel Labs suggests that, for these reasons, centering our faith on the Son honors the Father; that is a synthesis, not a quotation. The distractors pit the Father and the Son against each other, which these sources contradict.",
+          "explanation": "John 3:16 gives the Father's love as the reason He gave His Son. 3 Nephi 27:13 and Moses 1:39 show the Son came to do the Father's will, whose work is our immortality and eternal life. In Moses 4:2 the Son gives the glory to the Father, and Gospel Topics says Latter-day Saints acknowledge the Father as “the ultimate object of their worship.” Gospel Labs suggests that, for these reasons, centering our faith on the Son honors the Father; that is a synthesis, not a quotation. The leftover pieces pit the Father and the Son against each other, which these sources contradict.",
           "fragments": [
             {
               "id": "center",
@@ -1545,7 +1544,7 @@
         "easy": {
           "type": "vocab-match",
           "id": "cc-vocab-appendage",
-          "prompt": "Joseph Smith's statement and the passages in this step use some important words. Match each word with its meaning.",
+          "prompt": "Match each word from Joseph Smith's statement and these passages with its meaning.",
           "sourceIds": [
             "teachings-joseph-smith-chapter-3",
             "1-corinthians-15-20-22",
@@ -1554,7 +1553,7 @@
           "hints": [
             "‘Fundamental’ describes a foundation. ‘Appendage’ describes something attached to it.",
             "The Teachings manual compares an appendage to a branch connected to the trunk of a tree.",
-            "One distractor treats ‘appendage’ as something useless. The manual's explanation rules that out."
+            "One wrong meaning treats ‘appendage’ as something useless. The manual's explanation rules that out."
           ],
           "explanation": "The Teachings manual explains that “an appendage is something that is connected to something of greater importance, such as a branch that is connected to the trunk of a tree.” Fundamental principles are the foundation. A remission of sins is forgiveness. Christ is “the firstfruits of them that slept”: the first to rise, with all to follow. An appendage is connected, not unimportant. The meanings given for ‘fundamental,’ ‘remission,’ and ‘firstfruits’ are plain-English glosses by Gospel Labs.",
           "pairs": [
@@ -1588,7 +1587,7 @@
         "medium": {
           "type": "evidence-connect",
           "id": "cc-connect-doctrines",
-          "prompt": "Trace each principle back to Christ. Connect it with the words that show how it depends on Him. One piece of evidence is left over.",
+          "prompt": "Connect each principle with the words that show how it depends on Christ (one piece of evidence is left over).",
           "sourceIds": [
             "articles-of-faith-1-3-4",
             "3-nephi-27-13-21",
@@ -1601,7 +1600,7 @@
             "The leftover evidence states the whole idea of this step at once, rather than one principle.",
             "Faith → Articles of Faith 1:4. Baptism → 3 Nephi 27:20. Sacrament → D&C 20:77. Resurrection → 1 Corinthians 15:22. Plan → Moses 6:62."
           ],
-          "explanation": "Each principle is defined by its connection to Him: “Faith in the Lord Jesus Christ”; “come unto me and be baptized in my name”; the sacrament covenant to “take upon them the name of thy Son, and always remember him”; “in Christ shall all be made alive”; and “the plan of salvation unto all men, through the blood of mine Only Begotten.” The leftover verse, “all things bear record of me,” sums up the whole pattern.",
+          "explanation": "The leftover verse, “all things bear record of me,” isn’t about one principle; it sums up the whole pattern.",
           "left": {
             "label": "Principle",
             "items": [
@@ -1698,7 +1697,7 @@
         "hard": {
           "type": "compare",
           "id": "cc-compare-appendages",
-          "prompt": "Decide whether each statement is supported by Joseph Smith's teaching and the scriptures in this step, goes beyond them, or is contradicted by them.",
+          "prompt": "Weigh each statement against Joseph Smith's teaching and the scriptures in this step.",
           "sourceIds": [
             "teachings-joseph-smith-chapter-3",
             "articles-of-faith-1-3-4",
@@ -1707,9 +1706,9 @@
           "hints": [
             "Read Joseph Smith's whole statement, including the sentence that begins “But in connection with these.”",
             "The sacrament prayer says what we remember.",
-            "Two statements are supported, two are contradicted, and the one about ranking every principle goes beyond the sources."
+            "The sources support two statements, contradict two, and don't say the one about ranking every principle."
           ],
-          "explanation": "Joseph Smith called the testimony of Christ's death, burial, Resurrection, and Ascension fundamental. He didn't say other things are worthless: “in connection with these, we believe in the gift of the Holy Ghost, the power of faith,” and more. The manual explains an appendage as “connected to something of greater importance.” The sacrament is “in remembrance of the body of thy Son.” He gave no complete ranking of every principle.",
+          "explanation": "Joseph Smith called the testimony of Christ's death, burial, Resurrection, and Ascension fundamental. He didn't say other things are worthless: “in connection with these, we believe in the gift of the Holy Ghost, the power of faith,” and more. He gave no complete ranking of every principle.",
           "perspectives": [
             {
               "id": "dont-matter",
@@ -1762,9 +1761,9 @@
           "hints": [
             "Start with the principles you traced in this step.",
             "Then use the manual's image of branches and a trunk, and say where their meaning comes from.",
-            "End with Articles of Faith 1:3. Leave out fragments that make the branches optional or independent of Him."
+            "End with Articles of Faith 1:3. Leave out pieces that make the branches optional or independent of Him."
           ],
-          "explanation": "Faith is “in the Lord Jesus Christ,” baptism is “in my name,” the sacrament is to “always remember him,” and resurrection is “in Christ.” Joseph Smith calls the testimony of Christ fundamental and all else “appendages,” and the manual explains that image as branches connected to a trunk. Articles of Faith 1:3 says all may be saved “through the Atonement of Christ.” The distractors cut the branches off from the trunk, which is the opposite of what an appendage is.",
+          "explanation": "Faith is “in the Lord Jesus Christ,” baptism is “in my name,” the sacrament is to “always remember him,” and resurrection is “in Christ.” Joseph Smith calls the testimony of Christ fundamental and all else “appendages,” and the manual explains that image as branches connected to a trunk. Articles of Faith 1:3 says all may be saved “through the Atonement of Christ.” The leftover pieces cut the branches off from the trunk, which is the opposite of what an appendage is.",
           "fragments": [
             {
               "id": "principles",
@@ -1923,7 +1922,7 @@
         "medium": {
           "type": "clue",
           "id": "cc-difference-clue",
-          "prompt": "Helaman, Nephi, Joseph Smith, and modern Apostles all put Jesus Christ at the center. Examine what they say, then decide what practical difference it makes.",
+          "prompt": "According to Helaman, Nephi, Joseph Smith, and modern Apostles, what practical difference does it make to keep Jesus Christ at the center?",
           "sourceIds": [
             "helaman-5-12",
             "2-nephi-25-23-26",
@@ -1964,7 +1963,7 @@
           ],
           "question": {
             "id": "q-difference",
-            "prompt": "According to these sources, what practical difference does it make to keep Jesus Christ at the center?",
+            "prompt": "Which answer fits the clues best?",
             "options": [
               {
                 "id": "holds",
@@ -2112,7 +2111,7 @@
       "activity": {
         "type": "reflect",
         "id": "cc-reflect",
-        "prompt": "Nephi wrote, “we talk of Christ, we rejoice in Christ, we preach of Christ.” If you'd like, consider what it might look like for Him to be at the center of your own week. Nothing you write is checked or shared.",
+        "prompt": "Nephi wrote, “we talk of Christ, we rejoice in Christ, we preach of Christ.” Consider what it might look like for Him to be at the center of your own week.",
         "sourceIds": [
           "2-nephi-25-23-26",
           "3-nephi-18-19-21"
@@ -2123,7 +2122,7 @@
           "If you pray this week, you might notice what it means to come to the Father in the name of His Son."
         ]
       },
-      "insight": "Reflection is personal and optional. Nephi's reason still applies: so that those we love “may know to what source they may look.”",
+      "insight": "Nephi's reason still applies: so that those we love “may know to what source they may look.”",
       "concepts": []
     }
   ],
@@ -2131,7 +2130,7 @@
     {
       "id": "father-and-son-love",
       "question": "Do Heavenly Father and Jesus Christ love us differently?",
-      "intro": "Some people wonder whether Heavenly Father and Jesus Christ love us in different ways. It is a thoughtful question about two distinct Beings. Look at what the Savior's own words in the Gospel of John show, and notice how often He describes His love and His Father's love together.",
+      "intro": "Look at what the Savior's own words in the Gospel of John show, and notice how often He describes His love and His Father's love together.",
       "steps": [
         {
           "id": "one-love",
@@ -2149,7 +2148,7 @@
             "easy": {
               "type": "evidence-connect",
               "id": "cc-love-match",
-              "prompt": "Connect each statement about love with the words of Jesus that support it. One piece of evidence is left over.",
+              "prompt": "Connect each statement about love with the words of Jesus that support it (one piece of evidence is left over).",
               "sourceIds": [
                 "john-3-16-17",
                 "john-15-9-14",
@@ -2161,7 +2160,7 @@
                 "The leftover evidence describes the greatest love but doesn't compare the Father and the Son.",
                 "World → John 3:16. As the Father loves Him → John 15:9. Because ye have loved me → John 16:27. As thou hast loved me → John 17:23."
               ],
-              "explanation": "The Father “so loved the world.” The Son says “As the Father hath loved me, so have I loved you.” The Father “himself loveth you, because ye have loved me.” And the Father has “loved them, as thou hast loved me.” John 15:13 describes the greatest love, laying down one's life for one's friends, but it doesn't compare the Father's love with the Son's.",
+              "explanation": "John 15:13 describes the greatest love, laying down one's life for one's friends, but it doesn't compare the Father's love with the Son's.",
               "left": {
                 "label": "Statement",
                 "items": [
@@ -2317,7 +2316,7 @@
             "hard": {
               "type": "compare",
               "id": "cc-love-compare",
-              "prompt": "Decide whether each statement is supported by these sources, goes beyond them, or is contradicted by them.",
+              "prompt": "Weigh each statement against these sources.",
               "sourceIds": [
                 "john-3-16-17",
                 "john-15-9-14",
@@ -2328,7 +2327,7 @@
               "hints": [
                 "John 16:27 speaks directly to one of these statements.",
                 "Gospel Topics says the members of the Godhead are “distinct beings with distinct roles” and “one in purpose.”",
-                "The statement about telling their love apart by feeling goes beyond these sources: none describes doing that."
+                "For the statement about telling their love apart by feeling, the sources don't say it: none describes doing that."
               ],
               "explanation": "These sources describe two distinct Beings who are “one in purpose,” and whose love is shown in different roles (the Father gave His Son; the Son laid down His life for His friends). The Savior Himself contradicts the idea that He must persuade the Father: “the Father himself loveth you.” None of these sources describes a way to tell their love apart by how it feels.",
               "perspectives": [
@@ -2395,7 +2394,7 @@
     {
       "id": "pray-in-his-name",
       "question": "Why do we pray to the Father in the name of Jesus Christ?",
-      "intro": "Many people wonder why prayers are addressed to Heavenly Father and offered in the name of Jesus Christ. The scriptures give a consistent pattern from Adam onward, and the reasons behind it say a lot about why Christ is at the center.",
+      "intro": "The scriptures give a consistent pattern from Adam onward, and the reasons behind it say a lot about why Christ is at the center.",
       "steps": [
         {
           "id": "in-my-name",
@@ -2467,7 +2466,7 @@
             "medium": {
               "type": "clue",
               "id": "cc-name-clue",
-              "prompt": "Examine the clues from scripture and the Bible Dictionary. Then decide what it means to pray to the Father in the name of Jesus Christ.",
+              "prompt": "What do scripture and the Bible Dictionary suggest it means to pray to the Father “in the name of” Jesus Christ?",
               "sourceIds": [
                 "3-nephi-18-19-21",
                 "moses-5-6-8",
@@ -2508,7 +2507,7 @@
               ],
               "question": {
                 "id": "q-in-name",
-                "prompt": "What do these sources suggest it means to pray to the Father “in the name of” Jesus Christ?",
+                "prompt": "Which answer fits the clues best?",
                 "options": [
                   {
                     "id": "through",
@@ -2538,7 +2537,7 @@
             "hard": {
               "type": "compare",
               "id": "cc-prayer-compare",
-              "prompt": "Decide whether each statement is supported by these sources, goes beyond them, or is contradicted by them.",
+              "prompt": "Weigh each statement against these sources.",
               "sourceIds": [
                 "3-nephi-18-19-21",
                 "moses-5-6-8",
@@ -2551,7 +2550,7 @@
               "hints": [
                 "3 Nephi 18:19 and Gospel Topics both say to whom we pray.",
                 "Read D&C 45:3–4 and John 16:26–27 together. Who gave the Son, and how does the Father feel about us?",
-                "The statement about exact wording goes beyond these sources. The Bible Dictionary describes our mind and wishes, not a formula."
+                "For the statement about exact wording, the sources don't say it. The Bible Dictionary describes our mind and wishes, not a formula."
               ],
               "explanation": "We pray “unto the Father in my name,” a pattern taught to Adam. These passages hold two things together. Christ is our Advocate, “pleading your cause,” and “the Father himself loveth you.” One way to read them together is that His advocacy doesn't mean the Father is reluctant: in D&C 45:4 the Son speaks of “him whom thou gavest,” and John 3:16 says God “so loved the world, that he gave his only begotten Son.” These passages don't explain everything His advocacy involves. None of them says the exact closing words decide whether God hears.",
               "perspectives": [

@@ -56,7 +56,7 @@ export function EvidenceReferencePanel({ investigation, onManage }: EvidenceRefe
                   <span className="break-words text-fg">{card.sourceTitle}</span>
                   <p className="mt-0.5 line-clamp-2 text-xs leading-relaxed text-subtle">{card.observation}</p>
                   <p className="mt-0.5 text-[11px] text-subtle">
-                    {count === 0 ? "Not cited yet" : `Cited by ${count} ${count === 1 ? "claim" : "claims"}`}
+                    {count === 0 ? "Not used yet" : `Used in ${count} ${count === 1 ? "key point" : "key points"}`}
                   </p>
                 </li>
               );

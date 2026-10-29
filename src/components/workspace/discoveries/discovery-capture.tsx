@@ -68,7 +68,7 @@ export function DiscoveryCapture({ investigation, actions, onReview }: Discovery
       <DiscoveryDialog
         open={open}
         title="Save an insight"
-        description="Keep an insight while it’s fresh. Your saved insights gather in Conclusion for review."
+        description="Saved insights gather in Conclusion."
         submitLabel="Save insight"
         evidence={investigation.evidence}
         labels={evidenceLabels(investigation.evidence)}

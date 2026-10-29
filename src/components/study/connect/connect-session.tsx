@@ -6,7 +6,7 @@ import { ProvenanceLabel, SourceKindBadge } from "@/components/study/shared/prov
 import { SourceCard, SourceLink, VerseText } from "@/components/study/shared/source-card";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Disclosure } from "@/components/ui/disclosure";
-import { CONNECT_FORMAT_LABELS, type ConnectSession, type Source } from "@/domain/study/content-schema";
+import type { ConnectSession, Source } from "@/domain/study/content-schema";
 import type { DiscoveryCard } from "@/domain/study/user-data";
 import { Rest } from "./connect-layout";
 import { PrivateNote } from "./private-note";
@@ -97,12 +97,12 @@ export function ConnectSessionView({
 
   return (
     <article aria-labelledby={titleId} className="mt-12 sm:mt-14">
+      {/* The format picker above already shows which kind of session this is. */}
       <header className="text-center">
-        <p className="scripture-caps text-sacred-accent">{CONNECT_FORMAT_LABELS[session.format]}</p>
         <h2
           id={titleId}
           tabIndex={-1}
-          className="mt-3 rounded-lg font-serif text-[1.75rem] leading-tight font-medium text-balance outline-none sm:text-[2rem]"
+          className="rounded-lg font-serif text-[1.75rem] leading-tight font-medium text-balance outline-none sm:text-[2rem]"
         >
           {session.title}
         </h2>
@@ -189,7 +189,6 @@ export function ConnectSessionView({
               <h3 id={ponderId} tabIndex={-1} className="rounded-lg font-serif text-xl font-medium outline-none">
                 Ponder
               </h3>
-              <p className="mt-2 text-sm text-pretty text-sacred-muted">Stay with whichever question helps. There’s nothing to answer.</p>
             </div>
             <ul className="mt-6 flex flex-col gap-5">
               {session.ponder.map((question) => (
@@ -209,7 +208,7 @@ export function ConnectSessionView({
               <Rest />
               <section aria-labelledby={`${id}-prayer`} className="text-center">
                 <h3 id={`${id}-prayer`} className="font-serif text-xl font-medium">
-                  If you’d like to pray
+                  Prayer
                 </h3>
                 <p className="mt-4 font-serif text-lg leading-relaxed text-pretty">{session.prayer}</p>
               </section>
@@ -222,7 +221,7 @@ export function ConnectSessionView({
               <PrivateNote sessionId={session.id} value={note} onChange={setNote} />
             ) : (
               <div className="flex flex-col items-start gap-2">
-                <p className="text-sm text-sacred-muted">Your private note can’t be opened right now. {noteUnavailable}</p>
+                <p className="text-sm text-sacred-muted">Your note can’t be opened right now. {noteUnavailable}</p>
                 {onRetryNote && (
                   <Button variant="secondary" size="sm" onClick={onRetryNote}>
                     Try again

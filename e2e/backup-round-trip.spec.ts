@@ -33,13 +33,13 @@ test("a 1.0 backup imports, and every 1.1 field survives export and import", asy
   await goToSection(page, "Research");
   await addEvidence(page, "Mark 8:34", "Let him deny himself, and take up his cross.");
   await openActivity(page, "Connections");
-  await page.getByRole("button", { name: "Create connection" }).click();
+  await page.getByRole("button", { name: "Add a connection" }).click();
   const form = page.getByRole("form", { name: "New connection" });
   await form.getByRole("combobox", { name: "First piece of evidence" }).selectOption({ index: 1 });
   await form.locator("label").filter({ hasText: "Supports" }).click();
   await form.getByRole("combobox", { name: "Second piece of evidence" }).selectOption({ index: 1 });
   await form.getByRole("textbox", { name: "Explanation" }).fill("Both describe taking up the cross.");
-  await form.getByRole("button", { name: "Create connection" }).click();
+  await form.getByRole("button", { name: "Add a connection" }).click();
   await openActivity(page, "Challenges");
   await page.getByRole("textbox", { name: "Your response" }).fill("“Daily” stands out.");
   await page.getByRole("button", { name: /^Save insight/ }).click();
@@ -83,7 +83,7 @@ test("a 1.0 backup imports, and every 1.1 field survives export and import", asy
   await deleteDialog.getByRole("button", { name: "Delete everything" }).click();
   await expect(
     page.getByRole("list", { name: "Saved on this device" }).getByRole("listitem").first(),
-  ).toHaveText("0 research notebooks");
+  ).toHaveText("0 research projects");
   await importBackup(page, testInfo.outputPath("first.json"));
   const second = await exportBackup(page, testInfo.outputPath("second.json"));
   expect(byId(second.investigations)).toEqual(byId(first.investigations));
