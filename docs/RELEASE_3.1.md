@@ -2,6 +2,8 @@
 
 A **minor** release under [VERSIONING.md](VERSIONING.md): app text and study content change together. The goal is less to read. AI-written apps over-explain, with helper lines that describe the button beside them and the same reassurance on every screen. Learners are 14–15 and on phones, so every line has to earn its place, but nobody should be left confused.
 
+**Live since October 29, 2026, about 00:03 MDT:** commit `c01539f`, tag `v3.1.0.0`, build `20261029060253`. The owner reviewed the first pass's before/after screenshots, asked for more trimming, and approved deploying once the second pass was tested.
+
 ## How the text was chosen
 
 Two passes, each checked by testers with different points of view, reading at different depths:
