@@ -119,7 +119,7 @@ export function CompletionView({ investigation, progress, card, saved, saveError
         {saved && (
           <p role="status" className="motion-success mt-3 inline-flex items-center gap-2 rounded-full border border-green/35 bg-green-soft px-3 py-1 text-sm text-fg">
             <Check aria-hidden className="size-4 text-green" />
-            Saved to your Notebook.
+            Discovery Card saved to your Notebook.
           </p>
         )}
         <h1 tabIndex={-1} className="text-title mt-3 text-fg outline-none">
