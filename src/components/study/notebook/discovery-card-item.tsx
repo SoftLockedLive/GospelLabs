@@ -68,7 +68,7 @@ export function DiscoveryCardItem({ card }: { card: DiscoveryCard }) {
           <div className="inline-flex items-center gap-1">
             <NotebookPen aria-hidden className="size-3.5" />
             <dt className="sr-only">Notes</dt>
-            <dd>Your notes</dd>
+            <dd>Your note</dd>
           </div>
         )}
       </dl>

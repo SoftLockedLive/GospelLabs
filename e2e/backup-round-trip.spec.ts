@@ -55,7 +55,7 @@ test("a 1.0 backup imports, and every 1.1 field survives export and import", asy
   await page.goto("/investigations/new?question=forgiveness-before-the-atonement");
   await page.getByRole("textbox", { name: "Context" }).fill("For a lesson.");
   await goToSection(page, "Research");
-  await page.getByRole("textbox", { name: "Your notes" }).fill("Verse 10 ties healing to forgiveness.");
+  await page.getByRole("textbox", { name: "Your note" }).fill("Verse 10 ties healing to forgiveness.");
   await page.getByRole("checkbox", { name: /explored this step/ }).check();
   await expectSaved(page);
 

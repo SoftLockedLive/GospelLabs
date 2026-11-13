@@ -32,7 +32,7 @@ test("explore a trail in any order, record discoveries, and resume where you lef
   // Steps aren't locked: jump to step 3, write, and mark it explored.
   await stepButton(page, /^Step 3:/).click();
   await expect(stepTitle(page)).toHaveText("As though He had already come");
-  await trailPanel(page).getByRole("textbox", { name: "Your notes" }).fill("Belief that Christ would come.");
+  await trailPanel(page).getByRole("textbox", { name: "Your note" }).fill("Belief that Christ would come.");
   await trailPanel(page).getByRole("checkbox", { name: /explored this step/ }).check();
   await expectSaved(page);
   await expect(page).toHaveURL(/\/investigations\/view\?id=/);
@@ -58,7 +58,7 @@ test("explore a trail in any order, record discoveries, and resume where you lef
   await goToSection(page, "Research");
   await expect(stepTitle(page)).toHaveText("Before Gethsemane and the cross");
   await stepButton(page, /^Step 3: .*\(explored\) \(has notes\)$/).click();
-  await expect(trailPanel(page).getByRole("textbox", { name: "Your notes" })).toHaveValue(
+  await expect(trailPanel(page).getByRole("textbox", { name: "Your note" })).toHaveValue(
     "Belief that Christ would come.",
   );
   await expect(trailPanel(page).getByRole("checkbox", { name: /explored this step/ })).toBeChecked();
