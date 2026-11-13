@@ -81,9 +81,6 @@ export function SaveDiscovery({ bundle, exploration, explorationReady, beforeSav
             <NotebookPen aria-hidden className="size-4 text-accent" />
             Keep what you’ve studied
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-muted">
-            Saving again updates the same card and keeps your notes.
-          </p>
           <ul className="mt-4 grid grid-cols-1 gap-2 text-sm sm:grid-cols-3">
             <SaveStat value={preview.highlights.length} label={preview.highlights.length === 1 ? "highlight" : "highlights"} />
             <SaveStat
@@ -98,7 +95,7 @@ export function SaveDiscovery({ bundle, exploration, explorationReady, beforeSav
             />
           </ul>
           <p className="mt-3 text-xs leading-relaxed text-subtle">
-            Tag highlights with themes or finish activities to mark them <ProvenanceLabel provenance="demonstrated" className="align-middle" />.
+            Themes you tag or work out in activities are marked <ProvenanceLabel provenance="demonstrated" className="align-middle" />.
           </p>
         </div>
 
