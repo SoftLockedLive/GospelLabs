@@ -148,5 +148,5 @@ test("study activity options: side questions and reflection prompts can be turne
   await expect(article.getByText("Take a quiet moment with this question. Writing is turned off in Settings.")).toBeVisible();
   await expect(article.getByRole("textbox")).toHaveCount(0);
   await article.getByRole("button", { name: "Continue", exact: true }).click();
-  await expect(article.getByRole("button", { name: "See your discovery" })).toBeEnabled();
+  await expect(article.getByRole("button", { name: "Save your Discovery Card" })).toBeEnabled();
 });

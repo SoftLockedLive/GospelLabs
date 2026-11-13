@@ -242,7 +242,7 @@ export function StepView(props: StepViewProps) {
             ) : isLast ? (
               <Button size="lg" onClick={onFinish} disabled={!completion.complete || finishing} className="w-full sm:w-auto">
                 <Flag aria-hidden />
-                {finishing ? "Saving your discovery…" : "See your discovery"}
+                {finishing ? "Saving your Discovery Card…" : "Save your Discovery Card"}
               </Button>
             ) : (
               <Button size="lg" onClick={() => dispatch({ type: "next" })} className="w-full sm:w-auto">

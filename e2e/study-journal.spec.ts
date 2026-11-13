@@ -77,7 +77,7 @@ test("reflections written while studying appear in the Journal, where they were 
     await solveStep(page, step, "easy", { reflection: isReflection ? "I can come back every time." : undefined, next: step !== steps.at(-1) });
   }
   // Finishing saves a Discovery Card, which keeps a copy of the reflection.
-  await page.getByRole("button", { name: "See your discovery" }).click();
+  await page.getByRole("button", { name: "Save your Discovery Card" }).click();
   await expect(page.getByRole("heading", { level: 1, name: inv.title })).toBeVisible();
 
   await page.goto("/notebook?view=journal");

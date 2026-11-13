@@ -282,7 +282,7 @@ test("difficulty can change mid-way without losing finished steps; side question
   await solveStep(page, descendedBelow, "easy");
   await solveStep(page, strengthToBear, "easy");
   await solveStep(page, whoIsWithYou, "easy", { reflection: "Doctrine and Covenants 121:7–8, when it feels heavy.", next: false });
-  await page.getByRole("button", { name: "See your discovery" }).click();
+  await page.getByRole("button", { name: "Save your Discovery Card" }).click();
 
   // The discovery: saved, with what was worked out apart from what was shown.
   await expect(page.getByRole("heading", { level: 1, name: inv.title })).toBeVisible();
@@ -403,7 +403,7 @@ test("studying a finished investigation again updates the same Discovery Card, a
   await expect(stepArticle(page, quick[0])).toBeVisible();
   await expect(stepStatus(page, 0)).toHaveAccessibleName(/not started|in progress/);
   for (const [index, step] of quick.entries()) await solveStep(page, step, "easy", { next: index < quick.length - 1 });
-  await page.getByRole("button", { name: "See your discovery" }).click();
+  await page.getByRole("button", { name: "Save your Discovery Card" }).click();
   await expect(page.getByRole("status").filter({ hasText: "Saved to your Notebook." })).toBeVisible();
   const cards = await readStore<DiscoveryCard>(page, "discoveries");
   expect(cards).toHaveLength(1);
@@ -511,7 +511,7 @@ test("a completion made in another tab isn't undone here, and finishing here too
   await other.goto(`/investigate/${ID}`);
   await other.getByRole("region", { name: "Continue" }).getByRole("button", { name: "Resume", exact: true }).click();
   for (const [index, step] of quick.entries()) await solveStep(other, step, "easy", { next: index < quick.length - 1 });
-  await other.getByRole("button", { name: "See your discovery" }).click();
+  await other.getByRole("button", { name: "Save your Discovery Card" }).click();
   await expect(other.getByRole("status").filter({ hasText: "Saved to your Notebook." })).toBeVisible();
   const [card] = await readStore<DiscoveryCard>(other, "discoveries");
   await other.close();
@@ -526,7 +526,7 @@ test("a completion made in another tab isn't undone here, and finishing here too
   // Finishing here updates that same card rather than making a second one.
   const rest = quick.slice(1);
   for (const [index, step] of rest.entries()) await solveStep(page, step, "easy", { next: index < rest.length - 1 });
-  await page.getByRole("button", { name: "See your discovery" }).click();
+  await page.getByRole("button", { name: "Save your Discovery Card" }).click();
   await expect(page.getByRole("status").filter({ hasText: "Saved to your Notebook." })).toBeVisible();
   const cards = await readStore<DiscoveryCard>(page, "discoveries");
   expect(cards).toHaveLength(1);

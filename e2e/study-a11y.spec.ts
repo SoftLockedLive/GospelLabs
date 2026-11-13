@@ -172,7 +172,7 @@ for (const theme of THEMES) {
       await expectNoViolations(page, `step ${index + 2}, ${activityAt(step, "medium").type} (${theme.name})`);
       await solveStep(page, step, "medium", { next: index < steps.length - 2 });
     }
-    await page.getByRole("button", { name: "See your discovery" }).click();
+    await page.getByRole("button", { name: "Save your Discovery Card" }).click();
     await expect(page.getByText("Saved to your Notebook.")).toBeVisible();
     await expectNoViolations(page, `the completion view (${theme.name})`);
 

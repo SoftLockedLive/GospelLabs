@@ -340,7 +340,7 @@ export async function completeInvestigation(page: Page, id: string, settings: { 
   for (const [index, step] of steps.entries()) {
     const last = index === steps.length - 1;
     await solveStep(page, step, settings.difficulty, { next: !last });
-    if (last) await stepArticle(page, step).getByRole("button", { name: "See your discovery" }).click();
+    if (last) await stepArticle(page, step).getByRole("button", { name: "Save your Discovery Card" }).click();
   }
   await expect(page.getByText("Saved to your Notebook.")).toBeVisible();
   return inv;

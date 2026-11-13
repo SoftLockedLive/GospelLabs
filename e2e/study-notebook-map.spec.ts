@@ -42,7 +42,7 @@ async function finishWithOneStepShown(page: Page) {
   await section.getByRole("button", { name: "Show me" }).click();
   await stepArticle(page, steps[0]).getByRole("button", { name: "Next step" }).click();
   for (const [index, step] of steps.slice(1).entries()) await solveStep(page, step, "medium", { next: index < steps.length - 2 });
-  await page.getByRole("button", { name: "See your discovery" }).click();
+  await page.getByRole("button", { name: "Save your Discovery Card" }).click();
   await expect(page.getByText("Saved to your Notebook.")).toBeVisible();
   const [card] = await readStore<DiscoveryCard>(page, "discoveries");
   return card;
