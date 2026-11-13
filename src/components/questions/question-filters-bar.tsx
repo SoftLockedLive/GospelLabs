@@ -70,7 +70,7 @@ export function QuestionFiltersBar({ filters, categories, resultIds, onChange }:
           ))}
         </Select>
       </div>
-      <RandomQuestionButton questionIds={resultIds} label="Random" />
+      <RandomQuestionButton questionIds={resultIds} />
     </div>
   );
 }

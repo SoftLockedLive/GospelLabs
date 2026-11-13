@@ -58,7 +58,6 @@ export default async function QuestionDetailPage({ params }: PageProps<"/questio
           <RandomQuestionButton
             questionIds={QUESTION_BANK.map((q) => q.id)}
             excludeId={question.id}
-            label="Another random question"
           />
         </div>
       </header>
