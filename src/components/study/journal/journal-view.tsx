@@ -168,7 +168,7 @@ function JournalFiltersBar({ filters, onChange }: { filters: JournalFilters; onC
         label="Show"
         options={[
           { value: "all", label: "Everything" },
-          { value: "entries", label: "Journal" },
+          { value: "entries", label: "Written here" },
           { value: "study", label: "From studying" },
         ]}
         value={group}
