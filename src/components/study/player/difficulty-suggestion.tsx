@@ -27,7 +27,7 @@ export function DifficultySuggestionBanner({ suggestion, onAccept, onDismiss }: 
         <span>
           {suggestion.direction === "up"
             ? `Recent steps came together quickly. ${next} asks you to ${what}.`
-            : `${next} asks you to ${what}, which can be a good way into the next steps.`}
+            : `${next} asks you to ${what}, which can be a good way in.`}
         </span>
       </p>
       <p className="mt-1.5 pl-6.5 text-xs text-subtle">
