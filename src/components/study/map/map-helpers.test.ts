@@ -4,7 +4,7 @@ import { buildDiscoveryGraph } from "@/domain/study/graph";
 import { discoveryCardSchema, personalConnectionSchema } from "@/domain/study/user-data";
 import { edgeSentence, edgeSentenceText, nodeAccessibleName, orderedEdges } from "./describe";
 import { labelWidth, wrapLabel } from "./labels";
-import { collisionRadius, computeMapLayout, layoutKey } from "./map-layout";
+import { computeMapLayout, layoutKey } from "./map-layout";
 
 const card = discoveryCardSchema.parse({
   id: "card-1",
@@ -70,10 +70,6 @@ describe("wrapLabel", () => {
 });
 
 describe("map layout", () => {
-  it("gives long labels more room", () => {
-    expect(collisionRadius(11, ["The Atonement of", "Jesus Christ"])).toBeGreaterThan(collisionRadius(11, ["Faith"]));
-  });
-
   it("positions every node and reuses the layout when only non-structural data changes", () => {
     const graph = buildDiscoveryGraph([card], [mine]);
     const layout = computeMapLayout(graph);
@@ -110,5 +106,14 @@ describe("describe", () => {
     expect(nodeAccessibleName(atonement, { isNew: true, selected: true })).toBe(
       "Gospel concept: Atonement. 3 connections. New since your last visit. Selected.",
     );
+  });
+});
+
+describe("the center's verse", () => {
+  it("is quoted exactly from 2 Nephi 25:26 as the app declares it", async () => {
+    const { CENTER_VERSE } = await import("./place-panel");
+    const { STUDY_CONTENT } = await import("@/lib/study-content");
+    const verse = [...STUDY_CONTENT.sources.values()].find((source) => source.label === CENTER_VERSE.reference);
+    expect(verse?.verses?.[0]?.text).toContain(CENTER_VERSE.text);
   });
 });

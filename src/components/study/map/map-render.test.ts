@@ -9,6 +9,7 @@ import { MapCanvas } from "./map-canvas";
 import { MapListView } from "./map-list-view";
 import { computeMapLayout } from "./map-layout";
 import { NodePanel } from "./node-panel";
+import { PlacePanel } from "./place-panel";
 import { ConnectionDialog } from "./connection-dialog";
 import { DiscoveryCardItem } from "../notebook/discovery-card-item";
 import { ResearchDiscoveries } from "../notebook/research-discoveries";
@@ -37,9 +38,21 @@ describe("map and notebook components render", () => {
   it("renders the canvas, list, panels, dialogs, and cards", () => {
     const canvas = renderToStaticMarkup(h(MapCanvas, { graph, layout, visible, selected: "concept:atonement", newRefs: new Set(["concept:mercy" as const]), initialFocus: null, onSelect: () => {}, onDeselect: () => {} }));
     expect(canvas).toContain("data-node");
-    expect(canvas).toContain('aria-label="Question: Is Jesus Christ the Son of God, the Savior of the world? 1 connection."');
-    const list = renderToStaticMarkup(h(MapListView, { graph, visible, newRefs: new Set<NodeRef>(), selected: null, onSelect: () => {} }));
+    expect(canvas).toContain('aria-label="Question: Is Jesus Christ the Son of God, the Savior of the world? Branch: Your questions. 1 connection."');
+    expect(canvas).toContain('aria-label="Jesus Christ, the center of your Map."');
+    expect(canvas).toContain('aria-label="Branch: His word. 1 item."');
+    expect(canvas).toContain('aria-label="Branch: His character. Nothing here yet."');
+    expect(canvas).toContain('aria-label="Jesus Christ, back to the center"');
+    const list = renderToStaticMarkup(h(MapListView, { graph, christ: layout.christ, newRefs: new Set<NodeRef>(), selected: null, onSelect: () => {} }));
     expect(list).toContain("Alma 7:11–12 teaches Atonement");
+    // The list follows the Map's shape: the Savior, then each branch in order.
+    const order = ["Jesus Christ", "His word", "His character", "What He taught", "Your questions"].map((heading) => list.indexOf(`>${heading}</h2>`));
+    expect(order.every((index) => index >= 0)).toBe(true);
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
+    for (const branch of [null, "word", "character"] as const) {
+      const panel = renderToStaticMarkup(h(PlacePanel, { graph, christ: layout.christ, branch, newRefs: new Set<NodeRef>(), onCenter() {}, onBranch() {}, onNavigate() {} }));
+      expect(panel).toContain(branch === null ? "Jesus Christ" : branch === "word" ? "Alma 7:11–12" : "Nothing here yet.");
+    }
     for (const node of graph.nodes) {
       const panel = renderToStaticMarkup(h(NodePanel, { graph, node, cardsById: new Map([[card.id, card], [passage.id, passage]]), isNew: true, onClose() {}, onNavigate() {}, onConnect() {}, onEditConnection() {}, onDeleteConnection() {} }));
       expect(panel).toContain(node.label.replace("&", "&amp;"));

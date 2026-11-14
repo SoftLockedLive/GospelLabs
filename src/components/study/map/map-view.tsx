@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpenText, Compass, FileWarning, List, NotebookText, Plus, SlidersHorizontal, Waypoints } from "lucide-react";
+import { BookOpenText, Compass, FileWarning, List, NotebookText, Plus, Waypoints } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { StorageErrorState } from "@/components/investigations/storage-error-state";
@@ -8,23 +8,29 @@ import { Button, ButtonLink } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { PageHeader } from "@/components/ui/page-header";
 import { SegmentedControl, type SegmentedOption } from "@/components/ui/segmented-control";
+import { BRANCH_LABELS, BRANCH_OF_KIND, MAP_BRANCHES, type MapBranch } from "@/domain/study/christ-map";
 import { buildDiscoveryGraph, nodesNewSince } from "@/domain/study/graph";
 import type { DiscoveryCard, PersonalConnection } from "@/domain/study/user-data";
-import { isNodeRef, NODE_KIND_LABELS, NODE_KINDS, type NodeKind, type NodeRef } from "@/domain/study/vocabulary";
-import { cn } from "@/lib/cn";
-import { readPreferences, updatePreferences } from "@/lib/preferences";
+import { isNodeRef, NODE_KIND_LABELS, NODE_KINDS, type NodeRef } from "@/domain/study/vocabulary";
+import { currentMotionLevel, readPreferences, updatePreferences } from "@/lib/preferences";
 import { explorerHref, investigateHref, mapHref, notebookHref } from "@/lib/routes";
 import { useDiscoveryCards, usePersonalConnections } from "@/persistence/study-hooks";
 import { ConnectionDialog, type ConnectionEditor } from "./connection-dialog";
 import { DeleteConnectionDialog } from "./delete-connection-dialog";
-import { MapCanvas, type MapCanvasHandle } from "./map-canvas";
-import { computeMapLayout } from "./map-layout";
+import { MAP_CANVAS_ID, MapCanvas, type MapCanvasHandle } from "./map-canvas";
+import { branchPlace, computeMapLayout, placeBranch, type MapPlace } from "./map-layout";
 import { listItemId, MapListView } from "./map-list-view";
 import { NODE_PANEL_TITLE_ID, NodePanel } from "./node-panel";
+import { PLACE_PANEL_TITLE_ID, PlacePanel } from "./place-panel";
 import { EDGE_LEGEND, EdgeSwatch, KindSwatch } from "./node-style";
 
 const NO_CARDS: DiscoveryCard[] = [];
 const NO_CONNECTIONS: PersonalConnection[] = [];
+
+/** The kinds of things on each branch, for the key under the Map. */
+const KINDS_ON: Record<MapBranch, (typeof NODE_KINDS)[number][]> = Object.fromEntries(
+  MAP_BRANCHES.map((branch) => [branch, NODE_KINDS.filter((kind) => BRANCH_OF_KIND[kind] === branch)]),
+) as Record<MapBranch, (typeof NODE_KINDS)[number][]>;
 
 type ViewMode = "graph" | "list";
 
@@ -34,9 +40,11 @@ const VIEW_OPTIONS: readonly SegmentedOption<ViewMode>[] = [
 ];
 
 /**
- * The Discovery Map (/map, optionally ?node=kind:id). Computed from the
- * learner's Discovery Cards and their own connections, never prepopulated:
- * it grows only from what they actually discover.
+ * The Discovery Map (/map, optionally ?node=kind:id). Jesus Christ is at the
+ * center, and everything a learner discovers hangs on one of four branches
+ * reaching out from Him (see christ-map.ts). Computed from the learner's
+ * Discovery Cards and their own connections, never prepopulated: it grows
+ * only from what they actually discover.
  */
 export function MapView() {
   const router = useRouter();
@@ -50,10 +58,8 @@ export function MapView() {
   const [initialFocus] = useState<NodeRef | null>(() => (isNodeRef(nodeParam) ? nodeParam : null));
   const [since] = useState<string | undefined>(() => (typeof window === "undefined" ? undefined : readPreferences().lastMapVisit));
   const [mode, setMode] = useState<ViewMode>("graph");
-  const [hiddenKinds, setHiddenKinds] = useState<ReadonlySet<NodeKind>>(() => new Set());
-  /** Phones: the kind filters sit behind one button, so the map itself starts on the first screen. */
-  const [kindsOpen, setKindsOpen] = useState(false);
-  const kindsId = useId();
+  /** The Savior at the center or a branch, when one of those is open (a node is open through ?node=). */
+  const [place, setPlace] = useState<MapPlace | null>(null);
   const [editor, setEditor] = useState<ConnectionEditor | null>(null);
   const [editorKey, setEditorKey] = useState(0);
   const [pendingDelete, setPendingDelete] = useState<PersonalConnection | null>(null);
@@ -65,18 +71,11 @@ export function MapView() {
   const layout = useMemo(() => computeMapLayout(graph), [graph]);
   const cardsById = useMemo(() => new Map(cards.map((card) => [card.id, card])), [cards]);
   const newRefs = useMemo(() => nodesNewSince(graph, since), [graph, since]);
-  const kindCounts = useMemo(() => {
-    const counts = new Map<NodeKind, number>();
-    for (const node of graph.nodes) counts.set(node.kind, (counts.get(node.kind) ?? 0) + 1);
-    return counts;
-  }, [graph]);
 
   const selected = isNodeRef(nodeParam) && graph.nodeByRef.has(nodeParam) ? nodeParam : null;
   const selectedNode = selected ? graph.nodeByRef.get(selected) : undefined;
-  const visible = useMemo(
-    () => new Set(graph.nodes.filter((node) => !hiddenKinds.has(node.kind) || node.ref === selected).map((node) => node.ref)),
-    [graph, hiddenKinds, selected],
-  );
+  const openPlace = selected ? null : place;
+  const visible = useMemo(() => new Set(graph.nodes.map((node) => node.ref)), [graph]);
 
   const ready = cardsState.status === "ready" && connectionsState.status === "ready";
 
@@ -87,9 +86,28 @@ export function MapView() {
 
   const labelOf = (ref: NodeRef) => graph.nodeByRef.get(ref)?.label ?? ref;
 
+  /** Phones: details open as a sheet over the lower part of the screen, so bring the Map to the top. */
+  const bringMapUp = () => {
+    if (mode !== "graph" || window.matchMedia("(min-width: 1024px)").matches) return;
+    const box = document.getElementById(MAP_CANVAS_ID);
+    if (box && box.getBoundingClientRect().top > 24) box.scrollIntoView({ block: "start", behavior: currentMotionLevel() === "off" ? "auto" : "smooth" });
+  };
+
   const select = (ref: NodeRef) => {
+    bringMapUp();
+    setPlace(null);
     router.replace(mapHref(ref), { scroll: false });
     setAnnouncement(`Showing details for ${labelOf(ref)}.`);
+  };
+
+  const selectPlace = (next: MapPlace) => {
+    const centerNode = layout.christ.centerNode;
+    if (next === "christ" && centerNode) return select(centerNode);
+    bringMapUp();
+    setPlace(next);
+    if (selected) router.replace(mapHref(), { scroll: false });
+    const branch = placeBranch(next);
+    setAnnouncement(branch ? `Showing ${BRANCH_LABELS[branch]}.` : "Showing Jesus Christ, at the center.");
   };
 
   const navigate = (ref: NodeRef) => {
@@ -98,12 +116,21 @@ export function MapView() {
     else document.getElementById(listItemId(ref))?.scrollIntoView({ block: "nearest" });
   };
 
+  const navigatePlace = (next: MapPlace) => {
+    selectPlace(next);
+    if (mode === "graph") canvas.current?.centerOn(next);
+    else document.getElementById(listItemId(next))?.scrollIntoView({ block: "nearest" });
+    // The panel changes under the button that was pressed: move focus to its new title.
+    requestAnimationFrame(() => focusHeading(document.getElementById(PLACE_PANEL_TITLE_ID) ?? document.getElementById(NODE_PANEL_TITLE_ID)));
+  };
+
   const deselect = () => {
-    const previous = selected;
-    router.replace(mapHref(), { scroll: false });
+    const previous = selected ?? openPlace;
+    setPlace(null);
+    if (selected) router.replace(mapHref(), { scroll: false });
     setAnnouncement("Details closed.");
     if (!previous) return;
-    // Give focus back to the node (or its list entry) the details belonged to.
+    // Give focus back to what the details belonged to (on the Map or in the list).
     requestAnimationFrame(() => {
       if (mode === "graph") canvas.current?.focusNode(previous);
       else document.getElementById(listItemId(previous))?.focus();
@@ -113,14 +140,6 @@ export function MapView() {
   const openEditor = (value: ConnectionEditor) => {
     setEditorKey((key) => key + 1);
     setEditor(value);
-  };
-
-  const toggleKind = (kind: NodeKind) => {
-    const next = new Set(hiddenKinds);
-    if (next.has(kind)) next.delete(kind);
-    else next.add(kind);
-    setHiddenKinds(next);
-    setAnnouncement(`${next.has(kind) ? "Hiding" : "Showing"} ${NODE_KIND_LABELS[kind].toLowerCase()} items.`);
   };
 
   // The description is about selecting things, so it's left off while the Map is still empty.
@@ -155,18 +174,9 @@ export function MapView() {
     );
   }
 
-  if (graph.nodes.length === 0) {
-    return (
-      <div className="flex flex-col gap-8">
-        {header}
-        <MapEmptyState />
-      </div>
-    );
-  }
-
   const unreadable = cardsState.value.unreadable + connectionsState.value.unreadable;
   const missing = nodeParam !== null && selected === null;
-  const kinds = NODE_KINDS.filter((kind) => (kindCounts.get(kind) ?? 0) > 0);
+  const empty = graph.nodes.length === 0;
 
   return (
     <div className="flex flex-col gap-6">
@@ -192,59 +202,14 @@ export function MapView() {
         </div>
       )}
 
-      <div className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-3">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <SegmentedControl
-            label="View as"
-            options={VIEW_OPTIONS}
-            value={mode}
-            onChange={setMode}
-            className="w-full min-[480px]:w-auto"
-          />
-          {newRefs.size > 0 && (
-            <p className="flex items-center gap-2 text-sm text-muted">
-              <span aria-hidden className="motion-pulse-new inline-block size-2 rounded-full bg-accent" />
-              {newRefs.size} new since your last visit
-            </p>
-          )}
-          <div className="flex w-full flex-wrap gap-2 min-[480px]:w-auto">
-            <Button
-              variant="secondary"
-              aria-expanded={kindsOpen}
-              aria-controls={kindsId}
-              onClick={() => setKindsOpen((open) => !open)}
-              className="h-11 sm:hidden"
-            >
-              <SlidersHorizontal aria-hidden />
-              {hiddenKinds.size ? `Filter (${kinds.length - kinds.filter((kind) => hiddenKinds.has(kind)).length} of ${kinds.length})` : "Filter"}
-            </Button>
-            <Button onClick={() => openEditor({ mode: "create", from: selected })} disabled={graph.nodes.length < 2} className="h-11 sm:h-10">
-              <Plus aria-hidden />
-              Add a connection
-            </Button>
-          </div>
-        </div>
-        <div id={kindsId} role="group" aria-label="Show on your Map" className={cn("flex-wrap gap-2 sm:flex", kindsOpen ? "flex" : "hidden")}>
-          {kinds.map((kind) => {
-            const shown = !hiddenKinds.has(kind);
-            return (
-              <button
-                key={kind}
-                type="button"
-                aria-pressed={shown}
-                onClick={() => toggleKind(kind)}
-                className={cn(
-                  "inline-flex min-h-11 items-center gap-2 rounded-full border px-3 text-sm transition-colors sm:min-h-9",
-                  shown ? "border-line-strong bg-surface-raised text-fg hover:border-accent/50" : "border-dashed border-line text-subtle line-through decoration-subtle/60 hover:text-muted",
-                )}
-              >
-                <KindSwatch kind={kind} className={cn(!shown && "opacity-40")} />
-                {NODE_KIND_LABELS[kind]}
-                <span className="text-xs text-subtle">{kindCounts.get(kind)}</span>
-              </button>
-            );
-          })}
-        </div>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <SegmentedControl label="View as" options={VIEW_OPTIONS} value={mode} onChange={setMode} className="w-full min-[480px]:w-auto" />
+        {newRefs.size > 0 && (
+          <p className="flex items-center gap-2 text-sm text-muted">
+            <span aria-hidden className="motion-pulse-new inline-block size-2 rounded-full bg-accent" />
+            New since your last visit
+          </p>
+        )}
       </div>
 
       <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_22rem] xl:grid-cols-[minmax(0,1fr)_25rem]">
@@ -256,9 +221,11 @@ export function MapView() {
               layout={layout}
               visible={visible}
               selected={selected}
+              selectedPlace={openPlace}
               newRefs={newRefs}
               initialFocus={initialFocus}
               onSelect={select}
+              onSelectPlace={selectPlace}
               onDeselect={deselect}
               describedBy={hintId}
             />
@@ -266,20 +233,58 @@ export function MapView() {
               Drag to move, pinch to zoom.
               <span className="sr-only">
                 {" "}
-                With a keyboard, Tab to the map, use the arrow keys to move between items, Enter to see details, and Escape
-                to close them.
+                Jesus Christ is at the center, with four branches around Him. With a keyboard, Tab to the map, use the
+                arrow keys to move, Enter to see details, Escape to close them, and Home to return to the center.
               </span>
             </p>
           </div>
-          {mode === "list" && <MapListView graph={graph} visible={visible} newRefs={newRefs} selected={selected} onSelect={select} />}
-          <ul aria-label="Line styles" className="flex flex-wrap gap-x-5 gap-y-2 pt-1 text-xs text-muted">
-            {EDGE_LEGEND.map(({ style, label }) => (
-              <li key={style} className="inline-flex items-center gap-2">
-                <EdgeSwatch style={style} />
-                {label}
-              </li>
-            ))}
-          </ul>
+          {mode === "list" && (
+            <MapListView
+              graph={graph}
+              christ={layout.christ}
+              newRefs={newRefs}
+              selected={selected}
+              selectedPlace={openPlace}
+              onSelect={select}
+              onSelectPlace={selectPlace}
+            />
+          )}
+          {empty ? (
+            <MapEmptyState />
+          ) : (
+            <div className="flex flex-col gap-3 pt-1">
+              <Button
+                variant="secondary"
+                onClick={() => openEditor({ mode: "create", from: selected })}
+                disabled={graph.nodes.length < 2}
+                className="h-11 self-start sm:h-10"
+              >
+                <Plus aria-hidden />
+                Add a connection
+              </Button>
+              <ul aria-label="What hangs on each branch" className="grid grid-cols-1 gap-x-6 gap-y-1.5 text-xs text-muted min-[480px]:grid-cols-2">
+                {MAP_BRANCHES.map((branch) => (
+                  <li key={branch} className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <span className="font-semibold text-fg">{BRANCH_LABELS[branch]}</span>
+                    {KINDS_ON[branch].map((kind) => (
+                      <span key={kind} className="inline-flex items-center gap-1.5">
+                        <KindSwatch kind={kind} className="size-3.5" />
+                        {NODE_KIND_LABELS[kind]}
+                      </span>
+                    ))}
+                  </li>
+                ))}
+              </ul>
+              <ul aria-label="Line styles" className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted">
+                {EDGE_LEGEND.map(({ style, label }) => (
+                  <li key={style} className="inline-flex items-center gap-2">
+                    <EdgeSwatch style={style} />
+                    {label}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
 
         {selectedNode ? (
@@ -294,18 +299,22 @@ export function MapView() {
             onConnect={(from) => openEditor({ mode: "create", from })}
             onEditConnection={(connection) => openEditor({ mode: "edit", connection })}
             onDeleteConnection={setPendingDelete}
+            onCenter={() => navigatePlace("christ")}
+            onBranch={(branch) => navigatePlace(branchPlace(branch))}
           />
         ) : (
-          <aside aria-label="About your Map" className="hidden flex-col gap-4 rounded-2xl border border-dashed border-line-strong p-5 lg:sticky lg:top-6 lg:flex">
-            <ul aria-label="Kinds of items" className="flex flex-col gap-2 text-sm text-muted">
-              {kinds.map((kind) => (
-                <li key={kind} className="flex items-center gap-2.5">
-                  <KindSwatch kind={kind} />
-                  {NODE_KIND_LABELS[kind]}
-                </li>
-              ))}
-            </ul>
-          </aside>
+          <PlacePanel
+            key={openPlace ?? "resting"}
+            graph={graph}
+            christ={layout.christ}
+            branch={openPlace ? placeBranch(openPlace) : null}
+            newRefs={newRefs}
+            resting={openPlace === null}
+            onClose={openPlace ? deselect : undefined}
+            onCenter={() => navigatePlace("christ")}
+            onBranch={(branch) => navigatePlace(branchPlace(branch))}
+            onNavigate={navigate}
+          />
         )}
       </div>
 

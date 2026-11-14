@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, ChevronDown, Link2, Pencil, Plus, Trash2, X } from "lucide-react";
+import { ArrowRight, ChevronDown, ChevronRight, Link2, Pencil, Plus, Trash2, X } from "lucide-react";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { ORIGIN_ICONS, ORIGIN_LINK_LABELS, originHref } from "@/components/study/notebook/origin";
@@ -9,6 +9,7 @@ import { ProvenanceLabel } from "@/components/study/shared/provenance";
 import { SourceLink } from "@/components/study/shared/source-card";
 import { Badge } from "@/components/ui/badge";
 import { Button, ButtonLink } from "@/components/ui/button";
+import { BRANCH_LABELS, BRANCH_OF_KIND, CENTER_REF, type MapBranch } from "@/domain/study/christ-map";
 import { otherEnd, type DiscoveryGraph, type GraphEdge, type GraphNode } from "@/domain/study/graph";
 import { ORIGIN_LABELS } from "@/domain/study/notebook";
 import type { DiscoveryCard, PersonalConnection } from "@/domain/study/user-data";
@@ -30,9 +31,52 @@ interface NodePanelProps {
   onConnect: (from: NodeRef) => void;
   onEditConnection: (connection: PersonalConnection) => void;
   onDeleteConnection: (connection: PersonalConnection) => void;
+  /** Back to the Savior at the center, or to the item's branch. */
+  onCenter?: () => void;
+  onBranch?: (branch: MapBranch) => void;
 }
 
 export const NODE_PANEL_TITLE_ID = "map-node-panel-title";
+
+/**
+ * The details sheet. Below lg it is a bottom sheet resting on the tab bar (56px items + 1px border + the safe area).
+ * The tab bar sits above <main>'s stacking context, so a sheet reaching the screen's bottom edge would hide its last
+ * items behind it.
+ */
+export const MAP_SHEET_CLASS = cn(
+  "motion-reveal fixed inset-x-0 bottom-[calc(3.5rem+1px+env(safe-area-inset-bottom))] z-40 flex max-h-[62dvh] flex-col rounded-t-2xl border-t border-line-strong bg-surface shadow-[0_-12px_40px_-12px_rgb(0_0_0/0.45)]",
+  "lg:sticky lg:top-6 lg:bottom-auto lg:z-auto lg:max-h-[calc(100dvh-3rem)] lg:self-start lg:rounded-2xl lg:border lg:shadow-none",
+);
+
+/** The way back from an item to the Savior: "Jesus Christ › His word". */
+export function MapTrail({ branch, onCenter, onBranch }: { branch: MapBranch | null; onCenter: () => void; onBranch?: (branch: MapBranch) => void }) {
+  const crumb = "inline-flex min-h-11 items-center rounded-md text-sm font-medium text-accent underline-offset-4 hover:underline sm:min-h-8";
+  return (
+    <nav aria-label="Where it is on your Map">
+      <ol className="flex flex-wrap items-center gap-x-1.5 text-sm">
+        <li>
+          <button type="button" onClick={onCenter} className={crumb}>
+            Jesus Christ
+          </button>
+        </li>
+        {branch && (
+          <li className="flex items-center gap-1.5">
+            <ChevronRight aria-hidden className="size-3.5 text-subtle" />
+            {onBranch ? (
+              <button type="button" onClick={() => onBranch(branch)} className={crumb}>
+                {BRANCH_LABELS[branch]}
+              </button>
+            ) : (
+              <span aria-current="location" className="font-medium text-fg">
+                {BRANCH_LABELS[branch]}
+              </span>
+            )}
+          </li>
+        )}
+      </ol>
+    </nav>
+  );
+}
 
 /**
  * Details for the selected node: what it is, where the learner met it, how it
@@ -40,7 +84,19 @@ export const NODE_PANEL_TITLE_ID = "map-node-panel-title";
  * ways back to the original study. A bottom sheet on small screens, a side
  * panel on large ones.
  */
-export function NodePanel({ graph, node, cardsById, isNew, onClose, onNavigate, onConnect, onEditConnection, onDeleteConnection }: NodePanelProps) {
+export function NodePanel({
+  graph,
+  node,
+  cardsById,
+  isNew,
+  onClose,
+  onNavigate,
+  onConnect,
+  onEditConnection,
+  onDeleteConnection,
+  onCenter,
+  onBranch,
+}: NodePanelProps) {
   const [collapsed, setCollapsed] = useState(false);
   const edges = orderedEdges(graph, node);
   const relationships = edges.filter((edge) => edge.kind !== "explored");
@@ -56,15 +112,11 @@ export function NodePanel({ graph, node, cardsById, isNew, onClose, onNavigate, 
           onClose();
         }
       }}
-      className={cn(
-        // Below lg it is a bottom sheet resting on the tab bar (56px items + 1px border + the safe area). The tab bar sits
-        // above <main>'s stacking context, so a sheet reaching the screen's bottom edge would hide its last items behind it.
-        "motion-reveal fixed inset-x-0 bottom-[calc(3.5rem+1px+env(safe-area-inset-bottom))] z-40 flex max-h-[62dvh] flex-col rounded-t-2xl border-t border-line-strong bg-surface shadow-[0_-12px_40px_-12px_rgb(0_0_0/0.45)]",
-        "lg:sticky lg:top-6 lg:bottom-auto lg:z-auto lg:max-h-[calc(100dvh-3rem)] lg:self-start lg:rounded-2xl lg:border lg:shadow-none",
-      )}
+      className={MAP_SHEET_CLASS}
     >
       <header className="flex items-start gap-3 border-b border-line px-4 pt-3 pb-3 sm:px-5 lg:pt-4">
         <div className="min-w-0 flex-1">
+          {onCenter && node.ref !== CENTER_REF && <MapTrail branch={BRANCH_OF_KIND[node.kind]} onCenter={onCenter} onBranch={onBranch} />}
           <p className={cn("flex flex-wrap items-center gap-2 text-xs font-medium", KIND_TONES[node.kind].text)}>
             <KindSwatch kind={node.kind} />
             {NODE_KIND_LABELS[node.kind]}
@@ -137,14 +189,12 @@ export function NodePanel({ graph, node, cardsById, isNew, onClose, onNavigate, 
           action={
             <Button variant="ghost" size="sm" className="h-11 sm:h-8" onClick={() => onConnect(node.ref)}>
               <Plus aria-hidden />
-              Connect
+              Add a connection
             </Button>
           }
         >
           {relationships.length === 0 ? (
-            <p className="text-sm text-muted">
-              No connections yet. Use <span className="text-fg">Connect</span> to add one.
-            </p>
+            <p className="text-sm text-muted">No connections yet.</p>
           ) : (
             <ul className="flex flex-col gap-3">
               {relationships.map((edge) => (

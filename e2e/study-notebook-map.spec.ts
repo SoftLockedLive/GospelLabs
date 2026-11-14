@@ -9,6 +9,7 @@
  */
 import { expect, test, type Page } from "@playwright/test";
 import type { CheckedActivity } from "@/domain/study/content-schema";
+import { layoutChristMap, MAP_BRANCHES } from "@/domain/study/christ-map";
 import { buildDiscoveryGraph } from "@/domain/study/graph";
 import type { DiscoveryCard, PersonalConnection } from "@/domain/study/user-data";
 import { RELATION_LABELS, RELATION_PHRASES, type NodeRef } from "@/domain/study/vocabulary";
@@ -66,11 +67,17 @@ async function openListView(page: Page) {
 /** Every node label shown in the Map's List view. */
 const listedNodes = (page: Page) => page.getByRole("main").getByRole("heading", { level: 3 });
 
-/** The node labels the Map should show for what's stored, computed with the app's own graph builder. */
+/**
+ * The node labels the Map should show for what's stored, in the List view's order (the Savior, then each branch
+ * in the order things were found), computed with the app's own graph builder and layout.
+ */
 async function expectedNodeLabels(page: Page) {
   const cards = await readStore<DiscoveryCard>(page, "discoveries");
   const connections = await readStore<PersonalConnection>(page, "personalConnections");
-  return buildDiscoveryGraph(cards, connections).nodes.map((node) => node.label);
+  const graph = buildDiscoveryGraph(cards, connections);
+  const christ = layoutChristMap(graph.nodes);
+  const refs = [...(christ.centerNode ? [christ.centerNode] : []), ...MAP_BRANCHES.flatMap((branch) => christ.branches[branch].refs)];
+  return refs.map((ref) => graph.nodeByRef.get(ref)!.label);
 }
 
 const nodeItem = (page: Page, label: string) =>

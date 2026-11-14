@@ -41,15 +41,26 @@ export function orderedEdges(graph: DiscoveryGraph, node: GraphNode): GraphEdge[
 }
 
 /** What a screen reader hears on a node in the graph. */
-export function nodeAccessibleName(node: GraphNode, options: { isNew?: boolean; selected?: boolean } = {}): string {
+export function nodeAccessibleName(node: GraphNode, options: { isNew?: boolean; selected?: boolean; branch?: string } = {}): string {
   const count = node.edgeIds.length;
   const label = /[.?!…]$/.test(node.label) ? node.label : `${node.label}.`;
   return [
     `${NODE_KIND_LABELS[node.kind]}: ${label}`,
+    options.branch ? `Branch: ${options.branch}.` : "",
     count === 0 ? "No connections yet." : `${count} ${count === 1 ? "connection" : "connections"}.`,
     options.isNew ? "New since your last visit." : "",
     options.selected ? "Selected." : "",
   ]
+    .filter(Boolean)
+    .join(" ");
+}
+
+/** What a screen reader hears on the Savior at the center of the Map. */
+export const CHRIST_ACCESSIBLE_NAME = "Jesus Christ, the center of your Map.";
+
+/** What a screen reader hears on a branch. */
+export function branchAccessibleName(label: string, count: number, open = false): string {
+  return [`Branch: ${label}.`, count === 0 ? "Nothing here yet." : `${count} ${count === 1 ? "item" : "items"}.`, open ? "Selected." : ""]
     .filter(Boolean)
     .join(" ");
 }

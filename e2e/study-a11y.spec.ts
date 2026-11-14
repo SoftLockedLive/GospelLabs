@@ -132,7 +132,8 @@ for (const theme of THEMES) {
     await page.goto("/connect");
     // Today's session varies by date, and so does how many sections it has: continue until its pause is offered.
     const pause = page.getByRole("button", { name: "Take a moment" });
-    for (let i = 0; i < 4 && !(await pause.isVisible()); i++) await page.getByRole("button", { name: "Continue", exact: true }).click();
+    const next = page.getByRole("main").getByRole("article").getByRole("button", { name: /^(Continue|Next phrase)$/ });
+    for (let i = 0; i < 12 && !(await pause.isVisible()); i++) await next.click();
     await pause.click();
     await expectNoViolations(page, `/connect at the end of a session (${theme.name})`);
   });
@@ -301,34 +302,41 @@ test("the Map works from the keyboard: Tab in, arrows between items, Enter for d
   await expect(nodes.first()).toBeVisible();
   const focusedNode = () => page.evaluate(() => document.activeElement?.getAttribute("data-node") ?? null);
 
-  // The map is one tab stop.
+  // The map is one tab stop, and it starts at the Savior in the center.
   for (let i = 0; i < 80 && !(await focusedNode()); i++) await page.keyboard.press("Tab");
-  const start = await focusedNode();
-  expect(start).not.toBeNull();
+  expect(await focusedNode()).toBe("christ");
   // A focused node draws an accent ring around itself (an SVG circle shown on :focus-visible) instead of an outline.
   const ringShown = () =>
     page.evaluate(() =>
-      [...(document.activeElement?.querySelectorAll("circle") ?? [])].some(
-        (circle) => (circle.getAttribute("class") ?? "").includes("group-focus-visible:opacity-100") && getComputedStyle(circle).opacity === "1",
+      [...(document.activeElement?.querySelectorAll("circle, rect") ?? [])].some(
+        (shape) => (shape.getAttribute("class") ?? "").includes("group-focus-visible:opacity-100") && getComputedStyle(shape).opacity === "1",
       ),
     );
   expect(await page.evaluate(() => document.activeElement?.matches(":focus-visible"))).toBe(true);
   await expect.poll(ringShown, { message: "A focused Map node shows its focus ring" }).toBe(true);
-  // Arrow keys move to another item; Home and End reach the ends.
+  // End reaches the last item; Home always returns to the Savior.
   await page.keyboard.press("End");
-  const end = await focusedNode();
+  expect(await focusedNode()).not.toBe("christ");
   await page.keyboard.press("Home");
-  const home = await focusedNode();
-  expect(new Set([start, end, home]).size).toBeGreaterThan(1);
-  let moved = false;
-  for (const key of ["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp"]) {
+  expect(await focusedNode()).toBe("christ");
+
+  // Up from the center is the "His word" branch; Enter opens it, and Escape returns to it.
+  await page.keyboard.press("ArrowUp");
+  expect(await focusedNode()).toBe("branch:word");
+  await page.keyboard.press("Enter");
+  const branch = page.getByRole("complementary", { name: "His word" });
+  await expect(branch).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(branch).toHaveCount(0);
+  await expect.poll(focusedNode).toBe("branch:word");
+
+  // Arrow keys reach the items hanging on the branches.
+  const isItem = (target: string | null) => !!target && target !== "christ" && !target.startsWith("branch:");
+  for (const key of ["ArrowUp", "ArrowDown", "ArrowRight", "ArrowDown", "ArrowLeft", "ArrowLeft", "ArrowDown"]) {
+    if (isItem(await focusedNode())) break;
     await page.keyboard.press(key);
-    if ((await focusedNode()) !== home) {
-      moved = true;
-      break;
-    }
   }
-  expect(moved, "An arrow key moves focus to another item").toBe(true);
+  expect(isItem(await focusedNode()), "An arrow key moves focus to an item").toBe(true);
 
   // Enter opens the item's details; Escape closes them and focus returns to the item.
   const ref = (await focusedNode())!;
