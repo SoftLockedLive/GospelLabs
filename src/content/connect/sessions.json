@@ -14,6 +14,27 @@
         "“Jesus wept.” He had already told Martha that her brother would rise again (John 11:23), and soon He would call Lazarus out of the tomb (John 11:43). John records His tears all the same.",
         "Those watching read His tears as love: “Behold how he loved him!”"
       ],
+      "phrases": [
+        {
+          "verse": 35,
+          "phrase": "Jesus wept.",
+          "prompt": "Read these two words slowly. What do they show you about who He is?"
+        },
+        {
+          "verse": 34,
+          "phrase": "Where have ye laid him?",
+          "prompt": "He asked to be taken to the place of their grief. What does that show about how He comes to us?"
+        },
+        {
+          "verse": 36,
+          "phrase": "Behold how he loved him!",
+          "prompt": "Those watching saw His love in His tears. Where else in these verses do you see His love?"
+        }
+      ],
+      "witness": {
+        "sourceId": "isaiah-63-8-9",
+        "note": "Isaiah wrote of the Lord who became His people’s Saviour: “In all their affliction he was afflicted.” At Bethany, Jesus was troubled with those who grieved, and He wept with them."
+      },
       "ponder": [
         "What does it mean to you that the Savior wept, even after saying that Lazarus would rise again?",
         "Mary brought Him her grief just as it was. Is there something you would like to bring to Him just as it is?"
@@ -47,6 +68,22 @@
               "text": "Then said the Jews, Behold how he loved him!"
             }
           ]
+        },
+        {
+          "id": "isaiah-63-8-9",
+          "kind": "scripture",
+          "label": "Isaiah 63:8–9",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/isa/63?lang=eng&id=p8-p9#p8",
+          "verses": [
+            {
+              "number": 8,
+              "text": "For he said, Surely they are my people, children that will not lie: so he was their Saviour."
+            },
+            {
+              "number": 9,
+              "text": "In all their affliction he was afflicted, and the angel of his presence saved them: in his love and in his pity he redeemed them; and he bare them, and carried them all the days of old."
+            }
+          ]
         }
       ]
     },
@@ -64,6 +101,27 @@
         "He saw their faith, not only their need: “I see that your faith is sufficient that I should heal you.”",
         "“He did heal them every one as they were brought forth unto him.” Then they bowed at His feet, and many kissed His feet and bathed them with their tears."
       ],
+      "phrases": [
+        {
+          "verse": 6,
+          "phrase": "Behold, my bowels are filled with compassion towards you.",
+          "prompt": "He tells the people plainly what fills Him as He looks at them. What does that show you about Him?"
+        },
+        {
+          "verse": 7,
+          "phrase": "Bring them hither and I will heal them",
+          "prompt": "He asked them to bring everyone. Who would you bring to Him?"
+        },
+        {
+          "verse": 9,
+          "phrase": "he did heal them every one",
+          "prompt": "Not one person was passed over. What does that show about the way He heals?"
+        }
+      ],
+      "witness": {
+        "sourceId": "matthew-14-13-14",
+        "note": "Matthew tells of another day when Jesus went away to a desert place and the people followed Him on foot. When He “saw a great multitude,” He “was moved with compassion toward them, and he healed their sick.”"
+      },
       "ponder": [
         "He noticed what the people longed for before they asked. What would you hope He notices in you?",
         "What might it have meant to the people that He healed them “every one”?"
@@ -101,6 +159,22 @@
               "text": "And they did all, both they who had been healed and they who were whole, bow down at his feet, and did worship him; and as many as could come for the multitude did kiss his feet, insomuch that they did bathe his feet with their tears."
             }
           ]
+        },
+        {
+          "id": "matthew-14-13-14",
+          "kind": "scripture",
+          "label": "Matthew 14:13–14",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/14?lang=eng&id=p13-p14#p13",
+          "verses": [
+            {
+              "number": 13,
+              "text": "¶ When Jesus heard of it, he departed thence by ship into a desert place apart: and when the people had heard thereof, they followed him on foot out of the cities."
+            },
+            {
+              "number": 14,
+              "text": "And Jesus went forth, and saw a great multitude, and was moved with compassion toward them, and he healed their sick."
+            }
+          ]
         }
       ]
     },
@@ -118,6 +192,27 @@
         "Peter began to sink when “he saw the wind boisterous.” His prayer was three words: “Lord, save me.”",
         "“Immediately Jesus stretched forth his hand, and caught him.” Only then did He ask, “wherefore didst thou doubt?”"
       ],
+      "phrases": [
+        {
+          "verse": 27,
+          "phrase": "Be of good cheer; it is I; be not afraid.",
+          "prompt": "The wind was still blowing when He said this. Why might knowing it is He be enough?"
+        },
+        {
+          "verse": 29,
+          "phrase": "And he said, Come.",
+          "prompt": "Peter asked, and Jesus answered with an invitation. What does that show about Him?"
+        },
+        {
+          "verse": 31,
+          "phrase": "immediately Jesus stretched forth his hand, and caught him",
+          "prompt": "He caught Peter first and asked His question after. What do you notice about that order?"
+        }
+      ],
+      "witness": {
+        "sourceId": "dc-68-6",
+        "note": "In a revelation in 1831, the Lord spoke to His servants in words much like the ones He spoke on the sea: “be of good cheer, and do not fear, for I the Lord am with you.” In the ship, those who saw Him save Peter worshipped Him as the Son of God (Matthew 14:33)."
+      },
       "ponder": [
         "Peter began to sink when he saw the wind and was afraid. What helps you keep coming toward the Savior when you are afraid?",
         "Peter’s prayer was short and honest. What short prayer might you offer today?",
@@ -160,6 +255,18 @@
               "text": "And immediately Jesus stretched forth his hand, and caught him, and said unto him, O thou of little faith, wherefore didst thou doubt?"
             }
           ]
+        },
+        {
+          "id": "dc-68-6",
+          "kind": "scripture",
+          "label": "Doctrine and Covenants 68:6",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/dc-testament/dc/68?lang=eng&id=p6#p6",
+          "verses": [
+            {
+              "number": 6,
+              "text": "Wherefore, be of good cheer, and do not fear, for I the Lord am with you, and will stand by you; and ye shall bear record of me, even Jesus Christ, that I am the Son of the living God, that I was, that I am, and that I am to come."
+            }
+          ]
         }
       ]
     },
@@ -186,6 +293,27 @@
           ]
         }
       ],
+      "phrases": [
+        {
+          "verse": 41,
+          "phrase": "kneeled down, and prayed",
+          "prompt": "He went a little apart and knelt to pray. What do you notice about how He turned to His Father?"
+        },
+        {
+          "verse": 42,
+          "phrase": "nevertheless not my will, but thine, be done",
+          "prompt": "He asked honestly, and then He yielded. What does this show about how He trusted His Father?"
+        },
+        {
+          "verse": 44,
+          "phrase": "being in an agony he prayed more earnestly",
+          "prompt": "When it was hardest, He prayed more, not less. What does that show you about Him?"
+        }
+      ],
+      "witness": {
+        "sourceId": "mosiah-15-7",
+        "note": "Long before the Savior was born, the prophet Abinadi taught that He would yield to His Father even unto death, “the will of the Son being swallowed up in the will of the Father.” In Gethsemane, Jesus prayed, “not my will, but thine, be done.”"
+      },
       "ponder": [
         "What do you notice about how honestly the Savior spoke with His Father?",
         "An angel came to strengthen Him. What might that suggest about how Heavenly Father helps in hard moments?",
@@ -248,6 +376,18 @@
               "text": "Nevertheless, glory be to the Father, and I partook and finished my preparations unto the children of men."
             }
           ]
+        },
+        {
+          "id": "mosiah-15-7",
+          "kind": "scripture",
+          "label": "Mosiah 15:7",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/15?lang=eng&id=p7#p7",
+          "verses": [
+            {
+              "number": 7,
+              "text": "Yea, even so he shall be led, crucified, and slain, the flesh becoming subject even unto death, the will of the Son being swallowed up in the will of the Father."
+            }
+          ]
         }
       ]
     },
@@ -265,6 +405,27 @@
         "Each answer is met with a charge, not a rebuke: “Feed my lambs.” “Feed my sheep.”",
         "Soon after, Jesus said to him, Follow me (John 21:19)."
       ],
+      "phrases": [
+        {
+          "verse": 15,
+          "phrase": "Simon, son of Jonas, lovest thou me more than these?",
+          "prompt": "Of everything He could have asked Peter, He asked this. What does that show about what matters to Him?"
+        },
+        {
+          "verse": 17,
+          "phrase": "Lord, thou knowest all things; thou knowest that I love thee.",
+          "prompt": "Peter rested on what Jesus knew about him. What might it mean that the Savior knows your heart this well?"
+        },
+        {
+          "verse": 16,
+          "phrase": "Feed my sheep.",
+          "prompt": "Each time Peter spoke of his love, Jesus gave him someone to care for. Why might He answer love that way?"
+        }
+      ],
+      "witness": {
+        "sourceId": "dc-42-29",
+        "note": "In a revelation in 1831, the Lord joined love and service in the same way: “If thou lovest me thou shalt serve me.” By the Sea of Tiberias, He answered Peter’s love by trusting him with His sheep."
+      },
       "ponder": [
         "Peter had denied three times that he was His disciple; here Jesus asks three times. Might the two be connected? John doesn’t say. What do you notice about how He treated Peter?",
         "If the Savior asked you, “Lovest thou me?” what would you want to say?",
@@ -289,6 +450,18 @@
             {
               "number": 17,
               "text": "He saith unto him the third time, Simon, son of Jonas, lovest thou me? Peter was grieved because he said unto him the third time, Lovest thou me? And he said unto him, Lord, thou knowest all things; thou knowest that I love thee. Jesus saith unto him, Feed my sheep."
+            }
+          ]
+        },
+        {
+          "id": "dc-42-29",
+          "kind": "scripture",
+          "label": "Doctrine and Covenants 42:29",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/dc-testament/dc/42?lang=eng&id=p29#p29",
+          "verses": [
+            {
+              "number": 29,
+              "text": "If thou lovest me thou shalt serve me and keep all my commandments."
             }
           ]
         }
@@ -329,6 +502,27 @@
           ]
         }
       ],
+      "phrases": [
+        {
+          "verse": 2,
+          "phrase": "This man receiveth sinners, and eateth with them.",
+          "prompt": "His critics meant this as a complaint. What does it tell you about Him?"
+        },
+        {
+          "verse": 4,
+          "phrase": "go after that which is lost, until he find it",
+          "prompt": "How long does the shepherd keep looking?"
+        },
+        {
+          "verse": 5,
+          "phrase": "he layeth it on his shoulders, rejoicing",
+          "prompt": "The sheep doesn’t have to find its own way home. What does the shepherd do instead?"
+        }
+      ],
+      "witness": {
+        "sourceId": "ezekiel-34-11-12",
+        "note": "Centuries before, the Lord promised through Ezekiel that He Himself would search for His scattered sheep: “I, even I, will both search my sheep, and seek them out.” In Luke 15, Jesus tells of a shepherd who does exactly that."
+      },
       "ponder": [
         "Who might feel like the one sheep that wandered? How does the Savior see them?",
         "What does it suggest about the Savior that heaven rejoices over one person who repents?",
@@ -398,6 +592,22 @@
           "label": "Guide to the Scriptures: Publican",
           "url": "https://www.churchofjesuschrist.org/study/scriptures/gs/publican?lang=eng",
           "excerpt": "In ancient Rome, a collector of taxes for the government. Publicans were generally hated by the Jews."
+        },
+        {
+          "id": "ezekiel-34-11-12",
+          "kind": "scripture",
+          "label": "Ezekiel 34:11–12",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/ezek/34?lang=eng&id=p11-p12#p11",
+          "verses": [
+            {
+              "number": 11,
+              "text": "¶ For thus saith the Lord God; Behold, I, even I, will both search my sheep, and seek them out."
+            },
+            {
+              "number": 12,
+              "text": "As a shepherd seeketh out his flock in the day that he is among his sheep that are scattered; so will I seek out my sheep, and will deliver them out of all places where they have been scattered in the cloudy and dark day."
+            }
+          ]
         }
       ]
     },
@@ -436,6 +646,27 @@
           ]
         }
       ],
+      "phrases": [
+        {
+          "verse": 28,
+          "phrase": "Come unto me, all ye that labour and are heavy laden",
+          "prompt": "Is there anyone this invitation leaves out?"
+        },
+        {
+          "verse": 28,
+          "phrase": "I will give you rest.",
+          "prompt": "Notice who does the giving. What might it look like to receive rest from Him?"
+        },
+        {
+          "verse": 29,
+          "phrase": "Take my yoke upon you, and learn of me",
+          "prompt": "What might it look like to walk through a hard day yoked with Him?"
+        }
+      ],
+      "witness": {
+        "sourceId": "alma-37-34",
+        "note": "Alma, counseling his son Helaman, uses words very close to the Savior’s: those who are “meek and lowly in heart” “shall find rest to their souls.” Both point to the same path to rest."
+      },
       "ponder": [
         "What are you carrying right now that you would like to bring to Him?",
         "How might being yoked with the Savior make a burden lighter, even when the burden doesn’t disappear?",
@@ -476,6 +707,18 @@
           "label": "Guide to the Scriptures: Rest",
           "url": "https://www.churchofjesuschrist.org/study/scriptures/gs/rest?lang=eng",
           "excerpt": "The enjoyment of peace and freedom from worry and turmoil. The Lord has promised such rest to His faithful followers during this life. He has also prepared a place of rest for them in the next life."
+        },
+        {
+          "id": "alma-37-34",
+          "kind": "scripture",
+          "label": "Alma 37:34",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/37?lang=eng&id=p34#p34",
+          "verses": [
+            {
+              "number": 34,
+              "text": "Teach them to never be weary of good works, but to be meek and lowly in heart; for such shall find rest to their souls."
+            }
+          ]
         }
       ]
     },
@@ -514,6 +757,27 @@
           ]
         }
       ],
+      "phrases": [
+        {
+          "verse": 31,
+          "phrase": "they cried the more",
+          "prompt": "The crowd told them to be quiet. What did they believe about Jesus that kept them calling?"
+        },
+        {
+          "verse": 32,
+          "phrase": "Jesus stood still, and called them",
+          "prompt": "He was on His way to Jerusalem, surrounded by a multitude. What does it show that He stopped?"
+        },
+        {
+          "verse": 34,
+          "phrase": "Jesus had compassion on them, and touched their eyes",
+          "prompt": "He could have healed them with a word. What does His touch show about Him?"
+        }
+      ],
+      "witness": {
+        "sourceId": "moroni-7-26",
+        "note": "Mormon recalls a promise the Savior made: “Whatsoever thing ye shall ask the Father in my name, which is good, in faith believing that ye shall receive, behold, it shall be done unto you.” The two men by the wayside asked plainly, and He answered."
+      },
       "ponder": [
         "If the Savior stood still and asked you this question today, what would you ask for?",
         "Why might it matter to put our desires into words when we pray?"
@@ -567,6 +831,18 @@
               "text": "But Jesus answered and said, Ye know not what ye ask. Are ye able to drink of the cup that I shall drink of, and to be baptized with the baptism that I am baptized with? They say unto him, We are able."
             }
           ]
+        },
+        {
+          "id": "moroni-7-26",
+          "kind": "scripture",
+          "label": "Moroni 7:26",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/moro/7?lang=eng&id=p26#p26",
+          "verses": [
+            {
+              "number": 26,
+              "text": "And after that he came men also were saved by faith in his name; and by faith, they become the sons of God. And as surely as Christ liveth he spake these words unto our fathers, saying: Whatsoever thing ye shall ask the Father in my name, which is good, in faith believing that ye shall receive, behold, it shall be done unto you."
+            }
+          ]
         }
       ]
     },
@@ -604,6 +880,27 @@
           ]
         }
       ],
+      "phrases": [
+        {
+          "verse": 4,
+          "phrase": "Abide in me, and I in you.",
+          "prompt": "He said this on the night before He died. Why might it matter that He said it then?"
+        },
+        {
+          "verse": 5,
+          "phrase": "I am the vine, ye are the branches",
+          "prompt": "What does a branch receive from the vine that it cannot make on its own?"
+        },
+        {
+          "verse": 5,
+          "phrase": "without me ye can do nothing",
+          "prompt": "Why might the Savior want His disciples to know this?"
+        }
+      ],
+      "witness": {
+        "sourceId": "alma-26-12",
+        "note": "Ammon, rejoicing over the good done on his mission, would not take the credit: “I know that I am nothing,” but “in his strength I can do all things.” It is the vine and the branches in a missionary’s words."
+      },
       "ponder": [
         "What helps you stay connected to the Savior from day to day?",
         "What might it mean that He also abides in you?",
@@ -646,6 +943,18 @@
               "text": "These things have I spoken unto you, that my joy might remain in you, and that your joy might be full."
             }
           ]
+        },
+        {
+          "id": "alma-26-12",
+          "kind": "scripture",
+          "label": "Alma 26:12",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/26?lang=eng&id=p12#p12",
+          "verses": [
+            {
+              "number": 12,
+              "text": "Yea, I know that I am nothing; as to my strength I am weak; therefore I will not boast of myself, but I will boast of my God, for in his strength I can do all things; yea, behold, many mighty miracles we have wrought in this land, for which we will praise his name forever."
+            }
+          ]
         }
       ]
     },
@@ -678,9 +987,31 @@
           ]
         }
       ],
+      "phrases": [
+        {
+          "verse": 15,
+          "phrase": "touched with the feeling of our infirmities",
+          "prompt": "What does it mean that your weaknesses can reach His heart?"
+        },
+        {
+          "verse": 15,
+          "phrase": "in all points tempted like as we are, yet without sin",
+          "prompt": "Why might it matter that He faced temptation and never gave in?"
+        },
+        {
+          "verse": 16,
+          "phrase": "find grace to help in time of need",
+          "prompt": "What does this verse promise to those who come to Him?"
+        }
+      ],
+      "witness": {
+        "sourceId": "dc-62-1",
+        "note": "In a revelation in our day, Jesus Christ calls Himself “your advocate, who knoweth the weakness of man and how to succor them who are tempted.” It is the same promise Hebrews makes."
+      },
       "ponder": [
         "What would it mean to come to Him ‘boldly’ with what you are facing?",
-        "How might knowing that He understands change the way you pray?"
+        "How might knowing that He understands change the way you pray?",
+        "He calls Himself your advocate. What would you like to ask Him to help you with?"
       ],
       "prayer": "If you’d like, talk with Heavenly Father about something you’ve felt no one could understand, and ask for grace to help in your time of need.",
       "sources": [
@@ -719,6 +1050,18 @@
               "text": "For in that he himself hath suffered being tempted, he is able to succour them that are tempted."
             }
           ]
+        },
+        {
+          "id": "dc-62-1",
+          "kind": "scripture",
+          "label": "Doctrine and Covenants 62:1",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/dc-testament/dc/62?lang=eng&id=p1#p1",
+          "verses": [
+            {
+              "number": 1,
+              "text": "Behold, and hearken, O ye elders of my church, saith the Lord your God, even Jesus Christ, your advocate, who knoweth the weakness of man and how to succor them who are tempted."
+            }
+          ]
         }
       ]
     },
@@ -729,6 +1072,32 @@
       "title": "My Peace I Give unto You",
       "sourceId": "john-14-27",
       "intro": "On the night before His Crucifixion, Jesus told His disciples that He would soon leave them. He promised that the Father would send the Comforter, the Holy Ghost, to teach them and bring His words to their remembrance (John 14:26). Then He said this.",
+      "phrases": [
+        {
+          "verse": 27,
+          "phrase": "Peace I leave with you",
+          "prompt": "He was about to leave His disciples. What does it show about Him that He left them peace?"
+        },
+        {
+          "verse": 27,
+          "phrase": "my peace I give unto you",
+          "prompt": "He calls it “my peace,” and He gives it away. What might it mean to receive something that is His?"
+        },
+        {
+          "verse": 27,
+          "phrase": "Let not your heart be troubled",
+          "prompt": "A hard night was coming for His disciples. Why might He speak to their hearts first?"
+        },
+        {
+          "verse": 27,
+          "phrase": "neither let it be afraid",
+          "prompt": "He speaks to fear as well as trouble. What does it tell you about Him that He cares about our fears?"
+        }
+      ],
+      "witness": {
+        "sourceId": "dc-19-23",
+        "note": "In a revelation given through Joseph Smith, the Savior again speaks of a peace that comes from Him: “you shall have peace in me.” He also shows the way to it: learn of Him and listen to His words."
+      },
       "ponder": [
         "He says His peace is given “not as the world giveth.” How might His peace be different?",
         "He spoke these words on the night before His own suffering. What does that suggest about the peace He offers?",
@@ -747,6 +1116,18 @@
               "text": "Peace I leave with you, my peace I give unto you: not as the world giveth, give I unto you. Let not your heart be troubled, neither let it be afraid."
             }
           ]
+        },
+        {
+          "id": "dc-19-23",
+          "kind": "scripture",
+          "label": "Doctrine and Covenants 19:23",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/dc-testament/dc/19?lang=eng&id=p23#p23",
+          "verses": [
+            {
+              "number": 23,
+              "text": "Learn of me, and listen to my words; walk in the meekness of my Spirit, and you shall have peace in me."
+            }
+          ]
         }
       ]
     },
@@ -757,6 +1138,32 @@
       "title": "He Hath Borne Our Griefs",
       "sourceId": "isaiah-53-4-5",
       "intro": "Centuries before the Savior’s birth, Isaiah wrote of one who would bear the griefs and sorrows of others. The Book of Mormon prophet Abinadi quoted these words and taught that they speak of Christ (Mosiah 14–15), and Matthew saw them fulfilled when Jesus healed the sick (Matthew 8:16–17).",
+      "phrases": [
+        {
+          "verse": 4,
+          "phrase": "Surely he hath borne our griefs, and carried our sorrows",
+          "prompt": "Griefs and sorrows are heavy. What does it show about Him that He would carry ours?"
+        },
+        {
+          "verse": 4,
+          "phrase": "yet we did esteem him stricken, smitten of God, and afflicted",
+          "prompt": "Those watching misunderstood His suffering. What did they miss about Him?"
+        },
+        {
+          "verse": 5,
+          "phrase": "But he was wounded for our transgressions, he was bruised for our iniquities",
+          "prompt": "He was wounded “for our transgressions.” What does that small word “for” tell you about His suffering?"
+        },
+        {
+          "verse": 5,
+          "phrase": "the chastisement of our peace was upon him",
+          "prompt": "What might it mean that the price of our peace was laid on Him?"
+        }
+      ],
+      "witness": {
+        "sourceId": "1-peter-2-24-25",
+        "note": "The Apostle Peter uses Isaiah’s words to speak of Jesus: “by whose stripes ye were healed.” Like Isaiah (Isaiah 53:6), he speaks of sheep gone astray, now returned to the Shepherd."
+      },
       "ponder": [
         "Notice how often Isaiah says ‘our’ and ‘we.’ What do these words suggest about whom He suffered for?",
         "What griefs or sorrows would you like to let Him carry?",
@@ -779,6 +1186,22 @@
               "text": "But he was wounded for our transgressions, he was bruised for our iniquities: the chastisement of our peace was upon him; and with his stripes we are healed."
             }
           ]
+        },
+        {
+          "id": "1-peter-2-24-25",
+          "kind": "scripture",
+          "label": "1 Peter 2:24–25",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/1-pet/2?lang=eng&id=p24-p25#p24",
+          "verses": [
+            {
+              "number": 24,
+              "text": "Who his own self bare our sins in his own body on the tree, that we, being dead to sins, should live unto righteousness: by whose stripes ye were healed."
+            },
+            {
+              "number": 25,
+              "text": "For ye were as sheep going astray; but are now returned unto the Shepherd and Bishop of your souls."
+            }
+          ]
         }
       ]
     },
@@ -789,6 +1212,32 @@
       "title": "Look unto Me in Every Thought",
       "sourceId": "dc-6-34-37",
       "intro": "In April 1829, at Harmony, Pennsylvania, the Lord gave this revelation to Joseph Smith and Oliver Cowdery, soon after Oliver began serving as scribe for the translation of the Book of Mormon. In it the Lord names Himself: Jesus Christ, the Son of God (verse 21).",
+      "phrases": [
+        {
+          "verse": 34,
+          "phrase": "fear not, little flock",
+          "prompt": "He calls them His “little flock.” What does that name say about how He sees them?"
+        },
+        {
+          "verse": 36,
+          "phrase": "Look unto me in every thought; doubt not, fear not.",
+          "prompt": "He puts looking to Him right beside “doubt not, fear not.” How might looking to Him answer both?"
+        },
+        {
+          "verse": 37,
+          "phrase": "Behold the wounds which pierced my side",
+          "prompt": "He points to His own wounds. What do they show about how far He went for you?"
+        },
+        {
+          "verse": 37,
+          "phrase": "and ye shall inherit the kingdom of heaven",
+          "prompt": "He ends with a promise. What does that show about what He wants for those who follow Him?"
+        }
+      ],
+      "witness": {
+        "sourceId": "john-20-27",
+        "note": "After His Resurrection, the Savior invited Thomas to behold His hands and side, and said, “be not faithless, but believing.” It is the same invitation He gave Joseph and Oliver: behold His wounds, and “doubt not.”"
+      },
       "ponder": [
         "He says, “I do not condemn you,” and then, “go your ways and sin no more.” How do His mercy and His direction fit together?",
         "What might it look like to turn one ordinary thought toward Him today?",
@@ -819,6 +1268,18 @@
               "text": "Behold the wounds which pierced my side, and also the prints of the nails in my hands and feet; be faithful, keep my commandments, and ye shall inherit the kingdom of heaven. Amen."
             }
           ]
+        },
+        {
+          "id": "john-20-27",
+          "kind": "scripture",
+          "label": "John 20:27",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/john/20?lang=eng&id=p27#p27",
+          "verses": [
+            {
+              "number": 27,
+              "text": "Then saith he to Thomas, Reach hither thy finger, and behold my hands; and reach hither thy hand, and thrust it into my side: and be not faithless, but believing."
+            }
+          ]
         }
       ]
     },
@@ -829,6 +1290,32 @@
       "title": "Come unto Christ",
       "sourceId": "moroni-10-32",
       "intro": "Moroni wrote these words as he finished the Book of Mormon. His father had been killed and his people destroyed, and he remained alone to complete the record (Mormon 8:3). Near the very end, he invites us.",
+      "phrases": [
+        {
+          "verse": 32,
+          "phrase": "Yea, come unto Christ",
+          "prompt": "Moroni had lost nearly everyone. Why might this invitation be what he most wanted to leave us?"
+        },
+        {
+          "verse": 32,
+          "phrase": "deny yourselves of all ungodliness",
+          "prompt": "What might it mean to set something aside so you can come closer to Him?"
+        },
+        {
+          "verse": 32,
+          "phrase": "love God with all your might, mind and strength",
+          "prompt": "Moroni names might, mind, and strength. Why might God ask to be loved with everything, not just part of us?"
+        },
+        {
+          "verse": 32,
+          "phrase": "ye can in nowise deny the power of God",
+          "prompt": "How might a life made whole in Christ show “the power of God”?"
+        }
+      ],
+      "witness": {
+        "sourceId": "2-corinthians-12-9",
+        "note": "Paul pleaded three times for a hard trial to be taken from him (2 Corinthians 12:7–8). The Lord answered, “My grace is sufficient for thee.” Moroni testifies of the same grace."
+      },
       "ponder": [
         "Moroni says we may be perfect “in Christ” and “by his grace.” What does that suggest about who makes us whole?",
         "What is one way you could come unto Christ today?",
@@ -847,6 +1334,18 @@
               "text": "Yea, come unto Christ, and be perfected in him, and deny yourselves of all ungodliness; and if ye shall deny yourselves of all ungodliness, and love God with all your might, mind and strength, then is his grace sufficient for you, that by his grace ye may be perfect in Christ; and if by the grace of God ye are perfect in Christ, ye can in nowise deny the power of God."
             }
           ]
+        },
+        {
+          "id": "2-corinthians-12-9",
+          "kind": "scripture",
+          "label": "2 Corinthians 12:9",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/2-cor/12?lang=eng&id=p9#p9",
+          "verses": [
+            {
+              "number": 9,
+              "text": "And he said unto me, My grace is sufficient for thee: for my strength is made perfect in weakness. Most gladly therefore will I rather glory in my infirmities, that the power of Christ may rest upon me."
+            }
+          ]
         }
       ]
     },
@@ -857,6 +1356,32 @@
       "title": "We Talk of Christ",
       "sourceId": "2-nephi-25-26",
       "intro": "Nephi wrote to persuade his children and his people to believe in Christ. Though they still kept the law of Moses, they looked forward with steadfastness to Christ (2 Nephi 25:23–24). In this verse Nephi explains why his people spoke of Christ so often.",
+      "phrases": [
+        {
+          "verse": 26,
+          "phrase": "And we talk of Christ, we rejoice in Christ",
+          "prompt": "What is it about Christ that gave Nephi’s people so much to talk about and rejoice in?"
+        },
+        {
+          "verse": 26,
+          "phrase": "we preach of Christ, we prophesy of Christ",
+          "prompt": "Nephi lived centuries before Jesus was born. What does it show that his people already spoke of Him so much?"
+        },
+        {
+          "verse": 26,
+          "phrase": "that our children may know",
+          "prompt": "Nephi wrote with his children in mind. What would you want someone younger to know about Christ?"
+        },
+        {
+          "verse": 26,
+          "phrase": "to what source they may look for a remission of their sins",
+          "prompt": "Nephi calls Christ the “source.” What does it mean that forgiveness comes from Him?"
+        }
+      ],
+      "witness": {
+        "sourceId": "acts-10-43",
+        "note": "Teaching Cornelius, the Apostle Peter said what Nephi wrote: the prophets witness of Christ, and through Him comes “remission of sins.” Different peoples, centuries apart, one Savior."
+      },
       "ponder": [
         "Nephi names five ways his people kept Christ at the center. Which would you like to do more of?",
         "Who might need to know “to what source they may look” for forgiveness?",
@@ -873,6 +1398,1473 @@
             {
               "number": 26,
               "text": "And we talk of Christ, we rejoice in Christ, we preach of Christ, we prophesy of Christ, and we write according to our prophecies, that our children may know to what source they may look for a remission of their sins."
+            }
+          ]
+        },
+        {
+          "id": "acts-10-43",
+          "kind": "scripture",
+          "label": "Acts 10:43",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/acts/10?lang=eng&id=p43#p43",
+          "verses": [
+            {
+              "number": 43,
+              "text": "To him give all the prophets witness, that through his name whosoever believeth in him shall receive remission of sins."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "my-beloved-son",
+      "status": "draft",
+      "format": "see",
+      "title": "This Is My Beloved Son",
+      "sourceId": "matthew-3-13-17",
+      "intro": "John the Baptist was preaching in the wilderness of Judea, and people came from all the region round about to be baptized by him in the river Jordan, confessing their sins. He told them that one mightier than he was coming, whose shoes he was not worthy to bear (Matthew 3:1–11). Then Jesus came.",
+      "notice": [
+        "Jesus came to John, not the other way around: “Then cometh Jesus from Galilee to Jordan unto John, to be baptized of him.”",
+        "John tried to stop Him: “I have need to be baptized of thee, and comest thou to me?”",
+        "These are the first words Matthew records from Jesus: “Suffer it to be so now: for thus it becometh us to fulfil all righteousness.” Then John baptized Him.",
+        "As He came up out of the water, “the heavens were opened unto him, and he saw the Spirit of God descending like a dove, and lighting upon him.”",
+        "Then His Father spoke: “This is my beloved Son, in whom I am well pleased.” In Matthew’s account, this comes before Jesus had preached a sermon or worked a miracle."
+      ],
+      "phrases": [
+        {
+          "verse": 15,
+          "phrase": "Suffer it to be so now",
+          "prompt": "John felt unworthy, and Jesus gently insisted. What does that show about Him?"
+        },
+        {
+          "verse": 16,
+          "phrase": "the heavens were opened unto him",
+          "prompt": "What does it show that heaven opened right after He obeyed?"
+        },
+        {
+          "verse": 17,
+          "phrase": "This is my beloved Son, in whom I am well pleased.",
+          "prompt": "Read the Father’s words slowly. What do they tell you about how He sees His Son?"
+        }
+      ],
+      "witness": {
+        "sourceId": "2-nephi-31-7-10",
+        "note": "Nephi saw this baptism in vision centuries before it happened (1 Nephi 11:27). He explained that, though Jesus was holy, “he humbleth himself before the Father,” and in being baptized He set “the example” for all of us."
+      },
+      "ponder": [
+        "The Father called Him “my beloved Son.” What does this moment show about the Father and the Son?",
+        "Nephi heard the Son say, “Follow thou me.” What is one way you could follow Him this week?"
+      ],
+      "prayer": "If you’d like, thank Heavenly Father for His beloved Son, who set the example, and talk with Him about the covenant you have made or hope to make at baptism.",
+      "sources": [
+        {
+          "id": "matthew-3-13-17",
+          "kind": "scripture",
+          "label": "Matthew 3:13–17",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/3?lang=eng&id=p13-p17#p13",
+          "verses": [
+            {
+              "number": 13,
+              "text": "¶ Then cometh Jesus from Galilee to Jordan unto John, to be baptized of him."
+            },
+            {
+              "number": 14,
+              "text": "But John forbad him, saying, I have need to be baptized of thee, and comest thou to me?"
+            },
+            {
+              "number": 15,
+              "text": "And Jesus answering said unto him, Suffer it to be so now: for thus it becometh us to fulfil all righteousness. Then he suffered him."
+            },
+            {
+              "number": 16,
+              "text": "And Jesus, when he was baptized, went up straightway out of the water: and, lo, the heavens were opened unto him, and he saw the Spirit of God descending like a dove, and lighting upon him:"
+            },
+            {
+              "number": 17,
+              "text": "And lo a voice from heaven, saying, This is my beloved Son, in whom I am well pleased."
+            }
+          ]
+        },
+        {
+          "id": "2-nephi-31-7-10",
+          "kind": "scripture",
+          "label": "2 Nephi 31:7–10",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/2-ne/31?lang=eng&id=p7-p10#p7",
+          "verses": [
+            {
+              "number": 7,
+              "text": "Know ye not that he was holy? But notwithstanding he being holy, he showeth unto the children of men that, according to the flesh he humbleth himself before the Father, and witnesseth unto the Father that he would be obedient unto him in keeping his commandments."
+            },
+            {
+              "number": 8,
+              "text": "Wherefore, after he was baptized with water the Holy Ghost descended upon him in the form of a dove."
+            },
+            {
+              "number": 9,
+              "text": "And again, it showeth unto the children of men the straitness of the path, and the narrowness of the gate, by which they should enter, he having set the example before them."
+            },
+            {
+              "number": 10,
+              "text": "And he said unto the children of men: Follow thou me. Wherefore, my beloved brethren, can we follow Jesus save we shall be willing to keep the commandments of the Father?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "be-thou-clean",
+      "status": "draft",
+      "format": "see",
+      "title": "I Will; Be Thou Clean",
+      "sourceId": "mark-1-40-45",
+      "intro": "Early in His ministry, Jesus was going through the towns of Galilee, preaching in their synagogues (Mark 1:38–39). Under the law of Moses, a person with leprosy had to warn others that he was unclean, live alone, and stay outside the camp (Leviticus 13:45–46). A man with leprosy came to Jesus.",
+      "notice": [
+        "The man knelt and spoke of Jesus’ power as certain. Only His willingness was in question: “If thou wilt, thou canst make me clean.”",
+        "Mark names what moved Him: “Jesus, moved with compassion, put forth his hand, and touched him.” He touched the man before the leprosy left.",
+        "He answered the man’s exact question: “I will; be thou clean.”",
+        "The healing was complete and at once: “immediately the leprosy departed from him, and he was cleansed.”",
+        "He sent the man to the priest to offer what Moses commanded, “for a testimony unto them.”",
+        "The man told everyone. Afterward Jesus “could no more openly enter into the city, but was without in desert places.” Still, “they came to him from every quarter.”"
+      ],
+      "phrases": [
+        {
+          "verse": 40,
+          "phrase": "If thou wilt, thou canst make me clean.",
+          "prompt": "The man was sure of His power but not of His will. What does Jesus’ answer show?"
+        },
+        {
+          "verse": 41,
+          "phrase": "put forth his hand, and touched him",
+          "prompt": "Under the law, no one came near this man. What does Jesus’ touch show about Him?"
+        },
+        {
+          "verse": 41,
+          "phrase": "I will; be thou clean.",
+          "prompt": "Read His answer slowly, two words at a time. What does it tell you about Him?"
+        }
+      ],
+      "witness": {
+        "sourceId": "mosiah-3-5",
+        "note": "More than a hundred years before the Savior was born, an angel told King Benjamin that the Lord would come among men “curing all manner of diseases.” Mark shows one of those healings up close, given with a touch."
+      },
+      "ponder": [
+        "The man asked whether Jesus was willing. What does this account show you about His willingness to help you?",
+        "Who might feel kept outside today, the way this man was? How does the Savior see them?"
+      ],
+      "prayer": "If you’d like, ask Heavenly Father for His Son’s help with something you can’t make clean or whole by yourself, and for help to come near someone who feels left outside.",
+      "sources": [
+        {
+          "id": "mark-1-40-45",
+          "kind": "scripture",
+          "label": "Mark 1:40–45",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/mark/1?lang=eng&id=p40-p45#p40",
+          "verses": [
+            {
+              "number": 40,
+              "text": "And there came a leper to him, beseeching him, and kneeling down to him, and saying unto him, If thou wilt, thou canst make me clean."
+            },
+            {
+              "number": 41,
+              "text": "And Jesus, moved with compassion, put forth his hand, and touched him, and saith unto him, I will; be thou clean."
+            },
+            {
+              "number": 42,
+              "text": "And as soon as he had spoken, immediately the leprosy departed from him, and he was cleansed."
+            },
+            {
+              "number": 43,
+              "text": "And he straitly charged him, and forthwith sent him away;"
+            },
+            {
+              "number": 44,
+              "text": "And saith unto him, See thou say nothing to any man: but go thy way, shew thyself to the priest, and offer for thy cleansing those things which Moses commanded, for a testimony unto them."
+            },
+            {
+              "number": 45,
+              "text": "But he went out, and began to publish it much, and to blaze abroad the matter, insomuch that Jesus could no more openly enter into the city, but was without in desert places: and they came to him from every quarter."
+            }
+          ]
+        },
+        {
+          "id": "mosiah-3-5",
+          "kind": "scripture",
+          "label": "Mosiah 3:5",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/3?lang=eng&id=p5#p5",
+          "verses": [
+            {
+              "number": 5,
+              "text": "For behold, the time cometh, and is not far distant, that with power, the Lord Omnipotent who reigneth, who was, and is from all eternity to all eternity, shall come down from heaven among the children of men, and shall dwell in a tabernacle of clay, and shall go forth amongst men, working mighty miracles, such as healing the sick, raising the dead, causing the lame to walk, the blind to receive their sight, and the deaf to hear, and curing all manner of diseases."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "to-seek-and-to-save",
+      "status": "draft",
+      "format": "see",
+      "title": "To Seek and to Save",
+      "sourceId": "luke-19-1-10",
+      "intro": "Jesus was on His way up to Jerusalem, where He told the Twelve that all things the prophets had written about Him would be accomplished (Luke 18:31). Near Jericho He had just given sight to a blind man who cried out to Him by the road (Luke 18:35–43). Now He was passing through the city, with crowds around Him.",
+      "notice": [
+        "Zacchaeus, a rich chief among the publicans, “sought to see Jesus who he was.” The crowd was in the way and he was short, so he ran ahead and climbed a sycomore tree.",
+        "“When Jesus came to the place, he looked up, and saw him.” Then He called him by name.",
+        "Jesus didn’t wait to be invited: “to day I must abide at thy house.”",
+        "Zacchaeus “made haste, and came down, and received him joyfully.”",
+        "The crowd saw only “a man that is a sinner.” Jesus said, “he also is a son of Abraham.”"
+      ],
+      "phrases": [
+        {
+          "verse": 5,
+          "phrase": "he looked up, and saw him",
+          "prompt": "In a crowded street, He stopped and looked up at one man. What does that show about Him?"
+        },
+        {
+          "verse": 5,
+          "phrase": "to day I must abide at thy house",
+          "prompt": "He chose to stay with the man others murmured about. What does that show about Him?"
+        },
+        {
+          "verse": 10,
+          "phrase": "the Son of man is come to seek and to save that which was lost",
+          "prompt": "Jesus tells why He came in a few words. Which word stands out to you, and why?"
+        }
+      ],
+      "witness": {
+        "sourceId": "1-timothy-1-15",
+        "note": "Years later the Apostle Paul, who had once persecuted the Church, wrote words much like Jesus’ words in Jericho: “Christ Jesus came into the world to save sinners; of whom I am chief.”"
+      },
+      "ponder": [
+        "Who might feel like the last person Jesus would choose to visit? How does He see them?",
+        "What might it mean for you that He came “to seek and to save”?"
+      ],
+      "prayer": "If you’d like, thank Heavenly Father that His Son seeks the lost, and talk with Him about anyone, maybe yourself, who needs to be found.",
+      "sources": [
+        {
+          "id": "luke-19-1-10",
+          "kind": "scripture",
+          "label": "Luke 19:1–10",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/19?lang=eng&id=p1-p10#p1",
+          "verses": [
+            {
+              "number": 1,
+              "text": "And Jesus entered and passed through Jericho."
+            },
+            {
+              "number": 2,
+              "text": "And, behold, there was a man named Zacchæus, which was the chief among the publicans, and he was rich."
+            },
+            {
+              "number": 3,
+              "text": "And he sought to see Jesus who he was; and could not for the press, because he was little of stature."
+            },
+            {
+              "number": 4,
+              "text": "And he ran before, and climbed up into a sycomore tree to see him: for he was to pass that way."
+            },
+            {
+              "number": 5,
+              "text": "And when Jesus came to the place, he looked up, and saw him, and said unto him, Zacchæus, make haste, and come down; for to day I must abide at thy house."
+            },
+            {
+              "number": 6,
+              "text": "And he made haste, and came down, and received him joyfully."
+            },
+            {
+              "number": 7,
+              "text": "And when they saw it, they all murmured, saying, That he was gone to be guest with a man that is a sinner."
+            },
+            {
+              "number": 8,
+              "text": "And Zacchæus stood, and said unto the Lord; Behold, Lord, the half of my goods I give to the poor; and if I have taken any thing from any man by false accusation, I restore him fourfold."
+            },
+            {
+              "number": 9,
+              "text": "And Jesus said unto him, This day is salvation come to this house, forsomuch as he also is a son of Abraham."
+            },
+            {
+              "number": 10,
+              "text": "For the Son of man is come to seek and to save that which was lost."
+            }
+          ]
+        },
+        {
+          "id": "1-timothy-1-15",
+          "kind": "scripture",
+          "label": "1 Timothy 1:15",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/1-tim/1?lang=eng&id=p15#p15",
+          "verses": [
+            {
+              "number": 15,
+              "text": "This is a faithful saying, and worthy of all acceptation, that Christ Jesus came into the world to save sinners; of whom I am chief."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dost-thou-wash-my-feet",
+      "status": "draft",
+      "format": "see",
+      "title": "Lord, Dost Thou Wash My Feet?",
+      "sourceId": "john-13-3-9",
+      "intro": "It was supper on the night Jesus would be betrayed. John writes that Jesus knew His hour had come to leave this world and go to the Father, and that, having loved His own, He loved them to the end (John 13:1). The devil had already put it into the heart of Judas Iscariot to betray Him (John 13:2).",
+      "notice": [
+        "John first tells what Jesus knew: “the Father had given all things into his hands.” Then he tells what Jesus did with those hands.",
+        "He did the work Himself, step by step. He “laid aside his garments,” “took a towel,” poured water “into a basin,” and began “to wash the disciples’ feet.”",
+        "Peter couldn’t take it in: “Lord, dost thou wash my feet?”",
+        "Jesus didn’t explain everything at once: “What I do thou knowest not now; but thou shalt know hereafter.”",
+        "When Peter refused, Jesus said, “If I wash thee not, thou hast no part with me.” Then Peter asked Him to wash “my hands and my head” as well."
+      ],
+      "phrases": [
+        {
+          "verse": 3,
+          "phrase": "the Father had given all things into his hands",
+          "prompt": "John tells us this just before the washing. Why might he want us to know it first?"
+        },
+        {
+          "verse": 6,
+          "phrase": "Lord, dost thou wash my feet?",
+          "prompt": "Peter could hardly believe his Lord would do this. What does it show about the Savior?"
+        },
+        {
+          "verse": 7,
+          "phrase": "What I do thou knowest not now; but thou shalt know hereafter.",
+          "prompt": "Is there something He has done for you that you may understand better later?"
+        }
+      ],
+      "witness": {
+        "sourceId": "luke-22-26-27",
+        "note": "Luke records that at the same supper the disciples argued over which of them was greatest (Luke 22:24). Jesus answered, “I am among you as he that serveth.”"
+      },
+      "ponder": [
+        "The One who held all things in His hands chose to wash His disciples’ feet. What does that show you about Him?",
+        "Afterward He told them He had given them an example, that they should do as He had done (John 13:15). Whom could you serve the way He did?",
+        "Why might it matter to let the Savior serve us, as Peter finally did?"
+      ],
+      "prayer": "If you’d like, thank Heavenly Father for His Son, who served with His own hands, and ask whom you might serve as He did.",
+      "sources": [
+        {
+          "id": "john-13-3-9",
+          "kind": "scripture",
+          "label": "John 13:3–9",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/john/13?lang=eng&id=p3-p9#p3",
+          "verses": [
+            {
+              "number": 3,
+              "text": "Jesus knowing that the Father had given all things into his hands, and that he was come from God, and went to God;"
+            },
+            {
+              "number": 4,
+              "text": "He riseth from supper, and laid aside his garments; and took a towel, and girded himself."
+            },
+            {
+              "number": 5,
+              "text": "After that he poureth water into a basin, and began to wash the disciples’ feet, and to wipe them with the towel wherewith he was girded."
+            },
+            {
+              "number": 6,
+              "text": "Then cometh he to Simon Peter: and Peter saith unto him, Lord, dost thou wash my feet?"
+            },
+            {
+              "number": 7,
+              "text": "Jesus answered and said unto him, What I do thou knowest not now; but thou shalt know hereafter."
+            },
+            {
+              "number": 8,
+              "text": "Peter saith unto him, Thou shalt never wash my feet. Jesus answered him, If I wash thee not, thou hast no part with me."
+            },
+            {
+              "number": 9,
+              "text": "Simon Peter saith unto him, Lord, not my feet only, but also my hands and my head."
+            }
+          ]
+        },
+        {
+          "id": "luke-22-26-27",
+          "kind": "scripture",
+          "label": "Luke 22:26–27",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/22?lang=eng&id=p26-p27#p26",
+          "verses": [
+            {
+              "number": 26,
+              "text": "But ye shall not be so: but he that is greatest among you, let him be as the younger; and he that is chief, as he that doth serve."
+            },
+            {
+              "number": 27,
+              "text": "For whether is greater, he that sitteth at meat, or he that serveth? is not he that sitteth at meat? but I am among you as he that serveth."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why-weepest-thou",
+      "status": "draft",
+      "format": "see",
+      "title": "Why Weepest Thou?",
+      "sourceId": "john-20-11-18",
+      "intro": "Mary Magdalene was among the women Jesus had healed (Luke 8:2), and she had stood by His cross (John 19:25). Early on the first day of the week, while it was still dark, she found the stone taken away from His tomb. Peter and another disciple ran to see it, found only the linen clothes, and went home (John 20:1–10).",
+      "notice": [
+        "The others went home, but “Mary stood without at the sepulchre weeping.”",
+        "Two angels asked her, “Woman, why weepest thou?” She was still looking for His body: “I know not where they have laid him.”",
+        "Jesus asked her the same question, and one more: “whom seekest thou?” She thought He was the gardener.",
+        "He said one word, her name: “Mary.” She turned and knew Him: “Rabboni; which is to say, Master.”",
+        "He sent her to “my brethren” with a message: “I ascend unto my Father, and your Father; and to my God, and your God.”",
+        "Mark records that the risen Lord appeared first to Mary Magdalene (Mark 16:9). She went and told the disciples that she “had seen the Lord.”"
+      ],
+      "phrases": [
+        {
+          "verse": 15,
+          "phrase": "Woman, why weepest thou? whom seekest thou?",
+          "prompt": "The risen Lord began by asking about her tears. What does that show about Him?"
+        },
+        {
+          "verse": 16,
+          "phrase": "Jesus saith unto her, Mary.",
+          "prompt": "One word, her own name, and she knew Him. What does it mean that He knows us by name?"
+        },
+        {
+          "verse": 17,
+          "phrase": "my Father, and your Father; and to my God, and your God",
+          "prompt": "What does it mean to you that His Father is also yours?"
+        }
+      ],
+      "witness": {
+        "sourceId": "isaiah-43-1-2",
+        "note": "Through Isaiah the Lord told His people, “Fear not: for I have redeemed thee, I have called thee by thy name; thou art mine.” At the empty tomb, the risen Redeemer called Mary by her name."
+      },
+      "ponder": [
+        "Mary didn’t know Him until He said her name. What does that show about how He comes to us?",
+        "Mary went and told what she had seen. Whom might you tell that He is risen?"
+      ],
+      "prayer": "If you’d like, thank Heavenly Father that His Son is risen, and talk with Him about what it means that the Savior knows you by name.",
+      "sources": [
+        {
+          "id": "john-20-11-18",
+          "kind": "scripture",
+          "label": "John 20:11–18",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/john/20?lang=eng&id=p11-p18#p11",
+          "verses": [
+            {
+              "number": 11,
+              "text": "¶ But Mary stood without at the sepulchre weeping: and as she wept, she stooped down, and looked into the sepulchre,"
+            },
+            {
+              "number": 12,
+              "text": "And seeth two angels in white sitting, the one at the head, and the other at the feet, where the body of Jesus had lain."
+            },
+            {
+              "number": 13,
+              "text": "And they say unto her, Woman, why weepest thou? She saith unto them, Because they have taken away my Lord, and I know not where they have laid him."
+            },
+            {
+              "number": 14,
+              "text": "And when she had thus said, she turned herself back, and saw Jesus standing, and knew not that it was Jesus."
+            },
+            {
+              "number": 15,
+              "text": "Jesus saith unto her, Woman, why weepest thou? whom seekest thou? She, supposing him to be the gardener, saith unto him, Sir, if thou have borne him hence, tell me where thou hast laid him, and I will take him away."
+            },
+            {
+              "number": 16,
+              "text": "Jesus saith unto her, Mary. She turned herself, and saith unto him, Rabboni; which is to say, Master."
+            },
+            {
+              "number": 17,
+              "text": "Jesus saith unto her, Touch me not; for I am not yet ascended to my Father: but go to my brethren, and say unto them, I ascend unto my Father, and your Father; and to my God, and your God."
+            },
+            {
+              "number": 18,
+              "text": "Mary Magdalene came and told the disciples that she had seen the Lord, and that he had spoken these things unto her."
+            }
+          ]
+        },
+        {
+          "id": "isaiah-43-1-2",
+          "kind": "scripture",
+          "label": "Isaiah 43:1–2",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/isa/43?lang=eng&id=p1-p2#p1",
+          "verses": [
+            {
+              "number": 1,
+              "text": "But now thus saith the Lord that created thee, O Jacob, and he that formed thee, O Israel, Fear not: for I have redeemed thee, I have called thee by thy name; thou art mine."
+            },
+            {
+              "number": 2,
+              "text": "When thou passest through the waters, I will be with thee; and through the rivers, they shall not overflow thee: when thou walkest through the fire, thou shalt not be burned; neither shall the flame kindle upon thee."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "go-and-do-thou-likewise",
+      "status": "draft",
+      "format": "understand",
+      "title": "Go, and Do Thou Likewise",
+      "sourceId": "luke-10-29-37",
+      "intro": "A lawyer asked Jesus what he should do to inherit eternal life. Jesus asked what the law said, and the lawyer answered: love God with all your heart, and love your neighbour as yourself. Jesus told him he had answered right (Luke 10:25–28). Then the lawyer asked one more question.",
+      "question": "Who did Jesus say my neighbor is?",
+      "insights": [
+        {
+          "text": "Luke notes that the lawyer asked “willing to justify himself.” Jesus didn’t answer with a definition. He told a story.",
+          "sourceIds": [
+            "luke-10-29-37"
+          ]
+        },
+        {
+          "text": "A priest came by, then a Levite. Each one saw the wounded man, and each one “passed by on the other side.” Jesus chose a Samaritan to be the one who stopped. The Guide to the Scriptures explains that this parable “shows the hatred that the Jews had developed for the Samaritans.”",
+          "sourceIds": [
+            "luke-10-29-37",
+            "gs-samaritans"
+          ]
+        },
+        {
+          "text": "Jesus turned the question around. The lawyer had asked who his neighbour was. Jesus asked which of the three “was neighbour unto him that fell among the thieves?” The answer was “He that shewed mercy on him.” Then: “Go, and do thou likewise.”",
+          "sourceIds": [
+            "luke-10-29-37"
+          ]
+        },
+        {
+          "text": "Luke uses the same words about Jesus Himself. When He met a widow following her only son’s body out of the city, “when the Lord saw her, he had compassion on her.” The Samaritan in His story does what the Savior does.",
+          "sourceIds": [
+            "luke-7-12-15"
+          ]
+        }
+      ],
+      "phrases": [
+        {
+          "verse": 33,
+          "phrase": "when he saw him, he had compassion on him",
+          "prompt": "The priest and the Levite saw him too. What made the difference?"
+        },
+        {
+          "verse": 35,
+          "phrase": "whatsoever thou spendest more, when I come again, I will repay thee",
+          "prompt": "What does this promise show about how far the Samaritan’s care went?"
+        }
+      ],
+      "witness": {
+        "sourceId": "mosiah-2-17",
+        "note": "King Benjamin taught his people that serving others is serving God. The two commandments the lawyer quoted, loving God and loving your neighbour, belong together."
+      },
+      "ponder": [
+        "When have you seen the Savior’s kind of compassion in someone near you?",
+        "Who might be on the other side of the road from you right now?"
+      ],
+      "prayer": "If you’d like, ask Heavenly Father to help you see people the way His Son sees them, and to show you someone you could help.",
+      "sources": [
+        {
+          "id": "luke-10-29-37",
+          "kind": "scripture",
+          "label": "Luke 10:29–37",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/10?lang=eng&id=p29-p37#p29",
+          "verses": [
+            {
+              "number": 29,
+              "text": "But he, willing to justify himself, said unto Jesus, And who is my neighbour?"
+            },
+            {
+              "number": 30,
+              "text": "And Jesus answering said, A certain man went down from Jerusalem to Jericho, and fell among thieves, which stripped him of his raiment, and wounded him, and departed, leaving him half dead."
+            },
+            {
+              "number": 31,
+              "text": "And by chance there came down a certain priest that way: and when he saw him, he passed by on the other side."
+            },
+            {
+              "number": 32,
+              "text": "And likewise a Levite, when he was at the place, came and looked on him, and passed by on the other side."
+            },
+            {
+              "number": 33,
+              "text": "But a certain Samaritan, as he journeyed, came where he was: and when he saw him, he had compassion on him,"
+            },
+            {
+              "number": 34,
+              "text": "And went to him, and bound up his wounds, pouring in oil and wine, and set him on his own beast, and brought him to an inn, and took care of him."
+            },
+            {
+              "number": 35,
+              "text": "And on the morrow when he departed, he took out two pence, and gave them to the host, and said unto him, Take care of him; and whatsoever thou spendest more, when I come again, I will repay thee."
+            },
+            {
+              "number": 36,
+              "text": "Which now of these three, thinkest thou, was neighbour unto him that fell among the thieves?"
+            },
+            {
+              "number": 37,
+              "text": "And he said, He that shewed mercy on him. Then said Jesus unto him, Go, and do thou likewise."
+            }
+          ]
+        },
+        {
+          "id": "gs-samaritans",
+          "kind": "official",
+          "label": "Guide to the Scriptures: Samaritans",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/gs/samaritans?lang=eng",
+          "excerpt": "The parable of the good Samaritan in Luke 10:25–37 shows the hatred that the Jews had developed for the Samaritans because the Samaritans had apostatized from the Israelite religion."
+        },
+        {
+          "id": "luke-7-12-15",
+          "kind": "scripture",
+          "label": "Luke 7:12–15",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/7?lang=eng&id=p12-p15#p12",
+          "verses": [
+            {
+              "number": 12,
+              "text": "Now when he came nigh to the gate of the city, behold, there was a dead man carried out, the only son of his mother, and she was a widow: and much people of the city was with her."
+            },
+            {
+              "number": 13,
+              "text": "And when the Lord saw her, he had compassion on her, and said unto her, Weep not."
+            },
+            {
+              "number": 14,
+              "text": "And he came and touched the bier: and they that bare him stood still. And he said, Young man, I say unto thee, Arise."
+            },
+            {
+              "number": 15,
+              "text": "And he that was dead sat up, and began to speak. And he delivered him to his mother."
+            }
+          ]
+        },
+        {
+          "id": "mosiah-2-17",
+          "kind": "scripture",
+          "label": "Mosiah 2:17",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/2?lang=eng&id=p17#p17",
+          "verses": [
+            {
+              "number": 17,
+              "text": "And behold, I tell you these things that ye may learn wisdom; that ye may learn that when ye are in the service of your fellow beings ye are only in the service of your God."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "consider-the-lilies",
+      "status": "draft",
+      "format": "understand",
+      "title": "Consider the Lilies",
+      "sourceId": "matthew-6-28-34",
+      "intro": "In the Sermon on the Mount, Jesus taught His disciples about the everyday things people worry over: food, drink, and clothes. He had just pointed to the birds, which don’t plant or harvest, yet the Father feeds them (Matthew 6:25–26). Then He pointed to the flowers.",
+      "question": "What did Jesus teach about worry?",
+      "insights": [
+        {
+          "text": "Jesus pointed to something anyone could see: “Consider the lilies of the field, how they grow; they toil not, neither do they spin.” Yet “even Solomon in all his glory was not arrayed like one of these.”",
+          "sourceIds": [
+            "matthew-6-28-34"
+          ]
+        },
+        {
+          "text": "He reasons from small to great. If God clothes “the grass of the field, which to day is, and to morrow is cast into the oven, shall he not much more clothe you”?",
+          "sourceIds": [
+            "matthew-6-28-34"
+          ]
+        },
+        {
+          "text": "He doesn’t say our needs don’t matter. He says, “your heavenly Father knoweth that ye have need of all these things.” His answer to worry is a Father who already knows.",
+          "sourceIds": [
+            "matthew-6-28-34"
+          ]
+        },
+        {
+          "text": "He gives a different place to put our attention: “seek ye first the kingdom of God, and his righteousness.” And He brings us back to today: “Take therefore no thought for the morrow.”",
+          "sourceIds": [
+            "matthew-6-28-34"
+          ]
+        }
+      ],
+      "phrases": [
+        {
+          "verse": 28,
+          "phrase": "Consider the lilies of the field, how they grow",
+          "prompt": "What small thing God made could you stop and consider today?"
+        },
+        {
+          "verse": 32,
+          "phrase": "your heavenly Father knoweth that ye have need of all these things",
+          "prompt": "What changes when you remember that He already knows what you need?"
+        },
+        {
+          "verse": 34,
+          "phrase": "Sufficient unto the day is the evil thereof.",
+          "prompt": "What would it look like to carry only today’s troubles today?"
+        }
+      ],
+      "witness": {
+        "sourceId": "alma-37-37",
+        "note": "Alma gave his son Helaman counsel that fits beside this sermon: bring the whole day to the Lord, from lying down at night to rising in the morning, and “he will direct thee for good.”"
+      },
+      "ponder": [
+        "Jesus taught that the Father feeds the birds and clothes the flowers. What does that show you about your Father in Heaven?",
+        "What worry would you like to leave in your Heavenly Father’s hands?"
+      ],
+      "prayer": "If you’d like, tell Heavenly Father what you’re worried about, in the name of His Son, and thank Him that He knows what you need.",
+      "sources": [
+        {
+          "id": "matthew-6-28-34",
+          "kind": "scripture",
+          "label": "Matthew 6:28–34",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/6?lang=eng&id=p28-p34#p28",
+          "verses": [
+            {
+              "number": 28,
+              "text": "And why take ye thought for raiment? Consider the lilies of the field, how they grow; they toil not, neither do they spin:"
+            },
+            {
+              "number": 29,
+              "text": "And yet I say unto you, That even Solomon in all his glory was not arrayed like one of these."
+            },
+            {
+              "number": 30,
+              "text": "Wherefore, if God so clothe the grass of the field, which to day is, and to morrow is cast into the oven, shall he not much more clothe you, O ye of little faith?"
+            },
+            {
+              "number": 31,
+              "text": "Therefore take no thought, saying, What shall we eat? or, What shall we drink? or, Wherewithal shall we be clothed?"
+            },
+            {
+              "number": 32,
+              "text": "(For after all these things do the Gentiles seek:) for your heavenly Father knoweth that ye have need of all these things."
+            },
+            {
+              "number": 33,
+              "text": "But seek ye first the kingdom of God, and his righteousness; and all these things shall be added unto you."
+            },
+            {
+              "number": 34,
+              "text": "Take therefore no thought for the morrow: for the morrow shall take thought for the things of itself. Sufficient unto the day is the evil thereof."
+            }
+          ]
+        },
+        {
+          "id": "alma-37-37",
+          "kind": "scripture",
+          "label": "Alma 37:37",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/37?lang=eng&id=p37#p37",
+          "verses": [
+            {
+              "number": 37,
+              "text": "Counsel with the Lord in all thy doings, and he will direct thee for good; yea, when thou liest down at night lie down unto the Lord, that he may watch over you in your sleep; and when thou risest in the morning let thy heart be full of thanks unto God; and if ye do these things, ye shall be lifted up at the last day."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "as-little-children",
+      "status": "draft",
+      "format": "understand",
+      "title": "As Little Children",
+      "sourceId": "matthew-18-1-5",
+      "intro": "On the road to Capernaum, Jesus’ disciples had argued among themselves about which of them should be the greatest (Mark 9:33–34). Now they came to Jesus with a question about rank in His kingdom.",
+      "question": "Why did Jesus answer with a little child?",
+      "insights": [
+        {
+          "text": "The disciples asked, “Who is the greatest in the kingdom of heaven?” Jesus didn’t name anyone. He “called a little child unto him, and set him in the midst of them.”",
+          "sourceIds": [
+            "matthew-18-1-5"
+          ]
+        },
+        {
+          "text": "Mark records the same moment. Jesus taught that whoever wants to be first must be “last of all, and servant of all.” Then He “set him in the midst of them: and when he had taken him in his arms,” He went on teaching.",
+          "sourceIds": [
+            "mark-9-33-37"
+          ]
+        },
+        {
+          "text": "They asked who would be greatest. His answer was first about who would enter at all: “Except ye be converted, and become as little children, ye shall not enter into the kingdom of heaven.”",
+          "sourceIds": [
+            "matthew-18-1-5"
+          ]
+        },
+        {
+          "text": "Then He named what greatness looks like there: whoever “shall humble himself as this little child.” And He tied welcoming a child to welcoming Him: “whoso shall receive one such little child in my name receiveth me.”",
+          "sourceIds": [
+            "matthew-18-1-5"
+          ]
+        }
+      ],
+      "phrases": [
+        {
+          "verse": 2,
+          "phrase": "set him in the midst of them",
+          "prompt": "The disciples were asking about greatness. What does it show that Jesus put a child at the center?"
+        },
+        {
+          "verse": 3,
+          "phrase": "become as little children",
+          "prompt": "What is it about a little child that Jesus might want His disciples to become?"
+        },
+        {
+          "verse": 4,
+          "phrase": "humble himself as this little child",
+          "prompt": "What does it look like to humble yourself the way a child does?"
+        }
+      ],
+      "witness": {
+        "sourceId": "mosiah-3-19",
+        "note": "King Benjamin describes what it means to become “as a child”: “submissive, meek, humble, patient, full of love.” He teaches that this change comes “through the atonement of Christ the Lord.”"
+      },
+      "ponder": [
+        "Jesus took a child in His arms while His disciples argued about who was greatest. What does that show you about Him?",
+        "Who around you might be easy to overlook? How could you receive them in His name?"
+      ],
+      "prayer": "If you’d like, ask Heavenly Father to help you become humble and teachable like a little child, through the Atonement of His Son.",
+      "sources": [
+        {
+          "id": "matthew-18-1-5",
+          "kind": "scripture",
+          "label": "Matthew 18:1–5",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/18?lang=eng&id=p1-p5#p1",
+          "verses": [
+            {
+              "number": 1,
+              "text": "At the same time came the disciples unto Jesus, saying, Who is the greatest in the kingdom of heaven?"
+            },
+            {
+              "number": 2,
+              "text": "And Jesus called a little child unto him, and set him in the midst of them,"
+            },
+            {
+              "number": 3,
+              "text": "And said, Verily I say unto you, Except ye be converted, and become as little children, ye shall not enter into the kingdom of heaven."
+            },
+            {
+              "number": 4,
+              "text": "Whosoever therefore shall humble himself as this little child, the same is greatest in the kingdom of heaven."
+            },
+            {
+              "number": 5,
+              "text": "And whoso shall receive one such little child in my name receiveth me."
+            }
+          ]
+        },
+        {
+          "id": "mark-9-33-37",
+          "kind": "scripture",
+          "label": "Mark 9:33–37",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/mark/9?lang=eng&id=p33-p37#p33",
+          "verses": [
+            {
+              "number": 33,
+              "text": "¶ And he came to Capernaum: and being in the house he asked them, What was it that ye disputed among yourselves by the way?"
+            },
+            {
+              "number": 34,
+              "text": "But they held their peace: for by the way they had disputed among themselves, who should be the greatest."
+            },
+            {
+              "number": 35,
+              "text": "And he sat down, and called the twelve, and saith unto them, If any man desire to be first, the same shall be last of all, and servant of all."
+            },
+            {
+              "number": 36,
+              "text": "And he took a child, and set him in the midst of them: and when he had taken him in his arms, he said unto them,"
+            },
+            {
+              "number": 37,
+              "text": "Whosoever shall receive one of such children in my name, receiveth me: and whosoever shall receive me, receiveth not me, but him that sent me."
+            }
+          ]
+        },
+        {
+          "id": "mosiah-3-19",
+          "kind": "scripture",
+          "label": "Mosiah 3:19",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/3?lang=eng&id=p19#p19",
+          "verses": [
+            {
+              "number": 19,
+              "text": "For the natural man is an enemy to God, and has been from the fall of Adam, and will be, forever and ever, unless he yields to the enticings of the Holy Spirit, and putteth off the natural man and becometh a saint through the atonement of Christ the Lord, and becometh as a child, submissive, meek, humble, patient, full of love, willing to submit to all things which the Lord seeth fit to inflict upon him, even as a child doth submit to his father."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "it-is-written",
+      "status": "draft",
+      "format": "understand",
+      "title": "It Is Written",
+      "sourceId": "matthew-4-1-11",
+      "intro": "Jesus had just been baptized, and His Father’s voice from heaven had called Him His beloved Son (Matthew 3:16–17). Then He went into the wilderness, where He fasted for forty days before beginning His ministry.",
+      "question": "How did Jesus face temptation?",
+      "insights": [
+        {
+          "text": "The first temptation came when He was hungry. He had “fasted forty days and forty nights,” and “he was afterward an hungred.”",
+          "sourceIds": [
+            "matthew-4-1-11"
+          ]
+        },
+        {
+          "text": "Twice the tempter began, “If thou be the Son of God.” Forty days earlier, His Father had called Him His beloved Son. Jesus didn’t try to prove it.",
+          "sourceIds": [
+            "matthew-4-1-11"
+          ]
+        },
+        {
+          "text": "Each time, Jesus answered with scripture: “It is written.” All three answers come from the book of Deuteronomy (8:3; 6:16; 6:13).",
+          "sourceIds": [
+            "matthew-4-1-11"
+          ]
+        },
+        {
+          "text": "The last time, He gave a command: “Get thee hence, Satan.” Then “the devil leaveth him, and, behold, angels came and ministered unto him.”",
+          "sourceIds": [
+            "matthew-4-1-11"
+          ]
+        }
+      ],
+      "phrases": [
+        {
+          "verse": 4,
+          "phrase": "Man shall not live by bread alone, but by every word that proceedeth out of the mouth of God.",
+          "prompt": "He was hungry when He said this. What does it show about what mattered most to Him?"
+        },
+        {
+          "verse": 7,
+          "phrase": "It is written again",
+          "prompt": "Jesus answered with scripture He knew well. What does that show about how He had prepared?"
+        },
+        {
+          "verse": 11,
+          "phrase": "angels came and ministered unto him",
+          "prompt": "What does this verse show about help that comes after a hard trial?"
+        }
+      ],
+      "witness": {
+        "sourceId": "dc-20-22",
+        "note": "A revelation in our day sums up the wilderness in one line: the temptations were real, and He “gave no heed unto them.”"
+      },
+      "ponder": [
+        "He was hungry and alone, and still He did not give in. What does that show you about Him?",
+        "Which verse of scripture would you like to know as well as He knew these?"
+      ],
+      "prayer": "If you’d like, talk with Heavenly Father about a temptation you face, and ask for His Son’s help to resist it.",
+      "sources": [
+        {
+          "id": "matthew-4-1-11",
+          "kind": "scripture",
+          "label": "Matthew 4:1–11",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/4?lang=eng&id=p1-p11#p1",
+          "verses": [
+            {
+              "number": 1,
+              "text": "Then was Jesus led up of the Spirit into the wilderness to be tempted of the devil."
+            },
+            {
+              "number": 2,
+              "text": "And when he had fasted forty days and forty nights, he was afterward an hungred."
+            },
+            {
+              "number": 3,
+              "text": "And when the tempter came to him, he said, If thou be the Son of God, command that these stones be made bread."
+            },
+            {
+              "number": 4,
+              "text": "But he answered and said, It is written, Man shall not live by bread alone, but by every word that proceedeth out of the mouth of God."
+            },
+            {
+              "number": 5,
+              "text": "Then the devil taketh him up into the holy city, and setteth him on a pinnacle of the temple,"
+            },
+            {
+              "number": 6,
+              "text": "And saith unto him, If thou be the Son of God, cast thyself down: for it is written, He shall give his angels charge concerning thee: and in their hands they shall bear thee up, lest at any time thou dash thy foot against a stone."
+            },
+            {
+              "number": 7,
+              "text": "Jesus said unto him, It is written again, Thou shalt not tempt the Lord thy God."
+            },
+            {
+              "number": 8,
+              "text": "Again, the devil taketh him up into an exceeding high mountain, and sheweth him all the kingdoms of the world, and the glory of them;"
+            },
+            {
+              "number": 9,
+              "text": "And saith unto him, All these things will I give thee, if thou wilt fall down and worship me."
+            },
+            {
+              "number": 10,
+              "text": "Then saith Jesus unto him, Get thee hence, Satan: for it is written, Thou shalt worship the Lord thy God, and him only shalt thou serve."
+            },
+            {
+              "number": 11,
+              "text": "Then the devil leaveth him, and, behold, angels came and ministered unto him."
+            }
+          ]
+        },
+        {
+          "id": "dc-20-22",
+          "kind": "scripture",
+          "label": "Doctrine and Covenants 20:22",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/dc-testament/dc/20?lang=eng&id=p22#p22",
+          "verses": [
+            {
+              "number": 22,
+              "text": "He suffered temptations but gave no heed unto them."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "god-so-loved-the-world",
+      "status": "draft",
+      "format": "understand",
+      "title": "God So Loved the World",
+      "sourceId": "john-3-16-17",
+      "intro": "Nicodemus, a Pharisee and a ruler of the Jews, came to Jesus by night (John 3:1–2). As Jesus taught him about being born again, John records these words about why the Son came into the world.",
+      "question": "Why did the Father send His Son?",
+      "insights": [
+        {
+          "text": "The first reason given is love: “God so loved the world, that he gave his only begotten Son.” The gift of the Son came from the Father’s love.",
+          "sourceIds": [
+            "john-3-16-17"
+          ]
+        },
+        {
+          "text": "The invitation is wide: “whosoever believeth in him.” The promise is that he “should not perish, but have everlasting life.”",
+          "sourceIds": [
+            "john-3-16-17"
+          ]
+        },
+        {
+          "text": "Verse 17 says plainly what the Son was not sent to do: “God sent not his Son into the world to condemn the world; but that the world through him might be saved.”",
+          "sourceIds": [
+            "john-3-16-17"
+          ]
+        },
+        {
+          "text": "Years later John wrote that this love came first: “Herein is love, not that we loved God, but that he loved us, and sent his Son to be the propitiation for our sins.”",
+          "sourceIds": [
+            "1-john-4-9-10"
+          ]
+        }
+      ],
+      "phrases": [
+        {
+          "verse": 16,
+          "phrase": "For God so loved the world",
+          "prompt": "Who is included in “the world”?"
+        },
+        {
+          "verse": 16,
+          "phrase": "he gave his only begotten Son",
+          "prompt": "What does this gift show about the Father?"
+        },
+        {
+          "verse": 17,
+          "phrase": "that the world through him might be saved",
+          "prompt": "What does it show about Jesus that He came to save, not to condemn?"
+        }
+      ],
+      "witness": {
+        "sourceId": "2-nephi-26-24",
+        "note": "Nephi bears the same witness: the Savior “loveth the world,” and everything He does is “for the benefit of the world,” even laying down His own life to draw all people to Him."
+      },
+      "ponder": [
+        "What does it mean to you that the Father sent His Son because of love?",
+        "Who do you know that needs to hear that Jesus came to save, not to condemn?",
+        "Nephi says He does nothing except for the benefit of the world. What has He done for your benefit?"
+      ],
+      "prayer": "If you’d like, thank Heavenly Father for loving the world enough to send His Son, and talk with Him about what that love means to you.",
+      "sources": [
+        {
+          "id": "john-3-16-17",
+          "kind": "scripture",
+          "label": "John 3:16–17",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/john/3?lang=eng&id=p16-p17#p16",
+          "verses": [
+            {
+              "number": 16,
+              "text": "¶ For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life."
+            },
+            {
+              "number": 17,
+              "text": "For God sent not his Son into the world to condemn the world; but that the world through him might be saved."
+            }
+          ]
+        },
+        {
+          "id": "1-john-4-9-10",
+          "kind": "scripture",
+          "label": "1 John 4:9–10",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/1-jn/4?lang=eng&id=p9-p10#p9",
+          "verses": [
+            {
+              "number": 9,
+              "text": "In this was manifested the love of God toward us, because that God sent his only begotten Son into the world, that we might live through him."
+            },
+            {
+              "number": 10,
+              "text": "Herein is love, not that we loved God, but that he loved us, and sent his Son to be the propitiation for our sins."
+            }
+          ]
+        },
+        {
+          "id": "2-nephi-26-24",
+          "kind": "scripture",
+          "label": "2 Nephi 26:24",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/2-ne/26?lang=eng&id=p24#p24",
+          "verses": [
+            {
+              "number": 24,
+              "text": "He doeth not anything save it be for the benefit of the world; for he loveth the world, even that he layeth down his own life that he may draw all men unto him. Wherefore, he commandeth none that they shall not partake of his salvation."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "good-tidings",
+      "status": "draft",
+      "format": "reflect",
+      "title": "Good Tidings of Great Joy",
+      "sourceId": "luke-2-10-11",
+      "intro": "Shepherds were in the fields, keeping watch over their flock by night. Suddenly an angel of the Lord came to them, and the glory of the Lord shone round about them. They were very afraid (Luke 2:8–9). Then the angel spoke.",
+      "phrases": [
+        {
+          "verse": 10,
+          "phrase": "Fear not",
+          "prompt": "The first words of the news of His birth were “Fear not.” Why might His coming begin that way?"
+        },
+        {
+          "verse": 10,
+          "phrase": "good tidings of great joy, which shall be to all people",
+          "prompt": "Tidings means news. Why would the news of His birth be joy for all people?"
+        },
+        {
+          "verse": 11,
+          "phrase": "For unto you is born this day",
+          "prompt": "The angel said He was born “unto you,” to shepherds working at night. What does that show about Him?"
+        },
+        {
+          "verse": 11,
+          "phrase": "a Saviour, which is Christ the Lord",
+          "prompt": "The angel gives Him three titles: Saviour, Christ, Lord. Which one would you like to stay with today?"
+        }
+      ],
+      "witness": {
+        "sourceId": "isaiah-9-6",
+        "note": "Centuries earlier, Isaiah wrote of this birth: “unto us a child is born, unto us a son is given.” The names he gave, like The Prince of Peace, tell who the baby in Bethlehem would be."
+      },
+      "ponder": [
+        "God sent the news of His Son’s birth first to shepherds in the fields. What does that suggest about Him?",
+        "After they found the baby, the shepherds told others what they had heard (Luke 2:17). What would you want to tell someone about Him?",
+        "Isaiah called Him The Prince of Peace. What might His birth have to do with peace?"
+      ],
+      "prayer": "If you’d like, thank Heavenly Father for sending His Son, and tell Him what the good news of a Saviour means to you.",
+      "sources": [
+        {
+          "id": "luke-2-10-11",
+          "kind": "scripture",
+          "label": "Luke 2:10–11",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/2?lang=eng&id=p10-p11#p10",
+          "verses": [
+            {
+              "number": 10,
+              "text": "And the angel said unto them, Fear not: for, behold, I bring you good tidings of great joy, which shall be to all people."
+            },
+            {
+              "number": 11,
+              "text": "For unto you is born this day in the city of David a Saviour, which is Christ the Lord."
+            }
+          ]
+        },
+        {
+          "id": "isaiah-9-6",
+          "kind": "scripture",
+          "label": "Isaiah 9:6",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/isa/9?lang=eng&id=p6#p6",
+          "verses": [
+            {
+              "number": 6,
+              "text": "For unto us a child is born, unto us a son is given: and the government shall be upon his shoulder: and his name shall be called Wonderful, Counsellor, The mighty God, The everlasting Father, The Prince of Peace."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thy-will-be-done",
+      "status": "draft",
+      "format": "reflect",
+      "title": "Father, Thy Will Be Done",
+      "sourceId": "moses-4-2",
+      "intro": "The Lord God told Moses about Satan, who was there from the beginning. Satan had come before God offering to redeem all mankind, so that not one soul would be lost, and asked God to give him His honor (Moses 4:1). Then the Lord told Moses how His Beloved Son answered.",
+      "phrases": [
+        {
+          "verse": 2,
+          "phrase": "my Beloved Son",
+          "prompt": "Before telling Moses what His Son said, the Father calls Him “my Beloved Son.” What does that tell you about Them?"
+        },
+        {
+          "verse": 2,
+          "phrase": "which was my Beloved and Chosen from the beginning",
+          "prompt": "He was chosen “from the beginning.” What might it mean that the Father’s plan has always centered on Him?"
+        },
+        {
+          "verse": 2,
+          "phrase": "Father, thy will be done",
+          "prompt": "Satan asked for honor. The Son offered the Father’s will. What does that show about Jesus?"
+        },
+        {
+          "verse": 2,
+          "phrase": "and the glory be thine forever",
+          "prompt": "Jesus would do the work of saving us, yet He gave the glory to His Father. What does that show about Him?"
+        }
+      ],
+      "witness": {
+        "sourceId": "3-nephi-11-10-11",
+        "note": "When the risen Savior first spoke to the Nephites, He said He had “suffered the will of the Father in all things from the beginning.” The Son who said “thy will be done” before the world kept His word all the way."
+      },
+      "ponder": [
+        "The Savior prayed in Gethsemane for His Father’s will to be done (Luke 22:42). How does His answer here look ahead to that night?",
+        "What would it mean to trust a Savior who has always done the Father’s will?",
+        "Satan wanted honor for himself. Jesus wanted glory for His Father. Why might that difference matter when choosing whom to trust?"
+      ],
+      "prayer": "If you’d like, thank Heavenly Father for His Beloved Son, who said, “thy will be done,” and ask for help to trust Him as His Son does.",
+      "sources": [
+        {
+          "id": "moses-4-2",
+          "kind": "scripture",
+          "label": "Moses 4:2",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/pgp/moses/4?lang=eng&id=p2#p2",
+          "verses": [
+            {
+              "number": 2,
+              "text": "But, behold, my Beloved Son, which was my Beloved and Chosen from the beginning, said unto me—Father, thy will be done, and the glory be thine forever."
+            }
+          ]
+        },
+        {
+          "id": "3-nephi-11-10-11",
+          "kind": "scripture",
+          "label": "3 Nephi 11:10–11",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/3-ne/11?lang=eng&id=p10-p11#p10",
+          "verses": [
+            {
+              "number": 10,
+              "text": "Behold, I am Jesus Christ, whom the prophets testified shall come into the world."
+            },
+            {
+              "number": 11,
+              "text": "And behold, I am the light and the life of the world; and I have drunk out of that bitter cup which the Father hath given me, and have glorified the Father in taking upon me the sins of the world, in the which I have suffered the will of the Father in all things from the beginning."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i-stand-at-the-door",
+      "status": "draft",
+      "format": "reflect",
+      "title": "I Stand at the Door",
+      "sourceId": "revelation-3-20",
+      "intro": "The Apostle John was on the isle of Patmos when the risen Lord spoke to him and told him to write to seven churches (Revelation 1:9–11). He told the church at Laodicea plainly that they had become lukewarm, and that He rebukes and chastens those He loves (Revelation 3:15–19). Then He said this.",
+      "phrases": [
+        {
+          "verse": 20,
+          "phrase": "Behold, I stand at the door, and knock",
+          "prompt": "He is the one who comes and knocks. What does that show about Him?"
+        },
+        {
+          "verse": 20,
+          "phrase": "if any man hear my voice",
+          "prompt": "He says “any man,” which means anyone. What might help someone hear His voice?"
+        },
+        {
+          "verse": 20,
+          "phrase": "and open the door",
+          "prompt": "He knocks, but He does not force the door open. What does that show about how He treats us?"
+        },
+        {
+          "verse": 20,
+          "phrase": "I will come in to him, and will sup with him, and he with me",
+          "prompt": "To sup is to share a meal. Why might the Lord of all want to sit down at your table?"
+        }
+      ],
+      "witness": {
+        "sourceId": "dc-88-63",
+        "note": "In a revelation given through Joseph Smith, the Lord speaks of knocking from the other side. In Revelation He knocks at our door; here He invites us to knock at His, and promises, “it shall be opened unto you.”"
+      },
+      "ponder": [
+        "He spoke these words to a church He had just corrected. What does it show that He still stood at their door?",
+        "What might it look like to open the door to Him today?",
+        "If He came in and sat with you, what would you want to talk with Him about?"
+      ],
+      "prayer": "If you’d like, tell Heavenly Father that you want to hear His Son’s voice, and ask for help to open the door to Him.",
+      "sources": [
+        {
+          "id": "revelation-3-20",
+          "kind": "scripture",
+          "label": "Revelation 3:20",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/rev/3?lang=eng&id=p20#p20",
+          "verses": [
+            {
+              "number": 20,
+              "text": "Behold, I stand at the door, and knock: if any man hear my voice, and open the door, I will come in to him, and will sup with him, and he with me."
+            }
+          ]
+        },
+        {
+          "id": "dc-88-63",
+          "kind": "scripture",
+          "label": "Doctrine and Covenants 88:63",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/dc-testament/dc/88?lang=eng&id=p63#p63",
+          "verses": [
+            {
+              "number": 63,
+              "text": "Draw near unto me and I will draw near unto you; seek me diligently and ye shall find me; ask, and ye shall receive; knock, and it shall be opened unto you."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rock-of-our-redeemer",
+      "status": "draft",
+      "format": "reflect",
+      "title": "The Rock of Our Redeemer",
+      "sourceId": "helaman-5-12",
+      "intro": "Nephi and Lehi gave the rest of their lives to preaching, because they remembered the words of their father, Helaman (Helaman 5:4–5). He had named them after their first parents so they would remember their good works, and he reminded them again and again of Christ (verses 6–11). Then he said this.",
+      "phrases": [
+        {
+          "verse": 12,
+          "phrase": "remember, remember",
+          "prompt": "Helaman says “remember” twice. Why might this truth be worth remembering more than once?"
+        },
+        {
+          "verse": 12,
+          "phrase": "the rock of our Redeemer, who is Christ, the Son of God",
+          "prompt": "Helaman calls Christ a rock. What makes Him firm enough to build a life on?"
+        },
+        {
+          "verse": 12,
+          "phrase": "when all his hail and his mighty storm shall beat upon you",
+          "prompt": "Building on Christ doesn’t stop the storm. What does it mean that He holds through it?"
+        },
+        {
+          "verse": 12,
+          "phrase": "a foundation whereon if men build they cannot fall",
+          "prompt": "The storms still come, but the foundation holds. What does that promise tell you about Christ?"
+        }
+      ],
+      "witness": {
+        "sourceId": "matthew-7-24-25",
+        "note": "Jesus later taught the same truth: a wise man built his house upon a rock, and when the rain, floods, and winds beat on it, “it fell not.” Building on Christ means hearing His sayings and doing them."
+      },
+      "ponder": [
+        "Nephi and Lehi carried their father’s words with them as they preached (Helaman 5:14). Which words of Christ would you like to carry with you?",
+        "Helaman says the storm “shall have no power over you to drag you down.” What does that tell you about the strength of Christ?",
+        "What is one way you could build on Him this week?"
+      ],
+      "prayer": "If you’d like, talk with Heavenly Father about a storm you are facing, and ask for help to build on His Son, the rock that holds.",
+      "sources": [
+        {
+          "id": "helaman-5-12",
+          "kind": "scripture",
+          "label": "Helaman 5:12",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/hel/5?lang=eng&id=p12#p12",
+          "verses": [
+            {
+              "number": 12,
+              "text": "And now, my sons, remember, remember that it is upon the rock of our Redeemer, who is Christ, the Son of God, that ye must build your foundation; that when the devil shall send forth his mighty winds, yea, his shafts in the whirlwind, yea, when all his hail and his mighty storm shall beat upon you, it shall have no power over you to drag you down to the gulf of misery and endless wo, because of the rock upon which ye are built, which is a sure foundation, a foundation whereon if men build they cannot fall."
+            }
+          ]
+        },
+        {
+          "id": "matthew-7-24-25",
+          "kind": "scripture",
+          "label": "Matthew 7:24–25",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/7?lang=eng&id=p24-p25#p24",
+          "verses": [
+            {
+              "number": 24,
+              "text": "¶ Therefore whosoever heareth these sayings of mine, and doeth them, I will liken him unto a wise man, which built his house upon a rock:"
+            },
+            {
+              "number": 25,
+              "text": "And the rain descended, and the floods came, and the winds blew, and beat upon that house; and it fell not: for it was founded upon a rock."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "that-he-lives",
+      "status": "draft",
+      "format": "reflect",
+      "title": "That He Lives!",
+      "sourceId": "dc-76-22-24",
+      "intro": "On February 16, 1832, in Hiram, Ohio, Joseph Smith and Sidney Rigdon were pondering a verse in John about the resurrection of the dead (verses 11–18). The Lord opened their understanding, and they saw the glory of the Son on the right hand of the Father (verses 19–20). Then they wrote this witness of Him.",
+      "phrases": [
+        {
+          "verse": 22,
+          "phrase": "after the many testimonies which have been given of him",
+          "prompt": "Prophets had testified of Him for thousands of years. Why might God keep sending new witnesses of His Son?"
+        },
+        {
+          "verse": 22,
+          "phrase": "That he lives!",
+          "prompt": "Their testimony begins here. Why might “he lives” be the first thing to know about Him?"
+        },
+        {
+          "verse": 23,
+          "phrase": "For we saw him, even on the right hand of God",
+          "prompt": "They saw Him beside His Father. What does His place at God’s right hand tell you about Him?"
+        },
+        {
+          "verse": 24,
+          "phrase": "That by him, and through him, and of him, the worlds are and were created",
+          "prompt": "The Savior who lives is also the one through whom worlds were made. What does that add to how you see Him?"
+        }
+      ],
+      "witness": {
+        "sourceId": "job-19-25",
+        "note": "Long before, in the middle of great suffering, Job said, “I know that my redeemer liveth.” Joseph and Sidney added their witness to his: He lives."
+      },
+      "ponder": [
+        "What changes when you think of Jesus as someone who lives now, not only someone who lived long ago?",
+        "Whose witness of Christ has helped you believe in Him?",
+        "If you wrote one sentence of your own witness of Him, what might it say?"
+      ],
+      "prayer": "If you’d like, thank Heavenly Father that His Son lives, and ask Him to help you come to know it for yourself.",
+      "sources": [
+        {
+          "id": "dc-76-22-24",
+          "kind": "scripture",
+          "label": "Doctrine and Covenants 76:22–24",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/dc-testament/dc/76?lang=eng&id=p22-p24#p22",
+          "verses": [
+            {
+              "number": 22,
+              "text": "And now, after the many testimonies which have been given of him, this is the testimony, last of all, which we give of him: That he lives!"
+            },
+            {
+              "number": 23,
+              "text": "For we saw him, even on the right hand of God; and we heard the voice bearing record that he is the Only Begotten of the Father—"
+            },
+            {
+              "number": 24,
+              "text": "That by him, and through him, and of him, the worlds are and were created, and the inhabitants thereof are begotten sons and daughters unto God."
+            }
+          ]
+        },
+        {
+          "id": "job-19-25",
+          "kind": "scripture",
+          "label": "Job 19:25",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/job/19?lang=eng&id=p25#p25",
+          "verses": [
+            {
+              "number": 25,
+              "text": "For I know that my redeemer liveth, and that he shall stand at the latter day upon the earth:"
             }
           ]
         }
