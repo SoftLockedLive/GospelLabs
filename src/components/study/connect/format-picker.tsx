@@ -60,7 +60,7 @@ export function FormatPicker({ value, today, onChange, available }: FormatPicker
               </span>
               {format === today && (
                 <span className={cn("text-[0.6875rem] leading-tight font-normal", selected ? "text-muted" : "text-sacred-muted")}>
-                  <span className="sr-only">, </span>Today
+                  <span className="sr-only">, </span>Today’s pick
                 </span>
               )}
             </label>

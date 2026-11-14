@@ -22,7 +22,7 @@ interface ConnectViewProps {
 }
 
 /**
- * Connect with Christ, Five-Minute Mode. Opens on today's format and the
+ * Connect with Christ. Opens on today's format and the
  * session opened least recently in it (or ?session=<id>); the learner can
  * choose any format or ask for a different session. The only thing recorded
  * is that a session was opened, so the rotation can offer something fresh.

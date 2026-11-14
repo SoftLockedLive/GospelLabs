@@ -569,7 +569,31 @@ export const CONNECT_FORMAT_DESCRIPTIONS: Record<ConnectFormat, string> = {
   reflect: "A verse to read slowly and ponder.",
 };
 
-/** A quiet, roughly five-minute session. Nothing is scored, counted, or required. */
+/**
+ * A phrase from the session's scripture to slow down on, one at a time. `phrase` must appear verbatim in
+ * that verse of the session's `sourceId` (checked by the registry).
+ */
+export const connectPhraseSchema = z.strictObject({
+  verse: z.number().int().positive(),
+  phrase: text(160),
+  /** One short question to stay with the phrase. */
+  prompt: text(200),
+});
+export type ConnectPhrase = z.infer<typeof connectPhraseSchema>;
+
+/** A second scripture, ideally from another book of scripture, that echoes the first. */
+export const connectWitnessSchema = z.strictObject({
+  /** A scripture source with verses, other than the session's `sourceId`. */
+  sourceId: contentIdSchema,
+  /** One or two sentences on how it echoes the session's scripture. Labeled as suggested by Gospel Labs. */
+  note: text(300),
+});
+
+/**
+ * A quiet session of about 8–10 unhurried minutes (see connectMinutes). Its length comes from scripture to
+ * dwell on (the passage, its phrases one at a time, another witness), not from more commentary.
+ * Nothing is scored, counted, or required.
+ */
 export const connectSessionSchema = z.strictObject({
   id: contentIdSchema,
   status: z.enum(CONTENT_STATUSES),
@@ -579,13 +603,17 @@ export const connectSessionSchema = z.strictObject({
   sourceId: contentIdSchema,
   intro: text(500),
   /** See Christ: details worth noticing in the account. */
-  notice: z.array(text(300)).max(5).default([]),
+  notice: z.array(text(300)).max(6).default([]),
   /** Understand Christ: the question explored. */
   question: text(240).optional(),
   /** What the sources show, each with its evidence. Labeled as suggested by Gospel Labs. */
-  insights: z.array(z.strictObject({ text: text(500), sourceIds: z.array(contentIdSchema).min(1) })).max(4).default([]),
+  insights: z.array(z.strictObject({ text: text(500), sourceIds: z.array(contentIdSchema).min(1) })).max(5).default([]),
+  /** Phrases from the scripture to read slowly, one at a time. A ready session has two to four. */
+  phrases: z.array(connectPhraseSchema).max(4).default([]),
+  /** Another witness: a ready session has one. */
+  witness: connectWitnessSchema.optional(),
   /** Optional things to ponder. */
-  ponder: z.array(text(240)).max(3).default([]),
+  ponder: z.array(text(240)).max(4).default([]),
   /** An optional, gentle invitation to pray. Never asks the learner to report feelings. */
   prayer: text(300).optional(),
   sources: z.array(sourceSchema).min(1),

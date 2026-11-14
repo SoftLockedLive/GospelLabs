@@ -11,6 +11,7 @@ const session = (id: string, format: ConnectFormat): ConnectSession => ({
   intro: "Intro.",
   notice: [],
   insights: [],
+  phrases: [],
   ponder: [],
   sources: [],
 });

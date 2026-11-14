@@ -13,8 +13,8 @@ import { PrivateNote } from "./private-note";
 import { SaveToNotebook } from "./save-to-notebook";
 import { TakeAMoment } from "./take-a-moment";
 
-/** The session unfolds in three parts; earlier parts stay on the page so the verses can be read again. */
-const STAGES = ["read", "consider", "ponder"] as const;
+/** The session unfolds in parts; earlier parts stay on the page so the verses can be read again. */
+const STAGES = ["read", "consider", "phrases", "witness", "ponder"] as const;
 type Stage = (typeof STAGES)[number];
 
 interface ConnectSessionViewProps {
@@ -42,7 +42,8 @@ interface ConnectSessionViewProps {
 
 /**
  * One Connect with Christ session: setting, scripture, what to notice (See)
- * or what the sources show (Understand), things to ponder, an optional pause,
+ * or what the sources show (Understand), its phrases read slowly one at a
+ * time, another witness, things to ponder, an optional pause,
  * an optional invitation to pray, an optional private note, and an optional
  * save to the Notebook. Nothing is required, scored, or timed.
  */
@@ -61,10 +62,22 @@ export function ConnectSessionView({
   const id = useId();
   const titleId = `${id}-title`;
   const considerId = `${id}-consider`;
+  const phrasesId = `${id}-phrases`;
+  const witnessId = `${id}-witness`;
   const ponderId = `${id}-ponder`;
   const source = sources[session.sourceId];
-  const hasConsider = session.notice.length > 0 || session.insights.length > 0;
+  const witness = session.witness ? sources[session.witness.sourceId] : undefined;
+  const present: Record<Stage, boolean> = {
+    read: true,
+    consider: session.notice.length > 0 || session.insights.length > 0,
+    phrases: session.phrases.length > 0 && !!source,
+    witness: !!witness,
+    ponder: true,
+  };
+  const headingFor: Record<Stage, string> = { read: titleId, consider: considerId, phrases: phrasesId, witness: witnessId, ponder: ponderId };
   const [stage, setStage] = useState<Stage>("read");
+  /** How many phrases are showing (they appear one at a time). */
+  const [phrasesShown, setPhrasesShown] = useState(1);
   const [note, setNote] = useState(initialNote);
   // Start from the saved note once it can be read; from then on the field holds the learner's text.
   const [noteRead, setNoteRead] = useState(noteUnavailable === undefined);
@@ -80,14 +93,19 @@ export function ConnectSessionView({
     if (!target) return;
     pendingFocus.current = null;
     document.getElementById(target)?.focus();
-  }, [stage]);
+  }, [stage, phrasesShown]);
 
   const reached = (part: Stage) => STAGES.indexOf(stage) >= STAGES.indexOf(part);
 
   function advance() {
-    const next: Stage = stage === "read" && hasConsider ? "consider" : "ponder";
-    pendingFocus.current = next === "consider" ? considerId : ponderId;
+    const next = STAGES.slice(STAGES.indexOf(stage) + 1).find((part) => present[part]) ?? "ponder";
+    pendingFocus.current = headingFor[next];
     setStage(next);
+  }
+
+  function showNextPhrase() {
+    pendingFocus.current = `${phrasesId}-${phrasesShown}`;
+    setPhrasesShown((count) => count + 1);
   }
 
   const supporting = [...new Set(session.insights.flatMap((insight) => insight.sourceIds))]
@@ -121,7 +139,7 @@ export function ConnectSessionView({
 
       {stage === "read" && <ContinueButton onClick={advance} />}
 
-      {reached("consider") && hasConsider && (
+      {reached("consider") && present.consider && (
         <section aria-labelledby={considerId} className="motion-reveal">
           <Rest />
           <div className="flex flex-col items-center gap-2 text-center">
@@ -178,6 +196,58 @@ export function ConnectSessionView({
           )}
 
           {stage === "consider" && <ContinueButton onClick={advance} />}
+        </section>
+      )}
+
+      {reached("phrases") && present.phrases && source && (
+        <section aria-labelledby={phrasesId} className="motion-reveal">
+          <Rest />
+          <div className="text-center">
+            <h3 id={phrasesId} tabIndex={-1} className="rounded-lg font-serif text-xl font-medium outline-none">
+              Phrase by phrase
+            </h3>
+          </div>
+          <ol className="mt-8 flex flex-col gap-10">
+            {session.phrases.slice(0, phrasesShown).map((phrase, index) => (
+              <li key={`${phrase.verse}-${phrase.phrase}`} className="motion-reveal text-center">
+                {/* A one-verse passage needs no reference on every phrase. */}
+                {(source.verses?.length ?? 0) > 1 && <p className="mb-3 scripture-caps text-sacred-accent">{verseReference(source.label, phrase.verse)}</p>}
+                <p
+                  id={`${phrasesId}-${index}`}
+                  tabIndex={-1}
+                  className="mx-auto max-w-md rounded-lg font-serif text-[1.375rem] leading-snug text-balance text-sacred-fg outline-none sm:text-2xl"
+                >
+                  {phrase.phrase}
+                </p>
+                <p className="mx-auto mt-4 max-w-sm font-serif text-lg leading-relaxed text-pretty text-sacred-muted italic">{phrase.prompt}</p>
+              </li>
+            ))}
+          </ol>
+          {stage === "phrases" &&
+            (phrasesShown < session.phrases.length ? (
+              <div className="mt-10 flex justify-center">
+                <Button variant="secondary" size="lg" onClick={showNextPhrase}>
+                  Next phrase
+                </Button>
+              </div>
+            ) : (
+              <ContinueButton onClick={advance} />
+            ))}
+        </section>
+      )}
+
+      {reached("witness") && session.witness && witness && (
+        <section aria-labelledby={witnessId} className="motion-reveal">
+          <Rest />
+          <div className="flex flex-col items-center gap-2 text-center">
+            <h3 id={witnessId} tabIndex={-1} className="rounded-lg font-serif text-xl font-medium outline-none">
+              Another witness
+            </h3>
+          </div>
+          <p className="mt-6 font-serif text-[1.0625rem] leading-relaxed text-pretty">{session.witness.note}</p>
+          <ProvenanceLabel provenance="suggested" className="mt-2" />
+          <Scripture source={witness} className="mt-6" />
+          {stage === "witness" && <ContinueButton onClick={advance} />}
         </section>
       )}
 
@@ -262,10 +332,15 @@ export function ConnectSessionView({
   );
 }
 
-function Scripture({ source }: { source: Source }) {
+/** "John 11:32–36" and verse 35 → "John 11:35". */
+export function verseReference(label: string, verse: number): string {
+  return /:\d+(?:–\d+)?$/.test(label) ? label.replace(/:\d+(?:–\d+)?$/, `:${verse}`) : `${label}, verse ${verse}`;
+}
+
+function Scripture({ source, className = "mt-8" }: { source: Source; className?: string }) {
   const headingId = useId();
   return (
-    <section aria-labelledby={headingId} className="mt-8 rounded-2xl border border-sacred-line px-5 py-6 sm:px-8 sm:py-8">
+    <section aria-labelledby={headingId} className={`${className} rounded-2xl border border-sacred-line px-5 py-6 sm:px-8 sm:py-8`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 id={headingId} className="font-serif text-lg font-semibold">
           {source.label}
@@ -281,7 +356,7 @@ function Scripture({ source }: { source: Source }) {
 function ContinueButton({ onClick }: { onClick: () => void }) {
   return (
     <div className="mt-10 flex justify-center">
-      <Button variant="soft" size="lg" onClick={onClick}>
+      <Button variant="secondary" size="lg" onClick={onClick}>
         Continue
         <ArrowDown aria-hidden />
       </Button>

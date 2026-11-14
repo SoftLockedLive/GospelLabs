@@ -48,7 +48,7 @@ export function SaveToNotebook({ session, source, note, savedCard, ready, unavai
         <>
           <p className="flex flex-wrap items-center justify-center gap-x-2 text-sm text-sacred-fg">
             <Check aria-hidden className={state.kind === "saved" ? "size-4 text-green motion-success" : "size-4 text-green"} />
-            {source.label} is in your Notebook.
+            {session.title} is in your Notebook.
             <Link
               href={notebookHref(savedCard.id)}
               className="inline-flex min-h-11 items-center font-medium text-accent hover:text-accent-strong hover:underline"

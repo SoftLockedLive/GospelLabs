@@ -15,12 +15,11 @@ const session = (page: Page) => page.getByRole("main").getByRole("article");
 const titleOf = async (page: Page) => (await session(page).getByRole("heading", { level: 2 }).innerText()).trim();
 const formats = (page: Page) => page.getByRole("group", { name: "Choose a way to spend these minutes" });
 
-/** Walks to the end of a session: Continue until the note appears. */
+/** Walks to the end of a session: Next phrase or Continue until the note appears. */
 async function readToTheEnd(page: Page) {
   const note = page.getByRole("textbox", { name: /Your note/ });
-  for (let i = 0; i < 3 && !(await note.isVisible()); i++) {
-    await session(page).getByRole("button", { name: "Continue", exact: true }).click();
-  }
+  const next = session(page).getByRole("button", { name: /^(Continue|Next phrase)$/ });
+  for (let i = 0; i < 12 && !(await note.isVisible()); i++) await next.click();
   await expect(note).toBeVisible();
 }
 
@@ -93,7 +92,7 @@ test("a private note stays on this device, and saving to the Notebook is optiona
   const include = page.getByRole("checkbox", { name: "Include my note" });
   await expect(include).toBeChecked();
   await page.getByRole("button", { name: "Save to Notebook" }).click();
-  await expect(page.getByText(`${source.label} is in your Notebook.`)).toBeVisible();
+  await expect(page.getByText(`${chosen.title} is in your Notebook.`)).toBeVisible();
   const [card] = await readStore<DiscoveryCard>(page, "discoveries");
   expect(card).toMatchObject({ origin: { kind: "connect", contentId: chosen.id }, notes: "He invites me to come as I am." });
 
@@ -152,4 +151,33 @@ test("a note is never saved over a session record that can't be read", async ({ 
   await expect(page.getByText(/Your note couldn’t be saved\. Some saved study data couldn’t be read/)).toBeVisible();
   await expect(note).toHaveValue("A new thought");
   expect(await storedSession(page, id)).toEqual(damaged);
+});
+
+test("a session slows down: its phrases come one at a time, then another witness, then Ponder", async ({ page }) => {
+  const chosen = sessions.find((s) => s.format === "reflect" && s.phrases.length >= 3) ?? sessions[0];
+  const witness = getSource(chosen.witness!.sourceId)!;
+  await page.goto(`/connect?session=${chosen.id}`);
+  const article = session(page);
+  await article.getByRole("button", { name: "Continue", exact: true }).click();
+
+  const phrases = article.getByRole("region", { name: "Phrase by phrase" });
+  await expect(phrases.getByRole("heading", { name: "Phrase by phrase" })).toBeFocused();
+  await expect(phrases.getByRole("listitem")).toHaveCount(1);
+  await expect(phrases.getByRole("listitem").first()).toContainText(chosen.phrases[0].prompt);
+  for (let shown = 2; shown <= chosen.phrases.length; shown++) {
+    await phrases.getByRole("button", { name: "Next phrase" }).click();
+    await expect(phrases.getByRole("listitem")).toHaveCount(shown);
+    await expect(phrases.getByText(chosen.phrases[shown - 1].phrase, { exact: true })).toBeFocused();
+  }
+  await expect(article.getByRole("region", { name: "Another witness" })).toHaveCount(0);
+  await phrases.getByRole("button", { name: "Continue", exact: true }).click();
+
+  const another = article.getByRole("region", { name: "Another witness" });
+  await expect(another.getByRole("heading", { name: "Another witness" })).toBeFocused();
+  await expect(another).toContainText(chosen.witness!.note);
+  await expect(another.getByRole("heading", { name: witness.label })).toBeVisible();
+  await expect(another.getByText("Suggested by Gospel Labs")).toBeVisible();
+  await another.getByRole("button", { name: "Continue", exact: true }).click();
+  await expect(article.getByRole("heading", { name: "Ponder" })).toBeFocused();
+  await expectNothingCounted(page);
 });

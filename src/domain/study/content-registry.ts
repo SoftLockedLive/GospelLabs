@@ -393,6 +393,23 @@ export function buildContentRegistry(raw: RawStudyContent): { registry: StudyCon
     if (!sources.get(session.sourceId)?.verses) report(file, `${session.id}: sourceId must be a scripture source with verses`);
     session.insights.forEach((insight, i) => insight.sourceIds.forEach((id) => checkSource(file, `${session.id}.insights[${i}]`, id)));
     if (session.format === "understand" && !session.question) report(file, `${session.id}: an Understand Christ session needs a question`);
+    const main = sources.get(session.sourceId);
+    session.phrases.forEach((phrase, i) => {
+      const verse = main?.verses?.find((v) => v.number === phrase.verse);
+      if (!verse) report(file, `${session.id}.phrases[${i}]: verse ${phrase.verse} isn't in ${session.sourceId}`);
+      else if (!normalizeVerseText(verse.text).includes(normalizeVerseText(phrase.phrase))) {
+        report(file, `${session.id}.phrases[${i}]: "${phrase.phrase}" doesn't appear in verse ${phrase.verse}`);
+      }
+    });
+    if (session.witness) {
+      const { sourceId } = session.witness;
+      if (sourceId === session.sourceId) report(file, `${session.id}.witness: must be a different scripture from the session's own`);
+      else if (!sources.get(sourceId)?.verses) report(file, `${session.id}.witness: "${sourceId}" must be a scripture source with verses`);
+    }
+    if (session.status === "ready") {
+      if (session.phrases.length < 2) report(file, `${session.id}: a ready session needs two to four phrases to read slowly`);
+      if (!session.witness) report(file, `${session.id}: a ready session needs another witness`);
+    }
   }
 
   for (const [id, concept] of concepts) {
