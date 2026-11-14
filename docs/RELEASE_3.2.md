@@ -2,6 +2,8 @@
 
 A **minor** release under [VERSIONING.md](VERSIONING.md): app and study content change together. The Discovery Map is rebuilt around Jesus Christ, Connect with Christ sessions give more time with scripture, and a first-time-learner audit fixed several small points of confusion.
 
+**Live since November 14, 2026, about 02:13 MST:** commit `beb2df5`, tag `v3.2.0.0`, build `20261114091302`. Pushed as branch `map-connect-3.2` with its tag; `main` was not moved, as with 3.1. `.gospellabs-previous` on Atlas is now 3.1.0.0, which is data-safe because there's no data-format change.
+
 ## What changed
 
 ### Discovery Map
@@ -42,4 +44,5 @@ A **minor** release under [VERSIONING.md](VERSIONING.md): app and study content 
 
 ## Checks
 - typecheck, lint, 1,517 unit tests, `npm run verify:study` (0 failures).
-- Browser tests on Brave headless.
+- 251 browser tests on Brave headless (3 skipped), with the What's new tests rerun on the 3.2 build.
+- After deploying: `verify:production` passed, and a live phone check confirmed the Map's center and four branches, the phrase step in Connect, the draft sessions hidden, and 3.2 in Settings.
