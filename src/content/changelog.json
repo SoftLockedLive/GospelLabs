@@ -2,6 +2,18 @@
   "note": "What changed in each release, newest first, in plain words for learners. Drives the What's new card, the update notice, and Settings › About. Version numbers are MAJOR.MINOR.CONTENT.PATCH (docs/VERSIONING.md; three parts before 2.2.0.1); patches are listed only in Settings › About. The newest entry must match package.json (checked by tests).",
   "releases": [
     {
+      "version": "3.2.0.0",
+      "date": "2026-11-14",
+      "kind": "minor",
+      "title": "Jesus Christ at the center of your Map",
+      "highlights": [
+        "Your Discovery Map now starts with Jesus Christ at the center. Everything you find branches out from Him: His word, His character, What He taught, and Your questions.",
+        "Tap “Jesus Christ” on the Map anytime to get back to the center.",
+        "Connect with Christ gives you more time with the scripture: read a few phrases slowly, one at a time, then another witness of Him from a different book.",
+        "Finishing an investigation now ends with “Save your Discovery Card,” so it’s clear how to keep what you found."
+      ]
+    },
+    {
       "version": "3.1.0.0",
       "date": "2026-10-28",
       "kind": "minor",
