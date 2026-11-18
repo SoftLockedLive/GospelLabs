@@ -48,6 +48,14 @@ test("a step opens on its question, with the verses open under it and in view wh
     await expect(page.getByRole("button", { name: "Overview" })).toBeInViewport();
     await expect(toggle).toBeInViewport();
     expect(await top(dock)).toBeLessThan(120);
+
+    // A control reached from the keyboard is never hidden under the pinned verses (WCAG 2.4.11).
+    const choice = section.getByRole("radio").first();
+    await choice.focus();
+    await expect(choice).toBeFocused();
+    const dockBox = (await dock.boundingBox())!;
+    expect(await top(choice)).toBeGreaterThanOrEqual(dockBox.y + dockBox.height - 1);
+    await checkButton(article).scrollIntoViewIfNeeded();
   }
 
   // Hidden, the verses stay hidden on the next step (for this visit).
@@ -85,4 +93,16 @@ test("a hint that names a verse opens it, marked", async ({ page }) => {
   await expect(marked).toHaveText(verse.text);
   await expect(marked).toBeInViewport();
   await expect(marked.locator("xpath=..")).toBeFocused();
+});
+
+test("on a phone held sideways, the verses stay in place instead of pinning over the activity", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "mobile", "A phone held sideways");
+  const size = page.viewportSize()!;
+  await page.setViewportSize({ width: size.height, height: size.width });
+  const inv = await startInvestigation(page, "fear-god-friend", { difficulty: "easy", length: "quick" });
+  const [first] = pathSteps(inv, "quick");
+  const dock = activitySection(stepArticle(page, first), activityAt(first, "easy")).getByRole("region", { name: "Evidence" });
+  await expect(dock.getByRole("button", { name: /^Evidence \(\d+\)/ })).toHaveAttribute("aria-expanded", "true");
+  expect(await dock.evaluate((element) => getComputedStyle(element).position)).toBe("static");
+  expect(await page.evaluate(() => getComputedStyle(document.documentElement).scrollPaddingTop)).toBe("64px");
 });

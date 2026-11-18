@@ -458,6 +458,18 @@
   }
 }
 
+/* A study step's evidence panel is pinned under the study bar on phones and tablets tall enough to share the
+   screen (step-evidence.tsx): its bar (3rem), and while open its passage (up to 40dvh), would otherwise cover
+   a control scrolled to or focused with the keyboard (WCAG 2.4.11). The scroll padding grows to clear it. */
+@media (width < 64rem) and (height >= 32rem) {
+  :root:has([data-dock]) {
+    scroll-padding-top: 7.25rem;
+  }
+  :root:has([data-dock-open]) {
+    scroll-padding-top: calc(7.25rem + 40dvh);
+  }
+}
+
 /*
  * ============================================================================
  *  Motion

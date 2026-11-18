@@ -6,8 +6,11 @@
  *   EvidenceDock   the activity's own passage, between the question and the answer controls. It starts open,
  *                  at every width, and scrolls on its own up to about two fifths of the screen. Below lg it's
  *                  pinned under the study bar, so the verses and the activity stay in view together on a phone;
- *                  on large screens, which have room for both, it stays in place so it never covers the
- *                  controls. If the learner hides it, it stays hidden from step to step (for this visit).
+ *                  on large screens, which have room for both, and on screens too short to share (a phone held
+ *                  sideways), it stays in place so it never covers the controls. While it's pinned, the page's
+ *                  scroll padding grows by its height (globals.css, `data-dock`), so a control reached with the
+ *                  keyboard is never hidden under it. If the learner hides it, it stays hidden from step to step
+ *                  (for this visit).
  *   StepMore       the step's introduction and its other sources, folded below the activity. Each opens with
  *                  one tap.
  *
@@ -73,7 +76,9 @@ export function EvidenceDock({ sources, shown }: { sources: readonly Source[]; s
   return (
     <section
       aria-label="Evidence"
-      className="sticky top-14 z-10 -mx-5 border-y border-line bg-canvas shadow-soft sm:-mx-6 lg:static lg:mx-0 lg:rounded-xl lg:border lg:shadow-none"
+      data-dock=""
+      data-dock-open={open ? "" : undefined}
+      className="sticky top-14 z-10 -mx-5 border-y border-line bg-canvas shadow-soft sm:-mx-6 lg:static lg:mx-0 lg:rounded-xl lg:border lg:shadow-none [@media(height<32rem)]:static [@media(height<32rem)]:shadow-none"
     >
       <button
         type="button"

@@ -1,9 +1,11 @@
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { STUDY_CONTENT } from "@/lib/study-content";
 import { activitySourceIds, resolveActivity } from "./content-registry";
 import type { Source } from "./content-schema";
 import { DIFFICULTIES } from "./vocabulary";
-import { citeSegments } from "./references";
+import { citeSegments, insideLongerName } from "./references";
 
 const verses = (first: number, last: number) =>
   Array.from({ length: last - first + 1 }, (_, i) => ({ number: first + i, text: `Verse ${first + i}.` }));
@@ -52,6 +54,39 @@ describe("citeSegments", () => {
     const johnGospel: Source = { ...john, id: "john-gospel", label: "John 4:16–19" };
     expect(linked("1 John 4:16 says God is love.", [johnGospel])).toEqual([]);
     expect(linked("1 John 4:16 says God is love.", [john, johnGospel])).toEqual([{ text: "1 John 4:16", sourceId: "john-4-16", verses: [16] }]);
+  });
+});
+
+describe("insideLongerName", () => {
+  it("finds a book name that ends a longer one", () => {
+    expect(insideLongerName("1 John 4:16", 2)).toBe(true);
+    expect(insideLongerName("See 3 Nephi 11:14", 6)).toBe(true);
+    expect(insideLongerName("SaintJohn 4:16", 5)).toBe(true);
+    expect(insideLongerName("Évangile2John", 9)).toBe(true);
+  });
+
+  it("lets a book name stand at the start, or after a space, a quote, or a bracket", () => {
+    expect(insideLongerName("John 4:16", 0)).toBe(false);
+    expect(insideLongerName("Read John 4:16", 5)).toBe(false);
+    expect(insideLongerName("(John 4:16)", 1)).toBe(false);
+    expect(insideLongerName("“John 4:16”", 1)).toBe(false);
+    expect(insideLongerName("in verse 12, John 4:16", 13)).toBe(false);
+  });
+});
+
+describe("browser support", () => {
+  // Safari before 16.4 can't parse a regex lookbehind, and one in app code stops the whole script from loading.
+  it("uses no regex lookbehind in app code", () => {
+    const root = join(__dirname, "..", "..");
+    const files = (dir: string): string[] =>
+      readdirSync(dir).flatMap((name) => {
+        const path = join(dir, name);
+        return statSync(path).isDirectory() ? files(path) : /\.(ts|tsx)$/.test(name) && !/\.test\.tsx?$/.test(name) ? [path] : [];
+      });
+    const all = files(root);
+    expect(all.length).toBeGreaterThan(100);
+    const offenders = all.filter((path) => /\(\?<[!=]/.test(readFileSync(path, "utf8")));
+    expect(offenders).toEqual([]);
   });
 });
 

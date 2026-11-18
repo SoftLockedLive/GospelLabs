@@ -48,6 +48,21 @@ function rangeOf(source: CitableSource): Range | null {
 const span = (first: number, last: number) => Array.from({ length: Math.max(0, last - first + 1) }, (_, i) => first + i);
 const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
+const LETTER_OR_DIGIT = /[\p{L}\p{N}]/u;
+const DIGIT = /\d/;
+
+/**
+ * Whether a book name found at `at` is the end of a longer one: "John 4:16" inside "1 John 4:16" (or run on
+ * from a word, as in "SaintJohn") is a different reference. Checked by hand rather than with a regex
+ * lookbehind, which Safari before 16.4 can't parse.
+ */
+export function insideLongerName(text: string, at: number): boolean {
+  const before = text[at - 1];
+  if (before === undefined) return false;
+  if (LETTER_OR_DIGIT.test(before)) return true;
+  return before === " " && at >= 2 && DIGIT.test(text[at - 2]);
+}
+
 interface Match {
   start: number;
   end: number;
@@ -67,9 +82,9 @@ export function citeSegments(text: string, sources: readonly CitableSource[]): C
   const ranges = sources.map(rangeOf).filter((range): range is Range => !!range);
   const books = [...new Set(ranges.map((range) => range.book))].sort((a, b) => b.length - a.length);
   if (books.length) {
-    // Not inside a longer name: "John 4:16" inside "1 John 4:16" is a different book.
-    const pattern = new RegExp(`(?<![\\p{L}\\p{N}])(?<!\\d )(${books.map(escape).join("|")}) (\\d+):(\\d+)(?:[–-](\\d+))?(?!\\d)`, "gu");
+    const pattern = new RegExp(`(${books.map(escape).join("|")}) (\\d+):(\\d+)(?:[–-](\\d+))?(?!\\d)`, "gu");
     for (const match of text.matchAll(pattern)) {
+      if (insideLongerName(text, match.index)) continue;
       const chapter = Number(match[2]);
       const first = Number(match[3]);
       const named = span(first, match[4] ? Number(match[4]) : first);

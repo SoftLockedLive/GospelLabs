@@ -2,6 +2,18 @@
   "note": "What changed in each release, newest first, in plain words for learners. Drives the What's new card, the update notice, and Settings › About. Version numbers are MAJOR.MINOR.CONTENT.PATCH (docs/VERSIONING.md; three parts before 2.2.0.1); patches are listed only in Settings › About. The newest entry must match package.json (checked by tests).",
   "releases": [
     {
+      "version": "3.3.0.0",
+      "date": "2026-11-17",
+      "kind": "minor",
+      "title": "Start with the question",
+      "highlights": [
+        "Each step now starts with its question, and the verses you need to answer it are open right below.",
+        "A step’s introduction and its other sources are one tap away, below the activity.",
+        "When a hint or a note on your answer names a verse, tap it to open that verse, highlighted.",
+        "In See Christ, tap a marked phrase in the verses to see a detail worth noticing."
+      ]
+    },
+    {
       "version": "3.2.0.0",
       "date": "2026-11-14",
       "kind": "minor",
