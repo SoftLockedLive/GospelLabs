@@ -14,7 +14,7 @@ import { INVESTIGATION_FILES } from "@/content/investigations";
 import { PASSAGE_FILES } from "@/content/passages";
 import { revealResponse } from "@/domain/study/activities";
 import { buildInvestigationCard } from "@/domain/study/cards/investigation";
-import { buildContentRegistry, stepActivities } from "@/domain/study/content-registry";
+import { buildContentRegistry, resolveActivity, stepActivities } from "@/domain/study/content-registry";
 import type { Activity } from "@/domain/study/content-schema";
 import { bundleInvestigation, labelsLookup } from "@/domain/study/engine/bundle";
 import { mainPath } from "@/domain/study/engine/path";
@@ -22,7 +22,7 @@ import { startProgress, studyReducer, type StudyAction, type StudyCommand } from
 import { SAMPLE_CONTENT } from "@/domain/study/test-fixtures";
 import { getStudyAssistant } from "@/lib/assist";
 import { DEFAULT_PREFERENCES } from "@/lib/preferences";
-import { ActivityRenderer } from "../activities/activity-renderer";
+import { ActivityRenderer, activityEvidence } from "../activities/activity-renderer";
 import { CompletionView } from "./completion-view";
 import { NEWER_CONTENT_MESSAGE } from "./progress-storage";
 import { StartScreen } from "./start-screen";
@@ -145,6 +145,22 @@ describe.each(investigations.map(({ registry, investigation }) => [investigation
       if (index > 0) progress = act(progress, { type: "next" });
       const open = render(createElement(StepView, { ...stepProps, progress }));
       expect(open).toContain(escape(step.title));
+      // The step opens on its question: the activity's passage, open, comes before the answer controls, and
+      // the introduction is folded below them.
+      const { activity } = resolveActivity(step, "complex");
+      const question = open.indexOf(escape(activity.prompt));
+      expect(question).toBeGreaterThan(open.indexOf(escape(step.title)));
+      const passage = activityEvidence(activity, bundle.sources).find((source) => source.verses?.length);
+      if (passage) {
+        const verse = open.indexOf(escape(passage.verses![0].text), question);
+        expect(verse, `${step.id}: the passage after the question`).toBeGreaterThan(question);
+        if (activity.type !== "reflect") expect(open.indexOf(">Check<"), `${step.id}: the passage before Check`).toBeGreaterThan(verse);
+      }
+      if (step.intro) {
+        const intro = open.indexOf(escape(step.intro));
+        expect(intro, `${step.id}: the introduction after the question`).toBeGreaterThan(question);
+        expect(open.lastIndexOf("<details", intro), `${step.id}: the introduction folded`).toBeGreaterThan(open.lastIndexOf("</details>", intro));
+      }
       progress = act(progress, index % 2 ? { type: "reveal", step: { stepId: step.id } } : { type: "complete", step: { stepId: step.id } });
       const done = render(createElement(StepView, { ...stepProps, progress }));
       expect(done).toContain("What this step brings out");

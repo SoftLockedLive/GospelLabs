@@ -63,6 +63,7 @@ Scripture is set like the printed books: the reference in `scripture-caps`, a **
 
 - **Phones and tablets:** there is no top bar. Each page starts with its own title, and Home starts with the wordmark. The tab bar holds Home, Investigate, Notebook, Connect, and More.
 - **Study step:** `useFocusMode` hides the tab bar, and a slim sticky bar holds "‹ Overview" and the level ("Easy · Quick"). On phones, Check and the hint sit in a bar along the bottom edge.
+- **Reading is the puzzle:** a step opens on its question. The activity's own passage sits open right under it, capped at about two fifths of the screen and, on phones and tablets, pinned below the study bar, so the answer controls stay in view; the introduction and the step's other sources are folded below the activity. A verse named in a hint or a wrong-answer note is a link that opens it, marked like a highlighter.
 - **Large screens:** a plain sidebar with the wordmark, grouped links, and Settings at the bottom.
 - **Settings:** a short list. Each row opens one page: Appearance, Study, Backup and data, Privacy, Send feedback, About.
 

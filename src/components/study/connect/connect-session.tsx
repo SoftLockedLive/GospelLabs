@@ -1,13 +1,14 @@
 "use client";
 
 import { ArrowDown, Shuffle } from "lucide-react";
-import { useEffect, useId, useRef, useState } from "react";
+import { Fragment, useEffect, useId, useRef, useState } from "react";
 import { ProvenanceLabel, SourceKindBadge } from "@/components/study/shared/provenance";
 import { SourceCard, SourceLink, VerseText } from "@/components/study/shared/source-card";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Disclosure } from "@/components/ui/disclosure";
-import type { ConnectSession, Source } from "@/domain/study/content-schema";
+import { noticesAt, noticesListed, type ConnectNoticeAt, type ConnectSession, type Source } from "@/domain/study/content-schema";
 import type { DiscoveryCard } from "@/domain/study/user-data";
+import { cn } from "@/lib/cn";
 import { Rest } from "./connect-layout";
 import { PrivateNote } from "./private-note";
 import { SaveToNotebook } from "./save-to-notebook";
@@ -41,8 +42,9 @@ interface ConnectSessionViewProps {
 }
 
 /**
- * One Connect with Christ session: setting, scripture, what to notice (See)
- * or what the sources show (Understand), its phrases read slowly one at a
+ * One Connect with Christ session: setting, scripture (in See, its details
+ * worth noticing open from their phrases in the verses), any other details
+ * (See) or what the sources show (Understand), its phrases read slowly one at a
  * time, another witness, things to ponder, an optional pause,
  * an optional invitation to pray, an optional private note, and an optional
  * save to the Notebook. Nothing is required, scored, or timed.
@@ -67,9 +69,10 @@ export function ConnectSessionView({
   const ponderId = `${id}-ponder`;
   const source = sources[session.sourceId];
   const witness = session.witness ? sources[session.witness.sourceId] : undefined;
+  const listed = noticesListed(session.notice);
   const present: Record<Stage, boolean> = {
     read: true,
-    consider: session.notice.length > 0 || session.insights.length > 0,
+    consider: listed.length > 0 || session.insights.length > 0,
     phrases: session.phrases.length > 0 && !!source,
     witness: !!witness,
     ponder: true,
@@ -135,7 +138,7 @@ export function ConnectSessionView({
         </div>
       )}
 
-      {source && <Scripture source={source} />}
+      {source && <Scripture source={source} notices={noticesAt(session.notice)} />}
 
       {stage === "read" && <ContinueButton onClick={advance} />}
 
@@ -149,9 +152,9 @@ export function ConnectSessionView({
             <ProvenanceLabel provenance="suggested" />
           </div>
 
-          {session.notice.length > 0 && (
+          {listed.length > 0 && (
             <ul className="mt-6 flex flex-col gap-4">
-              {session.notice.map((detail) => (
+              {listed.map((detail) => (
                 <li key={detail} className="flex gap-3 font-serif text-[1.0625rem] leading-relaxed text-pretty">
                   <span aria-hidden className="mt-[0.7em] size-1.5 shrink-0 rounded-full bg-sacred-accent" />
                   {detail}
@@ -337,7 +340,7 @@ export function verseReference(label: string, verse: number): string {
   return /:\d+(?:–\d+)?$/.test(label) ? label.replace(/:\d+(?:–\d+)?$/, `:${verse}`) : `${label}, verse ${verse}`;
 }
 
-function Scripture({ source, className = "mt-8" }: { source: Source; className?: string }) {
+function Scripture({ source, notices = [], className = "mt-8" }: { source: Source; notices?: readonly ConnectNoticeAt[]; className?: string }) {
   const headingId = useId();
   return (
     <section aria-labelledby={headingId} className={`${className} rounded-2xl border border-sacred-line px-5 py-6 sm:px-8 sm:py-8`}>
@@ -347,9 +350,95 @@ function Scripture({ source, className = "mt-8" }: { source: Source; className?:
         </h3>
         <SourceKindBadge kind={source.kind} />
       </div>
-      <VerseText source={source} className="mt-4 gap-3! text-[1.0625rem]! leading-[1.85]! text-sacred-fg! sm:text-lg!" />
+      {notices.length > 0 ? (
+        <>
+          <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-sacred-muted">
+            Tap a marked phrase for a detail worth noticing.
+            <ProvenanceLabel provenance="suggested" />
+          </p>
+          <NoticingVerses source={source} notices={notices} />
+        </>
+      ) : (
+        <VerseText source={source} className="mt-4 gap-3! text-[1.0625rem]! leading-[1.85]! text-sacred-fg! sm:text-lg!" />
+      )}
       <SourceLink source={source} className="mt-4" />
     </section>
+  );
+}
+
+/**
+ * The verses with each detail's phrase marked. Tapping a phrase opens its detail under the verse (and tapping
+ * it again closes it), so the learner looks in the scripture first. The verse text is shown exactly as written.
+ */
+function NoticingVerses({ source, notices }: { source: Source; notices: readonly ConnectNoticeAt[] }) {
+  const id = useId();
+  const [open, setOpen] = useState<ReadonlySet<number>>(new Set());
+  const toggle = (index: number) =>
+    setOpen((current) => {
+      const next = new Set(current);
+      if (!next.delete(index)) next.add(index);
+      return next;
+    });
+  return (
+    <div className="mt-4 flex flex-col gap-3 font-serif text-[1.0625rem] leading-[1.85] text-sacred-fg sm:text-lg">
+      {source.verses?.map((verse) => {
+        // The registry checks each phrase is in its verse exactly and that none overlap.
+        const marked = notices
+          .map((notice, index) => ({ notice, index, at: notice.verse === verse.number ? verse.text.indexOf(notice.phrase) : -1 }))
+          .filter((item) => item.at >= 0)
+          .sort((a, b) => a.at - b.at);
+        let from = 0;
+        return (
+          <div key={verse.number}>
+            <p>
+              <b className="mr-1.5 text-[0.85em] font-bold">{verse.number}</b>
+              {marked.map(({ notice, index, at }) => {
+                const before = verse.text.slice(from, at);
+                from = at + notice.phrase.length;
+                const isOpen = open.has(index);
+                return (
+                  <Fragment key={index}>
+                    {before}
+                    {/* A span, not a <button>, so a long phrase wraps with the verse like the rest of the text. */}
+                    <span
+                      role="button"
+                      tabIndex={0}
+                      aria-expanded={isOpen}
+                      aria-controls={`${id}-${index}`}
+                      onClick={() => toggle(index)}
+                      onKeyDown={(event) => {
+                        if (event.key !== "Enter" && event.key !== " ") return;
+                        event.preventDefault();
+                        toggle(index);
+                      }}
+                      className={cn(
+                        "cursor-pointer rounded-[3px] px-0.5 py-0.5 [box-decoration-break:clone] underline decoration-[1.5px] underline-offset-[6px] [-webkit-box-decoration-break:clone]",
+                        isOpen
+                          ? "bg-highlight text-highlight-fg decoration-highlight-line decoration-2"
+                          : "decoration-sacred-accent decoration-dotted hover:bg-sacred-line",
+                      )}
+                    >
+                      {notice.phrase}
+                    </span>
+                  </Fragment>
+                );
+              })}
+              {verse.text.slice(from)}
+            </p>
+            {marked.map(({ notice, index }) => (
+              <p
+                key={index}
+                id={`${id}-${index}`}
+                hidden={!open.has(index)}
+                className="motion-reveal mt-2 border-l-2 border-sacred-accent/60 pl-4 text-[1.0625rem] leading-relaxed text-pretty"
+              >
+                {notice.text}
+              </p>
+            ))}
+          </div>
+        );
+      })}
+    </div>
   );
 }
 

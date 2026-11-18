@@ -6,6 +6,7 @@
 import { Check, Eye, Search } from "lucide-react";
 import type { ItemMark } from "@/domain/study/activities";
 import { cn } from "@/lib/cn";
+import { CitedText } from "../shared/cited-text";
 import type { FinishedAs } from "./activity-state";
 
 /** Border and background for an item card with a mark. */
@@ -40,7 +41,7 @@ export function ItemFeedbackText({ message, id }: { message?: string; id?: strin
   if (!message) return null;
   return (
     <p id={id} className="motion-reveal mt-2 text-sm leading-relaxed text-fg">
-      {message}
+      <CitedText text={message} />
     </p>
   );
 }

@@ -4,7 +4,7 @@
  * Nothing here counts sessions, measures time, or tracks streaks.
  */
 import type { ConnectFormat, ConnectSession } from "./content-schema";
-import { CONNECT_FORMATS } from "./content-schema";
+import { CONNECT_FORMATS, noticeText } from "./content-schema";
 
 /** Whole days since 1970-01-01 in local time, so the format changes at local midnight. */
 export function localDayIndex(date: Date): number {
@@ -47,7 +47,8 @@ export function pickConnectSession<T extends Pick<ConnectSession, "id" | "format
  * How long a session takes when read the way it asks to be read: unhurried, at 120 words a minute (slower
  * than the 180 used for investigations), plus time to stay with each phrase and question, the optional
  * pause, and the prayer. Counts what the session shows by default: the setting, its scripture and another
- * witness, what to notice or what the sources show, the phrases, and the questions. Sources behind
+ * witness, what to notice (including the details that open from their phrases, since the session asks for
+ * each to be tapped) or what the sources show, the phrases, and the questions. Sources behind
  * "Read the other sources" aren't counted. Used to keep sessions at about 8–10 minutes.
  */
 export const CONNECT_READING_WPM = 120;
@@ -67,7 +68,7 @@ export function connectMinutes(
   const texts = [
     session.intro,
     session.question ?? "",
-    ...session.notice,
+    ...session.notice.map(noticeText),
     ...session.insights.map((insight) => insight.text),
     ...verses(session.sourceId),
     ...session.phrases.flatMap((phrase) => [phrase.phrase, phrase.prompt]),

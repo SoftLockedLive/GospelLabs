@@ -38,8 +38,21 @@ export function SourceLink({ source, className, children }: { source: Pick<Sourc
   );
 }
 
-/** Verse text with verse numbers. Text is shown exactly as in the source. "lg" suits quiet reading (Connect with Christ). */
-export function VerseText({ source, className, size = "md" }: { source: Source; className?: string; size?: "md" | "lg" }) {
+/**
+ * Verse text with verse numbers. Text is shown exactly as in the source. "lg" suits quiet reading (Connect with
+ * Christ). `highlight` marks verses like a highlighter (a hint that names them opened them).
+ */
+export function VerseText({
+  source,
+  className,
+  size = "md",
+  highlight,
+}: {
+  source: Source;
+  className?: string;
+  size?: "md" | "lg";
+  highlight?: readonly number[];
+}) {
   if (!source.verses?.length) return null;
   return (
     <div
@@ -50,9 +63,15 @@ export function VerseText({ source, className, size = "md" }: { source: Source; 
       )}
     >
       {source.verses.map((verse) => (
-        <p key={verse.number}>
+        <p key={verse.number} data-verse={verse.number} tabIndex={highlight?.includes(verse.number) ? -1 : undefined} className="rounded-sm">
           <b className="mr-1.5 text-[0.85em] font-bold">{verse.number}</b>
-          {verse.text}
+          {highlight?.includes(verse.number) ? (
+            <mark className="bg-highlight text-highlight-fg underline decoration-highlight-line decoration-2 underline-offset-4 [box-decoration-break:clone] [-webkit-box-decoration-break:clone]">
+              {verse.text}
+            </mark>
+          ) : (
+            verse.text
+          )}
         </p>
       ))}
     </div>
@@ -94,12 +113,14 @@ interface SourceCardProps {
   collapsibleText?: boolean;
   className?: string;
   headingLevel?: "h3" | "h4";
+  /** Verses to mark like a highlighter. */
+  highlight?: readonly number[];
 }
 
-export function SourceCard({ source, showText = true, collapsibleText = false, className, headingLevel: Heading = "h3" }: SourceCardProps) {
-  const text = showText ? <SourceText source={source} /> : null;
+export function SourceCard({ source, showText = true, collapsibleText = false, className, headingLevel: Heading = "h3", highlight }: SourceCardProps) {
+  const text = showText ? <SourceText source={source} highlight={highlight} /> : null;
   return (
-    <article className={cn("rounded-xl border border-line bg-surface p-4 sm:p-5", className)}>
+    <article data-source={source.id} className={cn("rounded-xl border border-line bg-surface p-4 sm:p-5", className)}>
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">
           <Heading className="text-sm font-semibold text-fg">{source.label}</Heading>
@@ -126,8 +147,8 @@ export function SourceCard({ source, showText = true, collapsibleText = false, c
 }
 
 /** Verse text, else a verbatim excerpt, else a neutral summary. */
-function SourceText({ source }: { source: Source }) {
-  if (source.verses) return <VerseText source={source} />;
+function SourceText({ source, highlight }: { source: Source; highlight?: readonly number[] }) {
+  if (source.verses) return <VerseText source={source} highlight={highlight} />;
   if (source.excerpt) {
     return (
       <blockquote className="border-l-2 border-line-strong pl-3 font-serif text-[0.975rem] leading-relaxed text-fg">

@@ -1,16 +1,18 @@
 "use client";
 
 /**
- * One step of an investigation: its method of learning (from `sm` up), framing,
- * the activity (at the learner's difficulty), and once it's done, what it
- * brings out, the concepts it touched, any side question it opens, and the
- * way on.
+ * One step of an investigation. It opens on its question: the activity (at the learner's difficulty) comes
+ * first, with its own passage open between the question and the answer controls, so the verses are the tool
+ * for answering rather than reading to get through first. The step's introduction and other sources are
+ * folded below it. Once it's done: what it brings out, the concepts it touched, any side question it opens,
+ * and the way on.
  */
 import { ArrowLeft, ArrowRight, ChevronDown, CornerDownLeft, Flag } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { activitySourceIds, resolveActivity } from "@/domain/study/content-registry";
 import type { Source } from "@/domain/study/content-schema";
+import type { Cite } from "@/domain/study/references";
 import type { InvestigationBundle } from "@/domain/study/engine/bundle";
 import type { DifficultySuggestion } from "@/domain/study/engine/difficulty";
 import { branchesOffered, findBranch, findStep, isStepDone, refKey, stepDifficulty, stepStateAt, stepsAround } from "@/domain/study/engine/path";
@@ -23,10 +25,11 @@ import type { Preferences } from "@/lib/preferences";
 import { ActivityRenderer, activityEvidence } from "../activities/activity-renderer";
 import type { ActivityState } from "../activities/types";
 import { WriteInJournal } from "../journal/write-in-journal";
+import { VerseLinks } from "../shared/cited-text";
 import { ProvenanceLabel } from "../shared/provenance";
 import { BranchOffer } from "./branch-offer";
 import { DifficultySuggestionBanner } from "./difficulty-suggestion";
-import { EvidenceAside, EvidenceDock } from "./step-evidence";
+import { EvidenceDock, openDock, StepMore, type Shown } from "./step-evidence";
 import { StepConceptList, WordsInStep } from "./step-concepts";
 import { StepTags } from "./step-tags";
 import type { StudySession } from "./use-study-session";
@@ -56,6 +59,8 @@ export function StepView(props: StepViewProps) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   // The step that says "Your place is saved": the first one finished on this visit, so it isn't repeated on every step.
   const [stopNoteAt, setStopNoteAt] = useState<string | null>(null);
+  // The verse a hint or a wrong-answer note last opened, on this step.
+  const [shown, setShown] = useState<(Shown & { step: string }) | null>(null);
 
   // A new step: bring its heading into view and give it focus, so keyboard and screen reader users start there.
   useEffect(() => {
@@ -79,7 +84,7 @@ export function StepView(props: StepViewProps) {
   const activitySources = new Set(activitySourceIds(activity));
   const stepSources = step.sourceIds.filter((id) => !activitySources.has(id)).map((id) => sources[id]).filter((source): source is Source => !!source);
   const evidence = activityEvidence(activity, sources);
-  const hasEvidence = evidence.length + stepSources.length > 0;
+  const shownHere = shown?.step === key ? shown : null;
   const branches = !inBranch && done ? branchesOffered(investigation, progress, step, preferences.activity) : [];
   const branch = ref.branchId ? findBranch(investigation, ref.branchId) : undefined;
   const canStopHere = done && !isLast && !inBranch && !!props.saved;
@@ -105,21 +110,24 @@ export function StepView(props: StepViewProps) {
     if (finishingPath) onFinish();
   }
 
+  // Hints and wrong-answer notes link the verses they name to where this step shows them (see CitedText).
+  const verseLinks = {
+    sources: [...evidence, ...stepSources],
+    show: (cite: Cite) => {
+      if (evidence.some((source) => source.id === cite.sourceId)) openDock();
+      setShown((last) => ({ ...cite, step: key, n: (last?.n ?? 0) + 1 }));
+    },
+  };
+
   const remaining = investigation.steps.filter(
     (s) => completion.remaining.includes(s.id) && s.id !== step.id && canOpenStep(investigation, progress, { stepId: s.id }),
   );
 
   return (
-    // With evidence, wide screens show it in a column beside the step; narrower ones pin it under the study bar.
-    <article
-      aria-labelledby={`step-${key}`}
-      className={cn(
-        hasEvidence ? "xl:grid xl:grid-cols-[minmax(0,1fr)_minmax(19rem,24rem)] xl:items-start xl:gap-10" : "xl:mx-auto xl:max-w-3xl",
-      )}
-    >
+    <article aria-labelledby={`step-${key}`} className="xl:mx-auto xl:max-w-3xl">
       <div className="flex min-w-0 flex-col gap-7">
-        {/* Set like a chapter of the printed scriptures: the count in spaced capitals, a serif title, and the
-            introduction in italics like a chapter summary. */}
+        {/* Set like a chapter of the printed scriptures: the count in spaced capitals and a serif title. The
+            question comes next; the introduction waits, folded, below the activity. */}
         <header className="motion-reveal flex flex-col gap-3">
           <StepTags method={step.method} />
           {!inBranch && (
@@ -130,15 +138,13 @@ export function StepView(props: StepViewProps) {
           <h2 id={`step-${key}`} ref={headingRef} tabIndex={-1} className="text-title text-center text-fg outline-none">
             {step.title}
           </h2>
-          {step.intro && <p className="headnote mt-1 text-muted">{step.intro}</p>}
           <span aria-hidden className="mx-auto mt-3 h-px w-12 bg-line-strong/60" />
         </header>
 
-        <EvidenceDock sources={evidence} also={stepSources} />
-
-        <div>
+        <VerseLinks value={verseLinks}>
           <ActivityRenderer
             evidenceElsewhere
+            passage={<EvidenceDock sources={evidence} shown={shownHere} />}
             key={`${key}:${activity.id}`}
             activity={activity}
             sources={sources}
@@ -156,7 +162,8 @@ export function StepView(props: StepViewProps) {
             }
             onComplete={onComplete}
           />
-        </div>
+          <StepMore key={key} intro={step.intro} sources={stepSources} shown={shownHere} />
+        </VerseLinks>
 
         {!done && <WordsInStep concepts={concepts} assistant={assistant} />}
 
@@ -254,7 +261,6 @@ export function StepView(props: StepViewProps) {
         {/* Short sessions are fine: say so where someone might stop, rather than making a whole investigation feel required. */}
         {canStopHere && stopNoteAt === key && <p className="-mt-2 text-center text-sm text-muted sm:text-right">Your place is saved.</p>}
       </div>
-      <EvidenceAside sources={evidence} also={stepSources} />
     </article>
   );
 }

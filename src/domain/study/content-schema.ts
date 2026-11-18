@@ -581,6 +581,26 @@ export const connectPhraseSchema = z.strictObject({
 });
 export type ConnectPhrase = z.infer<typeof connectPhraseSchema>;
 
+/**
+ * A detail worth noticing (See Christ). Tied to the phrase in the session's scripture it describes, it opens
+ * by tapping that phrase in the verse; `phrase` must appear exactly as written in that verse of `sourceId`
+ * (checked by the registry). A plain string is a detail not tied to a phrase, listed after the scripture.
+ */
+export const connectNoticeSchema = z.union([
+  text(300),
+  z.strictObject({ text: text(300), verse: z.number().int().positive(), phrase: text(160) }),
+]);
+export type ConnectNotice = z.infer<typeof connectNoticeSchema>;
+export type ConnectNoticeAt = Exclude<ConnectNotice, string>;
+
+export const noticeText = (notice: ConnectNotice): string => (typeof notice === "string" ? notice : notice.text);
+/** The details tied to a phrase in the verse. */
+export const noticesAt = (notices: readonly ConnectNotice[]): ConnectNoticeAt[] =>
+  notices.filter((notice): notice is ConnectNoticeAt => typeof notice !== "string");
+/** The details not tied to a phrase. */
+export const noticesListed = (notices: readonly ConnectNotice[]): string[] =>
+  notices.filter((notice): notice is string => typeof notice === "string");
+
 /** A second scripture, ideally from another book of scripture, that echoes the first. */
 export const connectWitnessSchema = z.strictObject({
   /** A scripture source with verses, other than the session's `sourceId`. */
@@ -602,8 +622,8 @@ export const connectSessionSchema = z.strictObject({
   /** The scripture at the heart of the session (a source with verses). */
   sourceId: contentIdSchema,
   intro: text(500),
-  /** See Christ: details worth noticing in the account. */
-  notice: z.array(text(300)).max(6).default([]),
+  /** See Christ: details worth noticing in the account, each tied to its phrase where it has one. */
+  notice: z.array(connectNoticeSchema).max(6).default([]),
   /** Understand Christ: the question explored. */
   question: text(240).optional(),
   /** What the sources show, each with its evidence. Labeled as suggested by Gospel Labs. */

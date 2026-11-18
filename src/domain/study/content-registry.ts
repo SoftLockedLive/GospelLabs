@@ -401,6 +401,26 @@ export function buildContentRegistry(raw: RawStudyContent): { registry: StudyCon
         report(file, `${session.id}.phrases[${i}]: "${phrase.phrase}" doesn't appear in verse ${phrase.verse}`);
       }
     });
+    // A detail opens from its phrase, so the phrase must be in the verse exactly as shown, and two details can't share words.
+    const marked = new Map<number, [number, number][]>();
+    session.notice.forEach((notice, i) => {
+      if (typeof notice === "string") return;
+      const verse = main?.verses?.find((v) => v.number === notice.verse);
+      const at = verse ? verse.text.indexOf(notice.phrase) : -1;
+      if (!verse) {
+        report(file, `${session.id}.notice[${i}]: verse ${notice.verse} isn't in ${session.sourceId}`);
+        return;
+      }
+      if (at < 0) {
+        report(file, `${session.id}.notice[${i}]: "${notice.phrase}" doesn't appear exactly in verse ${notice.verse}`);
+        return;
+      }
+      const spans = marked.get(notice.verse) ?? [];
+      if (spans.some(([start, end]) => at < end && start < at + notice.phrase.length)) {
+        report(file, `${session.id}.notice[${i}]: "${notice.phrase}" overlaps another detail's phrase in verse ${notice.verse}`);
+      }
+      marked.set(notice.verse, [...spans, [at, at + notice.phrase.length]]);
+    });
     if (session.witness) {
       const { sourceId } = session.witness;
       if (sourceId === session.sourceId) report(file, `${session.id}.witness: must be a different scripture from the session's own`);

@@ -9,7 +9,7 @@ import rawConnect from "@/content/connect/sessions.json";
 import { STUDY_CONTENT } from "@/lib/study-content";
 import { CONNECT_READING_WPM, CONNECT_SECONDS, connectMinutes } from "./connect";
 import { buildContentRegistry, normalizeVerseText } from "./content-registry";
-import { CONNECT_FORMATS, type ConnectSession } from "./content-schema";
+import { CONNECT_FORMATS, noticesAt, noticesListed, type ConnectSession } from "./content-schema";
 import { SAMPLE_CONTENT } from "./test-fixtures";
 
 const sessions = STUDY_CONTENT.connectSessions;
@@ -108,8 +108,41 @@ describe("Connect sessions", () => {
   });
 });
 
+describe("details worth noticing", () => {
+  const comparable = (text: string) =>
+    text
+      .toLowerCase()
+      .replace(/[“”]/g, "")
+      .replace(/[.,;:!?]+$/, "")
+      .trim();
+  const quotes = (text: string) => [...text.matchAll(/“([^”]+)”/g)].map((match) => comparable(match[1]));
+
+  it("open from their phrase in the verse in every ready See Christ session, unless they quote a verse that isn't shown", () => {
+    for (const session of sessions.filter((s) => s.format === "see" && s.status === "ready")) {
+      const verses = sources.get(session.sourceId)?.verses ?? [];
+      const shown = (text: string) => verses.some((verse) => comparable(verse.text).includes(text));
+      for (const detail of noticesListed(session.notice)) {
+        expect(quotes(detail).some(shown), `${session.id}: “${detail}” quotes the passage, so it should open from that phrase`).toBe(false);
+      }
+      expect(noticesAt(session.notice).length, session.id).toBeGreaterThan(0);
+    }
+  });
+
+  it("are tied to a phrase they speak of", () => {
+    for (const session of sessions) {
+      for (const detail of noticesAt(session.notice)) {
+        const phrase = comparable(detail.phrase);
+        const linked = comparable(detail.text).includes(phrase) || quotes(detail.text).some((quote) => phrase.includes(quote));
+        expect(linked, `${session.id}: “${detail.phrase}” for “${detail.text}”`).toBe(true);
+      }
+    }
+  });
+});
+
 describe("registry rules for phrases and witnesses", () => {
   const session = rawConnect.sessions.find((s) => s.id === "jesus-wept")!;
+  /** The notice at `index` in a copy, for changing it. */
+  const copyNotice = (index: number) => (copy: typeof session) => copy.notice![index] as unknown;
   const check = (change: (copy: typeof session) => void) => {
     const copy = structuredClone(session);
     change(copy);
@@ -127,6 +160,14 @@ describe("registry rules for phrases and witnesses", () => {
   it("reports a missing witness or too few phrases on a ready session", () => {
     expect(check((copy) => delete (copy as { witness?: unknown }).witness)).toMatch(/needs another witness/);
     expect(check((copy) => (copy.phrases = copy.phrases.slice(0, 1)))).toMatch(/two to four phrases/);
+  });
+
+  it("reports a detail whose phrase isn't exactly in its verse, or overlaps another's", () => {
+    const at = (index: number) => copyNotice(index);
+    expect(check((copy) => ((at(0)(copy) as { phrase: string }).phrase = "Lord, if thou hadst been here"))).toBe("");
+    expect(check((copy) => ((at(0)(copy) as { phrase: string }).phrase = "lord, if thou hadst been here"))).toMatch(/doesn't appear exactly in verse 32/);
+    expect(check((copy) => ((at(0)(copy) as { verse: number }).verse = 40))).toMatch(/verse 40 isn't in/);
+    expect(check((copy) => (copy.notice = [...copy.notice!, { text: "Again.", verse: 35, phrase: "wept" }]))).toMatch(/overlaps another detail/);
   });
 
   it("reports a witness that repeats the session's own scripture", () => {

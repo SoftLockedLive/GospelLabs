@@ -8,11 +8,31 @@
       "sourceId": "john-11-32-36",
       "intro": "Lazarus of Bethany had died, and by the time Jesus arrived he had lain in the grave four days. John records that Jesus loved Lazarus and his sisters, Martha and Mary. When Mary heard that the Master had come and was calling for her, she rose quickly and went to Him.",
       "notice": [
-        "Mary falls at His feet and says what Martha had also said: “Lord, if thou hadst been here, my brother had not died.” Jesus doesn’t argue with her or explain.",
-        "When He saw her weeping, and those with her weeping too, “he groaned in the spirit, and was troubled.”",
-        "He asks to be taken to the place of their grief: “Where have ye laid him?”",
-        "“Jesus wept.” He had already told Martha that her brother would rise again (John 11:23), and soon He would call Lazarus out of the tomb (John 11:43). John records His tears all the same.",
-        "Those watching read His tears as love: “Behold how he loved him!”"
+        {
+          "text": "Mary falls at His feet and says what Martha had also said: “Lord, if thou hadst been here, my brother had not died.” Jesus doesn’t argue with her or explain.",
+          "verse": 32,
+          "phrase": "Lord, if thou hadst been here, my brother had not died."
+        },
+        {
+          "text": "When He saw her weeping, and those with her weeping too, “he groaned in the spirit, and was troubled.”",
+          "verse": 33,
+          "phrase": "he groaned in the spirit, and was troubled"
+        },
+        {
+          "text": "He asks to be taken to the place of their grief: “Where have ye laid him?”",
+          "verse": 34,
+          "phrase": "Where have ye laid him?"
+        },
+        {
+          "text": "“Jesus wept.” He had already told Martha that her brother would rise again (John 11:23), and soon He would call Lazarus out of the tomb (John 11:43). John records His tears all the same.",
+          "verse": 35,
+          "phrase": "Jesus wept."
+        },
+        {
+          "text": "Those watching read His tears as love: “Behold how he loved him!”",
+          "verse": 36,
+          "phrase": "Behold how he loved him!"
+        }
       ],
       "phrases": [
         {
@@ -95,11 +115,31 @@
       "sourceId": "3-nephi-17-5-10",
       "intro": "The risen Savior had been teaching the people gathered at the temple in the land Bountiful. Then He told them His time was at hand: they should go home, ponder what He had said, and prepare their minds for the next day, for He was going to the Father (3 Nephi 17:1–4).",
       "notice": [
-        "Before leaving, He looked at them again. They were in tears, looking at Him “as if they would ask him to tarry a little longer with them.” He answered what they hadn’t said aloud.",
-        "He described His compassion as filling Him: “Behold, my bowels are filled with compassion towards you.”",
-        "He named many kinds of affliction, down to anyone “afflicted in any manner,” and said, “Bring them hither and I will heal them.”",
-        "He saw their faith, not only their need: “I see that your faith is sufficient that I should heal you.”",
-        "“He did heal them every one as they were brought forth unto him.” Then they bowed at His feet, and many kissed His feet and bathed them with their tears."
+        {
+          "text": "Before leaving, He looked at them again. They were in tears, looking at Him “as if they would ask him to tarry a little longer with them.” He answered what they hadn’t said aloud.",
+          "verse": 5,
+          "phrase": "as if they would ask him to tarry a little longer with them"
+        },
+        {
+          "text": "He described His compassion as filling Him: “Behold, my bowels are filled with compassion towards you.”",
+          "verse": 6,
+          "phrase": "Behold, my bowels are filled with compassion towards you."
+        },
+        {
+          "text": "He named many kinds of affliction, down to anyone “afflicted in any manner,” and said, “Bring them hither and I will heal them.”",
+          "verse": 7,
+          "phrase": "Bring them hither and I will heal them"
+        },
+        {
+          "text": "He saw their faith, not only their need: “I see that your faith is sufficient that I should heal you.”",
+          "verse": 8,
+          "phrase": "I see that your faith is sufficient that I should heal you"
+        },
+        {
+          "text": "“He did heal them every one as they were brought forth unto him.” Then they bowed at His feet, and many kissed His feet and bathed them with their tears.",
+          "verse": 9,
+          "phrase": "he did heal them every one as they were brought forth unto him"
+        }
       ],
       "phrases": [
         {
@@ -186,11 +226,31 @@
       "sourceId": "matthew-14-25-31",
       "intro": "Jesus sent His disciples ahead by ship while He sent the multitudes away, and then went up a mountain alone to pray. Out in the middle of the sea, the ship was tossed with waves, for the wind was contrary (Matthew 14:22–24).",
       "notice": [
-        "He came to them “in the fourth watch of the night,” walking on the water toward the tossing ship.",
-        "When they cried out in fear, He answered “straightway”: “Be of good cheer; it is I; be not afraid.”",
-        "Peter asked to come to Him, and Jesus answered with one word: “Come.”",
-        "Peter began to sink when “he saw the wind boisterous.” His prayer was three words: “Lord, save me.”",
-        "“Immediately Jesus stretched forth his hand, and caught him.” Only then did He ask, “wherefore didst thou doubt?”"
+        {
+          "text": "He came to them “in the fourth watch of the night,” walking on the water toward the tossing ship.",
+          "verse": 25,
+          "phrase": "in the fourth watch of the night"
+        },
+        {
+          "text": "When they cried out in fear, He answered “straightway”: “Be of good cheer; it is I; be not afraid.”",
+          "verse": 27,
+          "phrase": "Be of good cheer; it is I; be not afraid."
+        },
+        {
+          "text": "Peter asked to come to Him, and Jesus answered with one word: “Come.”",
+          "verse": 29,
+          "phrase": "Come."
+        },
+        {
+          "text": "Peter began to sink when “he saw the wind boisterous.” His prayer was three words: “Lord, save me.”",
+          "verse": 30,
+          "phrase": "Lord, save me."
+        },
+        {
+          "text": "“Immediately Jesus stretched forth his hand, and caught him.” Only then did He ask, “wherefore didst thou doubt?”",
+          "verse": 31,
+          "phrase": "immediately Jesus stretched forth his hand, and caught him"
+        }
       ],
       "phrases": [
         {
@@ -278,11 +338,31 @@
       "sourceId": "luke-22-39-44",
       "intro": "After the Passover meal with His Apostles, Jesus went out, as He often did, to the Mount of Olives, and His disciples followed Him. Matthew names the place where He prayed: Gethsemane (Matthew 26:36).",
       "notice": [
-        "Before praying for Himself, He spoke to His disciples: “Pray that ye enter not into temptation.”",
-        "He went “about a stone’s cast” from them, knelt down, and prayed.",
-        "He told His Father honestly what He wished, “remove this cup from me,” and then yielded His will: “nevertheless not my will, but thine, be done.”",
-        "Heaven sent help: “there appeared an angel unto him from heaven, strengthening him.”",
-        "As His agony deepened, so did His prayer: “being in an agony he prayed more earnestly.”"
+        {
+          "text": "Before praying for Himself, He spoke to His disciples: “Pray that ye enter not into temptation.”",
+          "verse": 40,
+          "phrase": "Pray that ye enter not into temptation."
+        },
+        {
+          "text": "He went “about a stone’s cast” from them, knelt down, and prayed.",
+          "verse": 41,
+          "phrase": "about a stone’s cast"
+        },
+        {
+          "text": "He told His Father honestly what He wished, “remove this cup from me,” and then yielded His will: “nevertheless not my will, but thine, be done.”",
+          "verse": 42,
+          "phrase": "remove this cup from me: nevertheless not my will, but thine, be done"
+        },
+        {
+          "text": "Heaven sent help: “there appeared an angel unto him from heaven, strengthening him.”",
+          "verse": 43,
+          "phrase": "there appeared an angel unto him from heaven, strengthening him"
+        },
+        {
+          "text": "As His agony deepened, so did His prayer: “being in an agony he prayed more earnestly.”",
+          "verse": 44,
+          "phrase": "being in an agony he prayed more earnestly"
+        }
       ],
       "insights": [
         {
@@ -399,10 +479,26 @@
       "sourceId": "john-21-15-17",
       "intro": "After His Resurrection, Jesus showed Himself to several disciples at the Sea of Tiberias. They had fished all night and caught nothing; at His word their net filled, and on the shore He gave them bread and fish. Not long before, Peter had three times denied being His disciple (John 18:17, 25–27).",
       "notice": [
-        "Jesus calls him by name each time: “Simon, son of Jonas.”",
-        "He asks the same question three times, and the third time “Peter was grieved.”",
-        "Peter doesn’t promise to do better. He rests on what Jesus knows: “Lord, thou knowest all things; thou knowest that I love thee.”",
-        "Each answer is met with a charge, not a rebuke: “Feed my lambs.” “Feed my sheep.”",
+        {
+          "text": "Jesus calls him by name each time: “Simon, son of Jonas.”",
+          "verse": 15,
+          "phrase": "Simon, son of Jonas"
+        },
+        {
+          "text": "He asks the same question three times, and the third time “Peter was grieved.”",
+          "verse": 17,
+          "phrase": "Peter was grieved"
+        },
+        {
+          "text": "Peter doesn’t promise to do better. He rests on what Jesus knows: “Lord, thou knowest all things; thou knowest that I love thee.”",
+          "verse": 17,
+          "phrase": "Lord, thou knowest all things; thou knowest that I love thee."
+        },
+        {
+          "text": "Each answer is met with a charge, not a rebuke: “Feed my lambs.” “Feed my sheep.”",
+          "verse": 15,
+          "phrase": "Feed my lambs."
+        },
         "Soon after, Jesus said to him, Follow me (John 21:19)."
       ],
       "phrases": [

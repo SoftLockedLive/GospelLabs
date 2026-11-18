@@ -5,6 +5,7 @@
  * counted, timed, or tracked as a streak.
  */
 import { expect, test, type Page } from "@playwright/test";
+import { noticesAt } from "@/domain/study/content-schema";
 import type { DiscoveryCard, Exploration } from "@/domain/study/user-data";
 import { getSource, listConnectSessions } from "@/lib/study-content";
 import { expectNoScoring, expectStored, pick, readStore } from "./study-helpers";
@@ -179,5 +180,38 @@ test("a session slows down: its phrases come one at a time, then another witness
   await expect(another.getByText("Suggested by Gospel Labs")).toBeVisible();
   await another.getByRole("button", { name: "Continue", exact: true }).click();
   await expect(article.getByRole("heading", { name: "Ponder" })).toBeFocused();
+  await expectNothingCounted(page);
+});
+
+test("in See Christ, each detail worth noticing opens from its phrase in the verses", async ({ page }) => {
+  const chosen = sessions.find((s) => s.id === "jesus-wept")!;
+  const details = noticesAt(chosen.notice);
+  expect(details).toHaveLength(chosen.notice.length);
+  await page.goto(`/connect?session=${chosen.id}`);
+  const scripture = session(page).getByRole("region", { name: getSource(chosen.sourceId)!.label });
+  await expect(scripture.getByText("Suggested by Gospel Labs")).toBeVisible();
+
+  for (const [index, detail] of details.entries()) {
+    const phrase = scripture.getByRole("button", { name: detail.phrase, exact: true });
+    const note = scripture.getByText(detail.text, { exact: true });
+    await expect(phrase).toHaveAttribute("aria-expanded", "false");
+    await expect(note).toBeHidden();
+    // By touch or from the keyboard.
+    if (index % 2) {
+      await phrase.focus();
+      await page.keyboard.press("Enter");
+    } else {
+      await phrase.click();
+    }
+    await expect(phrase).toHaveAttribute("aria-expanded", "true");
+    await expect(note).toBeVisible();
+  }
+  // Tapping a phrase again folds its detail away.
+  await scripture.getByRole("button", { name: details[0].phrase, exact: true }).click();
+  await expect(scripture.getByText(details[0].text, { exact: true })).toBeHidden();
+
+  // With every detail in the verses, there's no list of them to read after the scripture.
+  await readToTheEnd(page);
+  await expect(session(page).getByRole("heading", { name: "Details worth noticing" })).toHaveCount(0);
   await expectNothingCounted(page);
 });

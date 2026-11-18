@@ -11,6 +11,7 @@ import type { HighlightResponse } from "@/domain/study/activities";
 import { targetsRequired, toggleChunk } from "@/domain/study/activities/highlight";
 import type { ActivityOf } from "@/domain/study/content-schema";
 import { cn } from "@/lib/cn";
+import { CitedText } from "../shared/cited-text";
 import { SourceKindBadge } from "../shared/provenance";
 import { SourceLink } from "../shared/source-card";
 import { feedbackFor, markFor, type BodyProps } from "./body";
@@ -103,7 +104,11 @@ export function HighlightActivity(props: Props) {
       <p aria-live="polite" className="text-sm text-muted tabular-nums">
         {response.selected.length} marked{required > 1 && !readOnly ? ` · looking for ${required}` : ""}
       </p>
-      {wrongFeedback && <p className="motion-reveal text-sm leading-relaxed text-fg">{wrongFeedback}</p>}
+      {wrongFeedback && (
+        <p className="motion-reveal text-sm leading-relaxed text-fg">
+          <CitedText text={wrongFeedback} />
+        </p>
+      )}
     </div>
   );
 }

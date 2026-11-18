@@ -26,6 +26,7 @@ export function ReflectActivity({
   hideTypeLabel,
   reflectionInput = true,
   evidenceElsewhere,
+  passage,
 }: Props) {
   const [state, setState] = useState<ActivityState>(() => ({ ...INITIAL_ACTIVITY_STATE, ...initialState }));
   const completedRef = useRef(!!initialState?.completed);
@@ -60,7 +61,7 @@ export function ReflectActivity({
         </h3>
       </header>
 
-      {!evidenceElsewhere && <EvidencePanel sources={evidence} />}
+      {evidenceElsewhere ? passage : <EvidencePanel sources={evidence} />}
 
       {activity.suggestions.length > 0 && (
         <div>

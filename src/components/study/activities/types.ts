@@ -4,6 +4,7 @@
  * resolve sources from content and pass them in; activities never import
  * content or storage themselves, so they stay reusable and testable.
  */
+import type { ReactNode } from "react";
 import type { Activity, Source } from "@/domain/study/content-schema";
 import type { Difficulty } from "@/domain/study/vocabulary";
 import type { AssistResponse } from "@/lib/assist/types";
@@ -68,4 +69,9 @@ export interface ActivityRendererProps {
    * while the learner answers), so the activity doesn't show it again. Use activityEvidence() for the list.
    */
   evidenceElsewhere?: boolean;
+  /**
+   * The host's own view of the activity's passage (a study step's evidence dock), shown open between the
+   * question and the answer controls, so the verses are read as the way to the answer. Use with evidenceElsewhere.
+   */
+  passage?: ReactNode;
 }

@@ -2,14 +2,16 @@
 /**
  * Estimates how long each guided investigation really takes, to keep its
  * `estimatedMinutes` honest. Counts what a learner reads at Medium (the
- * question, hook and intro on the start screen; each step's intro, activity
- * and insight; the scripture and excerpts in its evidence the first time each
- * appears; and the big idea on the end screen), reads it at 180 words a minute
- * (a phone, with scripture), and adds a minute per step for working the
- * activity. Extra reading a learner opens or scrolls to only if they want it
- * isn't counted: the start screen's common questions and "question beneath
- * this one" below Begin, and the full write-up behind "See everything you
- * found". Quick is the core steps; Deep is every step and side question.
+ * question, hook and intro on the start screen; each step's activity and
+ * insight; the scripture and excerpts in the activity's own evidence, open
+ * under its question, the first time each appears; and the big idea on the end
+ * screen), reads it at 180 words a minute (a phone, with scripture), and adds a
+ * minute per step for working the activity. Extra reading a learner opens or
+ * scrolls to only if they want it isn't counted: the start screen's common
+ * questions and "question beneath this one" below Begin, each step's
+ * introduction and other sources (folded below the activity), and the full
+ * write-up behind "See everything you found". Quick is the core steps; Deep is
+ * every step and side question.
  *
  * Usage: node scripts/estimate-study-time.mjs           (prints declared vs estimated)
  *        node scripts/estimate-study-time.mjs --write   (sets each estimatedMinutes, rounded to 5)
@@ -42,12 +44,15 @@ function count(value) {
 /** The activity a step shows at Medium. */
 const mediumActivity = (step) => step.activities?.medium ?? step.activity;
 
-/** Words in a step, plus its evidence the first time a source appears on the path (`seen`): a passage read once is skimmed after. */
+/**
+ * Words in a step, plus its activity's evidence the first time a source appears on the path (`seen`): a passage
+ * read once is skimmed after. The step's introduction and its other sources are folded, so they aren't counted.
+ */
 function stepWords(step, sources, seen) {
   const activity = mediumActivity(step);
-  // The step without its activity variants: the Medium one is counted on its own.
-  const rest = Object.fromEntries(Object.entries(step).filter(([key]) => key !== "activities" && key !== "activity"));
-  const ids = new Set([...(step.sourceIds ?? []), ...(activity?.sourceIds ?? []), ...(activity?.passages ?? [])]);
+  // The step without its activity variants (the Medium one is counted on its own) or its folded introduction.
+  const rest = Object.fromEntries(Object.entries(step).filter(([key]) => key !== "activities" && key !== "activity" && key !== "intro"));
+  const ids = new Set([...(activity?.sourceIds ?? []), ...(activity?.passages ?? [])]);
   const evidence = [...ids].reduce((sum, id) => {
     const source = sources.get(id);
     if (!source || seen.has(id)) return sum;

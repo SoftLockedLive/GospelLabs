@@ -57,7 +57,11 @@ for **different kinds of reasoning**, not more of the same:
 - Rotate activity types across steps; don't repeat one type throughout.
 - Distractors must be plausible and teach something when chosen (`feedback`/`clue`
   points back to the evidence without giving the answer away).
-- `hints`: 2–3, each clearer than the last; the last nearly gives it away.
+- `hints`: 2–3, each clearer than the last; the last nearly gives it away. A reference to a
+  verse the step shows ("Luke 13:2", or a source's label) becomes a link that opens it, marked;
+  so do references in `feedback` and `clue`.
+- A step's `intro` is folded below its activity: the question comes first, so the activity must
+  make sense without it.
 - `explanation`: why the answer is right, citing the evidence.
 - Avoid trivia (verse numbers, names) unless it matters for understanding.
 - Avoid long typing. Use a `reflect` activity (always optional) for personal application.
@@ -82,6 +86,11 @@ one-sentence `note`. Don't add connections just to grow the graph.
    each 1–2 steps, offered at the step where they arise.
 6. **Discovery summary**: what the evidence shows, key ideas, how it points to Christ,
    and honest open questions.
+
+**Connect with Christ:** in a See Christ session, tie each `notice` detail to the phrase it
+speaks of (`{ "text", "verse", "phrase" }`, the phrase exactly as it appears in that verse), so
+it opens by tapping the phrase. A detail that quotes nothing in the passage stays a plain string
+and is listed after the scripture.
 
 **The quick path** (from 2.2.0.1) is three `core` steps: the opening question, the step
 whose insight gives the big idea (the first of `keyIdeas`, which the end screen shows),

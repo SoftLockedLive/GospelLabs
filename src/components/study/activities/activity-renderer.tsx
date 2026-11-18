@@ -22,6 +22,7 @@ import { evidencePointer, helpOptions, hintsOf } from "@/domain/study/engine/hin
 import { DIFFICULTY_LABELS } from "@/domain/study/vocabulary";
 import type { AssistResponse } from "@/lib/assist";
 import { cn } from "@/lib/cn";
+import { CitedText } from "../shared/cited-text";
 import { ProvenanceLabel } from "../shared/provenance";
 import {
   applyCheck,
@@ -105,6 +106,7 @@ function CheckedActivityView({
   hideTypeLabel,
   moreHelp,
   evidenceElsewhere,
+  passage,
 }: CheckedProps) {
   const [state, setState] = useState<ActivityState>(() => restoreActivityState(activity, initialState));
   const [checked, setChecked] = useState<CheckedResponse | null>(() => restoredCheck(activity, restoreActivityState(activity, initialState)));
@@ -209,7 +211,7 @@ function CheckedActivityView({
         </h3>
       </header>
 
-      {!evidenceElsewhere && <EvidencePanel sources={evidence} collapsible={compact} />}
+      {evidenceElsewhere ? passage : <EvidencePanel sources={evidence} collapsible={compact} />}
 
       <Body
         activity={activity}
@@ -236,7 +238,7 @@ function CheckedActivityView({
             <li key={index} className="motion-reveal rounded-lg bg-surface-sunken px-4 py-3 text-[0.975rem] leading-relaxed text-fg">
               <span>
                 <span className="font-semibold text-muted">Hint {index + 1}: </span>
-                {hint}
+                <CitedText text={hint} />
               </span>
             </li>
           ))}
@@ -244,7 +246,9 @@ function CheckedActivityView({
             <li className="motion-reveal flex gap-3 rounded-lg bg-surface-sunken px-4 py-3 text-[0.975rem] leading-relaxed text-fg">
               <Compass aria-hidden className="mt-1 size-4 shrink-0 text-muted" />
               <span className="flex flex-col gap-1.5">
-                <span>{extraHelp.text}</span>
+                <span>
+                  <CitedText text={extraHelp.text} />
+                </span>
                 <ProvenanceLabel provenance={extraHelp.provenance} />
               </span>
             </li>

@@ -1,31 +1,32 @@
 "use client";
 
 /**
- * The evidence for a study step, kept in view while the learner answers, so nobody has to scroll up to the
- * verses and back down to the question:
+ * The evidence for a study step. The step opens on its question, and the verses are the tool for answering it:
  *
- *   EvidenceDock   below xl: a bar pinned under the study bar. It opens into a panel that scrolls on its own,
- *                  up to about two fifths of the screen, with the activity still in view below it. Once opened
- *                  it stays open from step to step (for this visit).
- *   EvidenceAside  xl and up: a column beside the step that stays in view as the page scrolls.
+ *   EvidenceDock   the activity's own passage, between the question and the answer controls. It starts open,
+ *                  at every width, and scrolls on its own up to about two fifths of the screen. Below lg it's
+ *                  pinned under the study bar, so the verses and the activity stay in view together on a phone;
+ *                  on large screens, which have room for both, it stays in place so it never covers the
+ *                  controls. If the learner hides it, it stays hidden from step to step (for this visit).
+ *   StepMore       the step's introduction and its other sources, folded below the activity. Each opens with
+ *                  one tap.
  *
- * Both list the activity's evidence first, then the step's other sources.
+ * A hint or a wrong-answer note that names a verse opens it in whichever of these shows it, marked (`Shown`).
  */
 import { BookOpen, ChevronDown } from "lucide-react";
-import { useId, useSyncExternalStore } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode, type RefObject } from "react";
 import type { Source } from "@/domain/study/content-schema";
+import type { Cite } from "@/domain/study/references";
 import { cn } from "@/lib/cn";
 import { SourceCard } from "../shared/source-card";
 
-interface StepEvidenceProps {
-  /** What the activity asks about. */
-  sources: readonly Source[];
-  /** The step's other sources. */
-  also: readonly Source[];
+/** A source (and verses) a hint opened. `n` changes each time, so opening the same verse again goes to it again. */
+export interface Shown extends Cite {
+  n: number;
 }
 
 // Open or closed, remembered across steps (a step's components are remounted for each step).
-let dockOpen = false;
+let dockOpen = true;
 const listeners = new Set<() => void>();
 const subscribe = (listener: () => void) => {
   listeners.add(listener);
@@ -35,16 +36,44 @@ const setDockOpen = (open: boolean) => {
   dockOpen = open;
   for (const listener of listeners) listener();
 };
+/** Opens the dock (before showing a verse in it). */
+export const openDock = () => setDockOpen(true);
 
-export function EvidenceDock({ sources, also }: StepEvidenceProps) {
-  const open = useSyncExternalStore(subscribe, () => dockOpen, () => false);
+/**
+ * Brings a shown verse (or, with no verse, its source) into view and gives it focus: inside `scroller` when
+ * given (the dock's panel; where it's pinned, the page stays where the learner is reading), and on the page
+ * if it's still out of sight.
+ */
+function useShowVerse(shown: Shown | null, container: RefObject<HTMLElement | null>, scroller?: RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    if (!shown) return;
+    const card = container.current?.querySelector<HTMLElement>(`[data-source="${CSS.escape(shown.sourceId)}"]`);
+    if (!card) return;
+    const verse = shown.verses.length ? card.querySelector<HTMLElement>(`[data-verse="${shown.verses[0]}"]`) : null;
+    const target = verse ?? card;
+    const box = scroller?.current;
+    if (box) box.scrollBy({ top: target.getBoundingClientRect().top - box.getBoundingClientRect().top - 12 });
+    const { top, bottom } = target.getBoundingClientRect();
+    if (!box || top < 0 || bottom > window.innerHeight) target.scrollIntoView({ block: "center" });
+    if (!verse) card.tabIndex = -1;
+    target.focus({ preventScroll: true });
+  }, [shown, container, scroller]);
+}
+
+const shownIn = (shown: Shown | null | undefined, sources: readonly Source[]) =>
+  shown && sources.some((source) => source.id === shown.sourceId) ? shown : null;
+
+export function EvidenceDock({ sources, shown }: { sources: readonly Source[]; shown?: Shown | null }) {
+  const open = useSyncExternalStore(subscribe, () => dockOpen, () => true);
   const panelId = useId();
-  const count = sources.length + also.length;
-  if (count === 0) return null;
+  const panel = useRef<HTMLDivElement>(null);
+  const mine = shownIn(shown, sources);
+  useShowVerse(mine, panel, panel);
+  if (sources.length === 0) return null;
   return (
     <section
       aria-label="Evidence"
-      className="sticky top-14 z-10 -mx-5 border-y border-line bg-canvas shadow-soft sm:-mx-6 lg:top-0 lg:mx-0 lg:rounded-xl lg:border xl:hidden"
+      className="sticky top-14 z-10 -mx-5 border-y border-line bg-canvas shadow-soft sm:-mx-6 lg:static lg:mx-0 lg:rounded-xl lg:border lg:shadow-none"
     >
       <button
         type="button"
@@ -55,7 +84,7 @@ export function EvidenceDock({ sources, also }: StepEvidenceProps) {
       >
         <span className="flex items-center gap-2 text-[0.9375rem] font-semibold text-fg">
           <BookOpen aria-hidden className="size-4 text-muted" />
-          Evidence ({count})
+          Evidence ({sources.length})
         </span>
         <span className="flex items-center gap-1 text-sm font-semibold text-accent">
           {open ? "Hide" : "Show"}
@@ -63,46 +92,67 @@ export function EvidenceDock({ sources, also }: StepEvidenceProps) {
         </span>
       </button>
       <div
+        ref={panel}
         id={panelId}
         hidden={!open}
         className="max-h-[40dvh] overflow-y-auto overscroll-contain border-t border-line px-5 pt-3 pb-4 sm:px-6 lg:px-4"
       >
-        <EvidenceList sources={sources} also={also} />
+        <SourceList sources={sources} shown={mine} />
       </div>
     </section>
   );
 }
 
-export function EvidenceAside({ sources, also }: StepEvidenceProps) {
-  if (sources.length + also.length === 0) return null;
+/** The step's introduction and its other sources, folded away until the learner wants them. */
+export function StepMore({ intro, sources, shown }: { intro?: string; sources: readonly Source[]; shown?: Shown | null }) {
+  const list = useRef<HTMLDivElement>(null);
+  const mine = shownIn(shown, sources);
+  const [sourcesOpen, setSourcesOpen] = useState(false);
+  // A hint that names one of these sources opens them first.
+  const [opened, setOpened] = useState<Shown | null>(null);
+  if (mine && mine !== opened) {
+    setOpened(mine);
+    setSourcesOpen(true);
+  }
+  useShowVerse(mine, list);
+  if (!intro && sources.length === 0) return null;
   return (
-    // Stretched to the step's full height, so the list inside can stay in view as the step scrolls.
-    <aside aria-label="Evidence" className="hidden xl:block xl:self-stretch">
-      <div className="sticky top-6 flex max-h-[calc(100dvh-3rem)] flex-col gap-3 overflow-y-auto overscroll-contain pr-1">
-        <h3 className="flex items-center gap-2 text-[0.9375rem] font-semibold text-fg">
-          <BookOpen aria-hidden className="size-4 text-muted" />
-          Evidence
-        </h3>
-        <EvidenceList sources={sources} also={also} />
-      </div>
-    </aside>
+    <div className="flex flex-col divide-y divide-line border-y border-line">
+      {intro && (
+        <Fold summary="Introduction">
+          <p className="headnote text-muted">{intro}</p>
+        </Fold>
+      )}
+      {sources.length > 0 && (
+        <Fold summary={`Also for this step (${sources.length})`} open={sourcesOpen} onToggle={setSourcesOpen}>
+          <div ref={list}>
+            <SourceList sources={sources} shown={mine} />
+          </div>
+        </Fold>
+      )}
+    </div>
   );
 }
 
-function EvidenceList({ sources, also }: StepEvidenceProps) {
+function SourceList({ sources, shown }: { sources: readonly Source[]; shown: Shown | null }) {
   return (
     <div className="flex flex-col gap-3">
       {sources.map((source) => (
-        <SourceCard key={source.id} source={source} headingLevel="h4" />
+        <SourceCard key={source.id} source={source} headingLevel="h4" highlight={shown?.sourceId === source.id ? shown.verses : undefined} />
       ))}
-      {also.length > 0 && (
-        <>
-          {sources.length > 0 && <p className="kicker mt-2 text-muted">Also for this step</p>}
-          {also.map((source) => (
-            <SourceCard key={source.id} source={source} headingLevel="h4" />
-          ))}
-        </>
-      )}
     </div>
+  );
+}
+
+/** Native <details>: keyboard operable, and announced as expanded or collapsed. Controlled when `open` is given. */
+function Fold({ summary, children, open, onToggle }: { summary: string; children: ReactNode; open?: boolean; onToggle?: (open: boolean) => void }) {
+  return (
+    <details open={open} onToggle={onToggle && ((event) => onToggle(event.currentTarget.open))} className="group">
+      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-lg text-[0.9375rem] font-semibold text-fg select-none hover:text-accent [&::-webkit-details-marker]:hidden">
+        {summary}
+        <ChevronDown aria-hidden className="size-4 shrink-0 text-subtle transition-transform group-open:rotate-180" />
+      </summary>
+      <div className="motion-reveal pb-4">{children}</div>
+    </details>
   );
 }
