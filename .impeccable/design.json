@@ -1,0 +1,475 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-24T21:40:23+00:00",
+  "title": "Design System: Gospel Labs",
+  "extensions": {
+    "colorMeta": {
+      "ink-blue": {
+        "role": "primary",
+        "displayName": "Ink Blue",
+        "canonical": "oklch(43.8% 0.137 260.1)",
+        "tonalRamp": [
+          "#000827",
+          "#08234f",
+          "#1d407a",
+          "#335fa8",
+          "#5481ce",
+          "#7da6e8",
+          "#a8cbff",
+          "#d5f0ff"
+        ],
+        "cssVar": "--accent"
+      },
+      "ink-blue-deep": {
+        "role": "primary",
+        "displayName": "Ink Blue Deep",
+        "canonical": "oklch(36.4% 0.112 260.3)",
+        "tonalRamp": [
+          "#010922",
+          "#0f2447",
+          "#254170",
+          "#3d609c",
+          "#5d82c1",
+          "#85a6dd",
+          "#afcbf8",
+          "#daf0ff"
+        ],
+        "cssVar": "--accent-strong"
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Page White",
+        "canonical": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ],
+        "cssVar": "--canvas"
+      },
+      "surface-raised": {
+        "role": "neutral",
+        "displayName": "Raised Paper",
+        "canonical": "oklch(97.2% 0.004 106.5)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252524",
+          "#424240",
+          "#61615f",
+          "#828280",
+          "#a5a5a3",
+          "#c9c9c7",
+          "#eeeeed"
+        ],
+        "cssVar": "--surface-raised"
+      },
+      "surface-sunken": {
+        "role": "neutral",
+        "displayName": "Sunken Paper",
+        "canonical": "oklch(96.3% 0.004 106.5)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252524",
+          "#424240",
+          "#61615f",
+          "#828280",
+          "#a5a5a3",
+          "#c9c9c7",
+          "#eeeeed"
+        ],
+        "cssVar": "--surface-sunken"
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(91.5% 0.005 106.5)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252523",
+          "#424240",
+          "#61615e",
+          "#82827f",
+          "#a5a5a2",
+          "#c9c9c7",
+          "#eeeeec"
+        ],
+        "cssVar": "--line"
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Control Border",
+        "canonical": "oklch(66.5% 0.007 106.6)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252523",
+          "#42423f",
+          "#61615d",
+          "#83837e",
+          "#a5a5a1",
+          "#c9c9c6",
+          "#efefec"
+        ],
+        "cssVar": "--line-strong"
+      },
+      "fg": {
+        "role": "neutral",
+        "displayName": "Ink Text",
+        "canonical": "oklch(22.6% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ],
+        "cssVar": "--fg"
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Text",
+        "canonical": "oklch(41.3% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ],
+        "cssVar": "--muted"
+      },
+      "subtle": {
+        "role": "neutral",
+        "displayName": "Subtle Text",
+        "canonical": "oklch(48.2% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ],
+        "cssVar": "--subtle"
+      },
+      "sacred": {
+        "role": "tertiary",
+        "displayName": "Sacred Cream",
+        "canonical": "oklch(97.4% 0.014 84.6)",
+        "tonalRamp": [
+          "#0d0b08",
+          "#272520",
+          "#45423b",
+          "#656159",
+          "#86827a",
+          "#a8a59d",
+          "#ccc9c3",
+          "#f1eee9"
+        ],
+        "cssVar": "--sacred"
+      },
+      "sacred-accent": {
+        "role": "tertiary",
+        "displayName": "Sacred Gold",
+        "canonical": "oklch(49.5% 0.096 78.4)",
+        "tonalRamp": [
+          "#150800",
+          "#352000",
+          "#573c06",
+          "#7c5a1c",
+          "#9f7c40",
+          "#bfa06f",
+          "#dfc59d",
+          "#ffebcc"
+        ],
+        "cssVar": "--sacred-accent"
+      },
+      "highlight": {
+        "role": "tertiary",
+        "displayName": "Marker Yellow",
+        "canonical": "oklch(91.6% 0.140 96.0)",
+        "tonalRamp": [
+          "#140900",
+          "#322300",
+          "#544000",
+          "#775f00",
+          "#9a8100",
+          "#b9a54f",
+          "#dac986",
+          "#fcefbb"
+        ],
+        "cssVar": "--highlight"
+      },
+      "highlight-line": {
+        "role": "tertiary",
+        "displayName": "Marker Underline",
+        "canonical": "oklch(58.1% 0.119 85.6)",
+        "tonalRamp": [
+          "#160800",
+          "#352100",
+          "#583d00",
+          "#7d5b00",
+          "#a07d25",
+          "#bfa15e",
+          "#dfc690",
+          "#ffecc3"
+        ],
+        "cssVar": "--highlight-line"
+      },
+      "green": {
+        "role": "status",
+        "displayName": "Discovery Green",
+        "canonical": "oklch(43.9% 0.088 164.1)",
+        "tonalRamp": [
+          "#001006",
+          "#002d1e",
+          "#154d38",
+          "#2c7055",
+          "#509275",
+          "#7cb39a",
+          "#a8d5c0",
+          "#d5f8e7"
+        ],
+        "cssVar": "--green"
+      },
+      "amber": {
+        "role": "status",
+        "displayName": "Caution Amber",
+        "canonical": "oklch(46.9% 0.096 74.1)",
+        "tonalRamp": [
+          "#160700",
+          "#361f00",
+          "#593b08",
+          "#7f591e",
+          "#a27a42",
+          "#c19e70",
+          "#e1c49d",
+          "#ffebcc"
+        ],
+        "cssVar": "--amber"
+      },
+      "danger": {
+        "role": "status",
+        "displayName": "Danger",
+        "canonical": "oklch(46.3% 0.146 28.7)",
+        "tonalRamp": [
+          "#220000",
+          "#480a07",
+          "#73221b",
+          "#a03c31",
+          "#c65e52",
+          "#e4887c",
+          "#ffb2a7",
+          "#ffddd3"
+        ],
+        "cssVar": "--danger"
+      }
+    },
+    "themes": {
+      "light": "Daylight (default in light mode)",
+      "dawn": "Parchment (long reading)",
+      "evening": "Evening (default in dark mode)",
+      "dark": "Lab (original 2.x)",
+      "source": "src/app/globals.css [data-theme=…]"
+    },
+    "typographyMeta": {
+      "title": {
+        "displayName": "Title",
+        "purpose": "The page's one h1."
+      },
+      "heading": {
+        "displayName": "Heading",
+        "purpose": "Section headings."
+      },
+      "scripture": {
+        "displayName": "Scripture",
+        "purpose": "Scripture and long reflective reading."
+      },
+      "headnote": {
+        "displayName": "Headnote",
+        "purpose": "A step's introduction, italic."
+      },
+      "kicker": {
+        "displayName": "Kicker",
+        "purpose": "Small line above a title; never the accent."
+      },
+      "scripture-caps": {
+        "displayName": "Scripture caps",
+        "purpose": "Scripture reference or step count."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Everything operated."
+      }
+    },
+    "shadows": [
+      {
+        "name": "soft",
+        "value": "0 1px 2px rgb(28 28 28 / 0.06)",
+        "purpose": "Sticky bars and a selected segment."
+      },
+      {
+        "name": "lifted",
+        "value": "0 18px 44px -14px rgb(28 28 28 / 0.24), 0 2px 6px rgb(28 28 28 / 0.06)",
+        "purpose": "Sheets and dialogs."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-gentle",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Default easing (full motion)."
+      },
+      {
+        "name": "reveal",
+        "value": "460ms ease-gentle (subtle: 240ms)",
+        "purpose": "Content entering."
+      },
+      {
+        "name": "success",
+        "value": "520ms ease-gentle (subtle: 260ms)",
+        "purpose": "Confirming a right answer."
+      },
+      {
+        "name": "draw",
+        "value": "900ms ease-gentle",
+        "purpose": "SVG strokes drawing in (Map)."
+      },
+      {
+        "name": "press",
+        "value": "scale .975 (subtle .99)",
+        "purpose": "Buttons and cards on :active."
+      },
+      {
+        "name": "levels",
+        "value": "follow device / full / subtle / off",
+        "purpose": "Learner setting; data-motion on :root."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "40rem"
+      },
+      {
+        "name": "lg",
+        "value": "64rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one main action on a screen.",
+      "html": "<button class=\"ds-btn ds-primary\">Start the investigation</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 16px;border-radius:8px;font-family:'Source Sans 3',ui-sans-serif,system-ui,sans-serif;font-size:.9375rem;font-weight:600;cursor:pointer;transition:background-color .15s,border-color .15s,transform .1s}.ds-btn:active{transform:scale(.975)}.ds-btn:focus-visible{outline:2px solid var(--accent,#1f4e9c);outline-offset:2px}.ds-primary{border:0;background:var(--accent,#1f4e9c);color:var(--accent-fg,#fff)}.ds-primary:hover{background:var(--accent-strong,#173b78)}"
+    },
+    {
+      "name": "Secondary button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Outlined alternative action.",
+      "html": "<button class=\"ds-btn2\">Skip this step</button>",
+      "css": ".ds-btn2{display:inline-flex;align-items:center;height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line-strong,#94948f);background:var(--surface,#fff);color:var(--fg,#1c1c1c);font-family:'Source Sans 3',ui-sans-serif,system-ui,sans-serif;font-size:.9375rem;font-weight:600;cursor:pointer;transition:background-color .15s,border-color .15s}.ds-btn2:hover{background:var(--surface-raised,#f6f6f3);border-color:color-mix(in srgb,var(--fg,#1c1c1c) 60%,transparent)}.ds-btn2:focus-visible{outline:2px solid var(--accent,#1f4e9c);outline-offset:2px}"
+    },
+    {
+      "name": "Link button",
+      "kind": "button",
+      "refersTo": "button-link",
+      "description": "Quiet action in ink: Need a hint?, Edit.",
+      "html": "<button class=\"ds-link\">Need a hint?</button>",
+      "css": ".ds-link{height:40px;padding:0 16px;border:0;border-radius:8px;background:none;color:var(--accent,#1f4e9c);font-family:'Source Sans 3',ui-sans-serif,system-ui,sans-serif;font-size:.9375rem;font-weight:600;cursor:pointer}.ds-link:hover{background:var(--accent-soft,rgb(31 78 156/.08));color:var(--accent-strong,#173b78)}.ds-link:focus-visible{outline:2px solid var(--accent,#1f4e9c);outline-offset:2px}"
+    },
+    {
+      "name": "List row",
+      "kind": "custom",
+      "description": "Default for collections: title, one line of detail, chevron, hairline between rows.",
+      "html": "<a class=\"ds-row\" href=\"#\"><span><b>Why did Jesus Christ suffer?</b><small>About 10 min · 3 steps</small></span><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\"><path d=\"m9 6 6 6-6 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg></a>",
+      "css": ".ds-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line,#e3e3df);color:var(--fg,#1c1c1c);text-decoration:none;font-family:'Source Sans 3',ui-sans-serif,system-ui,sans-serif;}.ds-row span{display:grid;gap:2px}.ds-row b{font-weight:600;font-size:1rem}.ds-row small{color:var(--muted,#4b4b4b);font-size:.875rem}.ds-row svg{color:var(--subtle,#5e5e5e)}.ds-row:hover b{color:var(--accent,#1f4e9c)}.ds-row:focus-visible{outline:2px solid var(--accent,#1f4e9c);outline-offset:2px}"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Only for one tappable object; hairline, 12px, no shadow.",
+      "html": "<a class=\"ds-card\" href=\"#\"><span class=\"ds-kick\">Repentance and forgiveness</span><strong>How can I be forgiven?</strong></a>",
+      "css": ".ds-card{display:grid;gap:4px;padding:16px;border:1px solid var(--line,#e3e3df);border-radius:12px;background:var(--surface,#fff);color:var(--fg,#1c1c1c);text-decoration:none}.ds-card:hover{background:var(--surface-raised,#f6f6f3)}.ds-card:focus-visible{outline:2px solid var(--accent,#1f4e9c);outline-offset:2px}.ds-kick{font-family:'Source Sans 3',ui-sans-serif,system-ui,sans-serif;font-size:.875rem;font-weight:600;color:var(--muted,#4b4b4b)}.ds-card strong{font-family:Literata,ui-serif,Georgia,serif;font-weight:500;font-size:1.25rem}"
+    },
+    {
+      "name": "Scripture passage",
+      "kind": "custom",
+      "description": "Printed-scripture setting with a highlighter mark.",
+      "html": "<div class=\"ds-scr\"><p class=\"ds-ref\">2 NEPHI 9:21</p><p><b>21</b> And he cometh into the world that he may save all men if they will <mark>hearken unto his voice</mark>.</p></div>",
+      "css": ".ds-scr{font-family:Literata,ui-serif,Georgia,serif;font-size:1.125rem;line-height:1.75;color:var(--fg,#1c1c1c)}.ds-ref{font-size:.8125rem;line-height:1.125rem;font-weight:500;letter-spacing:.16em;color:var(--muted,#4b4b4b);margin:0 0 8px}.ds-scr b{font-weight:700;margin-right:4px}.ds-scr mark{background:var(--highlight,#ffe36e);color:var(--highlight-fg,#1c1c1c);text-decoration:underline 2px var(--highlight-line,#9a7400);text-underline-offset:3px}"
+    },
+    {
+      "name": "Segmented control",
+      "kind": "nav",
+      "description": "Two to four exclusive choices, e.g. Quick / Deep.",
+      "html": "<div class=\"ds-seg\" role=\"radiogroup\"><button aria-checked=\"true\" role=\"radio\">Quick</button><button aria-checked=\"false\" role=\"radio\">Deep</button></div>",
+      "css": ".ds-seg{display:inline-flex;padding:3px;gap:2px;border-radius:8px;background:var(--surface-sunken,#f3f3f0)}.ds-seg button{height:36px;padding:0 16px;border:0;border-radius:6px;background:none;color:var(--muted,#4b4b4b);font-family:'Source Sans 3',ui-sans-serif,system-ui,sans-serif;font-weight:600;cursor:pointer}.ds-seg button:hover{color:var(--fg,#1c1c1c)}.ds-seg button:focus-visible{outline:2px solid var(--accent,#1f4e9c);outline-offset:2px}.ds-seg button[aria-checked=true]{background:var(--surface,#fff);color:var(--fg,#1c1c1c);box-shadow:0 1px 2px rgb(28 28 28/.06)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Opening the Scriptures",
+    "overview": "Gospel Labs 3.0 has a more Christ-centered look, inspired by the Church's Gospel Library app. Learners are mostly 14–15 years old, on phones, with little patience for clutter. Every screen should feel like opening the scriptures, not like opening a dashboard.\n\nBorrow the qualities of the Church's apps, never their identity: no Church logo, no Ensign typefaces, no Christus or temple marks, and nothing that would let Gospel Labs pass for an official app. Settings carries the line that it isn't one.\n\n**The mark.** A sprout rising from an open book (`BrandMark` in `src/components/layout/brand.tsx`). Alma compares the word to a seed to be tried, \"an experiment upon my words\" (Alma 32:27–28): that is what \"Labs\" means here. In the app, the mark in ink sits beside \"Gospel Labs\" in Literata semibold. As an icon, the mark is white on an ink tile. Never recolor the leaves separately, add a glow, or put the mark in a circle.",
+    "keyCharacteristics": [
+      "**Christ first.** Real paintings of the Savior lead the main surfaces. Words about Him come before features.",
+      "**Read, don't operate.** Scripture, questions, and reflections are set in a serif and given room. Controls stay quiet.",
+      "**One thing per screen on a phone.** The first screen of every page shows its main action without scrolling.",
+      "**Plain lists before cards.** Separate things with hairlines and space. Use a box only when it is a single tappable object.",
+      "**One accent, only for action.** Ink blue means \"you can tap this\" or \"this is current\". Nothing decorative is ink blue."
+    ],
+    "rules": [
+      {
+        "name": "The One Accent Rule",
+        "body": "Ink blue means \"you can tap this\" or \"this is current\". Nothing decorative is ink blue, and a kicker is never the accent.",
+        "section": "colors"
+      },
+      {
+        "name": "The No Glow Rule",
+        "body": "No glow. No gradients, blurred blobs, page washes, or grids.",
+        "section": "colors"
+      },
+      {
+        "name": "The Printed Scripture Rule",
+        "body": "Scripture is set like the printed books: the reference in `scripture-caps`, a **bold verse number** at the start of each verse, and a learner's choices marked like a highlighter.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Page Rule",
+        "body": "Nothing on the page casts a shadow. Only sticky bars, a selected segment, sheets and dialogs do.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** use the Tailwind token names (`bg-canvas`, `text-fg`, `border-line`, `bg-accent`, …), never raw colors.",
+      "**Do** separate things with hairlines and space; use a card only for one tappable object.",
+      "**Do** set scripture like the printed books: `scripture-caps` reference, bold verse numbers, highlighter marks with an underline.",
+      "**Do** keep the first screen of every page showing its main action without scrolling.",
+      "**Do** credit every painting like a museum label and list it in Settings › About."
+    ],
+    "donts": [
+      "**Don't** use a card for anything that isn't one tappable thing. Sections, explanations, notices, and groups of controls use headings and hairlines instead. Never put a card inside a card.",
+      "**Don't** use an icon as decoration next to a heading, inside a colored square, or when the word is already clear. Icons belong in navigation, on controls whose meaning they sharpen, and on status, where they back up the words. Never use sparkles, flasks, or ↗ on links that stay inside the app.",
+      "**Don't** use a badge or pill for metadata that can simply be written (\"About 10 min · 3 steps\"), or for a source's kind (it's a quiet line of text).",
+      "**Don't** add glow, gradients, blurred blobs, page washes, or grids.",
+      "**Don't** use the Church logo, Ensign typefaces, Christus or temple marks, or anything that would let Gospel Labs pass for an official app.",
+      "**Don't** recolor the mark's leaves separately, add a glow to it, or put it in a circle."
+    ]
+  }
+}
