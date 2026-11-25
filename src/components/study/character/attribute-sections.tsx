@@ -67,7 +67,7 @@ export function DefinitionSection({ attribute, sources }: { attribute: ChristAtt
   return (
     <StudySection id="definition" title={`What ${attribute.name.toLowerCase()} means`}>
       <div>
-        <p className="prose-scripture max-w-3xl text-fg">{attribute.definition.text}</p>
+        <p className="prose-scripture text-fg">{attribute.definition.text}</p>
         <SourceCitations
           sourceIds={attribute.definition.sourceIds}
           sources={sources}
@@ -91,7 +91,7 @@ function SafetyNotice({ safety, sources }: { safety: NonNullable<ChristAttribute
         <ShieldCheck aria-hidden className="size-4 text-accent" />
         If someone is hurting you
       </h3>
-      <p className="mt-2 max-w-3xl text-sm leading-relaxed text-fg">{safety.text}</p>
+      <p className="measure mt-2 text-sm leading-relaxed text-fg">{safety.text}</p>
       <SourceCitations sourceIds={safety.sourceIds} sources={sources} label="Help and sources" className="mt-4" />
     </aside>
   );
@@ -135,7 +135,7 @@ export function ScripturesSection({ attribute, sources }: { attribute: ChristAtt
             const source = sources[item.sourceId]!;
             return (
               <li key={item.sourceId} className={cn("motion-reveal flex flex-col gap-2", !safety[index] && COLLAPSES_ON_PHONES)} style={stagger(index)}>
-                <p className="max-w-3xl text-sm leading-relaxed text-fg">
+                <p className="measure text-sm leading-relaxed text-fg">
                   {item.note}
                   <SuggestedForScreenReaders />
                 </p>
@@ -164,7 +164,7 @@ export function SaviorExamplesSection({ attribute, sources }: { attribute: Chris
                 <article className="flex flex-col gap-4 rounded-2xl border border-sacred-line bg-sacred p-4 sm:p-6">
                   <div className="flex flex-col gap-2">
                     <h3 className="font-serif text-lg leading-snug text-sacred-fg">{example.title}</h3>
-                    <p className="max-w-3xl text-sm leading-relaxed text-sacred-fg">
+                    <p className="measure text-sm leading-relaxed text-sacred-fg">
                       {example.note}
                       <SuggestedForScreenReaders />
                     </p>

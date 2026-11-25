@@ -364,7 +364,10 @@ export function PassageExplorer({ bundle }: { bundle: PassageBundle }) {
           </section>
         </div>
 
-        <div className="min-w-0">
+        {/* On large screens the study tools stay beside the passage while it is read, instead of ending a third of the
+            way down and leaving the rest of the column empty. A tall panel scrolls inside the column; the 4px inset
+            keeps focus rings from being clipped. */}
+        <div className="min-w-0 lg:sticky lg:top-6 lg:-m-1 lg:max-h-[calc(100dvh-3rem)] lg:self-start lg:overflow-y-auto lg:overscroll-contain lg:p-1">
           <Tabs<PanelId>
             label="Explore this passage"
             value={panel}

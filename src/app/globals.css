@@ -366,6 +366,8 @@
  *                   the short introduction under a study step's title. Pair
  *                   with a color (text-muted, or text-fg on sacred surfaces).
  *   prose-scripture 18/31. Literata. Scripture and long reflective reading.
+ *                   Carries its own reading measure (34em, ~70 characters).
+ *   measure         Not a type role: caps a sans paragraph at ~70 characters.
  */
 @utility text-title {
   font-family: var(--font-serif);
@@ -429,6 +431,14 @@
   line-height: 1.75;
   font-optical-sizing: auto;
   text-wrap: pretty;
+  /* Reading measure: about 70 characters of Literata per line. */
+  max-inline-size: 34em;
+}
+
+/* Reading measure for sans body text (about 70 characters per line at any size).
+   Use on paragraphs that can run wide on a desktop; prose-scripture has its own. */
+@utility measure {
+  max-inline-size: 30em;
 }
 
 /* --- Layout helpers ----------------------------------------------------------- */

@@ -104,7 +104,8 @@ export function CompareView({ passage, sources, sourceId, onClose }: CompareView
       </div>
       <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
         {[current, other].map((source) => (
-          <article key={source.id} className="min-w-0 rounded-xl border border-line bg-surface-sunken p-4">
+          // Flat inside the comparison box (no card in a card): a hairline above each passage, like a flat SourceCard.
+          <article key={source.id} className="min-w-0 border-t border-line pt-4">
             <h3 className="mb-2 text-sm font-semibold text-fg">{source.label}</h3>
             <VerseText source={source} className="prose-scripture" />
             <SourceLink source={source} className="mt-2" />

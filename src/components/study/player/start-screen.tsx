@@ -97,7 +97,7 @@ export function StartScreen({ investigation, progress, preferences, blocked = nu
           {investigation.title}
         </h1>
         <p className="mt-3 font-serif text-xl leading-snug text-fg italic sm:text-2xl">{investigation.question}</p>
-        <p className="mt-3 text-base leading-relaxed text-muted">{investigation.hook}</p>
+        <p className="measure mt-3 text-base leading-relaxed text-muted">{investigation.hook}</p>
       </header>
 
       {!completed && !blocked && (
@@ -283,7 +283,7 @@ function PrimaryQuestionCard({ investigation }: { investigation: StudyInvestigat
         The question beneath this one
       </h2>
       <p className="mt-3 font-serif text-xl leading-snug text-fg">{PRIMARY_QUESTION_TEXT[id]}</p>
-      <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">{note}</p>
+      <p className="measure mt-2 text-[0.9375rem] leading-relaxed text-muted">{note}</p>
       <button
         type="button"
         aria-expanded={open}

@@ -57,7 +57,8 @@ export function VerseText({
   return (
     <div
       className={cn(
-        "flex flex-col font-serif text-fg",
+        // max-w-[34em]: the same ~70-character reading measure as prose-scripture.
+        "flex max-w-[34em] flex-col font-serif text-fg",
         size === "lg" ? "gap-3 text-[1.0625rem] leading-[1.8] sm:text-lg" : "gap-2 text-[0.975rem] leading-relaxed",
         className,
       )}
