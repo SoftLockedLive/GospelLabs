@@ -169,7 +169,7 @@ export function SaviorExamplesSection({ attribute, sources }: { attribute: Chris
                       <SuggestedForScreenReaders />
                     </p>
                   </div>
-                  <SourceCard source={source} headingLevel="h4" collapsibleText />
+                  <SourceCard source={source} headingLevel="h4" collapsibleText flat className="border-sacred-line" />
                 </article>
               </li>
             );

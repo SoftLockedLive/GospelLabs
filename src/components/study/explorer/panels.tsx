@@ -148,10 +148,10 @@ export function KeyPhrasesPanel({ passage, sources, active, onShow, onHighlight 
                 </div>
                 {references.length > 0 && (
                   <div className="mt-4">
-                    <h4 className="mb-2 kicker text-muted">Cross-references</h4>
-                    <div className="flex flex-col gap-2.5">
+                    <h3 className="mb-2 kicker text-muted">Cross-references</h3>
+                    <div className="flex flex-col gap-4">
                       {references.map((source) => (
-                        <SourceCard key={source.id} source={source} headingLevel="h4" className="p-3.5 sm:p-4" />
+                        <SourceCard key={source.id} source={source} headingLevel="h4" flat className="border-line" />
                       ))}
                     </div>
                   </div>

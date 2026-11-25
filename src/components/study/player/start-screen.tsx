@@ -121,7 +121,7 @@ export function StartScreen({ investigation, progress, preferences, blocked = nu
       )}
 
       {completed && progress?.completedAt && (
-        <section aria-label="Completed" className="flex flex-col gap-3 rounded-xl border-l-4 border-green bg-green-soft p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+        <section aria-label="Completed" className="flex flex-col gap-3 rounded-xl border border-green/40 bg-green-soft p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
           <p className="flex items-start gap-2.5 text-[0.9375rem] leading-relaxed text-fg">
             <CircleCheck aria-hidden className="mt-0.5 size-4 shrink-0 text-green" />
             You completed this investigation on {formatDate(progress.completedAt)}.

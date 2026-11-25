@@ -225,7 +225,7 @@ function CheckedActivityView({
 
       <div aria-live="polite" className="empty:hidden">
         {showSummary && !finished && (
-          <p key={state.attempts} className="motion-reveal rounded-lg border-l-4 border-amber bg-amber-soft px-4 py-3 text-[0.975rem] leading-relaxed text-fg">
+          <p key={state.attempts} className="motion-reveal rounded-lg border border-amber/40 bg-amber-soft px-4 py-3 text-[0.975rem] leading-relaxed text-fg">
             {checked.result.summary}
           </p>
         )}

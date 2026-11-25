@@ -115,12 +115,17 @@ interface SourceCardProps {
   headingLevel?: "h3" | "h4";
   /** Verses to mark like a highlighter. */
   highlight?: readonly number[];
+  /**
+   * For a source inside another box (a disclosure, the sacred panel): no box of its own, just a
+   * hairline above it, so there is never a card inside a card. Pass the hairline colour in className.
+   */
+  flat?: boolean;
 }
 
-export function SourceCard({ source, showText = true, collapsibleText = false, className, headingLevel: Heading = "h3", highlight }: SourceCardProps) {
+export function SourceCard({ source, showText = true, collapsibleText = false, className, headingLevel: Heading = "h3", highlight, flat = false }: SourceCardProps) {
   const text = showText ? <SourceText source={source} highlight={highlight} /> : null;
   return (
-    <article data-source={source.id} className={cn("rounded-xl border border-line bg-surface p-4 sm:p-5", className)}>
+    <article data-source={source.id} className={cn(flat ? "border-t pt-4" : "rounded-xl border border-line bg-surface p-4 sm:p-5", className)}>
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">
           <Heading className="text-sm font-semibold text-fg">{source.label}</Heading>
