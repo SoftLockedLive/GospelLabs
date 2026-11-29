@@ -40,7 +40,7 @@ const ACTIVITY_OPTIONS: { key: ActivityOption; label: string; description: strin
 ];
 
 /**
- * Preferred session length, default difficulty, and activity options. Saved in this browser and included in backups.
+ * Preferred session length, default difficulty, activity options, and the daily puzzle's streak. Saved in this browser and included in backups.
  * Beginning or resuming an investigation also saves its length and difficulty here (see StartScreen).
  */
 export function StudyPreferences() {
@@ -102,6 +102,19 @@ export function StudyPreferences() {
               onChange={(checked) => updatePreferences((current) => ({ activity: { ...current.activity, [option.key]: checked } }))}
             />
           ))}
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend className="mb-3 text-sm font-medium text-fg">Daily puzzle</legend>
+        <div className="rounded-xl border border-line-strong bg-surface">
+          <Switch
+            className="px-4 py-3.5"
+            label="Hide my streak"
+            description="Your past puzzles stay in your history."
+            checked={preferences.hideStreak}
+            onChange={(checked) => updatePreferences({ hideStreak: checked })}
+          />
         </div>
       </fieldset>
     </div>

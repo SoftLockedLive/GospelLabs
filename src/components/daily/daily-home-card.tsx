@@ -1,0 +1,89 @@
+"use client";
+
+/**
+ * Today's puzzle, at the top of Home: its type, title, about how long it
+ * takes, and the streak (unless hidden), then Play. Once it's done: done,
+ * the streak, and a way to past puzzles. Nothing shows before the first
+ * puzzle; with no puzzle today, it offers the practice archive.
+ */
+import { ArrowRight, Check, Puzzle } from "lucide-react";
+import Link from "next/link";
+import type { PuzzleSummary } from "@/domain/daily/card";
+import { daysBetween, localDateKey } from "@/domain/daily/date";
+import { puzzleForDate, puzzleNumber } from "@/domain/daily/rotation";
+import { DAILY_TYPE_LABELS, DAILY_TYPE_MINUTES, type DailySchedule } from "@/domain/daily/schema";
+import { usePreferences } from "@/lib/preferences";
+import { dailyHistoryHref, dailyHref } from "@/lib/routes";
+import { useDailyResults } from "@/persistence/study-hooks";
+import { StreakLine } from "./streak";
+
+export interface DailyHomeContent {
+  /** Puzzle summaries without answers: the Home page never needs them. */
+  puzzles: Omit<PuzzleSummary, "answer">[];
+  schedule: Pick<DailySchedule, "startDate">;
+}
+
+export function DailyHomeCard({ content, now }: { content: DailyHomeContent; now: Date | null }) {
+  const results = useDailyResults();
+  const { hideStreak } = usePreferences();
+  if (!now || content.puzzles.length === 0) return null;
+  const today = localDateKey(now);
+  if (daysBetween(content.puzzles[0].date, today) < 0) return null;
+  const records = results.status === "ready" ? results.value.records : [];
+  const puzzle = puzzleForDate(content.puzzles, today);
+  const done = records.some((result) => result.date === today);
+  const number = puzzleNumber(content.schedule, today);
+
+  if (!puzzle) {
+    return (
+      <Link href={dailyHref()} className="group flex min-h-16 w-full max-w-xl items-center gap-4 rounded-xl border border-line bg-surface p-4 hover:bg-surface-raised">
+        <Puzzle aria-hidden className="size-6 shrink-0 text-muted" />
+        <span className="min-w-0 flex-1">
+          <span className="block font-semibold text-fg">Play a past puzzle</span>
+          <span className="block text-sm text-muted">There’s no new one today.</span>
+        </span>
+        <ArrowRight aria-hidden className="size-5 shrink-0 text-muted" />
+      </Link>
+    );
+  }
+
+  if (done) {
+    return (
+      <section aria-label="Today’s puzzle" className="flex w-full max-w-xl flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-line bg-surface p-4">
+        <Check aria-hidden className="size-5 shrink-0 text-green" />
+        <span className="min-w-0 flex-1">
+          <span className="block font-semibold text-fg">Today’s puzzle is done</span>
+          {!hideStreak && <StreakLine results={records} today={today} className="font-normal text-muted" />}
+        </span>
+        <span className="flex gap-4">
+          <Link href={dailyHref()} className="inline-flex min-h-11 items-center text-sm font-semibold text-accent hover:text-accent-strong">
+            See it again
+          </Link>
+          <Link href={dailyHistoryHref()} className="inline-flex min-h-11 items-center text-sm font-semibold text-accent hover:text-accent-strong">
+            Past puzzles
+          </Link>
+        </span>
+      </section>
+    );
+  }
+
+  return (
+    <Link href={dailyHref()} className="group flex w-full max-w-xl items-center gap-4 rounded-xl border border-line-strong bg-surface p-4 hover:bg-surface-raised">
+      <Puzzle aria-hidden className="size-6 shrink-0 text-fg" />
+      <span className="min-w-0 flex-1">
+        <span className="kicker block text-muted">Today’s puzzle{number && ` · #${number}`}</span>
+        <span className="block font-semibold text-fg">
+          {DAILY_TYPE_LABELS[puzzle.type]} <span className="font-normal text-muted">· {puzzle.title}</span>
+        </span>
+        <span className="mt-0.5 flex flex-wrap items-center gap-x-3 text-sm text-muted">
+          <span>About {DAILY_TYPE_MINUTES[puzzle.type]} min</span>
+          {!hideStreak && <StreakLine results={records} today={today} className="font-normal text-muted" />}
+        </span>
+      </span>
+      <span className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-lg bg-accent px-4 text-[0.9375rem] font-semibold text-accent-fg group-hover:bg-accent-strong">
+        Play
+        <ArrowRight aria-hidden className="size-4" />
+      </span>
+    </Link>
+  );
+}

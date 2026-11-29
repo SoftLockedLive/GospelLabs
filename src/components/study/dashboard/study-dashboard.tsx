@@ -2,6 +2,7 @@
 
 import { ArrowRight, DatabaseZap } from "lucide-react";
 import Link from "next/link";
+import { DailyHomeCard } from "@/components/daily/daily-home-card";
 import { WelcomeCard } from "@/components/release/welcome-card";
 import { Skeleton, SkeletonText } from "@/components/ui/skeleton";
 import { inProgressInvestigations, studyPosition, suggestInvestigations } from "@/domain/study/suggestions";
@@ -72,7 +73,13 @@ export function StudyDashboard({ content }: { content: DashboardContent }) {
 
   return (
     <div className="flex flex-col gap-10 sm:gap-14">
-      <DashboardHero now={now} length={studyLength} onLengthChange={setLength} focus={focus} />
+      <DashboardHero
+        now={now}
+        length={studyLength}
+        onLengthChange={setLength}
+        focus={focus}
+        daily={content.daily && <DailyHomeCard content={content.daily} now={now} />}
+      />
 
       {storageError && (
         <div role="alert" className="flex items-start gap-3 rounded-xl border border-danger/30 bg-danger-soft p-4 sm:p-5">

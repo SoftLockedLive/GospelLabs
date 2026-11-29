@@ -1,0 +1,134 @@
+"use client";
+
+/**
+ * Who am I?: clues open one at a time, hardest first, each one a verse.
+ * Guess whenever you think you know; a wrong guess opens the next clue.
+ */
+import { ArrowDown, X } from "lucide-react";
+import { useRef, useState } from "react";
+import { VerseText } from "@/components/study/shared/source-card";
+import { Button } from "@/components/ui/button";
+import type { WhoAmIPuzzle } from "@/domain/daily/schema";
+import { cluesOpen, guessWhoAmI, hasMoreClues, openNextClue, startWhoAmI, whoAmIQuestion, type PuzzleOutcome, type WhoAmIState } from "@/domain/daily/who-am-i";
+import { choiceOptions } from "@/domain/study/activities/choice";
+import { cn } from "@/lib/cn";
+import { ClueDots } from "./marks";
+
+interface WhoAmIGameProps {
+  puzzle: WhoAmIPuzzle;
+  /** `state` is as it was when solved, or just before the answer was shown. */
+  onFinish: (state: WhoAmIState, outcome: PuzzleOutcome) => void;
+}
+
+export function WhoAmIGame({ puzzle, onFinish }: WhoAmIGameProps) {
+  const [state, setState] = useState<WhoAmIState>(() => startWhoAmI(puzzle));
+  const [feedback, setFeedback] = useState<Record<string, string>>({});
+  const [message, setMessage] = useState("");
+  const finished = useRef(false);
+  const { clues } = puzzle.content;
+  const sources = new Map(puzzle.sources.map((source) => [source.id, source]));
+  const options = choiceOptions(whoAmIQuestion(puzzle), `daily:${puzzle.id}`);
+  const opened = cluesOpen(state);
+  const more = hasMoreClues(puzzle, state);
+
+  function finish(next: WhoAmIState, outcome: PuzzleOutcome) {
+    if (finished.current) return;
+    finished.current = true;
+    onFinish(next, outcome);
+  }
+
+  function guess(optionId: string) {
+    const result = guessWhoAmI(puzzle, state, optionId);
+    setState(result.state);
+    if (result.correct) {
+      setMessage("You found it.");
+      finish(result.state, "solved");
+      return;
+    }
+    if (result.feedback) setFeedback((current) => ({ ...current, [optionId]: result.feedback! }));
+    setMessage(cluesOpen(result.state) > opened ? `Not quite. Clue ${cluesOpen(result.state)} is open.` : "Not quite. Try another.");
+  }
+
+  return (
+    <div className="flex flex-col gap-7">
+      <section aria-labelledby="clues-heading" className="flex flex-col gap-4">
+        <div className="flex items-center justify-between gap-4">
+          <h2 id="clues-heading" className="text-heading text-fg">
+            {puzzle.content.prompt}
+          </h2>
+          <ClueDots used={opened} total={clues.length} label={`${opened} of ${clues.length} clues open`} />
+        </div>
+        <ol className="flex flex-col divide-y divide-line border-y border-line">
+          {clues.slice(0, opened).map((clue, index) => {
+            const source = sources.get(clue.sourceId);
+            if (!source) return null;
+            return (
+              <li key={clue.id} className={cn("flex flex-col gap-2 py-4", index > 0 && "motion-reveal")} aria-label={`Clue ${index + 1}`}>
+                <p className="scripture-caps text-muted">
+                  <span className="sr-only">Clue {index + 1}, </span>
+                  {source.label}
+                </p>
+                {clue.lead && <p className="headnote text-muted italic">{clue.lead}</p>}
+                <VerseText source={source} size="lg" />
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+
+      <section aria-labelledby="guess-heading" className="flex flex-col gap-3">
+        <h2 id="guess-heading" className="kicker text-muted">
+          Your answer
+        </h2>
+        <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          {options.map((option) => {
+            const wrong = state.answer.includes(option.id);
+            return (
+              <li key={option.id} className="flex flex-col gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => guess(option.id)}
+                  disabled={wrong || !!state.outcome}
+                  aria-describedby={feedback[option.id] ? `${puzzle.id}-${option.id}-feedback` : undefined}
+                  className={cn(
+                    "motion-press flex min-h-12 w-full items-center justify-between gap-3 rounded-lg border px-4 py-2.5 text-left text-base font-semibold",
+                    wrong ? "border-line bg-surface-sunken text-subtle line-through" : "border-line-strong bg-surface text-fg hover:border-fg/60 hover:bg-surface-raised",
+                  )}
+                >
+                  <span>{option.text}</span>
+                  {wrong && (
+                    <span className="inline-flex shrink-0 items-center gap-1 text-xs font-medium no-underline">
+                      <X aria-hidden className="size-4" />
+                      Not this one
+                    </span>
+                  )}
+                </button>
+                {feedback[option.id] && (
+                  <p id={`${puzzle.id}-${option.id}-feedback`} className="motion-reveal px-1 text-sm leading-relaxed text-muted">
+                    {feedback[option.id]}
+                  </p>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+        <p aria-live="polite" className="min-h-6 text-[0.9375rem] font-medium text-fg">
+          {message}
+        </p>
+      </section>
+
+      <div className="flex flex-wrap items-center gap-3">
+        {more && (
+          <Button variant="secondary" onClick={() => setState(openNextClue(puzzle, state))}>
+            <ArrowDown aria-hidden />
+            Next clue
+          </Button>
+        )}
+        <Button variant="ghost" onClick={() => finish(state, "revealed")} className="ml-auto">
+          Show me the answer
+        </Button>
+      </div>
+    </div>
+  );
+}
+

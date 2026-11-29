@@ -3,6 +3,7 @@ import { StudyDashboard } from "@/components/study/dashboard/study-dashboard";
 import type { DashboardContent, InvestigationSummary } from "@/components/study/dashboard/types";
 import type { StudyInvestigation } from "@/domain/study/content-schema";
 import { parseNodeRef, type NodeRef } from "@/domain/study/vocabulary";
+import { DAILY_CONTENT } from "@/lib/daily-content";
 import { getSource, listAttributes, listConnectSessions, listInvestigations, listPassages, STUDY_CONTENT } from "@/lib/study-content";
 
 const RELATED_KINDS = new Set(["concept", "vocabulary", "attribute"]);
@@ -49,6 +50,10 @@ function dashboardContent(): DashboardContent {
     attributes: listAttributes().map(({ id, name, summary }) => ({ id, name, summary })),
     passages: listPassages().map(({ id, title, sourceId }) => ({ id, title, reference: getSource(sourceId)?.label ?? "" })),
     connectSessions: listConnectSessions().map(({ id, format, title }) => ({ id, format, title })),
+    daily: {
+      puzzles: DAILY_CONTENT.puzzles.map(({ id, date, type, title }) => ({ id, date, type, title })),
+      schedule: { startDate: DAILY_CONTENT.schedule.startDate },
+    },
   };
 }
 

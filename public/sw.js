@@ -30,6 +30,8 @@ const SHELL_PAGES = [
   "/explore",
   "/character",
   "/connect",
+  "/daily",
+  "/daily/history",
   "/notebook",
   "/map",
   "/questions",

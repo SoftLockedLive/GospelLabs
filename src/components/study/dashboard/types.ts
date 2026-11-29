@@ -3,6 +3,7 @@
  * passes to the dashboard's client components, so the full study content
  * never ships to the browser just to render the home page.
  */
+import type { DailyHomeContent } from "@/components/daily/daily-home-card";
 import type { ConnectFormat } from "@/domain/study/content-schema";
 import type { InvestigationSummary } from "@/domain/study/suggestions";
 
@@ -32,4 +33,6 @@ export interface DashboardContent {
   attributes: AttributeSummary[];
   passages: PassageSummary[];
   connectSessions: ConnectSessionSummary[];
+  /** The daily puzzle's dates and titles (4.0), for the card at the top. Optional so older callers still render. */
+  daily?: DailyHomeContent;
 }

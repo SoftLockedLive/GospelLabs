@@ -2,6 +2,7 @@
 
 import { ArrowRight, BookOpen, ChevronRight, Footprints, Hourglass } from "lucide-react";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { Wordmark } from "@/components/layout/brand";
 import { ArtImage } from "@/components/ui/art-image";
 import { ButtonLink } from "@/components/ui/button";
@@ -35,6 +36,8 @@ interface DashboardHeroProps {
   length: StudyLength;
   onLengthChange: (length: StudyLength) => void;
   focus: HeroFocus;
+  /** Today's daily puzzle (4.0): the first thing under the title. */
+  daily?: ReactNode;
 }
 
 /**
@@ -42,7 +45,7 @@ interface DashboardHeroProps {
  * thing to study and its button, all on the first screen; then a way in for someone with only a few minutes, and
  * the quick-or-deep choice. On wide screens the card sits beside the rest.
  */
-export function DashboardHero({ now, length, onLengthChange, focus }: DashboardHeroProps) {
+export function DashboardHero({ now, length, onLengthChange, focus, daily }: DashboardHeroProps) {
   return (
     <section
       aria-labelledby="dashboard-title"
@@ -68,6 +71,7 @@ export function DashboardHero({ now, length, onLengthChange, focus }: DashboardH
         <h1 id="dashboard-title" className="text-title mt-1 max-w-xl text-fg">
           Search the scriptures. Know&nbsp;Him.
         </h1>
+        {daily && <div className="mt-4 sm:mt-5">{daily}</div>}
       </div>
 
       <FocusCard focus={focus} length={length} />
