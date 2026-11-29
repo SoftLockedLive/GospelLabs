@@ -148,10 +148,10 @@ describe("bulk operations", () => {
     expect(snapshot.discoveries.find((record) => record.id === "card-2")).toMatchObject({ futureField: 1 });
     expect(snapshot.journal).toEqual([{ ...entry(), dataVersion: STUDY_DATA_VERSION }]);
     expect(unreadable).toBe(2);
-    expect(await study.counts()).toEqual({ progress: 1, discoveries: 2, personalConnections: 0, explorations: 1, journal: 2 });
+    expect(await study.counts()).toEqual({ progress: 1, discoveries: 2, personalConnections: 0, explorations: 1, journal: 2, daily: 0 });
 
     expect(await study.deleteAll()).toBe(6);
-    expect(await study.counts()).toEqual({ progress: 0, discoveries: 0, personalConnections: 0, explorations: 0, journal: 0 });
+    expect(await study.counts()).toEqual({ progress: 0, discoveries: 0, personalConnections: 0, explorations: 0, journal: 0, daily: 0 });
   });
 
   it("never touches investigations when deleting study data", async () => {
@@ -201,7 +201,43 @@ describe("protecting data the app can't read", () => {
   });
 });
 
-describe("database versions 2 and 3", () => {
+describe("daily puzzle results", () => {
+  const result = (completedAt = "2026-12-01T15:03:00.000Z") => ({
+    id: "2026-12-01",
+    date: "2026-12-01",
+    puzzleId: "zacchaeus",
+    type: "who-am-i",
+    startedAt: "2026-12-01T15:00:00.000Z",
+    completedAt,
+    updatedAt: completedAt,
+    outcome: "solved" as const,
+    cluesUsed: 2,
+    clueCount: 3,
+  });
+
+  it("are saved once per date and never changed afterwards", async () => {
+    const { study } = createTestStudyRepository();
+    expect(await study.recordDailyResult(result())).toEqual({ ...result(), dataVersion: STUDY_DATA_VERSION });
+    // A second finish of the same date (another tab) keeps the first.
+    const later = { ...result("2026-12-01T16:00:00.000Z"), outcome: "revealed" as const };
+    expect(await study.recordDailyResult(later)).toEqual({ ...result(), dataVersion: STUDY_DATA_VERSION });
+    expect((await study.daily.list()).records).toEqual([{ ...result(), dataVersion: STUDY_DATA_VERSION }]);
+  });
+
+  it("are keyed by their date", async () => {
+    const { study } = createTestStudyRepository();
+    await expect(study.recordDailyResult({ ...result(), id: "2026-12-02" })).rejects.toMatchObject({ kind: "invalid-data" });
+  });
+
+  it("refuse to replace a stored result this version can't read", async () => {
+    const { db, study } = createTestStudyRepository();
+    await db.dailyResults.put({ id: "2026-12-01", dataVersion: STUDY_DATA_VERSION + 1 } as never);
+    await expect(study.recordDailyResult(result())).rejects.toMatchObject({ kind: "invalid-data" });
+    expect(await db.dailyResults.get("2026-12-01")).toEqual({ id: "2026-12-01", dataVersion: STUDY_DATA_VERSION + 1 });
+  });
+});
+
+describe("database versions 2, 3, and 4", () => {
   it("upgrades a 1.x database without touching its investigations", async () => {
     const indexedDB = new IDBFactory();
     const name = `upgrade-${crypto.randomUUID()}`;
@@ -217,7 +253,7 @@ describe("database versions 2 and 3", () => {
     expect(loaded.status).toBe("found");
     expect(await db.table("investigations").get(record.id)).toEqual(record);
     expect(db.tables.map((table) => table.name).sort()).toEqual(
-      ["discoveries", "explorations", "investigations", "journal", "personalConnections", "studyProgress"].sort(),
+      ["dailyResults", "discoveries", "explorations", "investigations", "journal", "personalConnections", "studyProgress"].sort(),
     );
     db.close();
   });
@@ -239,6 +275,39 @@ describe("database versions 2 and 3", () => {
     await study.journal.put(entry());
     expect(await study.counts()).toMatchObject({ discoveries: 1, journal: 1 });
     db.close();
+  });
+
+  it("upgrades a 3.x database (version 3) without touching its records, adding daily results", async () => {
+    const indexedDB = new IDBFactory();
+    const name = `upgrade-3-${crypto.randomUUID()}`;
+    const older = new Dexie(name, { indexedDB, IDBKeyRange });
+    older.version(1).stores({ investigations: "id, updatedAt, status" });
+    older.version(2).stores({ studyProgress: "id, updatedAt", discoveries: "id, updatedAt, createdAt", personalConnections: "id, updatedAt", explorations: "id, kind, updatedAt" });
+    older.version(3).stores({ journal: "id, updatedAt, createdAt" });
+    const saved = { ...entry(), dataVersion: STUDY_DATA_VERSION };
+    await older.table("journal").put(saved);
+    older.close();
+
+    const db = new GospelLabsDatabase(name, { indexedDB, IDBKeyRange });
+    const study = createStudyRepository(db);
+    expect(await db.table("journal").get(saved.id)).toEqual(saved);
+    expect(await study.daily.list()).toEqual({ records: [], unreadable: 0 });
+    db.close();
+  });
+
+  it("can still be opened by a 3.x build after adding daily results (rollback safety)", async () => {
+    const indexedDB = new IDBFactory();
+    const name = `rollback-3-${crypto.randomUUID()}`;
+    const upgraded = new GospelLabsDatabase(name, { indexedDB, IDBKeyRange });
+    await createStudyRepository(upgraded).journal.put(entry());
+    upgraded.close();
+
+    const older = new Dexie(name, { indexedDB, IDBKeyRange });
+    older.version(1).stores({ investigations: "id, updatedAt, status" });
+    older.version(2).stores({ studyProgress: "id, updatedAt", discoveries: "id, updatedAt, createdAt", personalConnections: "id, updatedAt", explorations: "id, kind, updatedAt" });
+    older.version(3).stores({ journal: "id, updatedAt, createdAt" });
+    expect(await older.table("journal").get(entry().id)).toMatchObject({ text: entry().text });
+    older.close();
   });
 
   it("can still be opened by a 1.x build after upgrading (rollback safety)", async () => {

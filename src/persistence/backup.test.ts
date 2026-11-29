@@ -5,6 +5,7 @@ import {
   BACKUP_FROM_1_1,
   BACKUP_FROM_2_0,
   BACKUP_FROM_3_0,
+  BACKUP_FROM_4_0,
   BACKUP_V2_BEFORE_TRAILS,
   BACKUP_V2_BEFORE_CONNECTIONS,
   BACKUP_V2_BEFORE_REFLECTION,
@@ -22,6 +23,8 @@ import {
   RECORD_FROM_1_1_AS_READ,
   STUDY_FROM_2_0,
   STUDY_FROM_3_0,
+  STUDY_FROM_4_0,
+  DAILY_FROM_4_0,
 } from "./legacy-fixtures";
 import {
   BACKUP_FORMAT,
@@ -84,9 +87,9 @@ describe("older backup versions", () => {
     ]);
   });
 
-  it("writes the current version (4), including challenge responses and trail progress", () => {
+  it("writes the current version (5), including challenge responses and trail progress", () => {
     const backup = createBackup([richInvestigation("a")], EXPORTED_AT);
-    expect(backup.version).toBe(4);
+    expect(backup.version).toBe(5);
     const [written] = JSON.parse(serializeBackup(backup)).investigations;
     expect(written.challengeResponses).toHaveLength(1);
     expect(written.trailProgress).toEqual(richInvestigation("a").trailProgress);
@@ -258,16 +261,19 @@ describe("planImport", () => {
   });
 });
 
-// --- Versions 3 and 4: study data, preferences, and the journal ------------------
+// --- Versions 3 to 5: study data, preferences, the journal, and daily results ------
 
-/** Every kind of study record: the 2.0 data and two journal entries. */
+/** Every kind of study record: the 2.0 data, two journal entries, and two daily puzzle results. */
 const study = (overrides: Partial<StudyData> = {}): StudyData => ({
-  ...(structuredClone(STUDY_FROM_3_0) as unknown as StudyData),
+  ...(structuredClone(STUDY_FROM_4_0) as unknown as StudyData),
   ...overrides,
 });
-/** A file in the current format (version 4) with every kind of study record and preferences. */
+/** A file in the current format (version 5) with every kind of study record and preferences. */
 const current = (extra: Record<string, unknown> = {}) =>
-  envelope([], { study: structuredClone(STUDY_FROM_3_0), preferences: PREFERENCES_FROM_2_0, ...extra });
+  envelope([], { study: structuredClone(STUDY_FROM_4_0), preferences: PREFERENCES_FROM_2_0, ...extra });
+/** A version 4 file, as 3.x writes them. */
+const v4 = (extra: Record<string, unknown> = {}) =>
+  envelope([], { version: 4, study: structuredClone(STUDY_FROM_3_0), preferences: PREFERENCES_FROM_2_0, ...extra });
 /** A version 3 file, as 2.0–2.2 write them. */
 const v3 = (extra: Record<string, unknown> = {}) =>
   envelope([], { version: 3, study: structuredClone(STUDY_FROM_2_0), preferences: PREFERENCES_FROM_2_0, ...extra });
@@ -277,25 +283,25 @@ const parsedOrThrow = (text: string) => {
   return result.backup;
 };
 
-describe("version 4 files", () => {
-  it("write every study record, journal entries included, and the preferences exactly as given", () => {
+describe("version 5 files", () => {
+  it("write every study record, journal entries and daily results included, and the preferences exactly as given", () => {
     const written = JSON.parse(
       serializeBackup(createBackup([richInvestigation("a")], EXPORTED_AT, { study: study(), preferences: PREFERENCES_FROM_2_0 })),
     );
     expect(written).toEqual({
       format: BACKUP_FORMAT,
-      version: 4,
+      version: 5,
       exportedAt: EXPORTED_AT,
       investigations: [richInvestigation("a")],
-      study: STUDY_FROM_3_0,
+      study: STUDY_FROM_4_0,
       preferences: PREFERENCES_FROM_2_0,
     });
   });
 
   it("always contain a study section, empty when there's no study data", () => {
     expect(JSON.parse(serializeBackup(createBackup([], EXPORTED_AT)))).toMatchObject({
-      version: 4,
-      study: { progress: [], discoveries: [], personalConnections: [], explorations: [], journal: [] },
+      version: 5,
+      study: { progress: [], discoveries: [], personalConnections: [], explorations: [], journal: [], daily: [] },
       preferences: {},
     });
   });
@@ -315,7 +321,32 @@ describe("version 4 files", () => {
     expect(parsed.notes).toEqual([]);
   });
 
-  it("imports a backup exported by 3.0 with every record and preference intact", () => {
+  it("imports a backup exported by 4.0 with every record and preference intact", () => {
+    expect(parseBackup(BACKUP_FROM_4_0)).toEqual({
+      ok: true,
+      backup: {
+        version: 5,
+        exportedAt: "2026-12-01T16:00:00.000Z",
+        investigations: [RECORD_FROM_1_1_AS_READ],
+        skipped: [],
+        study: STUDY_FROM_4_0,
+        studySkipped: [],
+        preferences: PREFERENCES_FROM_2_0,
+        notes: [],
+      },
+    });
+  });
+
+  it("are refused by Gospel Labs 3.x as made by a newer version", () => {
+    // 3.0 through 3.3 accept versions 1–4 and read only the five study lists they know, so they would
+    // silently leave the daily puzzle history out of a version 4 file.
+    const LAST_VERSION_READ_BY_3_3 = 4;
+    const written = JSON.parse(serializeBackup(createBackup([], EXPORTED_AT, { study: study() })));
+    expect(written.version).toBeGreaterThan(LAST_VERSION_READ_BY_3_3);
+    expect(written.study.daily).toEqual(DAILY_FROM_4_0);
+  });
+
+  it("imports a backup exported by 3.0 with every record and preference intact, and no daily results", () => {
     expect(parseBackup(BACKUP_FROM_3_0)).toEqual({
       ok: true,
       backup: {
@@ -323,7 +354,7 @@ describe("version 4 files", () => {
         exportedAt: "2026-10-27T08:00:00.000Z",
         investigations: [RECORD_FROM_1_1_AS_READ],
         skipped: [],
-        study: STUDY_FROM_3_0,
+        study: { ...STUDY_FROM_3_0, daily: [] },
         studySkipped: [],
         preferences: PREFERENCES_FROM_2_0,
         notes: [],
@@ -355,14 +386,22 @@ describe("version 4 files", () => {
   });
 
   it("from a newer version are still refused, with the same message", () => {
-    const result = parseBackup(envelope([], { version: 5, study: {} }));
+    const result = parseBackup(envelope([], { version: 6, study: {} }));
     expect(result).toEqual({
       ok: false,
       error: {
         kind: "newer-version",
-        message: "This backup was made by a newer version of Gospel Labs (format 5). Update the app, then import it again.",
+        message: "This backup was made by a newer version of Gospel Labs (format 6). Update the app, then import it again.",
       },
     });
+  });
+});
+
+describe("version 4 files", () => {
+  it("never bring daily results, even under that key", () => {
+    const parsed = parsedOrThrow(v4({ study: { ...structuredClone(STUDY_FROM_3_0), daily: DAILY_FROM_4_0 } }));
+    expect(parsed.study).toEqual({ ...STUDY_FROM_3_0, daily: [] });
+    expect(parsed.studySkipped).toEqual([]);
   });
 });
 
@@ -375,7 +414,7 @@ describe("version 3 files", () => {
         exportedAt: "2026-10-26T08:00:00.000Z",
         investigations: [RECORD_FROM_1_1_AS_READ],
         skipped: [],
-        study: { ...STUDY_FROM_2_0, journal: [] },
+        study: { ...STUDY_FROM_2_0, journal: [], daily: [] },
         studySkipped: [],
         preferences: PREFERENCES_FROM_2_0,
         notes: [],
@@ -385,7 +424,7 @@ describe("version 3 files", () => {
 
   it("never bring journal entries, even under that key", () => {
     const parsed = parsedOrThrow(v3({ study: { ...structuredClone(STUDY_FROM_2_0), journal: JOURNAL_FROM_3_0 } }));
-    expect(parsed.study).toEqual({ ...STUDY_FROM_2_0, journal: [] });
+    expect(parsed.study).toEqual({ ...STUDY_FROM_2_0, journal: [], daily: [] });
     expect(parsed.studySkipped).toEqual([]);
   });
 
@@ -438,7 +477,7 @@ describe("study records in a backup", () => {
       }),
     );
     expect(parsed.study).toEqual(
-      study({ personalConnections: [], explorations: [EXPLORATIONS_FROM_2_0[1]] as unknown as StudyData["explorations"], journal: [] }),
+      study({ personalConnections: [], explorations: [EXPLORATIONS_FROM_2_0[1]] as unknown as StudyData["explorations"], journal: [], daily: [] }),
     );
     expect(parsed.studySkipped).toEqual([
       { kind: "progress", index: 1, id: "bad-progress", title: undefined, reason: expect.stringContaining("difficulty") },

@@ -245,7 +245,7 @@ export function buildDiscoveryGraph(cards: readonly DiscoveryCard[], personalCon
     // Origin node
     const originRef = originNodeRef(card);
     if (originRef) {
-      const scripture = card.origin.kind === "passage" || card.origin.kind === "connect" ? originScripture(card) : undefined;
+      const scripture = card.origin.kind === "passage" || card.origin.kind === "connect" || card.origin.kind === "daily" ? originScripture(card) : undefined;
       const node = touchNode(originRef, scripture?.label ?? card.title, LABEL_PRIORITY.derived, seenAt, card.id);
       node?.origins.set(`${card.origin.kind}:${card.origin.contentId}`, { kind: card.origin.kind, contentId: card.origin.contentId });
     }

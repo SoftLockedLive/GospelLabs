@@ -1,6 +1,7 @@
 /**
  * Reads and writes of Gospel Labs 2.0 study data: progress, Discovery Cards,
- * personal connections, explorations, and journal entries. Like the
+ * personal connections, explorations, journal entries, and (4.0) daily
+ * puzzle results. Like the
  * investigation repository, records are validated on the way in and out,
  * failures surface as StorageErrors, records written by a newer version are
  * never overwritten, and multi-record operations run in one transaction.
@@ -8,9 +9,12 @@
  * Study records use last-write-wins: unlike research notebooks there is no
  * long, many-part editing, and each write is a small, complete state (a
  * journal entry is one piece of writing, saved whole like a card's notes).
+ * Daily puzzle results are the exception: they are history, saved once per
+ * date and never changed (see recordDailyResult).
  */
 import type { Table } from "dexie";
 import type { z } from "zod";
+import { dailyResultSchema, type DailyResult } from "@/domain/daily/results";
 import { journalEntrySchema, type JournalEntry } from "@/domain/study/journal";
 import {
   discoveryCardSchema,
@@ -119,6 +123,7 @@ export interface StudySnapshot {
   personalConnections: PersonalConnection[];
   explorations: Exploration[];
   journal: JournalEntry[];
+  daily: DailyResult[];
 }
 
 export const emptyStudySnapshot = (): StudySnapshot => ({
@@ -127,6 +132,7 @@ export const emptyStudySnapshot = (): StudySnapshot => ({
   personalConnections: [],
   explorations: [],
   journal: [],
+  daily: [],
 });
 
 export function createStudyRepository(db: GospelLabsDatabase) {
@@ -135,7 +141,8 @@ export function createStudyRepository(db: GospelLabsDatabase) {
   const personalConnections = createStore(db.personalConnections, personalConnectionSchema as z.ZodType<PersonalConnection>);
   const explorations = createStore(db.explorations, explorationSchema as z.ZodType<Exploration>);
   const journal = createStore(db.journal, journalEntrySchema as z.ZodType<JournalEntry>);
-  const tables = [db.studyProgress, db.discoveries, db.personalConnections, db.explorations, db.journal];
+  const daily = createStore(db.dailyResults, dailyResultSchema as z.ZodType<DailyResult>);
+  const tables = [db.studyProgress, db.discoveries, db.personalConnections, db.explorations, db.journal, db.dailyResults];
 
   return {
     progress,
@@ -143,6 +150,25 @@ export function createStudyRepository(db: GospelLabsDatabase) {
     personalConnections,
     explorations,
     journal,
+    daily,
+
+    /**
+     * Saves a finished daily puzzle, once per date. If that date already has a result (finished in another
+     * tab, or imported), the stored one is kept and returned: results are history and are never changed.
+     */
+    recordDailyResult: (result: DailyResult) =>
+      guard(() =>
+        db.transaction("rw", db.dailyResults, async (): Promise<DailyResult> => {
+          const existing: unknown = await db.dailyResults.get(result.id);
+          if (existing !== undefined) {
+            const parsed = dailyResultSchema.safeParse(existing);
+            if (parsed.success) return parsed.data as DailyResult;
+            // Damaged or from a newer version: leave it alone.
+            throw unreadableError();
+          }
+          return daily.putInTransaction(result);
+        }),
+      ),
 
     /**
      * Saves a completed investigation's progress and its new Discovery Card
@@ -194,12 +220,13 @@ export function createStudyRepository(db: GospelLabsDatabase) {
     snapshot: () =>
       guard(() =>
         db.transaction("r", tables, async () => {
-          const [p, d, c, e, j] = await Promise.all([
+          const [p, d, c, e, j, r] = await Promise.all([
             progress.readAll({ asStored: true }),
             discoveries.readAll({ asStored: true }),
             personalConnections.readAll({ asStored: true }),
             explorations.readAll({ asStored: true }),
             journal.readAll({ asStored: true }),
+            daily.readAll({ asStored: true }),
           ]);
           return {
             snapshot: {
@@ -208,8 +235,9 @@ export function createStudyRepository(db: GospelLabsDatabase) {
               personalConnections: c.records,
               explorations: e.records,
               journal: j.records,
+              daily: r.records,
             } satisfies StudySnapshot,
-            unreadable: p.unreadable + d.unreadable + c.unreadable + e.unreadable + j.unreadable,
+            unreadable: p.unreadable + d.unreadable + c.unreadable + e.unreadable + j.unreadable + r.unreadable,
           };
         }),
       ),
@@ -222,6 +250,7 @@ export function createStudyRepository(db: GospelLabsDatabase) {
         personalConnections: await db.personalConnections.count(),
         explorations: await db.explorations.count(),
         journal: await db.journal.count(),
+        daily: await db.dailyResults.count(),
       })),
 
     /** Deletes all study data, returning how many records were removed. */

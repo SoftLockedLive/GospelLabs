@@ -34,6 +34,19 @@ export const characterHref = (attributeId?: string) => (attributeId ? `/characte
 /** Connect with Christ, optionally opened at one session. */
 export const connectHref = (sessionId?: string) => (sessionId ? `/connect?session=${encodeURIComponent(sessionId)}` : "/connect");
 
+/**
+ * The daily puzzle: today's, or a past one (by date or puzzle id) played as practice. One static page
+ * serves them all, so every puzzle works offline.
+ */
+export function dailyHref(options: { date?: string; puzzle?: string } = {}): string {
+  if (options.date) return `/daily?date=${encodeURIComponent(options.date)}`;
+  if (options.puzzle) return `/daily?puzzle=${encodeURIComponent(options.puzzle)}`;
+  return "/daily";
+}
+
+/** Past daily puzzles and results. */
+export const dailyHistoryHref = () => "/daily/history";
+
 /** The Discovery Notebook, optionally opened at one card (cards are personal data, so the id is a query parameter). */
 export function notebookHref(cardId?: string): string {
   return cardId ? `/notebook?card=${encodeURIComponent(cardId)}` : "/notebook";

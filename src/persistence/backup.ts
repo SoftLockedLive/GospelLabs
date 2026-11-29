@@ -3,10 +3,10 @@
  * database side (reading, and applying plans inside one transaction) is in
  * full-backup.ts.
  *
- * Format (version 4):
+ * Format (version 5):
  *   {
  *     "format": "gospel-labs-backup",
- *     "version": 4,
+ *     "version": 5,
  *     "exportedAt": "2026-10-26T12:00:00.000Z",
  *     "investigations": [ …Investigation records (1.x research notebooks)… ],
  *     "study": {
@@ -14,7 +14,8 @@
  *       "discoveries": [ …DiscoveryCard… ],
  *       "personalConnections": [ …PersonalConnection… ],
  *       "explorations": [ …Exploration… ],
- *       "journal": [ …JournalEntry… ]
+ *       "journal": [ …JournalEntry… ],
+ *       "daily": [ …DailyResult (one per date)… ]
  *     },
  *     "preferences": { "theme": "dawn", "motion": "subtle", "studyLength": "quick",
  *                      "difficulty": "medium", "activity": { "offerBranches": true, … } }
@@ -45,11 +46,18 @@
  *      in Replace mode would look like a complete restore. They refuse these
  *      files as "made by a newer version" instead. Version 3 files are
  *      upgraded with an empty journal.
+ *   5  Gospel Labs 4.0: adds `study.daily` (daily puzzle history, one result
+ *      per date). Nothing else changes. Bumped for the same reason as 4:
+ *      3.x (which accepts up to version 4) would import the rest and
+ *      silently leave the puzzle history out. Version 4 files are upgraded
+ *      with an empty history. Daily results merge by date, and the copy
+ *      finished first wins: they are history, not edits.
  *
  * Every record in a backup is written exactly as stored, so fields added by
  * a newer version survive a round trip through an older one.
  */
 import { z } from "zod";
+import { DAILY_DATA_VERSION, dailyResultSchema, type DailyResult } from "@/domain/daily/results";
 import { investigationSchema, RECORD_DATA_VERSION, type Investigation } from "@/domain/investigation";
 import { journalEntrySchema, type JournalEntry } from "@/domain/study/journal";
 import {
@@ -68,14 +76,14 @@ import { DEFAULT_PREFERENCES, MOTION_PREFERENCES, type MotionPreference, type Pr
 import { isThemePreference, type ThemePreference } from "@/lib/theme";
 
 export const BACKUP_FORMAT = "gospel-labs-backup";
-export const BACKUP_VERSION = 4;
+export const BACKUP_VERSION = 5;
 /** Larger files are refused before parsing so the page doesn't freeze. */
 export const MAX_BACKUP_BYTES = 50 * 1024 * 1024;
 
 // --- Kinds of data -------------------------------------------------------------
 
 /** The study tables, by their key in a backup's `study` section. */
-export const STUDY_KINDS = ["progress", "discoveries", "personalConnections", "explorations", "journal"] as const;
+export const STUDY_KINDS = ["progress", "discoveries", "personalConnections", "explorations", "journal", "daily"] as const;
 export type StudyKind = (typeof STUDY_KINDS)[number];
 
 /** Everything a backup holds records of, one entry per IndexedDB table. */
@@ -88,6 +96,7 @@ export interface StudyData {
   personalConnections: PersonalConnection[];
   explorations: Exploration[];
   journal: JournalEntry[];
+  daily: DailyResult[];
 }
 
 export const emptyStudyData = (): StudyData => ({
@@ -96,6 +105,7 @@ export const emptyStudyData = (): StudyData => ({
   personalConnections: [],
   explorations: [],
   journal: [],
+  daily: [],
 });
 
 /** Words for each kind in messages: "1 Discovery Card", "Discovery Cards: 2 new". */
@@ -106,6 +116,7 @@ export const DATA_KIND_LABELS: Record<DataKind, { one: string; many: string; hea
   personalConnections: { one: "Map connection", many: "Map connections", heading: "Your Map connections" },
   explorations: { one: "explored passage or attribute", many: "explored passages and attributes", heading: "Explored passages and attributes" },
   journal: { one: "journal entry", many: "journal entries", heading: "Journal" },
+  daily: { one: "daily puzzle result", many: "daily puzzle results", heading: "Daily puzzles" },
 };
 
 /** "1 Discovery Card", "3 explored passages and attributes". */
@@ -123,6 +134,7 @@ export const zeroCounts = (): DataCounts => ({
   personalConnections: 0,
   explorations: 0,
   journal: 0,
+  daily: 0,
 });
 
 export const totalCount = (counts: DataCounts): number => DATA_KINDS.reduce((sum, kind) => sum + counts[kind], 0);
@@ -147,17 +159,22 @@ export function countContents(contents: { investigations: readonly unknown[]; st
     personalConnections: contents.study.personalConnections.length,
     explorations: contents.study.explorations.length,
     journal: contents.study.journal.length,
+    daily: contents.study.daily.length,
   };
 }
 
-/** How each kind is validated, and the record format this version writes for it. */
-export const RECORD_RULES: Record<DataKind, { schema: z.ZodType; dataVersion: number }> = {
+/**
+ * How each kind is validated, the record format this version writes for it, and which copy a merge keeps
+ * when both sides have a record ("newest": the one updated most recently; "first": the one completed first).
+ */
+export const RECORD_RULES: Record<DataKind, { schema: z.ZodType; dataVersion: number; merge?: MergeRule }> = {
   investigations: { schema: investigationSchema, dataVersion: RECORD_DATA_VERSION },
   progress: { schema: studyProgressSchema, dataVersion: STUDY_DATA_VERSION },
   discoveries: { schema: discoveryCardSchema, dataVersion: STUDY_DATA_VERSION },
   personalConnections: { schema: personalConnectionSchema, dataVersion: STUDY_DATA_VERSION },
   explorations: { schema: explorationSchema, dataVersion: STUDY_DATA_VERSION },
   journal: { schema: journalEntrySchema, dataVersion: STUDY_DATA_VERSION },
+  daily: { schema: dailyResultSchema, dataVersion: DAILY_DATA_VERSION, merge: "first" },
 };
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
@@ -189,6 +206,7 @@ export interface BackupPreferences {
   motion?: MotionPreference;
   studyLength?: StudyLength;
   difficulty?: Difficulty;
+  hideStreak?: boolean;
   activity?: Partial<ActivityPreferences>;
 }
 
@@ -199,6 +217,7 @@ const PREFERENCE_CHECKS = {
   motion: (value: unknown) => MOTION_PREFERENCES.includes(value as MotionPreference),
   studyLength: (value: unknown) => STUDY_LENGTHS.includes(value as StudyLength),
   difficulty: (value: unknown) => DIFFICULTIES.includes(value as Difficulty),
+  hideStreak: (value: unknown) => typeof value === "boolean",
 } satisfies Record<Exclude<keyof BackupPreferences, "activity">, (value: unknown) => boolean>;
 
 const PREFERENCE_NAMES: Record<keyof BackupPreferences, string> = {
@@ -206,6 +225,7 @@ const PREFERENCE_NAMES: Record<keyof BackupPreferences, string> = {
   motion: "motion",
   studyLength: "study length",
   difficulty: "difficulty",
+  hideStreak: "hide my streak",
   activity: "activity options",
 };
 
@@ -267,6 +287,7 @@ export function createBackup(
       personalConnections: [...study.personalConnections],
       explorations: [...study.explorations],
       journal: [...study.journal],
+      daily: [...study.daily],
     },
     preferences: { ...preferences },
   };
@@ -376,6 +397,13 @@ const MIGRATIONS: Record<number, Migration> = {
     void _journal;
     return { ...data, version: 4, study: { ...study, journal: [] } };
   },
+  // 4 → 5: no daily puzzle history, likewise.
+  4: (data) => {
+    if (!isRecord(data.study)) return { ...data, version: 5 };
+    const { daily: _daily, ...study } = data.study;
+    void _daily;
+    return { ...data, version: 5, study: { ...study, daily: [] } };
+  },
 };
 
 const envelopeSchema = z.object({
@@ -413,6 +441,7 @@ const TITLES: Record<DataKind, (raw: Record<string, unknown>) => string | undefi
   },
   explorations: () => undefined, // the id ("passage:alma-7") names it
   journal: (raw) => opening(raw.text),
+  daily: () => undefined, // the id is the date, which names it
 };
 
 /**
@@ -555,6 +584,9 @@ export function parseBackup(text: string): BackupParseResult {
 
 export type ImportMode = "merge" | "replace";
 
+/** Which copy a merge keeps when both sides have a record: see RECORD_RULES. */
+export type MergeRule = "newest" | "first";
+
 /**
  * A stored record as an import sees it, read without trusting it.
  * `readable`: passes this version's schema. `newer`: stamped with a newer
@@ -618,6 +650,9 @@ export function sameContent(a: unknown, b: unknown): boolean {
  * version can't read (damaged) is replaced by the backup's valid copy and
  * counted as updated. Nothing is deleted.
  *
+ * With the "first" rule (daily puzzle results, which are history), the copy
+ * completed first is kept instead of the one updated last.
+ *
  * Replace: delete every stored record, then write the backup's records.
  *
  * Within `incoming`, the first record with an id wins (parseBackup has
@@ -627,6 +662,7 @@ export function planRecords<T extends { id: string; updatedAt: string }>(
   stored: readonly StoredRecord[],
   incoming: readonly T[],
   mode: ImportMode,
+  rule: MergeRule = "newest",
 ): RecordPlan<T> {
   const candidates: T[] = [];
   const seen = new Set<string>();
@@ -654,7 +690,9 @@ export function planRecords<T extends { id: string; updatedAt: string }>(
       plan.toWrite.push(candidate);
       plan.updated++;
     } else if (
-      Date.parse(candidate.updatedAt) > Date.parse(current.updatedAt ?? "") &&
+      (rule === "first"
+        ? completedTime(candidate) < completedTime(current.record)
+        : Date.parse(candidate.updatedAt) > Date.parse(current.updatedAt ?? "")) &&
       stableStringify(candidate) !== stableStringify(current.record)
     ) {
       plan.toWrite.push(candidate);
@@ -664,6 +702,14 @@ export function planRecords<T extends { id: string; updatedAt: string }>(
     }
   }
   return plan;
+}
+
+/** When a record was completed (daily results), else updated; records without a readable time sort last. */
+function completedTime(record: unknown): number {
+  const raw = isRecord(record) ? record : {};
+  const value = typeof raw.completedAt === "string" ? raw.completedAt : typeof raw.updatedAt === "string" ? raw.updatedAt : "";
+  const parsed = Date.parse(value);
+  return Number.isNaN(parsed) ? Infinity : parsed;
 }
 
 /** An import plan for investigations alone (the 1.1 API; see planRecords). */

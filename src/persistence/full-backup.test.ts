@@ -14,6 +14,7 @@ import {
   BACKUP_FROM_1_1,
   BACKUP_FROM_2_0,
   BACKUP_FROM_3_0,
+  BACKUP_FROM_4_0,
   BACKUP_V2_BEFORE_CONNECTIONS,
   BACKUP_V2_BEFORE_REFLECTION,
   BACKUP_V2_BEFORE_TRAILS,
@@ -26,6 +27,8 @@ import {
   RECORD_FROM_1_1_AS_READ,
   STUDY_FROM_2_0,
   STUDY_FROM_3_0,
+  STUDY_FROM_4_0,
+  DAILY_FROM_4_0,
 } from "./legacy-fixtures";
 import { createTestRepository } from "./test-utils";
 
@@ -33,17 +36,18 @@ afterEach(() => vi.restoreAllMocks());
 
 const EXPORTED_AT = "2026-10-26T12:00:00.000Z";
 
-const TABLES: Record<StudyKind, "studyProgress" | "discoveries" | "personalConnections" | "explorations" | "journal"> = {
+const TABLES: Record<StudyKind, "studyProgress" | "discoveries" | "personalConnections" | "explorations" | "journal" | "dailyResults"> = {
   progress: "studyProgress",
   discoveries: "discoveries",
   personalConnections: "personalConnections",
   explorations: "explorations",
   journal: "journal",
+  daily: "dailyResults",
 };
 const ALL_TABLES = ["investigations", ...Object.values(TABLES)] as const;
 
-/** Every kind of study record: the 2.0 data and two journal entries. */
-const studyFixture = () => structuredClone(STUDY_FROM_3_0) as unknown as StudyData;
+/** Every kind of study record: the 2.0 data, two journal entries, and two daily puzzle results. */
+const studyFixture = () => structuredClone(STUDY_FROM_4_0) as unknown as StudyData;
 
 /** Stores records directly, exactly as given. */
 async function putRaw(db: GospelLabsDatabase, table: (typeof ALL_TABLES)[number], records: readonly unknown[]) {
@@ -85,7 +89,7 @@ describe("export", () => {
     const { backup, counts, unreadable } = await repository.exportBackup(EXPORTED_AT, { preferences: PREFERENCES_FROM_2_0 });
     expect(backup).toEqual({
       format: "gospel-labs-backup",
-      version: 4,
+      version: 5,
       exportedAt: EXPORTED_AT,
       investigations: [withFutureField],
       study: {
@@ -95,7 +99,7 @@ describe("export", () => {
       },
       preferences: PREFERENCES_FROM_2_0,
     });
-    expect(counts).toEqual({ investigations: 1, progress: 1, discoveries: 1, personalConnections: 1, explorations: 2, journal: 2 });
+    expect(counts).toEqual({ investigations: 1, progress: 1, discoveries: 1, personalConnections: 1, explorations: 2, journal: 2, daily: 2 });
     expect(unreadable).toBe(0);
   });
 
@@ -145,6 +149,7 @@ describe("export → delete everything → import → export", () => {
       personalConnections: 1,
       explorations: 2,
       journal: 2,
+      daily: 2,
     });
     expect(await repository.countEverything()).toEqual({
       investigations: 0,
@@ -153,10 +158,11 @@ describe("export → delete everything → import → export", () => {
       personalConnections: 0,
       explorations: 0,
       journal: 0,
+      daily: 0,
     });
 
     const summary = await repository.importBackup(parsed(first), mode);
-    expect(summary.total).toEqual(kindSummary(10));
+    expect(summary.total).toEqual(kindSummary(12));
     expect(summary.kinds.journal).toEqual(kindSummary(2));
     const second = await exportText(repository);
     expect(JSON.parse(second)).toEqual(JSON.parse(first));
@@ -172,7 +178,7 @@ describe("export → delete everything → import → export", () => {
     const before = await contents(db);
 
     const summary = await repository.importBackup(parsed(text), "merge");
-    expect(summary.total).toEqual(kindSummary(0, 0, 8));
+    expect(summary.total).toEqual(kindSummary(0, 0, 10));
     expect(await contents(db)).toEqual(before);
   });
 });
@@ -213,6 +219,7 @@ describe("importing older backups", () => {
       personalConnections: kindSummary(0, 0, 0, 1),
       explorations: kindSummary(0, 0, 0, 2),
       journal: kindSummary(0, 0, 0, 2),
+      daily: kindSummary(0, 0, 0, 2),
     });
     expect(await repository.importBackup(backup, "replace")).toEqual(preview);
     expect(await repository.countEverything()).toEqual({
@@ -222,6 +229,7 @@ describe("importing older backups", () => {
       personalConnections: 0,
       explorations: 0,
       journal: 0,
+      daily: 0,
     });
   });
 
@@ -258,7 +266,8 @@ describe("importing older backups", () => {
     expect(summary.total).toEqual(kindSummary(8));
     expect(summary.kinds.journal).toEqual(kindSummary(2));
     for (const kind of STUDY_KINDS) {
-      expect(await db[TABLES[kind]].toArray()).toEqual([...STUDY_FROM_3_0[kind]].sort((a, b) => a.id.localeCompare(b.id)));
+      const records: readonly { id: string }[] = (STUDY_FROM_3_0 as Partial<Record<StudyKind, readonly { id: string }[]>>)[kind] ?? [];
+      expect(await db[TABLES[kind]].toArray()).toEqual([...records].sort((a, b) => a.id.localeCompare(b.id)));
     }
   });
 });
@@ -270,9 +279,11 @@ const EDITS: Record<StudyKind, (record: never) => object> = {
   personalConnections: (record: StudyData["personalConnections"][number]) => ({ ...record, note: "Edited" }),
   explorations: (record: StudyData["explorations"][number]) => ({ ...record, note: "Edited" }),
   journal: (record: StudyData["journal"][number]) => ({ ...record, text: "Edited" }),
+  daily: (record: StudyData["daily"][number]) => ({ ...record, outcome: "revealed" }),
 };
 
-describe.each(STUDY_KINDS)("merging %s", (kind) => {
+// Daily results merge by first completion instead (below).
+describe.each(STUDY_KINDS.filter((kind) => kind !== "daily"))("merging %s", (kind) => {
   const table = TABLES[kind];
   const base = () => ({ ...studyFixture()[kind][0], updatedAt: "2026-10-20T00:00:00.000Z" }) as { id: string; updatedAt: string };
   const edited = (updatedAt: string) => ({ ...EDITS[kind](base() as never), updatedAt }) as unknown as { id: string };
@@ -325,8 +336,37 @@ describe.each(STUDY_KINDS)("merging %s", (kind) => {
   });
 });
 
+describe("merging daily results", () => {
+  // Results are history, not edits: when both sides have the same date, the one finished first is kept.
+  const [base] = DAILY_FROM_4_0;
+  const at = (completedAt: string, outcome = "solved") => ({ ...base, completedAt, updatedAt: completedAt, outcome });
+  const importOne = (repository: ReturnType<typeof createTestRepository>["repository"], record: object) =>
+    repository.importBackup({ investigations: [], study: { daily: [record] } }, "merge");
+
+  it("adds a date that isn't stored", async () => {
+    const { db, repository } = createTestRepository();
+    expect((await importOne(repository, base)).kinds.daily).toEqual(kindSummary(1));
+    expect(await db.dailyResults.get(base.id)).toEqual(base);
+  });
+
+  it("keeps the stored result when the backup's was finished later, even though it's newer", async () => {
+    const { db, repository } = createTestRepository();
+    await putRaw(db, "dailyResults", [base]);
+    expect((await importOne(repository, at("2026-12-01T18:00:00.000Z", "revealed"))).kinds.daily).toEqual(kindSummary(0, 0, 1));
+    expect(await db.dailyResults.get(base.id)).toEqual(base);
+  });
+
+  it("takes the backup's result when it was finished first", async () => {
+    const { db, repository } = createTestRepository();
+    await putRaw(db, "dailyResults", [base]);
+    const earlier = at("2026-12-01T15:01:00.000Z", "revealed");
+    expect((await importOne(repository, earlier)).kinds.daily).toEqual(kindSummary(0, 1));
+    expect(await db.dailyResults.get(base.id)).toEqual(earlier);
+  });
+});
+
 describe("replace", () => {
-  it("deletes every record in all six tables, damaged ones included, then writes the backup's", async () => {
+  it("deletes every record in every table, damaged ones included, then writes the backup's", async () => {
     const { db, repository } = createTestRepository();
     await repository.save(richInvestigation("old"), null);
     await seedStudy(db);
@@ -341,11 +381,12 @@ describe("replace", () => {
       personalConnections: kindSummary(0, 0, 0, 1),
       explorations: kindSummary(1, 0, 0, 2),
       journal: kindSummary(0, 0, 0, 2),
+      daily: kindSummary(0, 0, 0, 2),
     });
     const after = await contents(db);
     expect(after.investigations.map((record) => (record as { id: string }).id)).toEqual(["new"]);
     expect(after.explorations).toEqual([studyFixture().explorations[1]]);
-    expect([after.studyProgress, after.discoveries, after.personalConnections, after.journal]).toEqual([[], [], [], []]);
+    expect([after.studyProgress, after.discoveries, after.personalConnections, after.journal, after.dailyResults]).toEqual([[], [], [], [], []]);
   });
 
   it("stamps imported records with the format this version writes", async () => {
@@ -373,8 +414,9 @@ describe("previews", () => {
       personalConnections: kindSummary(0, 0, 1),
       explorations: kindSummary(0, 0, 2),
       journal: kindSummary(),
+      daily: kindSummary(),
     });
-    expect(replace.total).toEqual(kindSummary(6, 0, 0, 8));
+    expect(replace.total).toEqual(kindSummary(6, 0, 0, 10));
     expect(await contents(db)).toEqual(before);
     expect(await repository.importBackup(backup, "merge")).toEqual(merge);
   });
@@ -408,12 +450,13 @@ describe("atomic imports", () => {
       kept.personalConnections = kept.personalConnections.map((record) => ({ ...record, id: "kept-connection" }));
       kept.explorations = kept.explorations.map((record) => ({ ...record, id: `kept-${record.id}` }));
       kept.journal = kept.journal.map((record) => ({ ...record, id: `kept-${record.id}` }));
+      kept.daily = kept.daily.map((record) => ({ ...record, id: "2026-11-01", date: "2026-11-01" }));
       await seedStudy(db, kept);
       const before = await contents(db);
 
       // Tables are written in order, so a failure in a later one comes after earlier writes in the same transaction.
       vi.spyOn(db[failing], "bulkPut").mockRejectedValue(new DOMException("No space", "QuotaExceededError"));
-      await expect(repository.importBackup(parsed(BACKUP_FROM_3_0), mode)).rejects.toMatchObject({ kind: "quota" });
+      await expect(repository.importBackup(parsed(BACKUP_FROM_4_0), mode)).rejects.toMatchObject({ kind: "quota" });
       vi.restoreAllMocks();
       expect(await contents(db)).toEqual(before);
     });
@@ -467,6 +510,7 @@ describe("counting", () => {
       personalConnections: 1,
       explorations: 2,
       journal: 2,
+      daily: 2,
     });
   });
 });

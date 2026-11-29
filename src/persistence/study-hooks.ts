@@ -9,6 +9,7 @@
  */
 import { liveQuery } from "dexie";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import type { DailyResult } from "@/domain/daily/results";
 import type { CompileJournalInput, JournalEntry } from "@/domain/study/journal";
 import type { DiscoveryCard, Exploration, ExplorationKind, PersonalConnection, StudyProgress } from "@/domain/study/user-data";
 import { getRepository, getStudyRepository } from "./client";
@@ -123,6 +124,11 @@ export function useJournalEntries(): LiveState<RecordList<JournalEntry>> {
 
 export function useJournalEntry(id: string): LiveState<JournalEntry | undefined> {
   return useLiveStudyQuery(() => study().journal.get(id), `journal:${id}`);
+}
+
+/** Daily puzzle history: one result per date, most recently finished first. */
+export function useDailyResults(): LiveState<RecordList<DailyResult>> {
+  return useLiveStudyQuery(() => study().daily.readAll(), "daily:all");
 }
 
 /** Every record the compiled Journal reads (compileJournal), and how many stored records couldn't be read. */

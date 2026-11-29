@@ -11,6 +11,8 @@ export function journalPlacesData(): JournalPlacesData {
       passage: Object.fromEntries(listPassages().map(({ id, title }) => [id, title])),
       attribute: Object.fromEntries(listAttributes().map(({ id, name }) => [id, name])),
       connect: Object.fromEntries(listConnectSessions().map(({ id, title }) => [id, title])),
+      // A daily puzzle's card names it (its title would give the answer away before it's played).
+      daily: {},
     },
     steps: Object.fromEntries(
       investigations.map((investigation) => [

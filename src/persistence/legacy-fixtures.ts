@@ -440,3 +440,53 @@ export const BACKUP_FROM_3_0 = `${JSON.stringify(
   null,
   2,
 )}\n`;
+
+/*
+ * Daily puzzle results and a version 5 backup, written out by hand as Gospel
+ * Labs 4.0 stores and exports them: one record per date, never edited.
+ */
+
+export const DAILY_FROM_4_0 = [
+  {
+    id: "2026-12-01",
+    dataVersion: 1,
+    date: "2026-12-01",
+    puzzleId: "zacchaeus",
+    type: "who-am-i",
+    startedAt: "2026-12-01T15:00:00.000Z",
+    completedAt: "2026-12-01T15:03:00.000Z",
+    updatedAt: "2026-12-01T15:03:00.000Z",
+    outcome: "solved",
+    cluesUsed: 2,
+    clueCount: 3,
+  },
+  {
+    id: "2026-11-30",
+    dataVersion: 1,
+    date: "2026-11-30",
+    puzzleId: "john-3-16",
+    type: "verse-wordle",
+    startedAt: "2026-11-30T20:00:00.000Z",
+    completedAt: "2026-11-30T20:04:00.000Z",
+    updatedAt: "2026-11-30T20:04:00.000Z",
+    outcome: "solved",
+    guesses: ["light", "loved"],
+    marks: ["caaaa", "ccccc"],
+  },
+] as const;
+
+export const STUDY_FROM_4_0 = { ...STUDY_FROM_3_0, daily: DAILY_FROM_4_0 } as const;
+
+/** A complete version 5 backup file as exported by 4.0: the 3.0 study data and the daily puzzle history. */
+export const BACKUP_FROM_4_0 = `${JSON.stringify(
+  {
+    format: "gospel-labs-backup",
+    version: 5,
+    exportedAt: "2026-12-01T16:00:00.000Z",
+    investigations: [RECORD_FROM_1_1],
+    study: STUDY_FROM_4_0,
+    preferences: PREFERENCES_FROM_2_0,
+  },
+  null,
+  2,
+)}\n`;

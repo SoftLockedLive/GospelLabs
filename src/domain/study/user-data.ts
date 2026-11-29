@@ -98,7 +98,8 @@ export type StudyProgress = z.infer<typeof studyProgressSchema>;
 
 // --- Discovery Cards ----------------------------------------------------------
 
-export const DISCOVERY_ORIGINS = ["investigation", "passage", "attribute", "connect"] as const;
+/** "daily": saved from a daily puzzle's answer (4.0). */
+export const DISCOVERY_ORIGINS = ["investigation", "passage", "attribute", "connect", "daily"] as const;
 export type DiscoveryOrigin = (typeof DISCOVERY_ORIGINS)[number];
 
 export const labeledNodeSchema = z.object({ ref: nodeRefSchema, label: z.string().min(1) });
@@ -147,7 +148,7 @@ export const discoveryCardSchema = z
     updatedAt: timestampSchema,
     origin: z.object({
       kind: z.enum(DISCOVERY_ORIGINS),
-      /** Content id of the investigation, passage, attribute, or session. */
+      /** Content id of the investigation, passage, attribute, session, or daily puzzle. */
       contentId: idSchema,
       contentVersion: z.number().int().positive().optional(),
       difficulty: z.enum(DIFFICULTIES).optional(),

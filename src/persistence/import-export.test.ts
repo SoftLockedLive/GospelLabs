@@ -8,7 +8,7 @@ import {
   BACKUP_FROM_1_0,
   PREFERENCES_FROM_2_0,
   STUDY_FROM_2_0,
-  STUDY_FROM_3_0,
+  STUDY_FROM_4_0,
   BACKUP_V2_BEFORE_TRAILS,
   RECORD_BEFORE_TRAILS,
   RECORD_BEFORE_TRAILS_AS_READ,
@@ -187,16 +187,17 @@ describe("replace", () => {
   });
 });
 
-describe("whole backups between devices (format 4)", () => {
-  it("move investigations, study data, journal entries, and preferences to a fresh database exactly", async () => {
+describe("whole backups between devices (format 5)", () => {
+  it("move investigations, study data, journal entries, daily results, and preferences to a fresh database exactly", async () => {
     const source = createTestRepository();
     await source.repository.save(richInvestigation("a"), null);
     const study = createStudyRepository(source.db);
-    const fixture = structuredClone(STUDY_FROM_3_0) as unknown as StudyData;
+    const fixture = structuredClone(STUDY_FROM_4_0) as unknown as StudyData;
     await study.completeInvestigation(fixture.progress[0], fixture.discoveries[0]);
     await study.personalConnections.put(fixture.personalConnections[0]);
     for (const exploration of fixture.explorations) await study.explorations.put(exploration);
     for (const entry of fixture.journal) await study.journal.put(entry);
+    for (const result of fixture.daily) await study.recordDailyResult(result);
 
     // Preferences come from localStorage on the exporting device.
     const preferences = readStoredPreferences({
@@ -205,7 +206,7 @@ describe("whole backups between devices (format 4)", () => {
     });
     const { backup } = await source.repository.exportBackup("2026-10-26T12:00:00.000Z", { preferences });
     const text = serializeBackup(backup);
-    expect(JSON.parse(text)).toMatchObject({ version: 4, study: { journal: fixture.journal }, preferences: PREFERENCES_FROM_2_0 });
+    expect(JSON.parse(text)).toMatchObject({ version: 5, study: { journal: fixture.journal, daily: fixture.daily }, preferences: PREFERENCES_FROM_2_0 });
 
     const target = createTestRepository();
     const result = parseBackup(text);
@@ -220,6 +221,7 @@ describe("whole backups between devices (format 4)", () => {
     expect(targetStudy).toEqual(sourceStudy);
     expect(targetStudy.snapshot.discoveries).toEqual(fixture.discoveries);
     expect(targetStudy.snapshot.journal).toEqual(fixture.journal);
+    expect(targetStudy.snapshot.daily).toEqual(fixture.daily);
   });
 
   it("an older (investigations-only) import leaves study data alone", async () => {

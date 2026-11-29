@@ -259,7 +259,7 @@ function OpenLinks({ node }: { node: GraphNode }) {
   if (node.kind === "investigation") links.push({ href: studyInvestigationHref(node.id), label: "Open the investigation" });
   if (node.kind === "attribute") links.push({ href: characterHref(node.id), label: "Open in Character of Christ" });
   for (const origin of node.origins) {
-    if (origin.kind === "passage" || origin.kind === "connect") links.push({ href: originHref(origin), label: ORIGIN_LINK_LABELS[origin.kind] });
+    if (origin.kind === "passage" || origin.kind === "connect" || origin.kind === "daily") links.push({ href: originHref(origin), label: ORIGIN_LINK_LABELS[origin.kind] });
   }
   const unique = links.filter((link, index) => links.findIndex((other) => other.href === link.href) === index);
   const source = node.kind === "scripture" && node.source?.url ? node.source : null;

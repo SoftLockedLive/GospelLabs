@@ -1,6 +1,7 @@
 /**
  * Whole-backup operations across every IndexedDB table: the 1.x
- * investigations, the four 2.0 study tables, and the journal. The file
+ * investigations, the four 2.0 study tables, the journal, and the daily
+ * puzzle history. The file
  * format and the import rules are in backup.ts; this module reads the
  * database and applies plans.
  *
@@ -10,14 +11,14 @@
  *   read and that weren't saved by a newer version) are left out and counted.
  *   Records saved by a newer version are exported as stored even if this
  *   version can't read them, so exporting from an older tab never loses them.
- * - **Imports** are atomic: one read-write transaction across all six
- *   tables. Every incoming record is validated before anything is written,
+ * - **Imports** are atomic: one read-write transaction across every
+ *   table. Every incoming record is validated before anything is written,
  *   the plan is recomputed inside the transaction (so it reflects the data at
  *   that moment), and if anything fails (an invalid record, a full disk) the
  *   transaction rolls back and nothing changes.
  * - **Previews** run the same planning as the import, so they report exactly
  *   what the import would do against the data stored right now.
- * - **Delete everything** clears all six tables in one transaction.
+ * - **Delete everything** clears every table in one transaction.
  *
  * Callers wrap these in the repository's error guard (see
  * investigation-repository.ts), which also makes them wait for unsaved-edit
@@ -54,6 +55,7 @@ const TABLE_NAMES = {
   personalConnections: "personalConnections",
   explorations: "explorations",
   journal: "journal",
+  daily: "dailyResults",
 } as const satisfies Record<DataKind, string>;
 
 const tableFor = (db: GospelLabsDatabase, kind: DataKind) => db[TABLE_NAMES[kind]] as unknown as AnyTable;
@@ -169,7 +171,7 @@ function prepareAll(contents: BackupContents): Record<DataKind, Stamped[]> {
 
 async function planAll(db: GospelLabsDatabase, incoming: Record<DataKind, Stamped[]>, mode: ImportMode) {
   const plans = {} as Record<DataKind, RecordPlan<Stamped>>;
-  for (const kind of DATA_KINDS) plans[kind] = planRecords(await readStored(db, kind), incoming[kind], mode);
+  for (const kind of DATA_KINDS) plans[kind] = planRecords(await readStored(db, kind), incoming[kind], mode, RECORD_RULES[kind].merge);
   return plans;
 }
 
@@ -201,8 +203,8 @@ export function previewBackupImport(
 
 /**
  * Imports a backup atomically. Merge adds and updates records (see
- * planRecords for the rules); replace deletes every record in all six
- * tables, then writes the backup's records. Preferences are not stored in
+ * planRecords for the rules); replace deletes every record in every
+ * table, then writes the backup's records. Preferences are not stored in
  * IndexedDB and are not touched here.
  */
 export function importBackup(db: GospelLabsDatabase, contents: BackupContents, mode: ImportMode): Promise<BackupImportSummary> {
@@ -221,7 +223,7 @@ export function importBackup(db: GospelLabsDatabase, contents: BackupContents, m
   })();
 }
 
-/** Deletes every record in all six tables, returning how many of each kind were removed. */
+/** Deletes every record in every table, returning how many of each kind were removed. */
 export function deleteEverything(db: GospelLabsDatabase): Promise<DataCounts> {
   return db.transaction("rw", allTables(db), async () => {
     const removed = zeroCounts();

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * Verifies Gospel Labs 2.0 study content (src/content/) against original sources.
+ * Verifies Gospel Labs 2.0 study content (src/content/), including the daily
+ * puzzles (src/content/daily/), against original sources.
  *
  * For every source:
  *   - Church links (https://www.churchofjesuschrist.org/study/…) must resolve
@@ -47,10 +48,16 @@ const files = [
   ...(await readJsonDir("attributes/")),
   ...(await readJsonDir("passages/")),
   ...(await readJsonDir("connect/")),
+  ...(await readJsonDir("daily/")),
 ].filter(({ file, data }) => !data.placeholder && (!only || file.includes(only)));
 
-/** Sources declared in a content file (Connect sessions declare them per session). */
-const fileSources = ({ data }) => (Array.isArray(data.sessions) ? data.sessions.flatMap((s) => s.sources ?? []) : (data.sources ?? []));
+/** Sources declared in a content file (Connect sessions and daily puzzles declare them per item). */
+const fileSources = ({ data }) =>
+  Array.isArray(data.sessions)
+    ? data.sessions.flatMap((s) => s.sources ?? [])
+    : Array.isArray(data.puzzles)
+      ? data.puzzles.flatMap((p) => p.sources ?? [])
+      : (data.sources ?? []);
 
 const sources = new Map();
 for (const file of files) for (const source of fileSources(file)) if (!sources.has(source.id)) sources.set(source.id, source);

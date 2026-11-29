@@ -16,11 +16,16 @@
  *      no data migration runs, and a 1.1 or 2.0–2.2 tab (or a rollback) can
  *      still open this database and read everything else; it simply ignores
  *      the journal table (so a backup it exports leaves the journal out).
+ *   4  Gospel Labs 4.0: adds `dailyResults` (daily puzzle history, one record
+ *      per date, keyed by the date). Purely additive, like versions 2 and 3:
+ *      no other table or record changes, and older tabs (or a rollback) can
+ *      still open the database and ignore the new table.
  *
  * New fields inside a record don't need a database version: their defaults
  * are filled in when older records are read (see the Zod schemas).
  */
 import Dexie, { type DexieOptions, type Table } from "dexie";
+import type { DailyResult } from "@/domain/daily/results";
 import type { Investigation } from "@/domain/investigation";
 import type { JournalEntry } from "@/domain/study/journal";
 import type { DiscoveryCard, Exploration, PersonalConnection, StudyProgress } from "@/domain/study/user-data";
@@ -34,6 +39,7 @@ export class GospelLabsDatabase extends Dexie {
   personalConnections!: Table<PersonalConnection, string>;
   explorations!: Table<Exploration, string>;
   journal!: Table<JournalEntry, string>;
+  dailyResults!: Table<DailyResult, string>;
 
   constructor(name: string = DATABASE_NAME, options?: DexieOptions) {
     super(name, options);
@@ -49,6 +55,10 @@ export class GospelLabsDatabase extends Dexie {
     });
     this.version(3).stores({
       journal: "id, updatedAt, createdAt",
+    });
+    this.version(4).stores({
+      // The id is the puzzle's date ("2026-11-30").
+      dailyResults: "id, completedAt",
     });
   }
 }

@@ -13,13 +13,14 @@ const ORIGIN_LABELS: Record<DiscoveryOrigin, string> = {
   passage: "Scripture Explorer",
   attribute: "Character of Christ",
   connect: "Connect with Christ",
+  daily: "Daily puzzle",
 };
 
 /** The painting a card shows: its investigation's, or its study tool's. */
 const artForCard = (card: DiscoveryCard) =>
   card.origin.kind === "investigation"
     ? card.origin.contentId
-    : ({ passage: "explorer", attribute: "character", connect: "connect" } as const)[card.origin.kind];
+    : ({ passage: "explorer", attribute: "character", connect: "connect", daily: "explorer" } as const)[card.origin.kind];
 
 /** How many recent cards the dashboard shows. */
 export const RECENT_DISCOVERIES = 3;

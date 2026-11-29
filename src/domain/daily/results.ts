@@ -1,0 +1,101 @@
+/**
+ * Daily puzzle history: one record per date the learner finished that
+ * date's puzzle on the day, stored in IndexedDB (`dailyResults`) and
+ * included in backups. Records are never changed after they're saved: the
+ * first completion of a date wins, on this device and when backups merge.
+ *
+ * Only history is stored. The streak, totals, milestones, and personal bests
+ * are worked out from these records whenever they're shown (streak.ts), so
+ * there's no counter to drift, and two devices' histories merge by date.
+ * Practice (a past puzzle played from history) is never stored.
+ */
+import { z } from "zod";
+import { STUDY_DATA_VERSION } from "../study/user-data";
+import type { DateKey } from "./date";
+import { dateKeySchema, DAILY_TYPES, type DailyPuzzle, type DailyType } from "./schema";
+import { encodeMarks, markGuess } from "./verse-wordle";
+import type { PuzzleOutcome, WhoAmIState } from "./who-am-i";
+import type { WordleState } from "./verse-wordle";
+
+export const DAILY_DATA_VERSION = STUDY_DATA_VERSION;
+
+const timestampSchema = z.iso.datetime();
+
+export const dailyResultSchema = z
+  .object({
+    /** The puzzle's date: one record per date. */
+    id: dateKeySchema,
+    dataVersion: z.number().int().positive().optional(),
+    date: dateKeySchema,
+    puzzleId: z.string().min(1),
+    /** A string, not an enum, so a type added by a newer version is still kept and counted. */
+    type: z.string().min(1),
+    /** When the puzzle was opened (on its date) and when it was finished. */
+    startedAt: timestampSchema,
+    completedAt: timestampSchema,
+    /** The same as completedAt: a result is never edited. Backups compare it. */
+    updatedAt: timestampSchema,
+    /** Found it, or chose to see the answer (or used every guess). */
+    outcome: z.enum(["solved", "revealed"]),
+    /** Who am I?: clues open when it was solved, out of how many. */
+    cluesUsed: z.number().int().positive().optional(),
+    clueCount: z.number().int().positive().optional(),
+    /** Missing word: the guesses in order, and each one's marks ("cpaaa"), kept so history shows what was seen. */
+    guesses: z.array(z.string().regex(/^[a-z]{5}$/)).max(6).optional(),
+    marks: z.array(z.string().regex(/^[cpa]{5}$/)).max(6).optional(),
+  })
+  .loose()
+  .refine((result) => result.id === result.date, { error: "A daily result's id is its date" });
+export type DailyResult = z.infer<typeof dailyResultSchema>;
+
+export const isKnownType = (type: string): type is DailyType => (DAILY_TYPES as readonly string[]).includes(type);
+
+interface ResultInput {
+  puzzle: DailyPuzzle;
+  /** The date the puzzle was opened on (fixed when it opened, so midnight never changes it). */
+  date: DateKey;
+  startedAt: Date;
+  completedAt: Date;
+}
+
+/** The record for a finished Who am I? `state` is the state when it was solved, or just before the answer was shown. */
+export function whoAmIResult({ puzzle, date, startedAt, completedAt }: ResultInput, state: WhoAmIState, outcome: PuzzleOutcome): DailyResult {
+  const at = completedAt.toISOString();
+  return {
+    id: date,
+    date,
+    puzzleId: puzzle.id,
+    type: puzzle.type,
+    startedAt: startedAt.toISOString(),
+    completedAt: at,
+    updatedAt: at,
+    outcome,
+    cluesUsed: Math.max(1, state.examined.length),
+    clueCount: puzzle.type === "who-am-i" ? puzzle.content.clues.length : undefined,
+  };
+}
+
+/** The record for a finished missing-word puzzle. */
+export function wordleResult({ puzzle, date, startedAt, completedAt }: ResultInput, state: WordleState, outcome: PuzzleOutcome): DailyResult {
+  const at = completedAt.toISOString();
+  const answer = puzzle.type === "verse-wordle" ? puzzle.answer.word : "";
+  return {
+    id: date,
+    date,
+    puzzleId: puzzle.id,
+    type: puzzle.type,
+    startedAt: startedAt.toISOString(),
+    completedAt: at,
+    updatedAt: at,
+    outcome,
+    guesses: [...state.guesses],
+    marks: state.guesses.map((guess) => encodeMarks(markGuess(guess, answer))),
+  };
+}
+
+/**
+ * Two copies of the same date's result: the one finished first wins
+ * (ties keep `stored`). Results are history, not edits.
+ */
+export const firstCompletion = <T extends Pick<DailyResult, "completedAt">>(stored: T, incoming: T): T =>
+  Date.parse(incoming.completedAt) < Date.parse(stored.completedAt) ? incoming : stored;

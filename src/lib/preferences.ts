@@ -1,6 +1,6 @@
 /**
- * Study preferences: motion, preferred session length, difficulty, and
- * activity options. Stored in localStorage (like the theme) so they apply
+ * Study preferences: motion, preferred session length, difficulty,
+ * activity options, and whether the daily puzzle's streak is shown. Stored in localStorage (like the theme) so they apply
  * before first paint and without waiting for IndexedDB; included in backups.
  * The theme keeps its own key for compatibility; see theme.ts.
  */
@@ -39,6 +39,8 @@ export const preferencesSchema = z.object({
     })
     .catch({ offerBranches: true, showReflections: true, suggestDifficulty: true })
     .default({ offerBranches: true, showReflections: true, suggestDifficulty: true }),
+  /** "Hide my streak": the daily puzzle's streak isn't shown anywhere (4.0). It's still worked out from history. */
+  hideStreak: z.boolean().catch(false).default(false),
   /** When the Discovery Map was last opened, so newly added nodes can be marked. */
   lastMapVisit: z.iso.datetime().optional().catch(undefined),
 });
