@@ -27,8 +27,8 @@ const KINDS = Object.keys(STORES) as Kind[];
 /** The per-kind summary in Settings › Your data. */
 const savedData = (page: Page) => page.getByRole("list", { name: "Saved on this device" }).getByRole("listitem");
 
-const NOTHING_SAVED = ["0 research projects", "0 investigations", "0 Discovery Cards", "0 Map connections", "0 explored passages and attributes", "0 journal entries"];
-const FIXTURE_SAVED = ["1 research project", "1 investigation", "1 Discovery Card", "1 Map connection", "2 explored passages and attributes", "0 journal entries"];
+const NOTHING_SAVED = ["0 research projects", "0 investigations", "0 Discovery Cards", "0 Map connections", "0 explored passages and attributes", "0 journal entries", "0 daily puzzle results"];
+const FIXTURE_SAVED = ["1 research project", "1 investigation", "1 Discovery Card", "1 Map connection", "2 explored passages and attributes", "0 journal entries", "0 daily puzzle results"];
 
 /** Opens Settings and waits until the app has opened (and upgraded) its database. */
 async function openSettings(page: Page) {
@@ -133,7 +133,7 @@ test("study data and preferences survive export, delete everything, and import e
 
   const firstPath = testInfo.outputPath("first.json");
   const first = await exportBackup(page, firstPath);
-  expect(first).toMatchObject({ format: "gospel-labs-backup", version: 4, preferences: PREFERENCES_FROM_2_0 });
+  expect(first).toMatchObject({ format: "gospel-labs-backup", version: 5, preferences: PREFERENCES_FROM_2_0 });
   expect(first.investigations).toEqual([RECORD_FROM_1_1]);
   // Every record exactly as stored, including the field this version doesn't know.
   expect(studyById(first.study)).toEqual(studyById(seededStudy()));

@@ -6,8 +6,8 @@ import { createInvestigation, libraryItem } from "./helpers";
 /** The per-kind summary in Settings › Your data. */
 const savedData = (page: Page) => page.getByRole("list", { name: "Saved on this device" }).getByRole("listitem");
 
-const NOTHING_SAVED = ["0 research projects", "0 investigations", "0 Discovery Cards", "0 Map connections", "0 explored passages and attributes", "0 journal entries"];
-const NO_STUDY_DATA = { progress: [], discoveries: [], personalConnections: [], explorations: [], journal: [] };
+const NOTHING_SAVED = ["0 research projects", "0 investigations", "0 Discovery Cards", "0 Map connections", "0 explored passages and attributes", "0 journal entries", "0 daily puzzle results"];
+const NO_STUDY_DATA = { progress: [], discoveries: [], personalConnections: [], explorations: [], journal: [], daily: [] };
 
 async function exportBackup(page: Page, path: string) {
   await page.goto("/settings/data");
@@ -24,7 +24,7 @@ test("export, delete everything, and restore with merge", async ({ page }, testI
   await createInvestigation(page, "Grace and works");
   const backupPath = testInfo.outputPath("backup.json");
   const backup = await exportBackup(page, backupPath);
-  expect(backup).toMatchObject({ format: "gospel-labs-backup", version: 4, study: NO_STUDY_DATA });
+  expect(backup).toMatchObject({ format: "gospel-labs-backup", version: 5, study: NO_STUDY_DATA });
   expect(backup.investigations).toHaveLength(1);
   expect(backup.investigations[0]).toMatchObject({
     evidenceConnections: [],
