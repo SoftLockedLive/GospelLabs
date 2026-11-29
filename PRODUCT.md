@@ -18,7 +18,7 @@ web
 
 Gospel Labs is a private, Christ-centered scripture-study app ("Search the scriptures. Know Him."). It turns real gospel questions into short interactive investigations (Question → Evidence → Discovery → Understanding), and keeps what the learner finds in a Discovery Notebook, a Journal and a Discovery Map. Around that sit Connect with Christ (quiet five-minute sessions), the Character of Christ Builder, the Scripture Explorer, and the original "My research" projects.
 
-Success means a learner finishes a session having read the verses themselves and found something, without feeling graded, rushed, or lost; and comes back by choice, not because of streaks.
+Success means a learner finishes a session having read the verses themselves and found something, without feeling graded, rushed, or lost; and comes back by choice. The daily puzzle's streak is an invitation, never a penalty: missing a day is never shown as failure, and it can be hidden.
 
 ## Positioning
 
@@ -51,7 +51,7 @@ The learner does the discovering. Gospel Labs never supplies the conclusion, nev
 
 - Name "Gospel Labs", tagline "Search the scriptures. Know Him."; "Labs" refers to Alma 32:27–28, "an experiment upon my words".
 - Independent study tool, not an official Church product, and must never pass for one; Settings says so.
-- Never claims religious authority, grades testimony, or measures how spiritual anyone is. No points, streaks or rankings.
+- Never claims religious authority, grades testimony, or measures how spiritual anyone is. Nothing about faith, testimony or reflections is ever graded, and nobody is ranked. The daily puzzle may show today's result and a streak (with grace days, and "Hide my streak"); Connect with Christ, reflections and the Journal stay unscored. No points or leaderboards. (Changed in 4.0, the owner's decision of 2026-11-29.)
 - **Copy voice (owner's rules):**
   - Never over-explain. Text must not repeat itself or describe a button next to the button, but must never confuse a 14–15-year-old on a phone.
   - Each reassurance lives in one place: privacy (tour step 6, Journal composer, Settings › Privacy and Backup, sidebar/More footer, reflection step); "Not graded" (tour step 1, reflection step, Character landing, research Challenges intro).
@@ -71,7 +71,7 @@ The learner does the discovering. Gospel Labs never supplies the conclusion, nev
 
 1. **Christ first.** Words about Jesus Christ come before features.
 2. **The learner discovers; Gospel Labs never concludes for them.** Every explanation says where it comes from.
-3. **Nobody gets stuck, nothing is punished.** Hints, "Skip this step" and "Show me the answer" are always there; nothing is scored.
+3. **Nobody gets stuck, nothing is punished.** Hints, "Skip this step" and "Show me the answer" are always there; nothing about faith is graded.
 4. **Say it once.** Each reassurance has one home; no text explains the control beside it.
 5. **Private by construction.** Nothing leaves the device unless the learner exports it.
 

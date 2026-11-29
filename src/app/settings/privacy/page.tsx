@@ -8,7 +8,7 @@ const PRIVACY_POINTS = [
   "No analytics, advertising, or tracking of any kind.",
   "No AI. Nothing you write is sent to an AI or a server.",
   "Everything you save stays in this browser, on this device, and is included in your backups. Nothing goes to a cloud service.",
-  "Progress records what you’ve studied, never scores, streaks, or how spiritual you are.",
+  "Progress records what you’ve studied, never how spiritual you are. Nothing you write or reflect on is graded.",
   "Clearing this site’s data in your browser deletes everything you’ve saved here, so export backups regularly.",
 ];
 

@@ -184,7 +184,7 @@ The application must not imply that it has independently verified a source unles
 - Accessible controls and keyboard navigation
 - Autosave without disruptive dialogs
 - Clear loading, empty, and error states
-- No forced study streaks
+- No forced study streaks: the daily puzzle's streak (4.0) is optional ("Hide my streak"), has grace days, and never shows a missed day as failure
 - No grades or doctrinal correctness scores
 - No mandatory hypotheses
 - No mandatory final conclusion

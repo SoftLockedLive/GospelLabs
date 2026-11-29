@@ -2,7 +2,8 @@
  * Connect with Christ: a few quiet minutes. A moment opens at once; the
  * learner can choose a format and step to the previous or next moment; a
  * private note stays on this device; saving to the Notebook is optional.
- * Nothing is counted, timed, or tracked as a streak.
+ * Nothing is counted, timed, or tracked as a streak. (Since 4.0 only the
+ * daily puzzle may show a result and a streak; Connect stays unscored.)
  */
 import { expect, test, type Page } from "@playwright/test";
 import { noticesAt } from "@/domain/study/content-schema";

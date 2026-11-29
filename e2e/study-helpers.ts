@@ -379,21 +379,31 @@ export async function expectStored<T>(page: Page, store: string, predicate: (rec
   await expect.poll(async () => predicate(await readStore<T>(page, store)), { message }).toBe(true);
 }
 
-/** Words of scoring and competition: scores, streaks, points, XP, ranks, leaderboards, percentages. */
+/**
+ * Words of scoring and competition: scores, streaks, points, XP, ranks, leaderboards, percentages.
+ *
+ * The rule since 4.0: the daily puzzle may show today's result and a streak. Nothing about faith,
+ * testimony, or reflections is ever graded, and nobody is ranked. So a streak may appear only inside
+ * the daily puzzle's own streak elements (marked data-daily-streak); everywhere else, and for every
+ * other word here, the old rule stands.
+ */
 const SCORING = /\b(scores?|scored|scoring|streaks?|points|pts|XP|ranks?|ranked|ranking|rankings|leaderboards?|level up|badges? earned)\b|\d\s*%/i;
 /** The app may promise there is no score ("Nothing is scored"); only sentences without a negation count. */
 const NEGATED = /\b(no|never|nothing|not|without|isn[’']t|aren[’']t|doesn[’']t|won[’']t)\b/i;
 
-/** Sentences in the main content that present a score, streak, points, ranking, or percentage. */
+/** Sentences in the main content that present a score, a streak outside the daily puzzle's, points, a ranking, or a percentage. */
 export async function scoringLanguage(page: Page): Promise<string[]> {
-  const text = await page.getByRole("main").innerText();
+  const main = page.getByRole("main");
+  let text = await main.innerText();
+  // The daily puzzle's streak is allowed where it's marked; take its text out before checking the rest.
+  for (const allowed of await main.locator("[data-daily-streak]").allInnerTexts()) text = text.replace(allowed, "");
   return text
     .split(/\n+|(?<=[.!?])\s+/)
     .map((sentence) => sentence.trim())
     .filter((sentence) => sentence && SCORING.test(sentence) && !NEGATED.test(sentence));
 }
 
-/** Gospel Labs never scores, counts streaks, ranks, or shows percentages. */
+/** Gospel Labs never scores, ranks, or shows percentages; a streak appears only as the daily puzzle's own. */
 export async function expectNoScoring(page: Page) {
   expect(await scoringLanguage(page), "Scoring or competitive language on the page").toEqual([]);
 }

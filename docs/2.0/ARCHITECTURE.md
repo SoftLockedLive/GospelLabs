@@ -18,7 +18,9 @@ engine, the Notebook, and the Discovery Map can't drift into incompatible models
    "Suggested by Gospel Labs", "You discovered", "Your interpretation", or
    "AI-generated". Nothing app- or AI-generated is presented as doctrine,
    revelation, or the learner's own discovery.
-5. **Learning, not gaming.** No XP, scores, streaks, or rankings. Progress
+5. **Learning, not gaming.** No XP, scores, or rankings. (Since 4.0 the daily
+   puzzle may show today's result and an optional streak, worked out from its
+   history; nothing about faith or reflections is graded.) Progress
    records what was studied, never how righteous or spiritual someone is.
 6. **Elder Corbridge's framework informs the design** ("Stand Forever", BYU,
    22 January 2019): every investigation names the **primary question** it rests

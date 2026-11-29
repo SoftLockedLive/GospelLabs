@@ -22,7 +22,7 @@ export const TOUR_STEPS: readonly TourStep[] = [
     icon: Compass,
     label: "Investigate",
     title: "Start with a real question",
-    text: "Take a question people really ask and search the scriptures for answers, one short activity at a time. Hints point you to the verses. Nothing is scored.",
+    text: "Take a question people really ask and search the scriptures for answers, one short activity at a time. Hints point you to the verses. Nothing is graded.",
   },
   {
     icon: BookOpenText,
