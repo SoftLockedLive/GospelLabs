@@ -1,22 +1,21 @@
 "use client";
 
-import { ArrowDown, Shuffle } from "lucide-react";
+import { ArrowDown, ChevronRight } from "lucide-react";
 import { Fragment, useEffect, useId, useRef, useState } from "react";
 import { ProvenanceLabel, SourceKindBadge } from "@/components/study/shared/provenance";
 import { SourceCard, SourceLink, VerseText } from "@/components/study/shared/source-card";
+import { ArtImage } from "@/components/ui/art-image";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Disclosure } from "@/components/ui/disclosure";
-import { noticesAt, noticesListed, type ConnectNoticeAt, type ConnectSession, type Source } from "@/domain/study/content-schema";
+import { connectMoment, hasDeeper } from "@/domain/study/connect-moment";
+import type { ConnectNoticeAt, ConnectSession, Source } from "@/domain/study/content-schema";
 import type { DiscoveryCard } from "@/domain/study/user-data";
+import { artCredit, artFor, connectArtUse } from "@/lib/art";
 import { cn } from "@/lib/cn";
 import { Rest } from "./connect-layout";
 import { PrivateNote } from "./private-note";
 import { SaveToNotebook } from "./save-to-notebook";
 import { TakeAMoment } from "./take-a-moment";
-
-/** The session unfolds in parts; earlier parts stay on the page so the verses can be read again. */
-const STAGES = ["read", "consider", "phrases", "witness", "ponder"] as const;
-type Stage = (typeof STAGES)[number];
 
 interface ConnectSessionViewProps {
   session: ConnectSession;
@@ -36,18 +35,21 @@ interface ConnectSessionViewProps {
   cardsReady: boolean;
   /** Why saved cards can't be read, if they can't. */
   cardsUnavailable?: string;
-  onShowAnother?: () => void;
-  /** Move focus to the title when the session appears (after choosing another from the end). */
+  /** Opens the next moment in this format. */
+  onNext?: () => void;
+  /** Move focus to the title when the moment appears (after Previous or Next). */
   focusOnShow?: boolean;
 }
 
 /**
- * One Connect with Christ session: setting, scripture (in See, its details
- * worth noticing open from their phrases in the verses), any other details
- * (See) or what the sources show (Understand), its phrases read slowly one at a
- * time, another witness, things to ponder, an optional pause,
- * an optional invitation to pray, an optional private note, and an optional
- * save to the Notebook. Nothing is required, scored, or timed.
+ * One Connect with Christ session, shown as a moment of about five minutes
+ * (connect-moment.ts): its painting where one fits, title, setting, and
+ * passage (in See, details worth noticing open from their phrases in the
+ * verses); then one phrase to stay with and one question to ponder. The rest
+ * of the session (what the sources show, more details, more phrases, another
+ * witness, more questions) waits under "Go deeper". Then an optional pause, an
+ * optional invitation to pray, an optional private note, and an optional save
+ * to the Notebook. Nothing is required, scored, or timed.
  */
 export function ConnectSessionView({
   session,
@@ -58,29 +60,20 @@ export function ConnectSessionView({
   savedCard,
   cardsReady,
   cardsUnavailable,
-  onShowAnother,
+  onNext,
   focusOnShow = false,
 }: ConnectSessionViewProps) {
   const id = useId();
   const titleId = `${id}-title`;
-  const considerId = `${id}-consider`;
-  const phrasesId = `${id}-phrases`;
-  const witnessId = `${id}-witness`;
+  const reflectionId = `${id}-reflection`;
   const ponderId = `${id}-ponder`;
   const source = sources[session.sourceId];
-  const witness = session.witness ? sources[session.witness.sourceId] : undefined;
-  const listed = noticesListed(session.notice);
-  const present: Record<Stage, boolean> = {
-    read: true,
-    consider: listed.length > 0 || session.insights.length > 0,
-    phrases: session.phrases.length > 0 && !!source,
-    witness: !!witness,
-    ponder: true,
-  };
-  const headingFor: Record<Stage, string> = { read: titleId, consider: considerId, phrases: phrasesId, witness: witnessId, ponder: ponderId };
-  const [stage, setStage] = useState<Stage>("read");
-  /** How many phrases are showing (they appear one at a time). */
-  const [phrasesShown, setPhrasesShown] = useState(1);
+  const moment = connectMoment(session);
+  const witness = moment.deeper.witness ? sources[moment.deeper.witness.sourceId] : undefined;
+  const artUse = connectArtUse(session.id);
+  const artwork = artFor(artUse);
+  /** The moment opens on its passage; Continue shows the rest. */
+  const [reflecting, setReflecting] = useState(false);
   const [note, setNote] = useState(initialNote);
   // Start from the saved note once it can be read; from then on the field holds the learner's text.
   const [noteRead, setNoteRead] = useState(noteUnavailable === undefined);
@@ -90,34 +83,34 @@ export function ConnectSessionView({
   }
   const pendingFocus = useRef<string | null>(focusOnShow ? titleId : null);
 
-  // When a new part appears, move focus to its heading so keyboard and screen-reader users land there.
+  // When the rest of the moment appears, move focus to its heading so keyboard and screen-reader users land there.
   useEffect(() => {
     const target = pendingFocus.current;
     if (!target) return;
     pendingFocus.current = null;
     document.getElementById(target)?.focus();
-  }, [stage, phrasesShown]);
+  }, [reflecting]);
 
-  const reached = (part: Stage) => STAGES.indexOf(stage) >= STAGES.indexOf(part);
-
-  function advance() {
-    const next = STAGES.slice(STAGES.indexOf(stage) + 1).find((part) => present[part]) ?? "ponder";
-    pendingFocus.current = headingFor[next];
-    setStage(next);
+  function reflect() {
+    // The phrase comes first; a session without one starts at its question.
+    pendingFocus.current = moment.reflection && source ? reflectionId : ponderId;
+    setReflecting(true);
   }
 
-  function showNextPhrase() {
-    pendingFocus.current = `${phrasesId}-${phrasesShown}`;
-    setPhrasesShown((count) => count + 1);
-  }
-
-  const supporting = [...new Set(session.insights.flatMap((insight) => insight.sourceIds))]
+  const supporting = [...new Set(moment.deeper.insights.flatMap((insight) => insight.sourceIds))]
     .filter((sourceId) => sourceId !== session.sourceId)
     .map((sourceId) => sources[sourceId])
     .filter((s): s is Source => !!s);
 
   return (
     <article aria-labelledby={titleId} className="mt-12 sm:mt-14">
+      {artwork && (
+        <figure className="mb-8">
+          <ArtImage use={artUse} ratio="standard" priority sizes="(min-width: 40rem) 38rem, 100vw" className="w-full rounded-2xl" />
+          <figcaption className="mt-2 text-center text-[13px] leading-snug text-sacred-muted">{artCredit(artwork)}</figcaption>
+        </figure>
+      )}
+
       {/* The format picker above already shows which kind of session this is. */}
       <header className="text-center">
         <h2
@@ -138,139 +131,56 @@ export function ConnectSessionView({
         </div>
       )}
 
-      {source && <Scripture source={source} notices={noticesAt(session.notice)} />}
+      {source && <Scripture source={source} notices={moment.noticesAt} />}
 
-      {stage === "read" && <ContinueButton onClick={advance} />}
+      {!reflecting && <ContinueButton onClick={reflect} />}
 
-      {reached("consider") && present.consider && (
-        <section aria-labelledby={considerId} className="motion-reveal">
-          <Rest />
-          <div className="flex flex-col items-center gap-2 text-center">
-            <h3 id={considerId} tabIndex={-1} className="rounded-lg font-serif text-xl font-medium outline-none">
-              {session.format === "understand" ? "What the sources show" : "Details worth noticing"}
-            </h3>
-            <ProvenanceLabel provenance="suggested" />
-          </div>
-
-          {listed.length > 0 && (
-            <ul className="mt-6 flex flex-col gap-4">
-              {listed.map((detail) => (
-                <li key={detail} className="flex gap-3 font-serif text-[1.0625rem] leading-relaxed text-pretty">
-                  <span aria-hidden className="mt-[0.7em] size-1.5 shrink-0 rounded-full bg-sacred-accent" />
-                  {detail}
-                </li>
-              ))}
-            </ul>
-          )}
-
-          {session.insights.length > 0 && (
-            <ul className="mt-6 flex flex-col gap-6">
-              {session.insights.map((insight) => (
-                <li key={insight.text} className="border-l-2 border-sacred-line pl-4">
-                  <p className="font-serif text-[1.0625rem] leading-relaxed text-pretty">{insight.text}</p>
-                  <p className="mt-1 flex flex-wrap items-center gap-x-3 text-xs text-sacred-muted">
-                    <span>From</span>
-                    {insight.sourceIds.map((sourceId) => {
-                      const cited = sources[sourceId];
-                      return cited ? (
-                        <SourceLink key={sourceId} source={cited} className="text-xs">
-                          {cited.label}
-                        </SourceLink>
-                      ) : null;
-                    })}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          )}
-
-          {supporting.length > 0 && (
-            <Disclosure
-              variant="plain"
-              summary={supporting.length === 1 ? `Read ${supporting[0].label}` : "Read the other sources"}
-              className="mt-6"
-            >
-              <div className="flex flex-col gap-3">
-                {supporting.map((s) => (
-                  <SourceCard key={s.id} source={s} headingLevel="h4" />
-                ))}
-              </div>
-            </Disclosure>
-          )}
-
-          {stage === "consider" && <ContinueButton onClick={advance} />}
-        </section>
-      )}
-
-      {reached("phrases") && present.phrases && source && (
-        <section aria-labelledby={phrasesId} className="motion-reveal">
-          <Rest />
-          <div className="text-center">
-            <h3 id={phrasesId} tabIndex={-1} className="rounded-lg font-serif text-xl font-medium outline-none">
-              Phrase by phrase
-            </h3>
-          </div>
-          <ol className="mt-8 flex flex-col gap-10">
-            {session.phrases.slice(0, phrasesShown).map((phrase, index) => (
-              <li key={`${phrase.verse}-${phrase.phrase}`} className="motion-reveal text-center">
-                {/* A one-verse passage needs no reference on every phrase. */}
-                {(source.verses?.length ?? 0) > 1 && <p className="mb-3 scripture-caps text-sacred-accent">{verseReference(source.label, phrase.verse)}</p>}
+      {reflecting && (
+        <div className="motion-reveal">
+          {moment.reflection && source && (
+            <section aria-labelledby={`${reflectionId}-heading`}>
+              <Rest />
+              <div className="text-center">
+                <h3 id={`${reflectionId}-heading`} className="sr-only">
+                  A phrase to stay with
+                </h3>
+                {/* A one-verse passage needs no reference on the phrase. */}
+                {(source.verses?.length ?? 0) > 1 && (
+                  <p className="mb-3 scripture-caps text-sacred-accent">{verseReference(source.label, moment.reflection.verse)}</p>
+                )}
                 <p
-                  id={`${phrasesId}-${index}`}
+                  id={reflectionId}
                   tabIndex={-1}
                   className="mx-auto max-w-md rounded-lg font-serif text-[1.375rem] leading-snug text-balance text-sacred-fg outline-none sm:text-2xl"
                 >
-                  {phrase.phrase}
+                  {moment.reflection.phrase}
                 </p>
-                <p className="mx-auto mt-4 max-w-sm font-serif text-lg leading-relaxed text-pretty text-sacred-muted italic">{phrase.prompt}</p>
-              </li>
-            ))}
-          </ol>
-          {stage === "phrases" &&
-            (phrasesShown < session.phrases.length ? (
-              <div className="mt-10 flex justify-center">
-                <Button variant="secondary" size="lg" onClick={showNextPhrase}>
-                  Next phrase
-                </Button>
+                <p className="mx-auto mt-4 max-w-sm font-serif text-lg leading-relaxed text-pretty text-sacred-muted italic">{moment.reflection.prompt}</p>
               </div>
-            ) : (
-              <ContinueButton onClick={advance} />
-            ))}
-        </section>
-      )}
+            </section>
+          )}
 
-      {reached("witness") && session.witness && witness && (
-        <section aria-labelledby={witnessId} className="motion-reveal">
-          <Rest />
-          <div className="flex flex-col items-center gap-2 text-center">
-            <h3 id={witnessId} tabIndex={-1} className="rounded-lg font-serif text-xl font-medium outline-none">
-              Another witness
-            </h3>
-          </div>
-          <p className="mt-6 font-serif text-[1.0625rem] leading-relaxed text-pretty">{session.witness.note}</p>
-          <ProvenanceLabel provenance="suggested" className="mt-2" />
-          <Scripture source={witness} className="mt-6" />
-          {stage === "witness" && <ContinueButton onClick={advance} />}
-        </section>
-      )}
+          {moment.question && (
+            <section aria-labelledby={ponderId}>
+              <Rest />
+              <div className="text-center">
+                <h3
+                  id={ponderId}
+                  tabIndex={-1}
+                  className="rounded-lg font-serif text-xl font-medium outline-none"
+                >
+                  Ponder
+                </h3>
+                <p className="mx-auto mt-5 max-w-md font-serif text-lg leading-relaxed text-pretty italic">{moment.question}</p>
+              </div>
+            </section>
+          )}
 
-      {reached("ponder") && (
-        <div className="motion-reveal">
-          <Rest />
-          <section aria-labelledby={ponderId}>
-            <div className="text-center">
-              <h3 id={ponderId} tabIndex={-1} className="rounded-lg font-serif text-xl font-medium outline-none">
-                Ponder
-              </h3>
-            </div>
-            <ul className="mt-6 flex flex-col gap-5">
-              {session.ponder.map((question) => (
-                <li key={question} className="text-center font-serif text-lg leading-relaxed text-pretty italic">
-                  {question}
-                </li>
-              ))}
-            </ul>
-          </section>
+          {hasDeeper(moment) && (
+            <Disclosure variant="plain" summary="Go deeper" className="mx-auto mt-10 max-w-md [&>summary]:justify-center [&>summary]:text-sacred-accent">
+              <GoDeeper moment={moment} session={session} source={source} witness={witness} sources={sources} supporting={supporting} />
+            </Disclosure>
+          )}
 
           <div className="mt-12">
             <TakeAMoment />
@@ -321,10 +231,10 @@ export function ConnectSessionView({
               <ButtonLink href="/" variant="secondary" size="lg">
                 Close<span className="sr-only"> and return Home</span>
               </ButtonLink>
-              {onShowAnother && (
-                <Button variant="ghost" size="lg" onClick={onShowAnother}>
-                  <Shuffle aria-hidden />
-                  Show me a different one
+              {onNext && (
+                <Button variant="ghost" size="lg" onClick={onNext}>
+                  Next<span className="sr-only"> moment</span>
+                  <ChevronRight aria-hidden />
                 </Button>
               )}
             </div>
@@ -332,6 +242,129 @@ export function ConnectSessionView({
         </div>
       )}
     </article>
+  );
+}
+
+/**
+ * Everything the session has beyond the moment, folded until the learner wants it: what the sources show
+ * (Understand), details not tied to a phrase, more phrases, another witness, and more questions.
+ */
+function GoDeeper({
+  moment,
+  session,
+  source,
+  witness,
+  sources,
+  supporting,
+}: {
+  moment: ReturnType<typeof connectMoment>;
+  session: ConnectSession;
+  source?: Source;
+  witness?: Source;
+  sources: Readonly<Record<string, Source>>;
+  supporting: Source[];
+}) {
+  const { notices, insights, phrases, questions } = moment.deeper;
+  const multiVerse = (source?.verses?.length ?? 0) > 1;
+  return (
+    <div className="flex flex-col gap-10 pt-6 text-left">
+      {(insights.length > 0 || notices.length > 0) && (
+        <section aria-labelledby={`${session.id}-consider`}>
+          <div className="flex flex-col items-center gap-2 text-center">
+            <h3 id={`${session.id}-consider`} className="font-serif text-xl font-medium">
+              {session.format === "understand" ? "What the sources show" : "Details worth noticing"}
+            </h3>
+            <ProvenanceLabel provenance="suggested" />
+          </div>
+          {notices.length > 0 && (
+            <ul className="mt-6 flex flex-col gap-4">
+              {notices.map((detail) => (
+                <li key={detail} className="flex gap-3 font-serif text-[1.0625rem] leading-relaxed text-pretty">
+                  <span aria-hidden className="mt-[0.7em] size-1.5 shrink-0 rounded-full bg-sacred-accent" />
+                  {detail}
+                </li>
+              ))}
+            </ul>
+          )}
+          {insights.length > 0 && (
+            <ul className="mt-6 flex flex-col gap-6">
+              {insights.map((insight) => (
+                <li key={insight.text} className="border-l-2 border-sacred-line pl-4">
+                  <p className="font-serif text-[1.0625rem] leading-relaxed text-pretty">{insight.text}</p>
+                  <p className="mt-1 flex flex-wrap items-center gap-x-3 text-xs text-sacred-muted">
+                    <span>From</span>
+                    {insight.sourceIds.map((sourceId) => {
+                      const cited = sources[sourceId];
+                      return cited ? (
+                        <SourceLink key={sourceId} source={cited} className="text-xs">
+                          {cited.label}
+                        </SourceLink>
+                      ) : null;
+                    })}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          )}
+          {supporting.length > 0 && (
+            <Disclosure
+              variant="plain"
+              summary={supporting.length === 1 ? `Read ${supporting[0].label}` : "Read the other sources"}
+              className="mt-6"
+            >
+              <div className="flex flex-col gap-3">
+                {supporting.map((s) => (
+                  <SourceCard key={s.id} source={s} headingLevel="h4" />
+                ))}
+              </div>
+            </Disclosure>
+          )}
+        </section>
+      )}
+
+      {phrases.length > 0 && source && (
+        <section aria-labelledby={`${session.id}-phrases`}>
+          <h3 id={`${session.id}-phrases`} className="text-center font-serif text-xl font-medium">
+            More phrases
+          </h3>
+          <ul className="mt-6 flex flex-col gap-8">
+            {phrases.map((phrase) => (
+              <li key={`${phrase.verse}-${phrase.phrase}`} className="text-center">
+                {multiVerse && <p className="mb-2 scripture-caps text-sacred-accent">{verseReference(source.label, phrase.verse)}</p>}
+                <p className="mx-auto max-w-md font-serif text-xl leading-snug text-balance text-sacred-fg">{phrase.phrase}</p>
+                <p className="mx-auto mt-3 max-w-sm font-serif text-[1.0625rem] leading-relaxed text-pretty text-sacred-muted italic">{phrase.prompt}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {moment.deeper.witness && witness && (
+        <section aria-labelledby={`${session.id}-witness`}>
+          <h3 id={`${session.id}-witness`} className="text-center font-serif text-xl font-medium">
+            Another witness
+          </h3>
+          <p className="mt-6 font-serif text-[1.0625rem] leading-relaxed text-pretty">{moment.deeper.witness.note}</p>
+          <ProvenanceLabel provenance="suggested" className="mt-2" />
+          <Scripture source={witness} className="mt-6" />
+        </section>
+      )}
+
+      {questions.length > 0 && (
+        <section aria-labelledby={`${session.id}-more-ponder`}>
+          <h3 id={`${session.id}-more-ponder`} className="text-center font-serif text-xl font-medium">
+            More to ponder
+          </h3>
+          <ul className="mt-6 flex flex-col gap-5">
+            {questions.map((question) => (
+              <li key={question} className="text-center font-serif text-lg leading-relaxed text-pretty italic">
+                {question}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
   );
 }
 

@@ -5,6 +5,7 @@ import { CONNECT_FORMATS, type ConnectFormat, type ConnectSession } from "./cont
 const session = (id: string, format: ConnectFormat): ConnectSession => ({
   id,
   status: "ready",
+  reviewStatus: "ceo-reviewed",
   format,
   title: id,
   sourceId: "john-14-27",

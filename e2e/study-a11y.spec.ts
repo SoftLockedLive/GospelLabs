@@ -130,12 +130,11 @@ for (const theme of THEMES) {
     await page.getByRole("radio", { name: "List", exact: true }).locator("xpath=ancestor::label[1]").click();
     await expectNoViolations(page, `/map List view (${theme.name})`);
     await page.goto("/connect");
-    // Today's session varies by date, and so does how many sections it has: continue until its pause is offered.
-    const pause = page.getByRole("button", { name: "Take a moment" });
-    const next = page.getByRole("main").getByRole("article").getByRole("button", { name: /^(Continue|Next phrase)$/ });
-    for (let i = 0; i < 12 && !(await pause.isVisible()); i++) await next.click();
-    await pause.click();
-    await expectNoViolations(page, `/connect at the end of a session (${theme.name})`);
+    // Today's moment varies by date: continue past its passage, open Go deeper, and take the pause.
+    await page.getByRole("main").getByRole("article").getByRole("button", { name: "Continue", exact: true }).click();
+    await page.getByText("Go deeper", { exact: true }).click();
+    await page.getByRole("button", { name: "Take a moment" }).click();
+    await expectNoViolations(page, `/connect at the end of a moment, with Go deeper open (${theme.name})`);
   });
 
   test(`an investigation, from feedback and hints to the discovery, has no violations in the ${theme.name} theme`, async ({ page }) => {

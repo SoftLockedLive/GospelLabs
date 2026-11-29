@@ -1,6 +1,7 @@
 {
   "id": "families-beyond-the-veil",
   "status": "ready",
+  "reviewStatus": "ceo-reviewed",
   "contentVersion": 1,
   "title": "Loved Ones Beyond the Veil",
   "question": "Will I see my family and friends again if they aren’t members of the Church?",
@@ -22,10 +23,6 @@
     "What about loved ones who weren’t members of the Church?",
     "Where are family members who have already died?"
   ],
-  "estimatedMinutes": {
-    "quick": 10,
-    "deep": 35
-  },
   "intro": "Look at what scripture and official Church teaching actually say about life after death, the gospel taught to those who have died, ordinances for the dead, and how God judges. You’ll also notice where the sources stop, because some answers belong to God alone.",
   "sources": [
     {

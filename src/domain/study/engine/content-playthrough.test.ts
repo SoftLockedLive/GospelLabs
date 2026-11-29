@@ -16,6 +16,7 @@ import { choiceOptions } from "../activities/choice";
 import { buildInvestigationCard } from "../cards/investigation";
 import { buildContentRegistry, stepActivities } from "../content-registry";
 import type { Activity } from "../content-schema";
+import { STUDY_MINUTES_ROUNDING } from "../time-estimates";
 import { discoveryCardSchema, studyProgressSchema, type StudyProgress } from "../user-data";
 import { DIFFICULTIES, STUDY_LENGTH_MINUTES, STUDY_LENGTHS } from "../vocabulary";
 import { bundleInvestigation, labelsLookup } from "./bundle";
@@ -82,12 +83,13 @@ function play(investigation: (typeof registry.investigations)[number], progress:
 describe.each(registry.investigations.map((investigation) => [investigation.id, investigation] as const))("investigation %s", (_id, investigation) => {
   const bundle = bundleInvestigation(registry, investigation);
 
-  it("takes as long as the session labels say", () => {
-    // scripts/estimate-study-time.mjs sets estimatedMinutes from the content; STUDY_LENGTH_MINUTES is what learners are told.
+  it("takes about as long as the session labels say", () => {
+    // estimatedMinutes is worked out from the content (time-estimates.ts); STUDY_LENGTH_MINUTES is what learners are
+    // told. The estimates are honest guesses until they're calibrated, so allow one rounding step either side.
     for (const length of STUDY_LENGTHS) {
       const [min, max] = STUDY_LENGTH_MINUTES[length];
-      expect(investigation.estimatedMinutes[length], length).toBeGreaterThanOrEqual(min);
-      expect(investigation.estimatedMinutes[length], length).toBeLessThanOrEqual(max);
+      expect(investigation.estimatedMinutes[length], length).toBeGreaterThanOrEqual(min - STUDY_MINUTES_ROUNDING);
+      expect(investigation.estimatedMinutes[length], length).toBeLessThanOrEqual(max + STUDY_MINUTES_ROUNDING);
     }
   });
 

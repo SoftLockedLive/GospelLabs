@@ -8,6 +8,7 @@ import { ALMA_7_11_12 } from "./test-fixtures";
 export const SAMPLE_PASSAGE: ExplorerPassage = passageSchema.parse({
   id: "sample-passage",
   status: "ready",
+  reviewStatus: "ceo-reviewed",
   title: "He knows how to help",
   sourceId: "alma-7-11-12",
   context: { setting: "Alma spoke to the people in Gideon.", speaker: "Alma", audience: "The people in Gideon" },

@@ -27,6 +27,8 @@ import {
   type Difficulty,
   type NodeRef,
 } from "./vocabulary";
+import { reviewStatusSchema } from "../review-status";
+import { investigationMinutes } from "./time-estimates";
 
 export const STUDY_CONTENT_VERSION = 1;
 
@@ -41,6 +43,9 @@ export const nodeRefSchema = z.custom<NodeRef>(isNodeRef, {
 /** Draft content is validated but hidden from learners. */
 export const CONTENT_STATUSES = ["draft", "ready"] as const;
 export type ContentStatus = (typeof CONTENT_STATUSES)[number];
+
+/** Who has read an item (see src/domain/review-status.ts). Never shown to learners. */
+const reviewStatus = reviewStatusSchema;
 
 // --- Sources ----------------------------------------------------------------
 
@@ -435,9 +440,11 @@ export const reviewSchema = z.strictObject({
   notes: z.array(z.strictObject({ where: text(120), note: text(600), resolution: text(600).optional() })).default([]),
 });
 
-export const investigationSchema = z.strictObject({
+/** An investigation as written in its file. Its minutes aren't written: they're worked out from the content. */
+export const investigationContentSchema = z.strictObject({
   id: contentIdSchema,
   status: z.enum(CONTENT_STATUSES),
+  reviewStatus,
   /** Raise when steps or activities change in a way that should reset progress. */
   contentVersion: z.number().int().positive(),
   title: text(80),
@@ -457,7 +464,6 @@ export const investigationSchema = z.strictObject({
    * quotations from the learner survey: survey responses stay private (see scripts/import-learner-questions.mjs).
    */
   commonQuestions: z.array(text(200)).max(4).default([]),
-  estimatedMinutes: z.strictObject({ quick: z.number().int().min(3).max(45), deep: z.number().int().min(10).max(90) }),
   intro: text(900),
   sources: z.array(sourceSchema).min(1),
   concepts: z.array(conceptSchema).default([]),
@@ -475,13 +481,20 @@ export const investigationSchema = z.strictObject({
   /** Doctrinal review. Anything uncertain, disputed, or interpretive is flagged here for the project owner. */
   review: reviewSchema,
 });
-export type StudyInvestigation = z.infer<typeof investigationSchema>;
+
+/** A validated investigation, with the minutes a quick and a deep study take (time-estimates.ts). */
+export const investigationSchema = investigationContentSchema.transform((investigation) => ({
+  ...investigation,
+  estimatedMinutes: investigationMinutes(investigation),
+}));
+export type StudyInvestigation = z.output<typeof investigationSchema>;
 
 // --- Character of Christ ----------------------------------------------------
 
 export const attributeSchema = z.strictObject({
   id: contentIdSchema,
   status: z.enum(CONTENT_STATUSES),
+  reviewStatus,
   name: text(40),
   /** One line, shown on the attribute card. */
   summary: text(200),
@@ -528,6 +541,7 @@ export type ChristAttribute = z.infer<typeof attributeSchema>;
 export const passageSchema = z.strictObject({
   id: contentIdSchema,
   status: z.enum(CONTENT_STATUSES),
+  reviewStatus,
   title: text(80),
   /** A scripture source with verses. */
   sourceId: contentIdSchema,
@@ -610,13 +624,14 @@ export const connectWitnessSchema = z.strictObject({
 });
 
 /**
- * A quiet session of about 8–10 unhurried minutes (see connectMinutes). Its length comes from scripture to
- * dwell on (the passage, its phrases one at a time, another witness), not from more commentary.
- * Nothing is scored, counted, or required.
+ * A Connect with Christ session. It's shown as a moment of about five unhurried minutes (connect-moment.ts,
+ * estimateConnectMoment): its passage, one phrase to stay with and one question, with the rest of the session
+ * folded under "Go deeper". Nothing is scored, counted, or required.
  */
 export const connectSessionSchema = z.strictObject({
   id: contentIdSchema,
   status: z.enum(CONTENT_STATUSES),
+  reviewStatus,
   format: z.enum(CONNECT_FORMATS),
   title: text(80),
   /** The scripture at the heart of the session (a source with verses). */
@@ -628,11 +643,11 @@ export const connectSessionSchema = z.strictObject({
   question: text(240).optional(),
   /** What the sources show, each with its evidence. Labeled as suggested by Gospel Labs. */
   insights: z.array(z.strictObject({ text: text(500), sourceIds: z.array(contentIdSchema).min(1) })).max(5).default([]),
-  /** Phrases from the scripture to read slowly, one at a time. A ready session has two to four. */
+  /** Phrases from the scripture to read slowly. The first is the moment's reflection. A ready session has two to four. */
   phrases: z.array(connectPhraseSchema).max(4).default([]),
   /** Another witness: a ready session has one. */
   witness: connectWitnessSchema.optional(),
-  /** Optional things to ponder. */
+  /** Things to ponder. The first is the moment's question; the rest wait under "Go deeper". */
   ponder: z.array(text(240)).max(4).default([]),
   /** An optional, gentle invitation to pray. Never asks the learner to report feelings. */
   prayer: text(300).optional(),

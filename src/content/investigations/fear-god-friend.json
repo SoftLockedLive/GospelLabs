@@ -1,6 +1,7 @@
 {
   "id": "fear-god-friend",
   "status": "ready",
+  "reviewStatus": "ceo-reviewed",
   "contentVersion": 1,
   "title": "Fear and Friendship",
   "question": "Should I fear God, or is He my friend?",
@@ -21,10 +22,6 @@
     "Scripture tells us to fear God, yet Jesus calls His disciples friends. How do both fit?",
     "What does it mean to ‘fear’ someone you love?"
   ],
-  "estimatedMinutes": {
-    "quick": 10,
-    "deep": 30
-  },
   "intro": "Scripture tells us to ‘fear God,’ yet the Savior calls His disciples His friends.",
   "sources": [
     {

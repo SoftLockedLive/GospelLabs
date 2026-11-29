@@ -5,10 +5,11 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArtImage } from "@/components/ui/art-image";
 import { buttonClasses } from "@/components/ui/button";
-import { CONNECT_FORMAT_DESCRIPTIONS, CONNECT_FORMAT_LABELS, type ConnectSession } from "@/domain/study/content-schema";
-import { formatForDay, pickConnectSession } from "@/domain/study/connect";
-import { lastOpenedBySession } from "@/domain/study/connect-helpers";
+import { CONNECT_FORMAT_DESCRIPTIONS, CONNECT_FORMAT_LABELS } from "@/domain/study/content-schema";
+import { formatForDay } from "@/domain/study/connect";
+import { lastOpenedBySession, sessionForToday } from "@/domain/study/connect-helpers";
 import type { Exploration } from "@/domain/study/user-data";
+import { artFor, connectArtUse } from "@/lib/art";
 import { cn } from "@/lib/cn";
 import { characterHref, connectHref, explorerHref, newInvestigationHref } from "@/lib/routes";
 import type { AttributeSummary, ConnectSessionSummary, PassageSummary } from "./types";
@@ -93,9 +94,10 @@ function ToolCard({ href, art, title, description, children, className }: ToolCa
 }
 
 /**
- * Today's Connect with Christ invitation. Formats rotate by day, and within a
- * format the session opened least recently comes first. The date is only
- * known in the browser, so the session appears once the page is running.
+ * Today's Connect with Christ moment: the one /connect opens (the moment
+ * opened earlier today, or else the one opened least recently in today's
+ * format), with its painting where one fits. The date is only known in the
+ * browser, so the moment appears once the page is running.
  */
 function ConnectCard({
   sessions,
@@ -108,13 +110,19 @@ function ConnectCard({
 }) {
   const format = now ? formatForDay(now) : null;
   const lastOpened = lastOpenedBySession(explorations);
-  // pickConnectSession reads only each session's id and format.
-  const picked = now ? pickConnectSession(sessions as readonly ConnectSession[], { date: now, lastOpened }) : undefined;
-  const session = picked && sessions.find((candidate) => candidate.id === picked.id);
+  const session = now ? sessionForToday(sessions, { date: now, lastOpened }) : undefined;
+  const art = session && artFor(connectArtUse(session.id)) ? connectArtUse(session.id) : "connect";
 
   return (
     <article className="group relative flex gap-4 overflow-hidden rounded-xl border border-sacred-line bg-sacred p-3 text-sacred-fg transition-colors has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-accent hover:border-sacred-accent/50 sm:flex-col sm:gap-0 sm:p-0">
-      <ArtImage use="connect" ratio="square" decorative sizes="(min-width: 40rem) 24rem, 6rem" className="size-24 shrink-0 rounded-lg sm:aspect-video sm:h-auto sm:w-full sm:rounded-none" />
+      <ArtImage
+        key={art}
+        use={art}
+        ratio="square"
+        decorative
+        sizes="(min-width: 40rem) 24rem, 6rem"
+        className="size-24 shrink-0 rounded-lg sm:aspect-video sm:h-auto sm:w-full sm:rounded-none"
+      />
       <div className="flex min-w-0 flex-1 flex-col sm:p-5">
         <h3 className="text-[1.0625rem] font-bold sm:font-serif sm:text-xl sm:font-medium">
           <Link href={connectHref()} className="outline-none after:absolute after:inset-0 after:z-10 after:rounded-xl group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">

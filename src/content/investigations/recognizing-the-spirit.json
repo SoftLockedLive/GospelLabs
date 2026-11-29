@@ -1,6 +1,7 @@
 {
   "id": "recognizing-the-spirit",
   "status": "ready",
+  "reviewStatus": "ceo-reviewed",
   "contentVersion": 1,
   "title": "Recognizing the Spirit",
   "question": "Why don't I feel the Spirit — and how would I recognize Him?",
@@ -20,10 +21,6 @@
     "Does the Spirit always come as a strong feeling?",
     "How can I tell my own thoughts from inspiration?"
   ],
-  "estimatedMinutes": {
-    "quick": 10,
-    "deep": 30
-  },
   "intro": "Scripture doesn't give a formula, and it doesn't say everyone will feel the same. But it shows how the Spirit often speaks, how to recognize Him, and what He testifies of above all.",
   "sources": [
     {

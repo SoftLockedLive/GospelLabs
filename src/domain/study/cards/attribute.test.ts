@@ -19,6 +19,7 @@ const SOURCES: Record<string, Source> = {
 const MEEKNESS = attributeSchema.parse({
   id: "meekness",
   status: "ready",
+  reviewStatus: "ceo-reviewed",
   name: "Meekness",
   summary: "A summary.",
   definition: { text: "The definition.", sourceIds: ["def"] },

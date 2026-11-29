@@ -1,6 +1,7 @@
 {
   "id": "primary-questions",
   "status": "ready",
+  "reviewStatus": "ceo-reviewed",
   "contentVersion": 1,
   "title": "Primary Questions First",
   "question": "How can I come to know the gospel is true when I have hard questions?",
@@ -21,10 +22,6 @@
     "What should I do with a hard question I can’t answer yet?",
     "Is it all right to still be working out what I believe?"
   ],
-  "estimatedMinutes": {
-    "quick": 10,
-    "deep": 25
-  },
   "intro": "In a 2019 BYU devotional, Elder Lawrence E. Corbridge, a General Authority Seventy, offered a way to approach questions like these: distinguish primary questions from secondary ones, answer the primary questions first, and use every method of learning, especially the divine. This investigation presents his framework as his teaching and tests it against scripture. Questions are welcome here. As Elder Corbridge put it, the methods of learning “all begin the same way: with a question.”",
   "sources": [
     {

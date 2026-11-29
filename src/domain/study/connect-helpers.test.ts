@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { formatForDay } from "./connect";
 import {
-  differentSession,
+  adjacentSession,
   explorationWithNote,
   hasAnotherSession,
   lastOpenedBySession,
@@ -98,37 +98,21 @@ describe("sessionForToday", () => {
   });
 });
 
-describe("differentSession", () => {
-  const date = day(26);
-
-  it("offers another session in the same format", () => {
-    const current = SESSIONS[0];
-    const next = differentSession(SESSIONS, { date, current });
-    expect(next?.format).toBe("see");
-    expect(next?.id).not.toBe(current.id);
+describe("adjacentSession", () => {
+  it("steps to the next and previous moment in the same format, going round at the ends", () => {
+    const [a, b, c] = SESSIONS;
+    expect(adjacentSession(SESSIONS, a, 1)?.id).toBe("see-b");
+    expect(adjacentSession(SESSIONS, b, -1)?.id).toBe("see-a");
+    expect(adjacentSession(SESSIONS, c, 1)?.id).toBe("see-a");
+    expect(adjacentSession(SESSIONS, a, -1)?.id).toBe("see-c");
+    expect(adjacentSession(SESSIONS, SESSIONS[4], 1)?.id).toBe("understand-a");
   });
 
-  it("offers nothing when the format has only one session", () => {
+  it("offers nothing when the format has only one moment", () => {
     const only = SESSIONS.find((s) => s.format === "reflect")!;
     expect(hasAnotherSession(SESSIONS, only)).toBe(false);
-    expect(differentSession(SESSIONS, { date, current: only })).toBeUndefined();
-  });
-
-  it("works through every session in a format before repeating one", () => {
-    const lastOpened = new Map<string, string>();
-    let time = day(26, 8).getTime();
-    let current = sessionForToday(SESSIONS, { date, format: "see", lastOpened })!;
-    lastOpened.set(current.id, new Date(time).toISOString());
-    const seen = [current.id];
-    for (let i = 0; i < 2; i++) {
-      current = differentSession(SESSIONS, { date, current, lastOpened })!;
-      time += 60_000;
-      lastOpened.set(current.id, new Date(time).toISOString());
-      seen.push(current.id);
-    }
-    expect(new Set(seen)).toEqual(new Set(["see-a", "see-b", "see-c"]));
-    // The next one is the session opened longest ago.
-    expect(differentSession(SESSIONS, { date, current, lastOpened })?.id).toBe(seen[0]);
+    expect(adjacentSession(SESSIONS, only, 1)).toBeUndefined();
+    expect(adjacentSession(SESSIONS, only, -1)).toBeUndefined();
   });
 });
 

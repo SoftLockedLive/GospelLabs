@@ -3,6 +3,7 @@ import { curatedQuestionSchema, formatQuestionBankIssues, parseQuestionBank } fr
 
 const validEntry = {
   id: "meaningful-prayer",
+  reviewStatus: "ceo-reviewed",
   question: "What makes prayer meaningful rather than routine?",
   category: "Worship",
   difficulty: "introductory",

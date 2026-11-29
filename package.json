@@ -11,6 +11,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
+    "times": "TIMES=1 vitest run src/domain/study/time-estimates.test.ts",
     "questions:schema": "UPDATE_QUESTION_SCHEMA=1 vitest run src/data/question-bank.test.ts",
     "verify:references": "node scripts/verify-references.mjs && node scripts/verify-study-content.mjs",
     "verify:production": "node scripts/verify-production.mjs",

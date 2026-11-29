@@ -15,7 +15,8 @@ describe("investigation library", () => {
       id: "sample-investigation",
       theme: "Jesus Christ",
       primaryQuestion: "christ",
-      estimatedMinutes: { quick: 6, deep: 20 },
+      // Worked out from the content (time-estimates.ts).
+      estimatedMinutes: investigation.estimatedMinutes,
       steps: [
         { id: "notice", deep: false },
         { id: "connect", deep: false },

@@ -11,6 +11,7 @@ import {
 
 function question(overrides: Partial<CuratedQuestion> & Pick<CuratedQuestion, "id">): CuratedQuestion {
   return {
+    reviewStatus: "ceo-reviewed",
     question: "Placeholder question?",
     category: "Worship",
     difficulty: "introductory",

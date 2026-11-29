@@ -33,7 +33,7 @@ export type ArtUse = string;
 interface ArtFile {
   note?: string;
   artworks: Artwork[];
-  /** Investigation id or section name → artwork slug. */
+  /** Investigation id, section name, or `connect:<session id>` → artwork slug. */
   uses: Record<ArtUse, string>;
 }
 
@@ -47,6 +47,12 @@ export function artFor(use: ArtUse): Artwork | undefined {
   const slug = data.uses[use];
   return slug ? BY_SLUG.get(slug) : undefined;
 }
+
+/** The painting paired with a Connect with Christ moment, where one fits: `connect:<session id>` in art.json. */
+export const connectArtUse = (sessionId: string): ArtUse => `connect:${sessionId}`;
+
+/** Every use art.json names, for checks. */
+export const ART_USES: Readonly<Record<ArtUse, string>> = data.uses;
 
 export const artSrc = (artwork: Artwork, width: 600 | 1200) => `/art/${artwork.slug}-${width}.webp`;
 

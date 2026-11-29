@@ -58,6 +58,7 @@ const highlightStep = {
 export const SAMPLE_INVESTIGATION = {
   id: "sample-investigation",
   status: "ready",
+  reviewStatus: "ceo-reviewed",
   contentVersion: 1,
   title: "He knows how to help",
   question: "Why did Jesus Christ take upon Him our pains?",
@@ -66,7 +67,6 @@ export const SAMPLE_INVESTIGATION = {
   tags: ["atonement"],
   primaryQuestion: { id: "christ", note: "Knowing why He suffered helps answer who He is." },
   commonQuestions: [],
-  estimatedMinutes: { quick: 6, deep: 20 },
   intro: "Alma testified of the Savior's coming and described what He would suffer.",
   sources: [ALMA_7_11_12, JOHN_15_13_15],
   concepts: [],

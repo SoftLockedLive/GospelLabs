@@ -1,6 +1,7 @@
 {
   "id": "charity",
   "status": "ready",
+  "reviewStatus": "ceo-reviewed",
   "name": "Charity",
   "summary": "“The pure love of Christ”: the love He has for all people, and the love He invites us to have for one another.",
   "definition": {

@@ -1,6 +1,7 @@
 {
   "id": "again-and-again",
   "status": "ready",
+  "reviewStatus": "ceo-reviewed",
   "contentVersion": 1,
   "title": "Again and Again",
   "question": "Does God still forgive me when I keep making the same mistake?",
@@ -21,10 +22,6 @@
     "How can I know I’ve been forgiven?",
     "Does being imperfect mean I’m always sinning?"
   ],
-  "estimatedMinutes": {
-    "quick": 10,
-    "deep": 35
-  },
   "intro": "Some people worry that being imperfect means they are always sinning, or that they can never know whether they’ve been forgiven. This investigation can’t tell you whether you are forgiven. It can show you what the Lord has promised.",
   "sources": [
     {

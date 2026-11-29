@@ -1,6 +1,7 @@
 {
   "id": "the-prodigal-son",
   "status": "ready",
+  "reviewStatus": "ceo-reviewed",
   "title": "The prodigal son",
   "sourceId": "luke-15-17-24",
   "context": {

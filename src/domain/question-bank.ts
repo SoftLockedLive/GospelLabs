@@ -6,6 +6,7 @@
  * can offer autocompletion; see docs/QUESTION_BANK.md.
  */
 import { z } from "zod";
+import { reviewStatusSchema } from "./review-status";
 
 export const QUESTION_BANK_VERSION = 1;
 
@@ -61,6 +62,7 @@ export const curatedQuestionSchema = z.strictObject({
     .regex(ID_PATTERN, { error: "Use lowercase letters, numbers, and single hyphens (e.g. meaning-of-the-sabbath)" })
     .max(64)
     .meta({ description: "Stable, unique identifier. Never change it once published; investigations link to it." }),
+  reviewStatus: reviewStatusSchema,
   question: nonEmpty(300).meta({ description: "The question, phrased openly without implying an answer." }),
   category: nonEmpty(60).meta({
     description: "Topic used for filtering. Reuse an existing category where one fits; new ones appear automatically.",

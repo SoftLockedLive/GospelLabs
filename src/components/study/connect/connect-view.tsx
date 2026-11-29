@@ -1,12 +1,12 @@
 "use client";
 
-import { Shuffle } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { findConnectCard } from "@/domain/study/cards/connect";
 import { formatForDay } from "@/domain/study/connect";
-import { differentSession, hasAnotherSession, lastOpenedBySession, sessionForToday } from "@/domain/study/connect-helpers";
+import { adjacentSession, hasAnotherSession, lastOpenedBySession, sessionForToday } from "@/domain/study/connect-helpers";
 import { CONNECT_FORMATS, type ConnectFormat, type ConnectSession, type Source } from "@/domain/study/content-schema";
 import { connectHref } from "@/lib/routes";
 import { useDiscoveryCards, useExplorations } from "@/persistence/study-hooks";
@@ -22,10 +22,10 @@ interface ConnectViewProps {
 }
 
 /**
- * Connect with Christ. Opens on today's format and the
- * session opened least recently in it (or ?session=<id>); the learner can
- * choose any format or ask for a different session. The only thing recorded
- * is that a session was opened, so the rotation can offer something fresh.
+ * Connect with Christ. Opens on today's format and the moment opened least
+ * recently in it (or ?session=<id>); the learner can choose any format and
+ * step to the previous or next moment in it. The only thing recorded is that
+ * a moment was opened, so the rotation can offer something fresh.
  */
 export function ConnectView({ sessions, sources }: ConnectViewProps) {
   const requestedId = useSearchParams().get("session");
@@ -77,8 +77,8 @@ export function ConnectView({ sessions, sources }: ConnectViewProps) {
     choose(sessionForToday(sessions, { date, format, lastOpened }), false);
   }
 
-  function showDifferent(focus: boolean) {
-    if (session) choose(differentSession(sessions, { date, current: session, lastOpened }), focus);
+  function step(direction: 1 | -1) {
+    if (session) choose(adjacentSession(sessions, session, direction), true);
   }
 
   const note = (session && records?.find((record) => record.contentId === session.id)?.note) ?? "";
@@ -96,12 +96,16 @@ export function ConnectView({ sessions, sources }: ConnectViewProps) {
         <>
           <FormatPicker value={session.format} today={formatForDay(date)} onChange={chooseFormat} available={available} />
           {another && (
-            <div className="mt-3 flex justify-center">
-              <Button variant="ghost" onClick={() => showDifferent(false)}>
-                <Shuffle aria-hidden />
-                Show me a different one
+            <nav aria-label="Moments" className="mt-3 flex justify-center gap-2">
+              <Button variant="ghost" onClick={() => step(-1)}>
+                <ChevronLeft aria-hidden />
+                Previous<span className="sr-only"> moment</span>
               </Button>
-            </div>
+              <Button variant="ghost" onClick={() => step(1)}>
+                Next<span className="sr-only"> moment</span>
+                <ChevronRight aria-hidden />
+              </Button>
+            </nav>
           )}
           <p aria-live="polite" className="sr-only">
             {chosen ? `Now showing ${session.title}.` : ""}
@@ -116,7 +120,7 @@ export function ConnectView({ sessions, sources }: ConnectViewProps) {
             savedCard={savedCard}
             cardsReady={cards.status === "ready"}
             cardsUnavailable={cards.status === "error" ? cards.error.message : undefined}
-            onShowAnother={another ? () => showDifferent(true) : undefined}
+            onNext={another ? () => step(1) : undefined}
             focusOnShow={chosen?.focus ?? false}
           />
         </>

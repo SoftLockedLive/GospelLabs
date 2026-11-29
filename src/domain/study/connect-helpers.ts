@@ -1,7 +1,7 @@
 /**
  * Helpers around the Connect with Christ rotation (connect.ts): when each
- * session was last opened, which session to show today, "show me a different
- * one", and the Exploration record that remembers a session was opened.
+ * session was last opened, which session to show today, the previous and
+ * next moments, and the Exploration record that remembers a session was opened.
  *
  * Only the fact that a session was opened is kept, so the rotation can offer
  * something fresh. Nothing here counts sessions, measures time spent, or
@@ -64,18 +64,15 @@ export function hasAnotherSession(sessions: readonly ConnectSessionRef[], curren
   return sessions.some((session) => session.format === current.format && session.id !== current.id);
 }
 
-/** "Show me a different one": another session in the same format, opened least recently. */
-export function differentSession<T extends ConnectSessionRef>(
-  sessions: readonly T[],
-  options: { date: Date; current: ConnectSessionRef; lastOpened?: ReadonlyMap<string, string> },
-): T | undefined {
-  if (!hasAnotherSession(sessions, options.current)) return undefined;
-  return pick(sessions, {
-    date: options.date,
-    format: options.current.format,
-    lastOpened: options.lastOpened,
-    exclude: options.current.id,
-  });
+/**
+ * Previous and Next: the moment before or after `current` in its format, in the order the sessions are written,
+ * going round from the last to the first. Nothing counts how far along the learner is.
+ */
+export function adjacentSession<T extends ConnectSessionRef>(sessions: readonly T[], current: ConnectSessionRef, step: 1 | -1): T | undefined {
+  const inFormat = sessions.filter((session) => session.format === current.format);
+  const index = inFormat.findIndex((session) => session.id === current.id);
+  if (index < 0 || inFormat.length < 2) return undefined;
+  return inFormat[(index + step + inFormat.length) % inFormat.length];
 }
 
 /**

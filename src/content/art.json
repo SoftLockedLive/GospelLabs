@@ -194,6 +194,13 @@
     "character": "hofmann-rich-young-ruler",
     "explorer": "rembrandt-prophetess-hannah",
     "journal": "vermeer-lady-writing",
-    "home": "bloch-sermon-on-the-mount"
+    "home": "bloch-sermon-on-the-mount",
+    "connect:not-my-will": "bloch-gethsemane",
+    "connect:borne-our-griefs": "hofmann-gethsemane",
+    "connect:receiveth-sinners": "rembrandt-prodigal-son",
+    "connect:consider-the-lilies": "bloch-sermon-on-the-mount",
+    "connect:dost-thou-wash-my-feet": "brown-washing-feet",
+    "connect:why-weepest-thou": "holbein-noli-me-tangere",
+    "connect:that-he-lives": "rembrandt-emmaus"
   }
 }

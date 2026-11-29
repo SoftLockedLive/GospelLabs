@@ -1,6 +1,7 @@
 {
   "id": "christ-at-the-center",
   "status": "ready",
+  "reviewStatus": "ceo-reviewed",
   "contentVersion": 1,
   "title": "Christ at the Center",
   "question": "Why does the gospel center on Jesus Christ?",
@@ -21,10 +22,6 @@
     "Do Heavenly Father and Jesus Christ love us in different ways?",
     "Why do we pray to the Father in the name of the Son?"
   ],
-  "estimatedMinutes": {
-    "quick": 10,
-    "deep": 35
-  },
   "intro": "Let the scriptures answer: how the Savior Himself defined His gospel, why witnesses on two continents said there is no other name, how the Son's role fits within the Father's plan, and how the other principles of the gospel connect to Him.",
   "sources": [
     {

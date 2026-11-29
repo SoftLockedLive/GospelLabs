@@ -3,6 +3,7 @@
     {
       "id": "jesus-wept",
       "status": "ready",
+      "reviewStatus": "ceo-reviewed",
       "format": "see",
       "title": "Jesus Wept",
       "sourceId": "john-11-32-36",
@@ -110,6 +111,7 @@
     {
       "id": "tarry-a-little-longer",
       "status": "ready",
+      "reviewStatus": "ceo-reviewed",
       "format": "see",
       "title": "He Stayed a Little Longer",
       "sourceId": "3-nephi-17-5-10",
@@ -221,6 +223,7 @@
     {
       "id": "lord-save-me",
       "status": "ready",
+      "reviewStatus": "ceo-reviewed",
       "format": "see",
       "title": "Lord, Save Me",
       "sourceId": "matthew-14-25-31",
@@ -333,6 +336,7 @@
     {
       "id": "not-my-will",
       "status": "ready",
+      "reviewStatus": "ceo-reviewed",
       "format": "see",
       "title": "Not My Will, but Thine",
       "sourceId": "luke-22-39-44",
@@ -474,6 +478,7 @@
     {
       "id": "lovest-thou-me",
       "status": "ready",
+      "reviewStatus": "ceo-reviewed",
       "format": "see",
       "title": "Lovest Thou Me?",
       "sourceId": "john-21-15-17",
@@ -566,6 +571,7 @@
     {
       "id": "receiveth-sinners",
       "status": "ready",
+      "reviewStatus": "ceo-reviewed",
       "format": "understand",
       "title": "This Man Receiveth Sinners",
       "sourceId": "luke-15-1-7",
@@ -710,6 +716,7 @@
     {
       "id": "rest-unto-your-souls",
       "status": "ready",
+      "reviewStatus": "ceo-reviewed",
       "format": "understand",
       "title": "Rest unto Your Souls",
       "sourceId": "matthew-11-28-30",
@@ -821,6 +828,7 @@
     {
       "id": "what-will-ye",
       "status": "ready",
+      "reviewStatus": "ceo-reviewed",
       "format": "understand",
       "title": "Jesus Stood Still",
       "sourceId": "matthew-20-30-34",
@@ -945,6 +953,7 @@
     {
       "id": "abide-in-me",
       "status": "ready",
+      "reviewStatus": "ceo-reviewed",
       "format": "understand",
       "title": "The Vine and the Branches",
       "sourceId": "john-15-4-5",
@@ -1057,6 +1066,7 @@
     {
       "id": "a-high-priest-who-understands",
       "status": "ready",
+      "reviewStatus": "ceo-reviewed",
       "format": "understand",
       "title": "A High Priest Who Understands",
       "sourceId": "hebrews-4-14-16",
@@ -1164,6 +1174,7 @@
     {
       "id": "my-peace-i-give",
       "status": "ready",
+      "reviewStatus": "ceo-reviewed",
       "format": "reflect",
       "title": "My Peace I Give unto You",
       "sourceId": "john-14-27",
@@ -1230,6 +1241,7 @@
     {
       "id": "borne-our-griefs",
       "status": "ready",
+      "reviewStatus": "ceo-reviewed",
       "format": "reflect",
       "title": "He Hath Borne Our Griefs",
       "sourceId": "isaiah-53-4-5",
@@ -1304,6 +1316,7 @@
     {
       "id": "look-unto-me",
       "status": "ready",
+      "reviewStatus": "ceo-reviewed",
       "format": "reflect",
       "title": "Look unto Me in Every Thought",
       "sourceId": "dc-6-34-37",
@@ -1382,6 +1395,7 @@
     {
       "id": "come-unto-christ",
       "status": "ready",
+      "reviewStatus": "ceo-reviewed",
       "format": "reflect",
       "title": "Come unto Christ",
       "sourceId": "moroni-10-32",
@@ -1448,6 +1462,7 @@
     {
       "id": "we-talk-of-christ",
       "status": "ready",
+      "reviewStatus": "ceo-reviewed",
       "format": "reflect",
       "title": "We Talk of Christ",
       "sourceId": "2-nephi-25-26",
@@ -1513,17 +1528,38 @@
     },
     {
       "id": "my-beloved-son",
-      "status": "draft",
+      "status": "ready",
+      "reviewStatus": "ai-draft",
       "format": "see",
       "title": "This Is My Beloved Son",
       "sourceId": "matthew-3-13-17",
       "intro": "John the Baptist was preaching in the wilderness of Judea, and people came from all the region round about to be baptized by him in the river Jordan, confessing their sins. He told them that one mightier than he was coming, whose shoes he was not worthy to bear (Matthew 3:1–11). Then Jesus came.",
       "notice": [
-        "Jesus came to John, not the other way around: “Then cometh Jesus from Galilee to Jordan unto John, to be baptized of him.”",
-        "John tried to stop Him: “I have need to be baptized of thee, and comest thou to me?”",
-        "These are the first words Matthew records from Jesus: “Suffer it to be so now: for thus it becometh us to fulfil all righteousness.” Then John baptized Him.",
-        "As He came up out of the water, “the heavens were opened unto him, and he saw the Spirit of God descending like a dove, and lighting upon him.”",
-        "Then His Father spoke: “This is my beloved Son, in whom I am well pleased.” In Matthew’s account, this comes before Jesus had preached a sermon or worked a miracle."
+        {
+          "text": "Jesus came to John, not the other way around: “Then cometh Jesus from Galilee to Jordan unto John, to be baptized of him.”",
+          "verse": 13,
+          "phrase": "Then cometh Jesus from Galilee to Jordan unto John, to be baptized of him."
+        },
+        {
+          "text": "John tried to stop Him: “I have need to be baptized of thee, and comest thou to me?”",
+          "verse": 14,
+          "phrase": "I have need to be baptized of thee, and comest thou to me?"
+        },
+        {
+          "text": "These are the first words Matthew records from Jesus: “Suffer it to be so now: for thus it becometh us to fulfil all righteousness.” Then John baptized Him.",
+          "verse": 15,
+          "phrase": "Suffer it to be so now: for thus it becometh us to fulfil all righteousness."
+        },
+        {
+          "text": "As He came up out of the water, “the heavens were opened unto him, and he saw the Spirit of God descending like a dove, and lighting upon him.”",
+          "verse": 16,
+          "phrase": "the heavens were opened unto him, and he saw the Spirit of God descending like a dove, and lighting upon him"
+        },
+        {
+          "text": "Then His Father spoke: “This is my beloved Son, in whom I am well pleased.” In Matthew’s account, this comes before Jesus had preached a sermon or worked a miracle.",
+          "verse": 17,
+          "phrase": "This is my beloved Son, in whom I am well pleased."
+        }
       ],
       "phrases": [
         {
@@ -1548,7 +1584,7 @@
       },
       "ponder": [
         "The Father called Him “my beloved Son.” What does this moment show about the Father and the Son?",
-        "Nephi heard the Son say, “Follow thou me.” What is one way you could follow Him this week?"
+        "Nephi wrote that the Son said to all people, “Follow thou me.” What is one way you could follow Him this week?"
       ],
       "prayer": "If you’d like, thank Heavenly Father for His beloved Son, who set the example, and talk with Him about the covenant you have made or hope to make at baptism.",
       "sources": [
@@ -1608,18 +1644,43 @@
     },
     {
       "id": "be-thou-clean",
-      "status": "draft",
+      "status": "ready",
+      "reviewStatus": "ai-draft",
       "format": "see",
       "title": "I Will; Be Thou Clean",
       "sourceId": "mark-1-40-45",
       "intro": "Early in His ministry, Jesus was going through the towns of Galilee, preaching in their synagogues (Mark 1:38–39). Under the law of Moses, a person with leprosy had to warn others that he was unclean, live alone, and stay outside the camp (Leviticus 13:45–46). A man with leprosy came to Jesus.",
       "notice": [
-        "The man knelt and spoke of Jesus’ power as certain. Only His willingness was in question: “If thou wilt, thou canst make me clean.”",
-        "Mark names what moved Him: “Jesus, moved with compassion, put forth his hand, and touched him.” He touched the man before the leprosy left.",
-        "He answered the man’s exact question: “I will; be thou clean.”",
-        "The healing was complete and at once: “immediately the leprosy departed from him, and he was cleansed.”",
-        "He sent the man to the priest to offer what Moses commanded, “for a testimony unto them.”",
-        "The man told everyone. Afterward Jesus “could no more openly enter into the city, but was without in desert places.” Still, “they came to him from every quarter.”"
+        {
+          "text": "The man knelt and spoke of Jesus’ power as certain. Only His willingness was in question: “If thou wilt, thou canst make me clean.”",
+          "verse": 40,
+          "phrase": "If thou wilt, thou canst make me clean."
+        },
+        {
+          "text": "Mark names what moved Him: “Jesus, moved with compassion, put forth his hand, and touched him.” He touched the man before the leprosy left.",
+          "verse": 41,
+          "phrase": "Jesus, moved with compassion, put forth his hand, and touched him"
+        },
+        {
+          "text": "He answered the man’s exact question: “I will; be thou clean.”",
+          "verse": 41,
+          "phrase": "I will; be thou clean."
+        },
+        {
+          "text": "The healing was complete and at once: “immediately the leprosy departed from him, and he was cleansed.”",
+          "verse": 42,
+          "phrase": "immediately the leprosy departed from him, and he was cleansed."
+        },
+        {
+          "text": "He sent the man to the priest to offer what Moses commanded, “for a testimony unto them.”",
+          "verse": 44,
+          "phrase": "for a testimony unto them"
+        },
+        {
+          "text": "The man told everyone. Afterward Jesus “could no more openly enter into the city, but was without in desert places.” Still, “they came to him from every quarter.”",
+          "verse": 45,
+          "phrase": "could no more openly enter into the city, but was without in desert places"
+        }
       ],
       "phrases": [
         {
@@ -1696,17 +1757,38 @@
     },
     {
       "id": "to-seek-and-to-save",
-      "status": "draft",
+      "status": "ready",
+      "reviewStatus": "ai-draft",
       "format": "see",
       "title": "To Seek and to Save",
       "sourceId": "luke-19-1-10",
       "intro": "Jesus was on His way up to Jerusalem, where He told the Twelve that all things the prophets had written about Him would be accomplished (Luke 18:31). Near Jericho He had just given sight to a blind man who cried out to Him by the road (Luke 18:35–43). Now He was passing through the city, with crowds around Him.",
       "notice": [
-        "Zacchaeus, a rich chief among the publicans, “sought to see Jesus who he was.” The crowd was in the way and he was short, so he ran ahead and climbed a sycomore tree.",
-        "“When Jesus came to the place, he looked up, and saw him.” Then He called him by name.",
-        "Jesus didn’t wait to be invited: “to day I must abide at thy house.”",
-        "Zacchaeus “made haste, and came down, and received him joyfully.”",
-        "The crowd saw only “a man that is a sinner.” Jesus said, “he also is a son of Abraham.”"
+        {
+          "text": "Zacchaeus, a rich chief among the publicans, “sought to see Jesus who he was.” The crowd was in the way and he was short, so he ran ahead and climbed a sycomore tree.",
+          "verse": 3,
+          "phrase": "sought to see Jesus who he was"
+        },
+        {
+          "text": "“When Jesus came to the place, he looked up, and saw him.” Then He called him by name.",
+          "verse": 5,
+          "phrase": "he looked up, and saw him"
+        },
+        {
+          "text": "Jesus didn’t wait to be invited: “to day I must abide at thy house.”",
+          "verse": 5,
+          "phrase": "to day I must abide at thy house"
+        },
+        {
+          "text": "Zacchaeus “made haste, and came down, and received him joyfully.”",
+          "verse": 6,
+          "phrase": "made haste, and came down, and received him joyfully"
+        },
+        {
+          "text": "The crowd saw only “a man that is a sinner.” Jesus said, “he also is a son of Abraham.”",
+          "verse": 7,
+          "phrase": "a man that is a sinner"
+        }
       ],
       "phrases": [
         {
@@ -1799,17 +1881,38 @@
     },
     {
       "id": "dost-thou-wash-my-feet",
-      "status": "draft",
+      "status": "ready",
+      "reviewStatus": "ai-draft",
       "format": "see",
       "title": "Lord, Dost Thou Wash My Feet?",
       "sourceId": "john-13-3-9",
       "intro": "It was supper on the night Jesus would be betrayed. John writes that Jesus knew His hour had come to leave this world and go to the Father, and that, having loved His own, He loved them to the end (John 13:1). The devil had already put it into the heart of Judas Iscariot to betray Him (John 13:2).",
       "notice": [
-        "John first tells what Jesus knew: “the Father had given all things into his hands.” Then he tells what Jesus did with those hands.",
-        "He did the work Himself, step by step. He “laid aside his garments,” “took a towel,” poured water “into a basin,” and began “to wash the disciples’ feet.”",
-        "Peter couldn’t take it in: “Lord, dost thou wash my feet?”",
-        "Jesus didn’t explain everything at once: “What I do thou knowest not now; but thou shalt know hereafter.”",
-        "When Peter refused, Jesus said, “If I wash thee not, thou hast no part with me.” Then Peter asked Him to wash “my hands and my head” as well."
+        {
+          "text": "John first tells what Jesus knew: “the Father had given all things into his hands.” Then he tells what Jesus did with those hands.",
+          "verse": 3,
+          "phrase": "the Father had given all things into his hands"
+        },
+        {
+          "text": "He did the work Himself, step by step. He “laid aside his garments,” “took a towel,” poured water “into a basin,” and began “to wash the disciples’ feet.”",
+          "verse": 4,
+          "phrase": "laid aside his garments"
+        },
+        {
+          "text": "Peter couldn’t take it in: “Lord, dost thou wash my feet?”",
+          "verse": 6,
+          "phrase": "Lord, dost thou wash my feet?"
+        },
+        {
+          "text": "Jesus didn’t explain everything at once: “What I do thou knowest not now; but thou shalt know hereafter.”",
+          "verse": 7,
+          "phrase": "What I do thou knowest not now; but thou shalt know hereafter."
+        },
+        {
+          "text": "When Peter refused, Jesus said, “If I wash thee not, thou hast no part with me.” Then Peter asked Him to wash “my hands and my head” as well.",
+          "verse": 8,
+          "phrase": "If I wash thee not, thou hast no part with me."
+        }
       ],
       "phrases": [
         {
@@ -1895,18 +1998,43 @@
     },
     {
       "id": "why-weepest-thou",
-      "status": "draft",
+      "status": "ready",
+      "reviewStatus": "ai-draft",
       "format": "see",
       "title": "Why Weepest Thou?",
       "sourceId": "john-20-11-18",
       "intro": "Mary Magdalene was among the women Jesus had healed (Luke 8:2), and she had stood by His cross (John 19:25). Early on the first day of the week, while it was still dark, she found the stone taken away from His tomb. Peter and another disciple ran to see it, found only the linen clothes, and went home (John 20:1–10).",
       "notice": [
-        "The others went home, but “Mary stood without at the sepulchre weeping.”",
-        "Two angels asked her, “Woman, why weepest thou?” She was still looking for His body: “I know not where they have laid him.”",
-        "Jesus asked her the same question, and one more: “whom seekest thou?” She thought He was the gardener.",
-        "He said one word, her name: “Mary.” She turned and knew Him: “Rabboni; which is to say, Master.”",
-        "He sent her to “my brethren” with a message: “I ascend unto my Father, and your Father; and to my God, and your God.”",
-        "Mark records that the risen Lord appeared first to Mary Magdalene (Mark 16:9). She went and told the disciples that she “had seen the Lord.”"
+        {
+          "text": "The others went home, but “Mary stood without at the sepulchre weeping.”",
+          "verse": 11,
+          "phrase": "Mary stood without at the sepulchre weeping"
+        },
+        {
+          "text": "Two angels asked her, “Woman, why weepest thou?” She was still looking for His body: “I know not where they have laid him.”",
+          "verse": 13,
+          "phrase": "Woman, why weepest thou?"
+        },
+        {
+          "text": "Jesus asked her the same question, and one more: “whom seekest thou?” She thought He was the gardener.",
+          "verse": 15,
+          "phrase": "whom seekest thou?"
+        },
+        {
+          "text": "He said one word, her name: “Mary.” She turned and knew Him: “Rabboni; which is to say, Master.”",
+          "verse": 16,
+          "phrase": "Jesus saith unto her, Mary."
+        },
+        {
+          "text": "He sent her to “my brethren” with a message: “I ascend unto my Father, and your Father; and to my God, and your God.”",
+          "verse": 17,
+          "phrase": "I ascend unto my Father, and your Father; and to my God, and your God."
+        },
+        {
+          "text": "Mark records that the risen Lord appeared first to Mary Magdalene (Mark 16:9). She went and told the disciples that she “had seen the Lord.”",
+          "verse": 18,
+          "phrase": "she had seen the Lord"
+        }
       ],
       "phrases": [
         {
@@ -1995,7 +2123,8 @@
     },
     {
       "id": "go-and-do-thou-likewise",
-      "status": "draft",
+      "status": "ready",
+      "reviewStatus": "ai-draft",
       "format": "understand",
       "title": "Go, and Do Thou Likewise",
       "sourceId": "luke-10-29-37",
@@ -2141,7 +2270,8 @@
     },
     {
       "id": "consider-the-lilies",
-      "status": "draft",
+      "status": "ready",
+      "reviewStatus": "ai-draft",
       "format": "understand",
       "title": "Consider the Lilies",
       "sourceId": "matthew-6-28-34",
@@ -2252,7 +2382,8 @@
     },
     {
       "id": "as-little-children",
-      "status": "draft",
+      "status": "ready",
+      "reviewStatus": "ai-draft",
       "format": "understand",
       "title": "As Little Children",
       "sourceId": "matthew-18-1-5",
@@ -2383,7 +2514,8 @@
     },
     {
       "id": "it-is-written",
-      "status": "draft",
+      "status": "ready",
+      "reviewStatus": "ai-draft",
       "format": "understand",
       "title": "It Is Written",
       "sourceId": "matthew-4-1-11",
@@ -2434,7 +2566,7 @@
       ],
       "witness": {
         "sourceId": "dc-20-22",
-        "note": "A revelation in our day sums up the wilderness in one line: the temptations were real, and He “gave no heed unto them.”"
+        "note": "A revelation in our day says that the Savior “suffered temptations but gave no heed unto them.” In the wilderness, He answered each one with scripture."
       },
       "ponder": [
         "He was hungry and alone, and still He did not give in. What does that show you about Him?",
@@ -2510,7 +2642,8 @@
     },
     {
       "id": "god-so-loved-the-world",
-      "status": "draft",
+      "status": "ready",
+      "reviewStatus": "ai-draft",
       "format": "understand",
       "title": "God So Loved the World",
       "sourceId": "john-3-16-17",
@@ -2618,7 +2751,8 @@
     },
     {
       "id": "good-tidings",
-      "status": "draft",
+      "status": "ready",
+      "reviewStatus": "ai-draft",
       "format": "reflect",
       "title": "Good Tidings of Great Joy",
       "sourceId": "luke-2-10-11",
@@ -2688,7 +2822,8 @@
     },
     {
       "id": "thy-will-be-done",
-      "status": "draft",
+      "status": "ready",
+      "reviewStatus": "ai-draft",
       "format": "reflect",
       "title": "Father, Thy Will Be Done",
       "sourceId": "moses-4-2",
@@ -2758,7 +2893,8 @@
     },
     {
       "id": "i-stand-at-the-door",
-      "status": "draft",
+      "status": "ready",
+      "reviewStatus": "ai-draft",
       "format": "reflect",
       "title": "I Stand at the Door",
       "sourceId": "revelation-3-20",
@@ -2824,7 +2960,8 @@
     },
     {
       "id": "rock-of-our-redeemer",
-      "status": "draft",
+      "status": "ready",
+      "reviewStatus": "ai-draft",
       "format": "reflect",
       "title": "The Rock of Our Redeemer",
       "sourceId": "helaman-5-12",
@@ -2894,7 +3031,8 @@
     },
     {
       "id": "that-he-lives",
-      "status": "draft",
+      "status": "ready",
+      "reviewStatus": "ai-draft",
       "format": "reflect",
       "title": "That He Lives!",
       "sourceId": "dc-76-22-24",

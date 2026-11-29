@@ -1,6 +1,7 @@
 {
   "id": "one-by-one",
   "status": "ready",
+  "reviewStatus": "ceo-reviewed",
   "contentVersion": 1,
   "title": "One by One",
   "question": "How could Jesus Christ suffer for each of us personally?",
@@ -21,10 +22,6 @@
     "Does the Atonement really reach me as an individual?",
     "How can God know each of His children personally?"
   ],
-  "estimatedMinutes": {
-    "quick": 15,
-    "deep": 30
-  },
   "intro": "It's a question about scale, and about whether a Savior of the whole world can really be your Savior.",
   "sources": [
     {

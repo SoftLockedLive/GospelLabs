@@ -90,13 +90,24 @@ one-sentence `note`. Don't add connections just to grow the graph.
 **Connect with Christ:** in a See Christ session, tie each `notice` detail to the phrase it
 speaks of (`{ "text", "verse", "phrase" }`, the phrase exactly as it appears in that verse), so
 it opens by tapping the phrase. A detail that quotes nothing in the passage stays a plain string
-and is listed after the scripture.
+and waits under "Go deeper".
+
+A session is shown as a **moment** of about five minutes: its painting (`connect:<id>` in
+`src/content/art.json`, only where a painting there fits), title, setting, passage, the first
+`phrases` entry as the reflection, and the first `ponder` question. Everything else (insights,
+untied details, more phrases, the witness, more questions) is folded under "Go deeper", so put
+the strongest phrase and question first. Run `npm run times` to see each moment's estimate.
+
+**Review status:** every item has `reviewStatus`: `ai-draft` (written with AI, not yet read by
+the owner), `ceo-reviewed`, or `leader-reviewed`. It is never shown to learners. Anything
+written or rewritten with AI goes in as `ai-draft`.
 
 **The quick path** (from 2.2.0.1) is three `core` steps: the opening question, the step
 whose insight gives the big idea (the first of `keyIdeas`, which the end screen shows),
 and the closing reflection. Every other main-path step is `"depth": "deep"`. A quick
-study should take 10–15 minutes and a deep one 25–35 (`STUDY_LENGTH_MINUTES`); run
-`node scripts/estimate-study-time.mjs --write` after changing steps.
+study should take 10–15 minutes and a deep one 25–35 (`STUDY_LENGTH_MINUTES`). Minutes
+aren't written in the file: they're worked out from the content
+(`src/domain/study/time-estimates.ts`). Run `npm run times` after changing steps.
 
 Use methods of learning (Corbridge) where they fit: `academic` for close reading,
 `analytical` for weighing evidence, `scientific` for "try it" invitations (e.g.

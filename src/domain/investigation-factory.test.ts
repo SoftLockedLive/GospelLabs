@@ -6,6 +6,7 @@ const NOW = "2026-10-19T12:00:00.000Z";
 
 const curated: CuratedQuestion = {
   id: "meaning-of-the-sabbath",
+  reviewStatus: "ceo-reviewed",
   question: "Why is the Sabbath day significant?",
   category: "Worship",
   difficulty: "introductory",
