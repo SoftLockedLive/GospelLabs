@@ -9,54 +9,18 @@
  * reviewStatus until the owner reviews it.
  */
 import { RAW_DAILY_PUZZLES, RAW_DAILY_SCHEDULE } from "@/content/daily";
-import type { DateKey } from "@/domain/daily/date";
+import { checkDailyContent, type DailyContent } from "@/domain/daily/content-checks";
 import type { StepSummary } from "@/domain/daily/keep-going";
-import { scheduledType } from "@/domain/daily/rotation";
-import { dailyContentSchema, dailyScheduleSchema, type DailyPuzzle, type DailySchedule } from "@/domain/daily/schema";
 import { getSource, listConnectSessions, listPassages, STUDY_CONTENT } from "./study-content";
 
-export interface DailyContent {
-  puzzles: DailyPuzzle[];
-  schedule: DailySchedule;
-}
-
-/** Problems with the daily content, as "where: what" lines. Empty when it's all valid. */
-export function dailyContentIssues(rawPuzzles: unknown, rawSchedule: unknown): { content?: DailyContent; issues: string[] } {
-  const issues: string[] = [];
-  const schedule = dailyScheduleSchema.safeParse(rawSchedule);
-  if (!schedule.success) issues.push(...schedule.error.issues.map((issue) => `schedule.json ${issue.path.join(".")}: ${issue.message}`));
-  const parsed = dailyContentSchema.safeParse(rawPuzzles);
-  if (!parsed.success) issues.push(...parsed.error.issues.map((issue) => `puzzles.json ${issue.path.join(".")}: ${issue.message}`));
-  if (!schedule.success || !parsed.success) return { issues };
-
-  const puzzles = parsed.data.puzzles;
-  const seenIds = new Set<string>();
-  const seenDates = new Set<DateKey>();
-  const readyPassages = new Set(listPassages().map((passage) => passage.id));
-  const readySessions = new Set(listConnectSessions().map((session) => session.id));
-  for (const puzzle of puzzles) {
-    const where = `puzzles.json ${puzzle.id}`;
-    if (seenIds.has(puzzle.id)) issues.push(`${where}: another puzzle has this id`);
-    if (seenDates.has(puzzle.date)) issues.push(`${where}: another puzzle is on ${puzzle.date}`);
-    seenIds.add(puzzle.id);
-    seenDates.add(puzzle.date);
-    const expected = scheduledType(schedule.data, puzzle.date);
-    if (puzzle.type !== expected) issues.push(`${where}: ${puzzle.date} is scheduled for ${expected}, not ${puzzle.type}`);
-    if (puzzle.related) {
-      const known = puzzle.related.kind === "passage" ? readyPassages : readySessions;
-      if (!known.has(puzzle.related.id)) issues.push(`${where}: related ${puzzle.related.kind} "${puzzle.related.id}" isn't published`);
-    }
-    for (const concept of puzzle.concepts) {
-      if (!STUDY_CONTENT.concepts.has(concept)) issues.push(`${where}: unknown concept "${concept}"`);
-    }
-    for (const source of puzzle.sources) {
-      // An id used elsewhere in the study content must mean the same source.
-      const other = STUDY_CONTENT.sources.get(source.id);
-      if (other && JSON.stringify(other) !== JSON.stringify(source)) issues.push(`${where}: source "${source.id}" differs from the one in study content`);
-    }
-  }
-  return { content: { puzzles: [...puzzles].sort((a, b) => a.date.localeCompare(b.date)), schedule: schedule.data }, issues };
-}
+/** Problems with the daily content, as "where: what" lines, checked against the published study content. */
+export const dailyContentIssues = (rawPuzzles: unknown, rawSchedule: unknown) =>
+  checkDailyContent(rawPuzzles, rawSchedule, {
+    passages: new Set(listPassages().map((passage) => passage.id)),
+    sessions: new Set(listConnectSessions().map((session) => session.id)),
+    concepts: new Set(STUDY_CONTENT.concepts.keys()),
+    sources: STUDY_CONTENT.sources,
+  });
 
 function loadDailyContent(): DailyContent {
   const { content, issues } = dailyContentIssues(RAW_DAILY_PUZZLES, RAW_DAILY_SCHEDULE);

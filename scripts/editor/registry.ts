@@ -7,12 +7,12 @@
  * (`file` + `itemsKey`).
  */
 import type { z } from "zod";
+import { dailyPuzzleSchema } from "../../src/domain/daily/schema";
 import { curatedQuestionSchema } from "../../src/domain/question-bank";
 import { attributeSchema, connectSessionSchema, investigationContentSchema, passageSchema } from "../../src/domain/study/content-schema";
 
 /** Checks that span files (unique ids, references between items, phrases in verses). See save.ts. */
-export type CrossCheck = "study" | "question-bank" | "none";
-// TODO(daily-puzzle): add "daily" (see the TODO entry in CONTENT_TYPES).
+export type CrossCheck = "study" | "question-bank" | "daily" | "none";
 
 interface BaseType {
   id: string;
@@ -45,16 +45,18 @@ export type ContentType = DirType | FileType;
 export const isDirType = (type: ContentType): type is DirType => "dir" in type;
 
 export const CONTENT_TYPES: readonly ContentType[] = [
-  // TODO(daily-puzzle): add daily puzzles once hq/daily-puzzle is merged (src/content/daily/ isn't on this
-  // branch yet). On that branch the entry is:
-  //   { id: "daily", label: "Daily puzzles", file: "src/content/daily/puzzles.json", itemsKey: "puzzles",
-  //     schema: dailyPuzzleSchema /* src/domain/daily/schema.ts; check it's the file format, not a transform */,
-  //     titleField: "title", preview: () => "/daily", crossCheck: "daily", hasSources: true }
-  // Puzzles declare `sources` with verse text (schema.ts), so hasSources is true: declaredSources() in
-  // store.ts already reads each item's `sources`, so quotations and unlocked verses get checked. The
-  // cross-check needs a new "daily" kind that runs dailyPuzzleSchema (a superRefine with cross-source
-  // checks, not a transform) and the file-level dailyContentSchema / schedule checks over the whole file.
-  // fields.ts may need puzzle-specific id keys (content.sourceId is already fixed).
+  {
+    id: "daily",
+    label: "Daily puzzles",
+    file: "src/content/daily/puzzles.json",
+    itemsKey: "puzzles",
+    // A superRefine with cross-source checks (clues never name the answer, the word is in its verse), not a transform.
+    schema: dailyPuzzleSchema,
+    titleField: "title",
+    preview: (item) => `/daily?puzzle=${encodeURIComponent(item.id)}`,
+    crossCheck: "daily",
+    hasSources: true,
+  },
   {
     id: "connect",
     label: "Connect sessions",

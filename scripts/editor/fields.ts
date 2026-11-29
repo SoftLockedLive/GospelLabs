@@ -46,6 +46,9 @@ const FIXED_KEYS = new Set([
   "branchIds",
   "tags",
   "references",
+  // Daily puzzles: the answer's option id and hidden word (the word must stay in its verse: edit it in the file).
+  "optionId",
+  "word",
 ]);
 
 const ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -62,6 +65,8 @@ export function classifyField(path: JsonPath, value: string): FieldKind {
   if ((key === "left" || key === "right") && path.at(-1) === key && ID_PATTERN.test(value)) return "fixed";
   // A Sort item's category is an id; the question bank's category is a topic name the owner writes.
   if (key === "category" && path.includes("items")) return "fixed";
+  // A daily puzzle's category (person, place, event, object) is a choice from a list.
+  if (key === "category" && path[0] === "content") return "fixed";
   if (path.includes("chunks") || key === "phrase") return "scripture";
   const exampleAt = path.lastIndexOf("example");
   if (exampleAt >= 0 && path[exampleAt + 1] === "text") return "scripture";

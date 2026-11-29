@@ -67,7 +67,7 @@ async function firstDraft() {
 describe("listing", () => {
   it("lists every content type with its review status and a preview path", async () => {
     const items = await listItems(root);
-    expect(new Set(items.map((item) => item.type))).toEqual(new Set(["connect", "investigations", "attributes", "passages", "questions"]));
+    expect(new Set(items.map((item) => item.type))).toEqual(new Set(["daily", "connect", "investigations", "attributes", "passages", "questions"]));
     for (const item of items) {
       expect(["ai-draft", "ceo-reviewed", "leader-reviewed"]).toContain(item.reviewStatus);
       expect(item.title.length).toBeGreaterThan(0);
@@ -287,6 +287,43 @@ describe("scripture fields", () => {
     expect(phrase.kind).toBe("scripture");
     const result = await saveItem(root, { type: "connect", id: session.id, hash: session.hash, changes: [{ path: phrase.path, value: "words that are not in the verse" }], unlockScripture: true }, offlineVerifier());
     expect(result.ok).toBe(false);
+  });
+});
+
+describe("daily puzzles", () => {
+  const FILE = "src/content/daily/puzzles.json";
+
+  it("save a text edit to one puzzle, leaving the other puzzles and the verses alone", async () => {
+    const item = (await getItem(root, "daily", "zacchaeus"))!;
+    expect(item.reviewStatus).toBe("ai-draft");
+    expect(item.fields.find((field) => field.path.join(".") === "answer.optionId")).toBeUndefined();
+    const before = await read(FILE);
+    const result = await saveItem(root, { type: "daily", id: "zacchaeus", hash: item.hash, changes: [{ path: ["reflection"], value: "What does it mean to you that Jesus knew his name?" }] }, offlineVerifier());
+    expect(result).toMatchObject({ ok: true, written: true });
+    expect(changedLines(before, await read(FILE))).toEqual([{ before: expect.stringContaining('"reflection":'), after: '      "reflection": "What does it mean to you that Jesus knew his name?",' }]);
+  });
+
+  it("refuse an edit that breaks the puzzle's own rules (a clue that names the answer)", async () => {
+    const item = (await getItem(root, "daily", "zacchaeus"))!;
+    const lead = item.fields.find((field) => field.path.join(".") === "content.clues.0.lead")!;
+    const result = await saveItem(root, { type: "daily", id: "zacchaeus", hash: item.hash, changes: [{ path: lead.path, value: "Jesus says this about Zacchaeus:" }] }, offlineVerifier());
+    expect(result).toMatchObject({ ok: false, errors: [expect.stringContaining("gives the answer away")] });
+  });
+
+  it("run the word-for-word verifier when a puzzle's verse changes", async () => {
+    const item = (await getItem(root, "daily", "zacchaeus"))!;
+    const verse = item.fields.find((field) => field.kind === "scripture" && field.path.at(-1) === "text")!;
+    const before = await read(FILE);
+    const request = { type: "daily", id: "zacchaeus", hash: item.hash, changes: [{ path: verse.path, value: `${verse.value} More.` }], unlockScripture: true };
+
+    const failing = offlineVerifier("verse 9 differs from the original");
+    expect(await saveItem(root, request, failing)).toMatchObject({ ok: false, errors: [expect.stringContaining("verse 9 differs from the original")] });
+    expect(failing.verifySource).toHaveBeenCalledTimes(1);
+    expect(await read(FILE)).toBe(before);
+
+    const passing = offlineVerifier(null);
+    expect(await saveItem(root, request, passing)).toMatchObject({ ok: true, written: true });
+    expect(passing.verifySource).toHaveBeenCalledTimes(1);
   });
 });
 
