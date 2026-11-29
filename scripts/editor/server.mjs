@@ -15,12 +15,13 @@
 import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { fileURLToPath } from "node:url";
-import "./ts-hooks.mjs";
 
+// Check first: ts-hooks.mjs needs module.registerHooks, and the schemas need built-in type stripping.
 if (!process.features.typescript) {
   console.error("The content editor needs Node 22.18 or newer (it loads the app's TypeScript schemas directly).");
   process.exit(1);
 }
+await import("./ts-hooks.mjs");
 
 const { listItems, getItem, saveItem } = await import("./store.ts");
 const { CONTENT_TYPES } = await import("./registry.ts");

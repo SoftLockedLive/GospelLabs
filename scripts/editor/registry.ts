@@ -12,6 +12,7 @@ import { attributeSchema, connectSessionSchema, investigationContentSchema, pass
 
 /** Checks that span files (unique ids, references between items, phrases in verses). See save.ts. */
 export type CrossCheck = "study" | "question-bank" | "none";
+// TODO(daily-puzzle): add "daily" (see the TODO entry in CONTENT_TYPES).
 
 interface BaseType {
   id: string;
@@ -48,8 +49,12 @@ export const CONTENT_TYPES: readonly ContentType[] = [
   // branch yet). On that branch the entry is:
   //   { id: "daily", label: "Daily puzzles", file: "src/content/daily/puzzles.json", itemsKey: "puzzles",
   //     schema: dailyPuzzleSchema /* src/domain/daily/schema.ts; check it's the file format, not a transform */,
-  //     titleField: "title", preview: () => "/daily", crossCheck: "none", hasSources: false }
-  // and fields.ts may need its puzzle-specific id keys (e.g. content.sourceId is already fixed).
+  //     titleField: "title", preview: () => "/daily", crossCheck: "daily", hasSources: true }
+  // Puzzles declare `sources` with verse text (schema.ts), so hasSources is true: declaredSources() in
+  // store.ts already reads each item's `sources`, so quotations and unlocked verses get checked. The
+  // cross-check needs a new "daily" kind that runs dailyPuzzleSchema (a superRefine with cross-source
+  // checks, not a transform) and the file-level dailyContentSchema / schedule checks over the whole file.
+  // fields.ts may need puzzle-specific id keys (content.sourceId is already fixed).
   {
     id: "connect",
     label: "Connect sessions",

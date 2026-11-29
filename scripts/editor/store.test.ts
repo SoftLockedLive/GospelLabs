@@ -178,6 +178,51 @@ describe("saving text", () => {
   });
 });
 
+describe("saves to one file at the same time", () => {
+  /** An intro change quoting the session's own verse, so the save runs the (slowed) quotation check. */
+  async function quotingChange(id: string) {
+    const detail = (await getItem(root, "connect", id))!;
+    const verse = detail.fields.find((field) => field.path[0] === "sources" && field.path.includes("verses") && field.path.at(-1) === "text")!;
+    const words = verse.value.split(/\s+/).slice(0, 4).join(" ").replace(/[,.;:!?]+$/, "");
+    return { type: "connect", id, hash: detail.hash, changes: [{ path: ["intro"], value: `${detail.fields.find((f) => f.path[0] === "intro")!.value} It says “${words}”.` }] };
+  }
+  const slowVerifier = (during?: () => Promise<void>): Verifier => {
+    const base = offlineVerifier();
+    let first = true;
+    return {
+      verifySource: base.verifySource,
+      sourceText: async (source, options) => {
+        if (first) {
+          first = false;
+          await during?.();
+        }
+        await new Promise((resolve) => setTimeout(resolve, 20));
+        return base.sourceText(source, options);
+      },
+    };
+  };
+
+  it("keeps both edits when two saves to different items overlap", async () => {
+    const [a, b] = (await listItems(root)).filter((item) => item.type === "connect");
+    const requests = [await quotingChange(a.id), await quotingChange(b.id)];
+    const results = await Promise.all(requests.map((request) => saveItem(root, request, slowVerifier())));
+    expect(results.map((result) => result.ok)).toEqual([true, true]);
+    const sessions = JSON.parse(await read("src/content/connect/sessions.json")).sessions;
+    expect(sessions[0].intro).toBe(requests[0].changes[0].value);
+    expect(sessions[1].intro).toBe(requests[1].changes[0].value);
+  });
+
+  it("refuses to write when the file changed on disk during the checks", async () => {
+    const [a] = (await listItems(root)).filter((item) => item.type === "connect");
+    const file = "src/content/connect/sessions.json";
+    const request = await quotingChange(a.id);
+    const edited = (await read(file)).replace('"sessions": [', '"sessions":  [');
+    const result = await saveItem(root, request, slowVerifier(() => writeFile(path.join(root, file), edited)));
+    expect(result).toMatchObject({ ok: false, errors: [expect.stringContaining("changed on disk while")] });
+    expect(await read(file)).toBe(edited);
+  });
+});
+
 describe("scripture fields", () => {
   it("are locked unless unlocked", async () => {
     const item = (await getItem(root, "investigations", "one-by-one"))!;
@@ -186,8 +231,8 @@ describe("scripture fields", () => {
     expect(result).toMatchObject({ ok: false, errors: [expect.stringContaining("locked")] });
   });
 
-  it("run the word-for-word verifier on the changed source and write nothing when it fails", async () => {
-    // A source declared by only one file, so the shared-source check doesn't get there first.
+  /** A source summary in a source declared by only one file, so the shared-source check doesn't get there first. */
+  async function uniqueSourceField() {
     const items = await listItems(root);
     const all = await Promise.all(items.filter((item) => item.type !== "questions").map((item) => getItem(root, item.type, item.id)));
     const counts = new Map<string, number>();
@@ -202,14 +247,34 @@ describe("scripture fields", () => {
       }
     }
     expect(target, "a source with a summary used by one file").toBeDefined();
-    const before = await read(target!.file);
-    const request = { type: target!.type, id: target!.id, hash: target!.hash, changes: [{ path: target!.path, value: `${target!.value} More.` }], unlockScripture: true };
+    return target!;
+  }
+
+  it("refuse a changed source the verifier can't check (another host)", async () => {
+    const target = await uniqueSourceField();
+    const before = await read(target.file);
+    const verifier: Verifier = {
+      verifySource: async (_source, manual) => {
+        manual.push("example: https://example.org (content not checked automatically)");
+        return null;
+      },
+      sourceText: offlineVerifier().sourceText,
+    };
+    const request = { type: target.type, id: target.id, hash: target.hash, changes: [{ path: target.path, value: `${target.value} More.` }], unlockScripture: true };
+    expect(await saveItem(root, request, verifier)).toMatchObject({ ok: false, errors: [expect.stringContaining("can't be checked automatically")] });
+    expect(await read(target.file)).toBe(before);
+  });
+
+  it("run the word-for-word verifier on the changed source and write nothing when it fails", async () => {
+    const target = await uniqueSourceField();
+    const before = await read(target.file);
+    const request = { type: target.type, id: target.id, hash: target.hash, changes: [{ path: target.path, value: `${target.value} More.` }], unlockScripture: true };
 
     const failing = offlineVerifier("verse 3 differs from the original");
     const result = await saveItem(root, request, failing);
     expect(result).toMatchObject({ ok: false, errors: [expect.stringContaining("verse 3 differs from the original")] });
     expect(failing.verifySource).toHaveBeenCalledTimes(1);
-    expect(await read(target!.file)).toBe(before);
+    expect(await read(target.file)).toBe(before);
 
     const passing = offlineVerifier(null);
     expect(await saveItem(root, request, passing)).toMatchObject({ ok: true, written: true });

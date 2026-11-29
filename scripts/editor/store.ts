@@ -26,14 +26,17 @@ type Item = Record<string, unknown> & { id: string };
 
 /** How a save checks words against the originals. Tests pass a stand-in; the default fetches the sources. */
 export interface Verifier {
-  /** The problem with a source (link, label, verses, excerpt), or null. */
-  verifySource(source: unknown): Promise<string | null>;
+  /**
+   * The problem with a source (link, label, verses, excerpt), or null. A source it can't check (a host other
+   * than the Church's or BYU Speeches) is added to `manual`; the save refuses it.
+   */
+  verifySource(source: unknown, manual: string[]): Promise<string | null>;
   /** The text quotations may come from: the stored verses and excerpt, plus the original page unless offline. */
   sourceText(source: unknown, options: { offline: boolean }): Promise<string>;
 }
 
 export const networkVerifier: Verifier = {
-  verifySource: (source) => verifyContent.verifySource(source),
+  verifySource: (source, manual) => verifyContent.verifySource(source, manual),
   sourceText: (source, options) => verifyContent.sourceText(source, options),
 };
 
@@ -213,7 +216,19 @@ async function quotationErrors(verifier: Verifier, sources: unknown[], quotation
 
 // --- Save -----------------------------------------------------------------------------
 
-export async function saveItem(root: string, request: SaveRequest, verifier: Verifier = networkVerifier): Promise<SaveResult> {
+/**
+ * Saves run one at a time: a save reads its file, checks for a while (network), then writes. Two saves to
+ * items in the same file (sessions.json, question-bank.json) must not both write the text they read.
+ */
+let saveQueue: Promise<unknown> = Promise.resolve();
+
+export function saveItem(root: string, request: SaveRequest, verifier: Verifier = networkVerifier): Promise<SaveResult> {
+  const run = saveQueue.then(() => saveNow(root, request, verifier));
+  saveQueue = run.catch(() => undefined);
+  return run;
+}
+
+async function saveNow(root: string, request: SaveRequest, verifier: Verifier): Promise<SaveResult> {
   const located = await locate(root, request.type, request.id);
   if (!located) return { ok: false, errors: [`No ${request.type} item "${request.id}"`] };
   const { type, item } = located;
@@ -265,8 +280,11 @@ export async function saveItem(root: string, request: SaveRequest, verifier: Ver
       for (const index of changedSources) {
         const source = getAt(candidate, ["sources", index]) as { id?: string; label?: string };
         let problem: string | null;
+        const manual: string[] = [];
         try {
-          problem = await verifier.verifySource(source);
+          problem = await verifier.verifySource(source, manual);
+          // Refuse what can't be checked rather than save unverified words.
+          if (!problem && manual.length) problem = "this source's host can't be checked automatically, so it can't be changed here; edit the file and check it by hand";
         } catch (error) {
           problem = `couldn't reach the original to check it (${error instanceof Error ? error.message : String(error)})`;
         }
@@ -297,6 +315,10 @@ export async function saveItem(root: string, request: SaveRequest, verifier: Ver
     return { ok: false, errors: [error instanceof Error ? error.message : String(error)] };
   }
   const target = path.join(root, located.file);
+  // Last guard: the file must still be exactly what this save read (another program may have written it).
+  if ((await readFile(target, "utf8")) !== located.text) {
+    return { ok: false, errors: [`${located.file} changed on disk while this save was being checked. Reload the item and make your change again.`] };
+  }
   const temporary = `${target}.editor-${process.pid}.tmp`;
   await writeFile(temporary, text, "utf8");
   await rename(temporary, target);
