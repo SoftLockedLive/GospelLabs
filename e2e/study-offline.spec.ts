@@ -8,6 +8,8 @@
 import { expect, test, type Request } from "@playwright/test";
 import { completeInvestigation, investigation, pathSteps, readStore, solveStep, startInvestigation, stepArticle } from "./study-helpers";
 import type { StudyProgress } from "@/domain/study/user-data";
+import { artFor, connectArtUse, connectMomentArtFiles } from "@/lib/art";
+import { listConnectSessions } from "@/lib/study-content";
 
 test("after the first visit, the study pages open offline and an investigation can be studied", async ({ page, context, browserName }) => {
   test.skip(browserName === "firefox", "Playwright can't emulate offline service-worker requests in Firefox");
@@ -55,6 +57,30 @@ test("after the first visit, the study pages open offline and an investigation c
   await expect(page.getByRole("button", { name: `Resume · step 2 of ${steps.length}` })).toBeVisible();
   const [progress] = await readStore<StudyProgress>(page, "studyProgress");
   expect(progress.steps[steps[0].id]?.status).toBe("complete");
+});
+
+test("a Connect moment opened offline shows its painting", async ({ page, context, browserName }) => {
+  test.skip(browserName === "firefox", "Playwright can't emulate offline service-worker requests in Firefox");
+  await page.goto("/");
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.ready;
+  });
+  // Both sizes of every moment's painting are cached ahead, whichever the browser would choose.
+  const files = connectMomentArtFiles();
+  expect(files.length).toBeGreaterThan(0);
+  const cached = await page.evaluate(async (urls) => {
+    const found = await Promise.all(urls.map(async (url) => !!(await caches.match(url))));
+    return urls.filter((_, index) => !found[index]);
+  }, files);
+  expect(cached, "moment paintings not cached").toEqual([]);
+
+  await context.setOffline(true);
+  const paired = listConnectSessions().find((s) => artFor(connectArtUse(s.id)))!;
+  await page.goto(`/connect?session=${paired.id}`);
+  const image = page.getByRole("main").getByRole("article").getByRole("figure").getByRole("img");
+  await expect(image).toBeVisible();
+  await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+  await context.setOffline(false);
 });
 
 test("a full study session makes no requests to any other site, and nothing is labeled AI-generated", async ({ page, context, baseURL }) => {

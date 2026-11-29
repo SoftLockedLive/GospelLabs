@@ -66,6 +66,9 @@ const pageKey = (url) => new URL(url, self.location.origin).pathname;
  * Static asset URLs in a page's HTML: build files, and the paintings a page
  * shows (/art/…; only the first file of a srcset follows a quote, so the
  * smaller one is cached ahead and the larger the first time it's used).
+ * /connect also lists both files of every Connect moment's painting in a
+ * JSON script (#connect-moment-art), because which moment shows is decided
+ * in the browser; each quoted URL there is found and cached the same way.
  * Pages also embed URLs in escaped JSON (\"/_next/static/…\"), so a
  * backslash ends a URL too; otherwise it's kept and the request 404s.
  */

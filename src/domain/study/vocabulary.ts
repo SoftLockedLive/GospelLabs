@@ -39,8 +39,9 @@ export const STUDY_LENGTHS = ["quick", "deep"] as const;
 export type StudyLength = (typeof STUDY_LENGTHS)[number];
 
 /**
- * How long a session takes, in minutes, across the investigations (each one's own estimate is in its
- * content, set by scripts/estimate-study-time.mjs). A test keeps every investigation inside these.
+ * How long a session takes, in minutes, across the investigations (each one's own estimate is worked out from
+ * its content by src/domain/study/time-estimates.ts; `npm run times` prints them). A test keeps every
+ * investigation within one rounding step of these.
  */
 export const STUDY_LENGTH_MINUTES: Record<StudyLength, readonly [number, number]> = {
   quick: [10, 15],

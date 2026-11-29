@@ -482,7 +482,13 @@ export const investigationContentSchema = z.strictObject({
   review: reviewSchema,
 });
 
-/** A validated investigation, with the minutes a quick and a deep study take (time-estimates.ts). */
+/**
+ * A validated investigation, with the minutes a quick and a deep study take (time-estimates.ts).
+ *
+ * READ-ONLY OUTPUT: this adds the computed `estimatedMinutes`, which is not part of the file format (the
+ * file schema is strict and rejects it). Anything that WRITES content files, such as the planned content
+ * editor, must validate with `investigationContentSchema` and never save this schema's output.
+ */
 export const investigationSchema = investigationContentSchema.transform((investigation) => ({
   ...investigation,
   estimatedMinutes: investigationMinutes(investigation),

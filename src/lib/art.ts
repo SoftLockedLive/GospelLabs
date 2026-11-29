@@ -54,6 +54,19 @@ export const connectArtUse = (sessionId: string): ArtUse => `connect:${sessionId
 /** Every use art.json names, for checks. */
 export const ART_USES: Readonly<Record<ArtUse, string>> = data.uses;
 
+/**
+ * Both files of every painting paired with a Connect moment. Which moment shows is decided in the browser,
+ * so /connect lists these for the service worker to cache ahead (public/sw.js), and a moment opened
+ * offline still shows its painting.
+ */
+export function connectMomentArtFiles(): string[] {
+  const slugs = new Set(Object.entries(data.uses).filter(([use]) => use.startsWith("connect:")).map(([, slug]) => slug));
+  return [...slugs].flatMap((slug) => {
+    const artwork = BY_SLUG.get(slug);
+    return artwork ? [artSrc(artwork, 600), artSrc(artwork, 1200)] : [];
+  });
+}
+
 export const artSrc = (artwork: Artwork, width: 600 | 1200) => `/art/${artwork.slug}-${width}.webp`;
 
 /** "Christ in Gethsemane, Heinrich Hofmann, 1886": the line under a painting, like a museum label. */
