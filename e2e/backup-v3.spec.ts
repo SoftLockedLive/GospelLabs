@@ -33,7 +33,7 @@ const FIXTURE_SAVED = ["1 research project", "1 investigation", "1 Discovery Car
 /** Opens Settings and waits until the app has opened (and upgraded) its database. */
 async function openSettings(page: Page) {
   await page.goto("/settings/data");
-  await expect(savedData(page)).toHaveCount(6);
+  await expect(savedData(page)).toHaveCount(7);
 }
 
 /** Writes records straight into one of the app's IndexedDB stores, exactly as given. */

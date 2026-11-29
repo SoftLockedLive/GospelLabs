@@ -60,7 +60,7 @@ test("a 1.0 backup imports, and every 1.1 field survives export and import", asy
   await expectSaved(page);
 
   const first = await exportBackup(page, testInfo.outputPath("first.json"));
-  expect(first.version).toBe(4);
+  expect(first.version).toBe(5);
   const legacy = first.investigations.find((i: { id: string }) => i.id === RECORD_FROM_1_0.id);
   expect(legacy).toMatchObject({
     dataVersion: 2,

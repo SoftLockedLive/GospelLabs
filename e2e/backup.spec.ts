@@ -118,7 +118,7 @@ test("a backup exported by Gospel Labs 1.0 imports with all of its data", async 
 
   // Exporting again writes the current format, with the 1.0 data unchanged.
   const reexported = await exportBackup(page, testInfo.outputPath("reexported.json"));
-  expect(reexported.version).toBe(4);
+  expect(reexported.version).toBe(5);
   // Imported by this version, so stamped with its record format.
   expect(reexported.investigations).toEqual([{ ...RECORD_FROM_1_0_AS_READ, dataVersion: 2 }]);
   expect(reexported.study).toEqual(NO_STUDY_DATA);
