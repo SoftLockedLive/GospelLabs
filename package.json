@@ -5,8 +5,10 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "node scripts/editor/check-build.mjs",
     "start": "node scripts/serve-out.mjs",
     "deploy": "bash scripts/deploy.sh",
+    "editor": "node scripts/editor/server.mjs",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",

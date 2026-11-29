@@ -1,0 +1,314 @@
+<!doctype html>
+<!-- GL-CONTENT-EDITOR: local content editor page (scripts/editor/server.mjs). Never part of the app build. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Content editor · Gospel Labs</title>
+<style>
+  :root { --ink: #1b1f24; --muted: #4c555f; --line: #d9dde2; --soft: #f4f5f7; --accent: #1f4e8c; --ok: #1d6b3a; --bad: #a3261b; --draft: #7a4f00; color-scheme: light dark; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #e7e9ec; --muted: #9aa3ad; --line: #353b42; --soft: #1e2227; --accent: #8fb6ee; --ok: #6cc58e; --bad: #f08a7e; --draft: #e0b45c; } body { background: #15181c; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 system-ui, sans-serif; color: var(--ink); background: #fff; }
+  main { max-width: 1000px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 18px; margin: 4px 0 12px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+  .bar .views button[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+  @media (prefers-color-scheme: dark) { .bar .views button[aria-pressed="true"] { color: #15181c; } }
+  button, select, input[type=search] { font: inherit; padding: 5px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--soft); color: var(--ink); }
+  button { cursor: pointer; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  @media (prefers-color-scheme: dark) { button.primary { color: #15181c; } }
+  button:disabled { opacity: .55; cursor: default; }
+  input[type=search] { flex: 1 1 180px; min-width: 0; }
+  ul.items { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  li.row { border-bottom: 1px solid var(--line); }
+  .head { display: flex; gap: 10px; align-items: center; padding: 8px 2px; flex-wrap: wrap; }
+  .head .title { flex: 1 1 260px; min-width: 0; }
+  .head .title b { font-weight: 600; }
+  .meta { color: var(--muted); font-size: 13px; }
+  .tag { font-size: 12px; padding: 1px 7px; border-radius: 10px; border: 1px solid var(--line); white-space: nowrap; }
+  .tag.ai-draft { color: var(--draft); border-color: currentColor; }
+  .tag.ceo-reviewed, .tag.leader-reviewed { color: var(--ok); border-color: currentColor; }
+  .actions { display: flex; gap: 6px; align-items: center; }
+  a { color: var(--accent); }
+  .editor { padding: 4px 2px 16px; }
+  .editor .tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; position: sticky; top: 0; background: inherit; padding: 8px 0; z-index: 1; }
+  body .editor .tools { background: #fff; }
+  @media (prefers-color-scheme: dark) { body .editor .tools { background: #15181c; } }
+  details { border: 1px solid var(--line); border-radius: 6px; margin: 6px 0; }
+  summary { cursor: pointer; padding: 6px 10px; font-weight: 600; }
+  .fields { padding: 4px 10px 10px; }
+  label.field { display: block; margin: 8px 0; }
+  label.field span { display: block; font-size: 12px; color: var(--muted); font-family: ui-monospace, monospace; }
+  textarea { width: 100%; font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: inherit; resize: vertical; overflow: hidden; }
+  textarea.scripture { font-family: Georgia, serif; }
+  textarea[readonly] { background: var(--soft); color: var(--muted); }
+  textarea.changed { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .errors { border: 1px solid var(--bad); color: var(--bad); border-radius: 6px; padding: 8px 12px; margin: 8px 0; white-space: pre-wrap; }
+  .errors ul { margin: 4px 0 0; padding-left: 18px; }
+  .notice { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--soft); padding: 8px 14px; border-radius: 6px; max-width: calc(100% - 32px); }
+  .empty { color: var(--muted); padding: 24px 2px; }
+  .lock { display: inline-flex; gap: 6px; align-items: center; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Content editor</h1>
+  <div class="bar">
+    <span class="views" role="group" aria-label="View">
+      <button type="button" id="view-queue" aria-pressed="true">Review queue</button>
+      <button type="button" id="view-all" aria-pressed="false">All content</button>
+    </span>
+    <select id="type" aria-label="Type"><option value="">All types</option></select>
+    <select id="status" aria-label="Review status"><option value="">Any review status</option></select>
+    <input type="search" id="search" placeholder="Search titles" aria-label="Search titles">
+  </div>
+  <div id="load-error"></div>
+  <ul class="items" id="items"></ul>
+</main>
+<div class="notice" id="notice" role="status" hidden></div>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const state = { config: null, items: [], view: "queue", open: new Map() };
+const STATUS_LABELS = { "ai-draft": "AI draft", "ceo-reviewed": "Reviewed", "leader-reviewed": "Leader reviewed" };
+const key = (item) => `${item.type}/${item.id}`;
+const el = (tag, props = {}, ...children) => {
+  const node = Object.assign(document.createElement(tag), props);
+  for (const child of children) if (child != null) node.append(child);
+  return node;
+};
+
+let noticeTimer;
+function notice(text) {
+  const box = $("notice");
+  box.textContent = text;
+  box.hidden = false;
+  clearTimeout(noticeTimer);
+  noticeTimer = setTimeout(() => (box.hidden = true), 3500);
+}
+
+function errorBox(errors) {
+  return el("div", { className: "errors", role: "alert" }, "Not saved. Nothing was written.", el("ul", {}, ...errors.map((e) => el("li", { textContent: e }))));
+}
+
+async function api(path, body) {
+  const res = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
+  const data = await res.json();
+  if (!res.ok && !data.errors) throw new Error(data.error || `HTTP ${res.status}`);
+  return data;
+}
+
+async function save(item, changes, unlockScripture = false) {
+  return api("/api/save", { type: item.type, id: item.id, hash: item.hash, changes, unlockScripture });
+}
+
+function replaceItem(updated) {
+  const index = state.items.findIndex((item) => key(item) === key(updated));
+  if (index >= 0) state.items[index] = updated;
+}
+
+async function markReviewed(item, row) {
+  const result = await save(item, [{ path: ["reviewStatus"], value: "ceo-reviewed" }]);
+  if (!result.ok) {
+    row.querySelector(".row-errors").replaceChildren(errorBox(result.errors));
+    return;
+  }
+  replaceItem(result.item);
+  state.open.delete(key(item));
+  notice(`Marked reviewed: ${item.title}`);
+  render();
+}
+
+function visibleItems() {
+  const type = $("type").value;
+  const status = state.view === "queue" ? "ai-draft" : $("status").value;
+  const query = $("search").value.trim().toLowerCase();
+  return state.items.filter((item) => (!type || item.type === type) && (!status || item.reviewStatus === status) && (!query || `${item.title} ${item.id}`.toLowerCase().includes(query)));
+}
+
+function render() {
+  const queueCount = state.items.filter((item) => item.reviewStatus === "ai-draft").length;
+  $("view-queue").textContent = `Review queue (${queueCount})`;
+  $("view-queue").setAttribute("aria-pressed", String(state.view === "queue"));
+  $("view-all").setAttribute("aria-pressed", String(state.view === "all"));
+  $("status").hidden = state.view === "queue";
+  const list = $("items");
+  const items = visibleItems();
+  // Keep open editors (and their unsaved text) across re-renders.
+  const keep = new Map([...list.children].map((row) => [row.dataset.key, row]));
+  list.replaceChildren();
+  if (!items.length) {
+    list.append(el("li", { className: "empty", textContent: state.view === "queue" ? "Nothing waiting: every item has been reviewed." : "No items match." }));
+    return;
+  }
+  for (const item of items) {
+    const existing = keep.get(key(item));
+    if (existing && state.open.has(key(item)) && existing.dataset.hash === item.hash) {
+      list.append(existing);
+      continue;
+    }
+    list.append(renderRow(item));
+  }
+}
+
+function renderRow(item) {
+  const row = el("li", { className: "row" });
+  row.dataset.key = key(item);
+  row.dataset.hash = item.hash;
+  const title = el("div", { className: "title" }, el("b", { textContent: item.title }), " ", el("span", { className: "meta", textContent: `${item.typeLabel} · ${item.id}${item.status === "draft" ? " · hidden draft" : ""}` }));
+  const actions = el("div", { className: "actions" });
+  if (item.reviewStatus === "ai-draft") {
+    const mark = el("button", { type: "button", className: "primary", textContent: "Mark reviewed" });
+    mark.onclick = async () => {
+      mark.disabled = true;
+      await markReviewed(item, row).catch((error) => row.querySelector(".row-errors").replaceChildren(errorBox([error.message])));
+      mark.disabled = false;
+    };
+    actions.append(mark);
+  }
+  const edit = el("button", { type: "button", textContent: state.open.has(key(item)) ? "Close" : "Edit" });
+  edit.setAttribute("aria-expanded", String(state.open.has(key(item))));
+  edit.onclick = () => toggleEditor(item, row, edit);
+  actions.append(edit);
+  if (item.preview) actions.append(el("a", { href: state.config.appUrl + item.preview, target: "_blank", rel: "noreferrer", textContent: "Preview" }));
+  row.append(el("div", { className: "head" }, title, el("span", { className: `tag ${item.reviewStatus}`, textContent: STATUS_LABELS[item.reviewStatus] || item.reviewStatus }), actions), el("div", { className: "row-errors" }));
+  if (state.open.has(key(item))) openEditor(item, row);
+  return row;
+}
+
+function toggleEditor(item, row, button) {
+  const k = key(item);
+  if (state.open.has(k)) {
+    const editor = row.querySelector(".editor");
+    if (editor && editor.querySelector("textarea.changed") && !confirm("Close without saving your changes?")) return;
+    state.open.delete(k);
+    editor?.remove();
+    button.textContent = "Edit";
+    button.setAttribute("aria-expanded", "false");
+    return;
+  }
+  state.open.set(k, true);
+  button.textContent = "Close";
+  button.setAttribute("aria-expanded", "true");
+  openEditor(item, row);
+}
+
+function autosize(area) {
+  area.style.height = "auto";
+  area.style.height = `${area.scrollHeight + 2}px`;
+}
+
+async function openEditor(item, row) {
+  const box = el("div", { className: "editor", textContent: "Loading…" });
+  row.querySelector(".editor")?.remove();
+  row.append(box);
+  let detail;
+  try {
+    detail = await api(`/api/item?type=${encodeURIComponent(item.type)}&id=${encodeURIComponent(item.id)}`);
+  } catch (error) {
+    box.replaceChildren(errorBox([error.message]));
+    return;
+  }
+  const areas = [];
+  const unlock = el("input", { type: "checkbox" });
+  const status = el("select", { "aria-label": "Review status" });
+  for (const value of state.config.reviewStatuses) status.append(el("option", { value, textContent: STATUS_LABELS[value] || value, selected: value === detail.reviewStatus }));
+  const saveButton = el("button", { type: "button", className: "primary", textContent: "Save" });
+  const errors = el("div");
+
+  // Group fields by their first path segment.
+  const groups = new Map();
+  for (const field of detail.fields) {
+    if (field.kind === "status") continue;
+    const name = field.path.length === 1 ? "basics" : String(field.path[0]);
+    if (!groups.has(name)) groups.set(name, []);
+    groups.get(name).push(field);
+  }
+  const sections = [];
+  for (const [name, fields] of groups) {
+    const wrap = el("div", { className: "fields" });
+    for (const field of fields) {
+      const area = el("textarea", { value: field.value, readOnly: field.kind === "scripture", className: field.kind === "scripture" ? "scripture" : "" });
+      area.rows = 1;
+      area.field = field;
+      area.oninput = () => {
+        area.classList.toggle("changed", area.value !== field.value);
+        autosize(area);
+      };
+      areas.push(area);
+      wrap.append(el("label", { className: "field" }, el("span", { textContent: field.label + (field.kind === "scripture" ? " · scripture" : "") }), area));
+    }
+    const onlyScripture = fields.every((field) => field.kind === "scripture");
+    // Short groups with wording to read start open (a moment's phrases and questions); long ones and scripture start closed.
+    const details = el("details", { open: name === "basics" || (!onlyScripture && fields.length <= 12) }, el("summary", { textContent: `${name} (${fields.length})${onlyScripture ? " · scripture" : ""}` }), wrap);
+    details.ontoggle = () => details.open && wrap.querySelectorAll("textarea").forEach(autosize);
+    sections.push(details);
+  }
+  unlock.onchange = () => {
+    for (const area of areas) if (area.field.kind === "scripture") area.readOnly = !unlock.checked;
+  };
+
+  saveButton.onclick = async () => {
+    const changes = areas.filter((area) => area.value !== area.field.value).map((area) => ({ path: area.field.path, value: area.value }));
+    if (status.value !== detail.reviewStatus) changes.push({ path: ["reviewStatus"], value: status.value });
+    if (!changes.length) return notice("No changes to save.");
+    saveButton.disabled = true;
+    saveButton.textContent = changes.some((c) => areas.find((a) => a.field.path === c.path)?.field.kind === "scripture") ? "Checking verses…" : "Saving…";
+    try {
+      const result = await save(detail, changes, unlock.checked);
+      if (!result.ok) {
+        errors.replaceChildren(errorBox(result.errors));
+        errors.scrollIntoView({ block: "nearest" });
+        return;
+      }
+      errors.replaceChildren();
+      replaceItem(result.item);
+      notice(`Saved ${result.item.file}. Review it with git diff.`);
+      state.open.set(key(item), true);
+      render();
+    } catch (error) {
+      errors.replaceChildren(errorBox([error.message]));
+    } finally {
+      saveButton.disabled = false;
+      saveButton.textContent = "Save";
+    }
+  };
+  box.addEventListener("keydown", (event) => {
+    if ((event.ctrlKey || event.metaKey) && event.key === "s") {
+      event.preventDefault();
+      saveButton.click();
+    }
+  });
+
+  const tools = el("div", { className: "tools" }, saveButton, status, el("label", { className: "lock" }, unlock, "Unlock scripture (checked against the originals before saving)"), el("span", { className: "meta", textContent: detail.file }));
+  box.replaceChildren(tools, errors, ...sections);
+  box.querySelectorAll("details[open] textarea").forEach(autosize);
+  box.querySelector("textarea:not([readonly])")?.focus({ preventScroll: true });
+}
+
+async function load() {
+  try {
+    state.config = await api("/api/config");
+    for (const type of state.config.types) $("type").append(el("option", { value: type.id, textContent: type.label }));
+    for (const value of state.config.reviewStatuses) $("status").append(el("option", { value, textContent: STATUS_LABELS[value] || value }));
+    state.items = await api("/api/items");
+  } catch (error) {
+    $("load-error").replaceChildren(errorBox([`Couldn't load content: ${error.message}`]));
+    return;
+  }
+  render();
+}
+
+$("view-queue").onclick = () => ((state.view = "queue"), render());
+$("view-all").onclick = () => ((state.view = "all"), render());
+for (const id of ["type", "status", "search"]) $(id).addEventListener("input", render);
+window.addEventListener("beforeunload", (event) => {
+  if (document.querySelector("textarea.changed")) event.preventDefault();
+});
+load();
+</script>
+</body>
+</html>

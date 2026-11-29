@@ -1,0 +1,277 @@
+import { cp, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { existsSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { quotationsIn } from "../lib/verify-content.mjs";
+import { investigationContentSchema } from "../../src/domain/study/content-schema";
+import { appImportsOfEditor, EDITOR_MARKER, editorFilesIn } from "./check-build.mjs";
+import { classifyField, listFields } from "./fields";
+import { replaceStrings, stringRanges } from "./json-text";
+import { contentType } from "./registry";
+import { getItem, listItems, saveItem, type Verifier } from "./store";
+
+const repo = fileURLToPath(new URL("../../", import.meta.url));
+let root: string;
+
+beforeEach(async () => {
+  // Each test edits its own copy of the real content, so the cross-file checks see everything the build sees.
+  root = await mkdtemp(path.join(tmpdir(), "gl-editor-"));
+  await cp(path.join(repo, "src/content"), path.join(root, "src/content"), { recursive: true });
+  await mkdir(path.join(root, "src/data"), { recursive: true });
+  await cp(path.join(repo, "src/data/question-bank.json"), path.join(root, "src/data/question-bank.json"));
+});
+afterEach(() => rm(root, { recursive: true, force: true }));
+
+const read = (file: string) => readFile(path.join(root, file), "utf8");
+
+/** Every quotation the content already makes: it has passed `verify:study`, so the original pages contain it. */
+let verifiedQuotations = "";
+beforeAll(async () => {
+  const files = await Promise.all(
+    ["investigations", "attributes", "passages", "connect"].map(async (dir) => {
+      const names = (await readdir(path.join(repo, "src/content", dir))).filter((name) => name.endsWith(".json"));
+      return Promise.all(names.map(async (name) => JSON.parse(await readFile(path.join(repo, "src/content", dir, name), "utf8"))));
+    }),
+  );
+  verifiedQuotations = files.flat().flatMap((data) => quotationsIn(data).map((q: { quotation: string }) => q.quotation)).join("\n");
+});
+
+/**
+ * A verifier that never touches the network: `verifySource` answers `problem`; offline, quotations come
+ * only from the stored verses and excerpts, and "online" the original pages hold every verified quotation.
+ */
+const offlineVerifier = (problem: string | null = null): Verifier & { verifySource: ReturnType<typeof vi.fn> } => ({
+  verifySource: vi.fn(async () => problem),
+  sourceText: async (source, { offline }) => {
+    const { verses = [], excerpt } = source as { verses?: { text: string }[]; excerpt?: string };
+    return [...verses.map((verse) => verse.text), excerpt ?? "", offline ? "" : verifiedQuotations].join("\n");
+  },
+});
+
+/** Lines that differ between two texts of the same length in lines. */
+function changedLines(before: string, after: string) {
+  const a = before.split("\n");
+  const b = after.split("\n");
+  expect(b.length).toBe(a.length);
+  return a.flatMap((line, i) => (line === b[i] ? [] : [{ before: line, after: b[i] }]));
+}
+
+async function firstDraft() {
+  const draft = (await listItems(root)).find((item) => item.reviewStatus === "ai-draft");
+  if (!draft) throw new Error("expected at least one ai-draft item in the content");
+  return draft;
+}
+
+describe("listing", () => {
+  it("lists every content type with its review status and a preview path", async () => {
+    const items = await listItems(root);
+    expect(new Set(items.map((item) => item.type))).toEqual(new Set(["connect", "investigations", "attributes", "passages", "questions"]));
+    for (const item of items) {
+      expect(["ai-draft", "ceo-reviewed", "leader-reviewed"]).toContain(item.reviewStatus);
+      expect(item.title.length).toBeGreaterThan(0);
+      expect(item.preview).toMatch(/^\//);
+    }
+  });
+
+  it("shows text fields and scripture fields, and hides ids and references", async () => {
+    const detail = await getItem(root, "investigations", "one-by-one");
+    const kinds = new Set(detail!.fields.map((field) => field.kind));
+    expect(kinds).toEqual(new Set(["status", "text", "scripture"]));
+    expect(detail!.fields.some((field) => field.path.at(-1) === "id")).toBe(false);
+    expect(detail!.fields.some((field) => field.path.includes("sourceIds"))).toBe(false);
+  });
+});
+
+describe("Mark reviewed", () => {
+  it("changes only the reviewStatus line of the file", async () => {
+    const draft = await firstDraft();
+    const before = await read(draft.file);
+    const result = await saveItem(root, { type: draft.type, id: draft.id, hash: draft.hash, changes: [{ path: ["reviewStatus"], value: "ceo-reviewed" }] }, offlineVerifier());
+    expect(result).toMatchObject({ ok: true, written: true, item: { reviewStatus: "ceo-reviewed" } });
+    expect(changedLines(before, await read(draft.file))).toEqual([
+      { before: expect.stringContaining('"reviewStatus": "ai-draft"'), after: expect.stringContaining('"reviewStatus": "ceo-reviewed"') },
+    ]);
+  });
+
+  it("refuses a review status that doesn't exist", async () => {
+    const draft = await firstDraft();
+    const result = await saveItem(root, { type: draft.type, id: draft.id, hash: draft.hash, changes: [{ path: ["reviewStatus"], value: "approved" }] }, offlineVerifier());
+    expect(result.ok).toBe(false);
+  });
+});
+
+describe("saving text", () => {
+  it("writes the new wording and nothing else, keeping indentation and key order", async () => {
+    const item = (await getItem(root, "investigations", "one-by-one"))!;
+    const before = await read(item.file);
+    const result = await saveItem(root, { type: "investigations", id: "one-by-one", hash: item.hash, changes: [{ path: ["hook"], value: "A new hook quoting “purple elephants on the mountain”." }] }, offlineVerifier());
+    // The curly-quoted word isn't in the sources, so the quotation check refuses it…
+    expect(result.ok).toBe(false);
+    expect(await read(item.file)).toBe(before);
+
+    const ok = await saveItem(root, { type: "investigations", id: "one-by-one", hash: item.hash, changes: [{ path: ["hook"], value: "A new hook in the owner's own words.\nOn two lines." }] }, offlineVerifier());
+    expect(ok).toMatchObject({ ok: true, written: true });
+    const after = await read(item.file);
+    expect(changedLines(before, after)).toEqual([{ before: expect.stringContaining('"hook":'), after: '  "hook": "A new hook in the owner\'s own words.\\nOn two lines.",' }]);
+    // The file still matches the file format exactly: no computed fields such as estimatedMinutes.
+    const saved = JSON.parse(after);
+    expect(saved.estimatedMinutes).toBeUndefined();
+    expect(investigationContentSchema.safeParse(saved).success).toBe(true);
+  });
+
+  it("keeps the question bank's inline arrays as they were", async () => {
+    const question = (await listItems(root)).find((item) => item.type === "questions")!;
+    const before = await read(question.file);
+    const result = await saveItem(root, { type: "questions", id: question.id, hash: question.hash, changes: [{ path: ["question"], value: `${question.title} (reworded)` }] }, offlineVerifier());
+    expect(result).toMatchObject({ ok: true, written: true });
+    const after = await read(question.file);
+    expect(changedLines(before, after)).toHaveLength(1);
+    expect(after).toContain('"tags": ["');
+  });
+
+  it("validates with the file-format schema and writes nothing on failure", async () => {
+    const item = (await getItem(root, "investigations", "one-by-one"))!;
+    const before = await read(item.file);
+    const empty = await saveItem(root, { type: "investigations", id: "one-by-one", hash: item.hash, changes: [{ path: ["title"], value: "   " }] }, offlineVerifier());
+    expect(empty).toEqual({ ok: false, errors: [expect.stringMatching(/^title: Must not be empty/)] });
+    const long = await saveItem(root, { type: "investigations", id: "one-by-one", hash: item.hash, changes: [{ path: ["title"], value: "x".repeat(81) }] }, offlineVerifier());
+    expect(long.ok).toBe(false);
+    expect(await read(item.file)).toBe(before);
+  });
+
+  it("uses investigationContentSchema for investigations, never the read-only investigationSchema", () => {
+    expect(contentType("investigations")!.schema).toBe(investigationContentSchema);
+  });
+
+  it("refuses ids, links, and structure", async () => {
+    const item = (await getItem(root, "investigations", "one-by-one"))!;
+    const before = await read(item.file);
+    for (const change of [
+      { path: ["id"], value: "renamed" },
+      { path: ["steps", 0, "phase"], value: "evidence" },
+      { path: ["steps", 0, "sourceIds", 0], value: "other" },
+      { path: ["steps"], value: "not a list" },
+      { path: ["nonexistent"], value: "new field" },
+    ]) {
+      const result = await saveItem(root, { type: "investigations", id: "one-by-one", hash: item.hash, changes: [change] }, offlineVerifier());
+      expect(result.ok, JSON.stringify(change)).toBe(false);
+    }
+    expect(await read(item.file)).toBe(before);
+  });
+
+  it("refuses to overwrite an item that changed since it was opened", async () => {
+    const draft = await firstDraft();
+    const result = await saveItem(root, { type: draft.type, id: draft.id, hash: "stale", changes: [{ path: ["reviewStatus"], value: "ceo-reviewed" }] }, offlineVerifier());
+    expect(result).toMatchObject({ ok: false, errors: [expect.stringContaining("changed on disk")] });
+  });
+
+  it("saves one Connect session without disturbing the others in the same file", async () => {
+    const sessions = (await listItems(root)).filter((item) => item.type === "connect");
+    const [a, b] = sessions;
+    expect((await saveItem(root, { type: "connect", id: a.id, hash: a.hash, changes: [{ path: ["title"], value: "First, renamed" }] }, offlineVerifier())).ok).toBe(true);
+    // b was listed before a's save; its own hash is still current, so it saves too.
+    expect((await saveItem(root, { type: "connect", id: b.id, hash: b.hash, changes: [{ path: ["title"], value: "Second, renamed" }] }, offlineVerifier())).ok).toBe(true);
+    const titles = JSON.parse(await read("src/content/connect/sessions.json")).sessions.map((s: { title: string }) => s.title);
+    expect(titles.slice(0, 2)).toEqual(["First, renamed", "Second, renamed"]);
+  });
+});
+
+describe("scripture fields", () => {
+  it("are locked unless unlocked", async () => {
+    const item = (await getItem(root, "investigations", "one-by-one"))!;
+    const verse = item.fields.find((field) => field.kind === "scripture" && field.path.includes("verses"))!;
+    const result = await saveItem(root, { type: "investigations", id: "one-by-one", hash: item.hash, changes: [{ path: verse.path, value: `${verse.value} Amen.` }] }, offlineVerifier());
+    expect(result).toMatchObject({ ok: false, errors: [expect.stringContaining("locked")] });
+  });
+
+  it("run the word-for-word verifier on the changed source and write nothing when it fails", async () => {
+    // A source declared by only one file, so the shared-source check doesn't get there first.
+    const items = await listItems(root);
+    const all = await Promise.all(items.filter((item) => item.type !== "questions").map((item) => getItem(root, item.type, item.id)));
+    const counts = new Map<string, number>();
+    for (const detail of all) for (const field of detail!.fields) if (field.path[0] === "sources" && field.path.at(-1) === "label") counts.set(field.value, (counts.get(field.value) ?? 0) + 1);
+    let target: { type: string; id: string; hash: string; file: string; path: (string | number)[]; value: string } | undefined;
+    for (const detail of all) {
+      const summary = detail!.fields.find((field) => field.path[0] === "sources" && field.path.at(-1) === "summary");
+      const label = summary && detail!.fields.find((field) => field.path[0] === "sources" && field.path[1] === summary.path[1] && field.path.at(-1) === "label");
+      if (summary && label && counts.get(label.value) === 1) {
+        target = { ...detail!, path: summary.path, value: summary.value };
+        break;
+      }
+    }
+    expect(target, "a source with a summary used by one file").toBeDefined();
+    const before = await read(target!.file);
+    const request = { type: target!.type, id: target!.id, hash: target!.hash, changes: [{ path: target!.path, value: `${target!.value} More.` }], unlockScripture: true };
+
+    const failing = offlineVerifier("verse 3 differs from the original");
+    const result = await saveItem(root, request, failing);
+    expect(result).toMatchObject({ ok: false, errors: [expect.stringContaining("verse 3 differs from the original")] });
+    expect(failing.verifySource).toHaveBeenCalledTimes(1);
+    expect(await read(target!.file)).toBe(before);
+
+    const passing = offlineVerifier(null);
+    expect(await saveItem(root, request, passing)).toMatchObject({ ok: true, written: true });
+    expect(passing.verifySource).toHaveBeenCalledTimes(1);
+  });
+
+  it("are checked against the rest of the content (a phrase must be in its verse)", async () => {
+    const session = (await getItem(root, "connect", (await listItems(root)).find((item) => item.type === "connect")!.id))!;
+    const phrase = session.fields.find((field) => field.path.at(-1) === "phrase")!;
+    expect(phrase.kind).toBe("scripture");
+    const result = await saveItem(root, { type: "connect", id: session.id, hash: session.hash, changes: [{ path: phrase.path, value: "words that are not in the verse" }], unlockScripture: true }, offlineVerifier());
+    expect(result.ok).toBe(false);
+  });
+});
+
+describe("json-text", () => {
+  it("replaces strings in place, escaping as JSON does", () => {
+    const text = '{\n  "a": ["x", "y"],\n  "b": { "c": "old \\"quoted\\" — ok" },\n  "n": 1.5e3\n}\n';
+    expect([...stringRanges(text).keys()]).toEqual(['["a",0]', '["a",1]', '["b","c"]']);
+    const out = replaceStrings(text, [{ path: ["b", "c"], value: 'new "one"\n“curly”' }]);
+    expect(out).toBe('{\n  "a": ["x", "y"],\n  "b": { "c": "new \\"one\\"\\n“curly”" },\n  "n": 1.5e3\n}\n');
+    expect(() => replaceStrings(text, [{ path: ["n"], value: "x" }])).toThrow();
+  });
+});
+
+describe("fields", () => {
+  it("tells text from scripture and from ids", () => {
+    expect(classifyField(["reviewStatus"], "ai-draft")).toBe("status");
+    expect(classifyField(["steps", 0, "insight"], "Alma says…")).toBe("text");
+    expect(classifyField(["sources", 0, "verses", 0, "text"], "And it came to pass")).toBe("scripture");
+    expect(classifyField(["sources", 0, "id"], "alma-7-11")).toBe("fixed");
+    expect(classifyField(["steps", 0, "activities", "easy", "chunks", 2, "text"], "I will arise")).toBe("scripture");
+    expect(classifyField(["phrases", 0, "phrase"], "Jesus wept")).toBe("scripture");
+    expect(classifyField(["steps", 0, "activities", "easy", "pairs", 0, "left"], "gives")).toBe("fixed");
+    expect(classifyField(["steps", 0, "activities", "easy", "left", "label"], "Principle")).toBe("text");
+    expect(classifyField(["steps", 0, "activities", "easy", "items", 0, "category"], "weakness")).toBe("fixed");
+    expect(classifyField(["category"], "Doctrine of Christ")).toBe("text");
+    expect(classifyField(["tags", 0], "faith")).toBe("fixed");
+  });
+
+  it("labels fields by id where an element has one", () => {
+    const fields = listFields({ id: "x", steps: [{ id: "first-step", insight: "…" }], sources: [{ id: "alma-7-11", verses: [{ number: 11, text: "And he shall go forth" }] }], ponder: ["?"] });
+    expect(fields.map((field) => field.label)).toEqual(["steps › first-step › insight", "sources › alma-7-11 › verses › verse 11 › text", "ponder › 1"]);
+  });
+});
+
+describe("the editor never ships", () => {
+  it("finds editor files and editor code in a build folder", async () => {
+    const out = path.join(root, "out");
+    await mkdir(path.join(out, "_next"), { recursive: true });
+    await writeFile(path.join(out, "index.html"), "<html>app</html>");
+    expect(await editorFilesIn(out)).toEqual([]);
+    await writeFile(path.join(out, "_next", "chunk.js"), `/* ${EDITOR_MARKER} */`);
+    await writeFile(path.join(out, "editor.html"), "");
+    expect(await editorFilesIn(out)).toHaveLength(2);
+  });
+
+  it("isn't imported by the app", async () => {
+    expect(await appImportsOfEditor(path.join(repo, "src"))).toEqual([]);
+  });
+
+  it.skipIf(!existsSync(path.join(repo, "out")))("isn't in the static export in out/ (run after npm run build)", async () => {
+    expect(await editorFilesIn(path.join(repo, "out"))).toEqual([]);
+  });
+});

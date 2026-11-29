@@ -100,7 +100,8 @@ the strongest phrase and question first. Run `npm run times` to see each moment'
 
 **Review status:** every item has `reviewStatus`: `ai-draft` (written with AI, not yet read by
 the owner), `ceo-reviewed`, or `leader-reviewed`. It is never shown to learners. Anything
-written or rewritten with AI goes in as `ai-draft`.
+written or rewritten with AI goes in as `ai-draft`. The owner reviews drafts in the local content editor
+(`npm run editor`; see the README).
 
 **The quick path** (from 2.2.0.1) is three `core` steps: the opening question, the step
 whose insight gives the big idea (the first of `keyIdeas`, which the end screen shows),

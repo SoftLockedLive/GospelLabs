@@ -81,7 +81,7 @@ npm start            # http://localhost:3000
 | Command | Purpose |
 | --- | --- |
 | `npm run dev` | Development server with hot reload |
-| `npm run build` | Production build (validates all curated content; invalid content fails the build) |
+| `npm run build` | Production build (validates all curated content; invalid content fails the build), then checks `out/` contains none of the content editor |
 | `npm start` | Serve the static build in `out/` the way it's served in production (`scripts/serve-out.mjs`) |
 | `npm run deploy` | Build and publish to Atlas ([docs/HOSTING.md](docs/HOSTING.md)) |
 | `npm run lint` | ESLint |
@@ -93,6 +93,7 @@ npm start            # http://localhost:3000
 | `npm run verify:study` | Check every 2.0 source link, scripture verse, excerpt, and quotation word for word against the original (`-- --only <file>` for one file; needs network) |
 | `npm run learner-questions -- "<xlsx>"` | Import the learner-question survey verbatim into git-ignored `data/private/` |
 | `npm run times` | Print every investigation's and Connect moment's time estimate, worked out from the content (`src/domain/study/time-estimates.ts`), to compare with a stopwatch |
+| `npm run editor` | Private content editor on this computer only (http://127.0.0.1:4100): the review queue of AI drafts, Mark reviewed, and rewriting text; see below |
 | `node scripts/review-notes.mjs` | Regenerate [docs/2.0/DOCTRINAL_REVIEW.md](docs/2.0/DOCTRINAL_REVIEW.md) from content review notes |
 | `node scripts/scripture.mjs verses\|text\|find\|title <url>` | Content-authoring helper: copy exact verse text, find a quotation, or check a link |
 | `npm run questions:schema` | Regenerate the question bank's JSON Schema after changing its Zod schema |
@@ -120,6 +121,8 @@ After one online visit, the service worker caches the app shell: the dashboard, 
 ## Adding content
 
 All curated content is JSON validated by Zod at build time; no code changes are needed to edit it.
+
+**Content editor (owner only, local):** `npm run editor`, then open <http://127.0.0.1:4100> (`-- --port <n>`, and `-- --app <url>` for where Preview opens; it defaults to `npm run dev` at http://localhost:3000, which also shows drafts). It opens on the review queue, every `ai-draft` item; **Mark reviewed** sets `ceo-reviewed`, and **Edit** rewrites an item's text in place. A save validates the item with its file schema and the build's cross-file checks, checks new “quotations” against the sources, and writes nothing if anything fails. Scripture fields are read-only until unlocked, and a changed one is checked word for word against the original (needs network). Saves change only the edited text in the JSON file, so `git diff` shows exactly what changed; the editor never commits. It listens on 127.0.0.1 only and is never part of the site (`scripts/editor/`, checked after every build). Content types are listed in `scripts/editor/registry.ts`. Run `npm test` after a session of edits.
 
 - **Investigations, attributes, passages, Connect sessions:** `src/content/` (one file per item, listed in each folder's `index.ts`). Follow [docs/2.0/CONTENT_GUIDE.md](docs/2.0/CONTENT_GUIDE.md): copy scripture with `node scripts/scripture.mjs`, never from memory, and run `npm run verify:study` and `npm test`. Mark anything interpretive in the file's `review` notes.
 - **Shared concepts** (Discovery Map nodes): `src/content/concepts.json`.

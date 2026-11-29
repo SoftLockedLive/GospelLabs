@@ -132,16 +132,23 @@ export async function pageText(url) {
  * quotation into parts that must appear in order.
  */
 export function containsQuotation(haystack, quotation) {
+  return quotationFinder(haystack)(quotation);
+}
+
+/** containsQuotation for many quotations in one haystack: normalizes the haystack once. */
+export function quotationFinder(haystack) {
   const source = normalize(haystack);
-  const parts = quotation
-    .split(/\s*(?:…|\.\s\.\s\.|\[[^\]]*\])\s*/)
-    .map((part) => normalize(part).replace(/^[,.;:!?]+|[,.;:!?]+$/g, "").trim())
-    .filter(Boolean);
-  let from = 0;
-  for (const part of parts) {
-    const index = source.indexOf(part, from);
-    if (index < 0) return false;
-    from = index + part.length;
-  }
-  return parts.length > 0;
+  return (quotation) => {
+    const parts = quotation
+      .split(/\s*(?:…|\.\s\.\s\.|\[[^\]]*\])\s*/)
+      .map((part) => normalize(part).replace(/^[,.;:!?]+|[,.;:!?]+$/g, "").trim())
+      .filter(Boolean);
+    let from = 0;
+    for (const part of parts) {
+      const index = source.indexOf(part, from);
+      if (index < 0) return false;
+      from = index + part.length;
+    }
+    return parts.length > 0;
+  };
 }
