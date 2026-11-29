@@ -2,6 +2,20 @@
   "note": "What changed in each release, newest first, in plain words for learners. Drives the What's new card, the update notice, and Settings › About. Version numbers are MAJOR.MINOR.CONTENT.PATCH (docs/VERSIONING.md; three parts before 2.2.0.1); patches are listed only in Settings › About. The newest entry must match package.json (checked by tests).",
   "releases": [
     {
+      "version": "4.0.0.0",
+      "date": "2026-11-29",
+      "kind": "major",
+      "title": "A puzzle every day",
+      "highlights": [
+        "A new scripture puzzle every day, the same for everyone: find it at the top of Home. Read the verses to solve it.",
+        "Two kinds so far: Who am I?, with clues from the scriptures, and Missing word, a verse with one word hidden.",
+        "After each puzzle, see the verses, why they matter, and one short step to keep going. Save it as a Discovery Card if you like.",
+        "A change to our promise: the daily puzzle shows today’s result and a streak. Nothing about your faith, testimony, or reflections is ever graded, and nobody is ranked.",
+        "Missed a day? Your streak keeps going with one grace day a week. Don’t want a streak at all? Settings › Study › Hide my streak.",
+        "Play past puzzles again from Past puzzles; practice never changes your streak."
+      ]
+    },
+    {
       "version": "3.3.0.0",
       "date": "2026-11-17",
       "kind": "minor",

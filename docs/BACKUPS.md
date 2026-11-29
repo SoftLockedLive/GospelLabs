@@ -26,12 +26,12 @@ Curated content (questions, investigations, passages, attributes) is part of the
 - Preferences: only those actually stored on this device are included (a setting you never changed is left out, so restoring it elsewhere leaves that device's choice alone). The Map's "last visited" time is device state, not a preference, and is never exported.
 - The export is read in one transaction, so it's a consistent snapshot, and it runs after any edits a closing page left in a safety copy have been recovered.
 
-## File format (version 4)
+## File format (version 5)
 
 ```json
 {
   "format": "gospel-labs-backup",
-  "version": 4,
+  "version": 5,
   "exportedAt": "2026-10-26T12:00:00.000Z",
   "investigations": [ { "id": "3f0c…", "dataVersion": 2, "title": "…", "…": "see below" } ],
   "study": {
@@ -80,6 +80,10 @@ Curated content (questions, investigations, passages, attributes) is part of the
     "journal": [
       { "id": "3c4d…", "dataVersion": 1, "createdAt": "…", "updatedAt": "…", "kind": "thought", "text": "…", "link": { "kind": "investigation", "contentId": "he-knows-how-to-help", "label": "He knows how to help · Step 2", "stepId": "notice" } },
       { "id": "7a8b…", "dataVersion": 1, "createdAt": "…", "updatedAt": "…", "kind": "tender-mercy", "text": "…" }
+    ],
+    "daily": [
+      { "id": "2026-12-01", "dataVersion": 1, "date": "2026-12-01", "puzzleId": "zacchaeus", "type": "who-am-i", "startedAt": "…", "completedAt": "…", "updatedAt": "…", "outcome": "solved", "cluesUsed": 2, "clueCount": 3 },
+      { "id": "2026-11-30", "dataVersion": 1, "date": "2026-11-30", "puzzleId": "john-3-16", "type": "verse-wordle", "startedAt": "…", "completedAt": "…", "updatedAt": "…", "outcome": "solved", "guesses": ["light", "loved"], "marks": ["caaaa", "ccccc"] }
     ]
   },
   "preferences": {
@@ -91,6 +95,8 @@ Curated content (questions, investigations, passages, attributes) is part of the
   }
 }
 ```
+
+A daily puzzle result (4.0) is one record per date, keyed by the date, saved when that day's puzzle is finished on the day and never changed afterwards (practice isn't stored). Merging keeps the copy completed first, not the one updated last. `marks` holds one letter per tile: `c` right spot, `p` in the word elsewhere, `a` not in the word. The streak, milestones and bests aren't stored: they're worked out from these records.
 
 A journal entry's `kind` is `thought` (the default), `tender-mercy`, or `question`, and its `text` is 1 to 20,000 characters. `link` is optional: the `kind` of place (`investigation`, `passage`, `attribute`, `connect`, or `card` for a Discovery Card, whose id is then the `contentId`), and `label`, how the place read when the entry was written, so the link still reads well if content changes later. A link to a step adds `stepId` (and `branchId` in a side question).
 
@@ -161,7 +167,7 @@ Preferences are applied only **after** the database import has succeeded. If app
 | --- | --- |
 | Empty, truncated, or non-JSON file | Rejected: "The file isn't valid JSON…" |
 | JSON that isn't a Gospel Labs backup | Rejected |
-| Backup from a newer version of the app (format 5 or later) | Rejected with a request to update the app |
+| Backup from a newer version of the app (format 6 or later) | Rejected with a request to update the app |
 | Missing or invalid version | Rejected |
 | No list of investigations | Rejected as damaged |
 | Files over 50 MB | Rejected before reading |
@@ -193,6 +199,8 @@ Skipped entries are listed in the preview by kind, position, id, and title or la
 `version` changes whenever an older app couldn't safely import the file. Gospel Labs 1.1 would import a version 3 file's investigations and silently leave out its study data (in Replace mode, deleting the study data on the device while looking like a complete restore), so 2.0 writes version 3, and 1.1 refuses those files with a request to update instead. Likewise 1.0 refuses version 2 and 3 files. (Verified against the 1.0 and 1.1 code: both answer a version 3 file with "This backup was made by a newer version of Gospel Labs (format 3).")
 
 For the same reason 3.0 writes version 4: Gospel Labs 2.0–2.2 read only the four study lists they know, so given a version 3 file with a journal in it, they would import everything else and silently leave the journal out, which in Replace mode would look like a complete restore. Instead they refuse version 4 files with a request to update. (Verified against the 2.0.0, 2.1.0, 2.2.0, and 2.2.0.1 code: each accepts up to version 3 and answers a version 4 file with "This backup was made by a newer version of Gospel Labs (format 4).") Preferences are unchanged in version 4.
+
+For the same reason 4.0 writes version 5: 3.0–3.3 read only the five study lists they know and would silently leave the daily puzzle history out, so they refuse version 5 files instead. Version 4 files import with an empty history. Preferences gain `hideStreak` ("Hide my streak").
 
 ### Compatibility
 
