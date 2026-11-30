@@ -1,7 +1,8 @@
 "use client";
 
 /**
- * The top of Home (4.5): today's puzzle, big, with Home's one primary button (Play). Once it's done, that button
+ * The top of Home (4.5): today's puzzle, big, with Home's one primary button (Play, or "Continue · 2 guesses"
+ * when it's half played, 4.6). Once it's done, that button
  * becomes "Keep playing" (the first pack puzzle not yet solved), and "More puzzles" lists a few of them; with no
  * new puzzle today the list shows too. From December 1 to January 6 the card wears a small star in the warm
  * `season` colour; nothing moves, so it's the same with reduced motion.
@@ -14,13 +15,15 @@ import { useToday } from "@/components/daily/use-today";
 import { ButtonLink, buttonClasses } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { daysBetween, localDateKey } from "@/domain/daily/date";
+import { dailyDraftId, draftProgressWords } from "@/domain/daily/drafts";
 import { puzzleForDate, puzzleNumber } from "@/domain/daily/rotation";
 import { DAILY_TYPE_LABELS, DAILY_TYPE_MINUTES } from "@/domain/daily/schema";
+import { puzzleDays } from "@/domain/daily/streak";
 import { cn } from "@/lib/cn";
 import { usePreferences } from "@/lib/preferences";
 import { dailyHistoryHref, dailyHref, puzzlesHref } from "@/lib/routes";
 import { isChristmasSeason } from "@/lib/season";
-import { useDailyResults, useExplorations } from "@/persistence/study-hooks";
+import { useDailyResults, useExplorations, usePuzzleDraft } from "@/persistence/study-hooks";
 import { keepPlaying, type KeepPlayingItem, type PackSummary } from "./keep-playing";
 
 const CARD = "w-full max-w-xl rounded-xl border bg-surface p-5 sm:p-6";
@@ -30,6 +33,7 @@ export function TodayPuzzle({ content, packs }: { content: DailyHomeContent; pac
   const results = useDailyResults();
   const packProgress = useExplorations("puzzle-pack");
   const { hideStreak } = usePreferences();
+  const draft = usePuzzleDraft(now ? dailyDraftId(localDateKey(now)) : null);
   if (content.puzzles.length === 0) return null;
   if (!now || results.status === "loading") return <PuzzleSkeleton />;
   const more = packProgress.status === "loading" ? [] : keepPlaying(packs, packProgress.status === "ready" ? packProgress.value : []);
@@ -41,7 +45,10 @@ export function TodayPuzzle({ content, packs }: { content: DailyHomeContent; pac
   const puzzle = started ? puzzleForDate(content.puzzles, today) : undefined;
   const done = records.some((result) => result.date === today);
   const number = puzzleNumber(content.schedule, today);
-  const streak = !hideStreak && streakWords(records, today) && <StreakLine results={records} today={today} className="font-normal text-muted" />;
+  const hasPuzzle = puzzleDays(content.puzzles);
+  const streak = !hideStreak && streakWords(records, today, hasPuzzle) && <StreakLine results={records} today={today} hasPuzzle={hasPuzzle} className="font-normal text-muted" />;
+  // Half played: "Continue · 2 guesses". A draft that doesn't fit today's puzzle is ignored.
+  const progress = puzzle && draft.status === "ready" && draft.value ? draftProgressWords(draft.value, puzzle) : null;
 
   if (puzzle && !done) {
     return (
@@ -56,7 +63,7 @@ export function TodayPuzzle({ content, packs }: { content: DailyHomeContent; pac
         </span>
         {streak && <span className="mt-3 block">{streak}</span>}
         <span className={cn(buttonClasses({ size: "lg" }), "mt-5 w-full group-hover:bg-accent-strong")}>
-          Play
+          {progress ? `Continue · ${progress}` : "Play"}
           <ArrowRight aria-hidden />
         </span>
       </Link>

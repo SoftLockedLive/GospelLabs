@@ -68,7 +68,7 @@ test("a database created by 1.1 opens in 2.0 with its investigation intact, and 
   await expect(page.getByRole("button", { name: "Export your old research" })).toBeVisible();
   const upgraded = await describeDatabase(page);
   expect(upgraded.version).toBeGreaterThan(VERSION_1_1);
-  expect(upgraded.stores).toEqual(["dailyResults", "discoveries", "explorations", "investigations", "journal", "personalConnections", "studyProgress"]);
+  expect(upgraded.stores).toEqual(["dailyResults", "discoveries", "explorations", "investigations", "journal", "personalConnections", "puzzleDrafts", "studyProgress"]);
   expect(await getRawRecord(page, RECORD_FROM_1_1.id)).toEqual(RECORD_FROM_1_1);
   await page.goto("/settings/data");
   await expect(page.getByRole("list", { name: "Saved on this device" }).getByRole("listitem").first()).toHaveText("1 research project");

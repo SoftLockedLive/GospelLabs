@@ -14,6 +14,7 @@ import { choiceOptions } from "@/domain/study/activities/choice";
 import { cn } from "@/lib/cn";
 import { ClueDots } from "./marks";
 import { RevealButton } from "./reveal-button";
+import { useReportProgress } from "./use-progress";
 
 interface WhoAmIGameProps {
   puzzle: WhoAmIPuzzle;
@@ -23,11 +24,24 @@ interface WhoAmIGameProps {
   confirmReveal?: boolean;
   /** Called on every move (a guess, a clue, a letter), so the page can keep this puzzle's date. */
   onMove?: () => void;
+  /** Where a half-played game stood (4.6): it carries on from here. */
+  initialState?: WhoAmIState;
+  /** Called with the state after every move that changed it, while the game is still going. */
+  onProgress?: (state: WhoAmIState) => void;
 }
 
-export function WhoAmIGame({ puzzle, onFinish, confirmReveal = false, onMove }: WhoAmIGameProps) {
-  const [state, setState] = useState<WhoAmIState>(() => startWhoAmI(puzzle));
-  const [feedback, setFeedback] = useState<Record<string, string>>({});
+export function WhoAmIGame({ puzzle, onFinish, confirmReveal = false, onMove, initialState, onProgress }: WhoAmIGameProps) {
+  const [state, setState] = useState<WhoAmIState>(() => initialState ?? startWhoAmI(puzzle));
+  useReportProgress(state, onProgress);
+  // A resumed game shows each wrong guess's feedback again.
+  const [feedback, setFeedback] = useState<Record<string, string>>(() =>
+    Object.fromEntries(
+      (initialState?.answer ?? []).flatMap((id) => {
+        const message = guessWhoAmI(puzzle, { examined: [], answer: [] }, id).feedback;
+        return message ? [[id, message]] : [];
+      }),
+    ),
+  );
   const [message, setMessage] = useState("");
   const [expanded, setExpanded] = useState<ReadonlySet<string>>(new Set());
   const toggle = (id: string) =>

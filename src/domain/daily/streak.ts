@@ -5,6 +5,10 @@
  *
  * A missed day is never shown as a failure: the streak just starts again,
  * and the words for that are gentle (see the components).
+ *
+ * Only a day that had a puzzle can be missed. A day with nothing scheduled
+ * (a gap in the calendar, or every day after the last written puzzle) is
+ * skipped: it neither adds to the streak nor uses a grace day.
  */
 import { addDays, daysBetween, type DateKey } from "./date";
 import type { DailyResult } from "./results";
@@ -16,6 +20,16 @@ import type { DailyResult } from "./results";
  * don't add to it.)
  */
 export const GRACE_RULE = { perDays: 7 } as const;
+
+/** Whether a date had a puzzle in the content. A day without one can't be missed. */
+export type PuzzleDays = (date: DateKey) => boolean;
+
+/** PuzzleDays for a list of dated puzzles. */
+export function puzzleDays(puzzles: Iterable<{ date: DateKey }>): PuzzleDays {
+  const scheduled = new Set<DateKey>();
+  for (const puzzle of puzzles) scheduled.add(puzzle.date);
+  return (date) => scheduled.has(date);
+}
 
 /** Streak lengths, in days played, that get a quiet note on the result screen. */
 export const STREAK_MILESTONES = [7, 14, 30] as const;
@@ -35,8 +49,9 @@ export interface Streak {
  * The current streak on `today`. Today not being played yet doesn't end it
  * (there's still time); a missed day is covered by grace if the next missed
  * day is at least `GRACE_RULE.perDays` days after it, counting back from today.
+ * A day for which `hasPuzzle` is false is passed over: it is never a miss.
  */
-export function currentStreak(dates: Iterable<DateKey>, today: DateKey): Streak {
+export function currentStreak(dates: Iterable<DateKey>, today: DateKey, hasPuzzle: PuzzleDays): Streak {
   const played = new Set(dates);
   const playedToday = played.has(today);
   const earliest = [...played].reduce<DateKey | null>((min, date) => (min === null || daysBetween(date, min) > 0 ? date : min), null);
@@ -51,6 +66,8 @@ export function currentStreak(dates: Iterable<DateKey>, today: DateKey): Streak 
       days++;
       continue;
     }
+    // Nothing to play that day (a calendar gap, or after the last written puzzle): not a miss.
+    if (!hasPuzzle(day)) continue;
     // Two missed days within the window: the newer one isn't covered, so the streak is what came after it.
     if (lastMiss !== null && daysBetween(day, lastMiss.day) < GRACE_RULE.perDays) return { days: lastMiss.days, graceDays: lastMiss.graceDays, playedToday };
     lastMiss = { day, days, graceDays };
@@ -68,11 +85,11 @@ export type Milestone = { kind: "days"; days: number } | { kind: "puzzles"; coun
  * The milestone reached by finishing today's puzzle, if any: a streak of
  * exactly 7, 14, or 30 days, or the 100th puzzle. Only on the day it's reached.
  */
-export function milestoneToday(results: readonly Pick<DailyResult, "date">[], today: DateKey): Milestone | null {
+export function milestoneToday(results: readonly Pick<DailyResult, "date">[], today: DateKey, hasPuzzle: PuzzleDays): Milestone | null {
   const played = dates(results);
   if (!played.includes(today)) return null;
   if ((PUZZLE_MILESTONES as readonly number[]).includes(results.length)) return { kind: "puzzles", count: results.length };
-  const { days } = currentStreak(played, today);
+  const { days } = currentStreak(played, today, hasPuzzle);
   if ((STREAK_MILESTONES as readonly number[]).includes(days)) return { kind: "days", days };
   return null;
 }

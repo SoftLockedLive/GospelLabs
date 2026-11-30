@@ -15,6 +15,7 @@ import type { DiscoveryCard } from "@/domain/study/user-data";
 import { DAILY_CONTENT } from "@/lib/daily-content";
 import { BACKUP_FROM_3_0 } from "@/persistence/legacy-fixtures";
 import { expectNoScoring, expectStored, readStore } from "./study-helpers";
+import { putStoredRecord } from "./study-raw-storage";
 
 const puzzleOn = <T extends Puzzle>(date: string) => {
   const puzzle = DAILY_CONTENT.puzzles.find((item) => item.date === date);
@@ -95,7 +96,7 @@ test("Who am I?: clues open one at a time, a wrong guess opens the next, and the
   // Share: spoiler-free, with the number, date, dots and link; never the streak.
   await main(page).getByRole("button", { name: "Share" }).click();
   const shared = await page.evaluate(() => (window as unknown as { __shared: string }).__shared);
-  expect(shared).toBe(`Gospel Labs daily puzzle #1 · Nov 29\nWho am I?\n●●○\n\nhttp://localhost:${process.env.E2E_PORT ?? 3210}/daily`);
+  expect(shared).toBe(`Gospel Labs daily puzzle #1 · Nov 29\nWho am I?\n●●○\n\nhttp://localhost:${process.env.E2E_PORT ?? 3210}/daily?date=2026-11-29`);
 
   // Save as a Discovery Card.
   await main(page).getByRole("button", { name: "Save as a Discovery Card" }).click();
@@ -315,4 +316,96 @@ test("replacing with a backup that has no puzzle history says the past puzzles w
   const dialog = page.getByRole("dialog", { name: "Import backup" });
   await dialog.getByText("Replace all my data").click();
   await expect(dialog).toContainText("This backup has no daily puzzle history, so your past puzzle results will be cleared.");
+});
+
+test("a half-played puzzle carries on after a reload, Home says Continue, and finishing clears the draft", async ({ page }) => {
+  const puzzle = puzzleOn<VerseWordlePuzzle>("2026-12-02");
+  await openOn(page, "2026-12-02");
+  const passage = main(page).getByRole("region", { name: "The passage" });
+  await typeGuess(page, "stair");
+  await expect(passage.locator("[data-verse]")).toHaveCount(2);
+  await expectStored<{ id: string }>(page, "puzzleDrafts", (records) => records.length === 1 && records[0].id === "daily:2026-12-02");
+
+  // A reload (or a killed tab) carries on: the guess, its marks, and the verse it opened.
+  await page.reload();
+  await expect(main(page).getByRole("list", { name: "Your guesses" })).toContainText("T, in the word, wrong spot");
+  await expect(passage.locator("[data-verse]")).toHaveCount(2);
+  await expect(main(page)).toContainText("5 guesses left");
+
+  // Home says how far it got.
+  await page.goto("/");
+  const card = main(page).getByRole("link", { name: /^Today’s puzzle · #4/ });
+  await expect(card.getByText("Continue · 1 guess", { exact: true })).toBeVisible();
+  await card.click();
+  await expect(main(page)).toContainText("5 guesses left");
+  await typeGuess(page, puzzle.answer.word);
+  await expect(main(page).getByRole("heading", { level: 2, name: "light" })).toBeVisible();
+  // The result keeps both guesses, and the draft is gone with it.
+  await expectStored<DailyResult>(page, "dailyResults", (records) => records[0]?.guesses?.join(",") === "stair,light");
+  expect(await readStore(page, "puzzleDrafts")).toEqual([]);
+  await page.goto("/");
+  await expect(main(page).getByRole("region", { name: "Today’s puzzle" })).toContainText("Today’s puzzle is done");
+});
+
+test("Who am I? carries on with its clues open and wrong guesses ruled out; practice resumes without a result", async ({ page }) => {
+  const puzzle = puzzleOn<WhoAmIPuzzle>("2026-11-29");
+  const wrong = puzzle.content.options.find((option) => option.id !== puzzle.answer.optionId)!;
+  await openOn(page, "2026-11-29");
+  await options(page).getByRole("button", { name: wrong.text, exact: true }).click();
+  await expect(main(page).getByRole("listitem", { name: "Clue 2" })).toBeVisible();
+  await expectStored(page, "puzzleDrafts", (records) => records.length === 1);
+  await page.reload();
+  await expect(main(page).getByRole("listitem", { name: "Clue 2" })).toBeVisible();
+  await expect(options(page).getByRole("button", { name: new RegExp(`^${wrong.text}`) })).toBeDisabled();
+  await page.goto("/");
+  await expect(main(page).getByRole("link", { name: /^Today’s puzzle · #1/ }).getByText("Continue · clue 2", { exact: true })).toBeVisible();
+
+  // The next day it's practice: it still carries on, and finishing it never writes a result.
+  await openOn(page, "2026-11-30", "/daily?date=2026-11-29");
+  await expect(main(page)).toContainText("Practice doesn’t change your streak.");
+  await expect(main(page).getByRole("listitem", { name: "Clue 2" })).toBeVisible();
+  await playWhoAmI(page, puzzle, { wrongFirst: false });
+  await expect(main(page).getByRole("heading", { level: 2, name: "Ruth" })).toBeVisible();
+  expect(await readStore(page, "dailyResults")).toEqual([]);
+  expect(await readStore(page, "puzzleDrafts")).toEqual([]);
+});
+
+test("a shared link opens the sharer's puzzle, and one dated after the reader's today never shows it", async ({ page }) => {
+  // The sharer's date, today for the reader too: today's puzzle, as today's.
+  await openOn(page, "2026-11-30", "/daily?date=2026-11-30");
+  await expect(main(page)).toContainText("Today’s puzzle · #2");
+  // A day behind the sharer (a time zone ahead): the reader's own today, never tomorrow's puzzle.
+  await openOn(page, "2026-11-30", "/daily?date=2026-12-01");
+  await expect(main(page).getByText("This puzzle opens tomorrow. Here’s today’s.")).toBeVisible();
+  await expect(main(page)).toContainText("Today’s puzzle · #2");
+  await expect(main(page)).toContainText("Monday, November 30");
+  await expect(main(page)).not.toContainText("Tuesday, December 1");
+  // A day ahead of the sharer: their puzzle, as practice.
+  await openOn(page, "2026-12-01", "/daily?date=2026-11-30");
+  await expect(main(page)).toContainText("Practice · #2");
+});
+
+test("after the last written puzzle, days with no puzzle never end the streak", async ({ page }) => {
+  // Open the app's database first (the puzzle page reads it), then store three played days, Jan 29–31.
+  await openOn(page, "2027-01-31");
+  await expect(main(page).getByRole("button", { name: "Show me the answer" })).toBeVisible();
+  for (const date of ["2027-01-29", "2027-01-30", "2027-01-31"]) {
+    const puzzle = puzzleOn(date);
+    await putStoredRecord(page, "dailyResults", {
+      id: date,
+      dataVersion: 1,
+      date,
+      puzzleId: puzzle.id,
+      type: puzzle.type,
+      startedAt: `${date}T12:00:00.000Z`,
+      completedAt: `${date}T12:05:00.000Z`,
+      updatedAt: `${date}T12:05:00.000Z`,
+      outcome: "revealed",
+    });
+  }
+  await openOn(page, "2027-02-03", "/daily/history");
+  await expect(main(page).locator("[data-daily-streak]").first()).toHaveText("3-day streak");
+  await expect(main(page)).not.toContainText("You missed a day");
+  await openOn(page, "2027-02-03", "/daily");
+  await expect(page.getByRole("heading", { level: 1, name: "No new puzzle today" })).toBeVisible();
 });

@@ -9,6 +9,7 @@
  */
 import { liveQuery } from "dexie";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import type { PuzzleDraft } from "@/domain/daily/drafts";
 import type { DailyResult } from "@/domain/daily/results";
 import type { CompileJournalInput, JournalEntry } from "@/domain/study/journal";
 import type { DiscoveryCard, Exploration, ExplorationKind, PersonalConnection, StudyProgress } from "@/domain/study/user-data";
@@ -129,6 +130,11 @@ export function useJournalEntry(id: string): LiveState<JournalEntry | undefined>
 /** Daily puzzle history: one result per date, most recently finished first. */
 export function useDailyResults(): LiveState<RecordList<DailyResult>> {
   return useLiveStudyQuery(() => study().daily.readAll(), "daily:all");
+}
+
+/** A half-played puzzle's draft (4.6), or undefined. A damaged one reads as none. */
+export function usePuzzleDraft(id: string | null): LiveState<PuzzleDraft | undefined> {
+  return useLiveStudyQuery(async () => (id ? study().drafts.get(id) : undefined), `draft:${id ?? "none"}`);
 }
 
 /**

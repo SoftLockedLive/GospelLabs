@@ -2,7 +2,8 @@
 
 /**
  * Today's puzzle, at the top of Home: its type, title, about how long it
- * takes, and the streak (unless hidden), then Play. Once it's done: done,
+ * takes, and the streak (unless hidden), then Play ("Continue · 2 guesses"
+ * when it's half played). Once it's done: done,
  * the streak, and a way to past puzzles. Nothing shows before the first
  * puzzle; with no puzzle today, it offers the practice archive.
  */
@@ -10,11 +11,13 @@ import { ArrowRight, Check, Puzzle } from "lucide-react";
 import Link from "next/link";
 import type { PuzzleSummary } from "@/domain/daily/card";
 import { daysBetween, localDateKey } from "@/domain/daily/date";
+import { dailyDraftId, draftProgressWords } from "@/domain/daily/drafts";
 import { puzzleForDate, puzzleNumber } from "@/domain/daily/rotation";
 import { DAILY_TYPE_LABELS, DAILY_TYPE_MINUTES, type DailySchedule } from "@/domain/daily/schema";
+import { puzzleDays } from "@/domain/daily/streak";
 import { usePreferences } from "@/lib/preferences";
 import { dailyHistoryHref, dailyHref } from "@/lib/routes";
-import { useDailyResults } from "@/persistence/study-hooks";
+import { useDailyResults, usePuzzleDraft } from "@/persistence/study-hooks";
 import { StreakLine } from "./streak";
 import { useToday } from "./use-today";
 
@@ -29,6 +32,7 @@ export function DailyHomeCard({ content }: { content: DailyHomeContent }) {
   const now = useToday();
   const results = useDailyResults();
   const { hideStreak } = usePreferences();
+  const draft = usePuzzleDraft(now ? dailyDraftId(localDateKey(now)) : null);
   if (!now || content.puzzles.length === 0) return null;
   const today = localDateKey(now);
   if (daysBetween(content.puzzles[0].date, today) < 0) return null;
@@ -36,6 +40,8 @@ export function DailyHomeCard({ content }: { content: DailyHomeContent }) {
   const puzzle = puzzleForDate(content.puzzles, today);
   const done = records.some((result) => result.date === today);
   const number = puzzleNumber(content.schedule, today);
+  const hasPuzzle = puzzleDays(content.puzzles);
+  const progress = puzzle && draft.status === "ready" && draft.value ? draftProgressWords(draft.value, puzzle) : null;
 
   if (!puzzle) {
     return (
@@ -56,7 +62,7 @@ export function DailyHomeCard({ content }: { content: DailyHomeContent }) {
         <Check aria-hidden className="size-5 shrink-0 text-green" />
         <span className="min-w-0 flex-1">
           <span className="block font-semibold text-fg">Today’s puzzle is done</span>
-          {!hideStreak && <StreakLine results={records} today={today} className="font-normal text-muted" />}
+          {!hideStreak && <StreakLine results={records} today={today} hasPuzzle={hasPuzzle} className="font-normal text-muted" />}
         </span>
         <span className="flex gap-4">
           <Link href={dailyHref()} className="inline-flex min-h-11 items-center text-sm font-semibold text-accent hover:text-accent-strong">
@@ -81,11 +87,11 @@ export function DailyHomeCard({ content }: { content: DailyHomeContent }) {
           <span>
             {puzzle.title} · About {DAILY_TYPE_MINUTES[puzzle.type]} min
           </span>
-          {!hideStreak && <StreakLine results={records} today={today} className="font-normal text-muted" />}
+          {!hideStreak && <StreakLine results={records} today={today} hasPuzzle={hasPuzzle} className="font-normal text-muted" />}
         </span>
       </span>
       <span className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-lg bg-accent px-4 text-[0.9375rem] font-semibold text-accent-fg group-hover:bg-accent-strong">
-        Play
+        {progress ? `Continue · ${progress}` : "Play"}
         <ArrowRight aria-hidden className="size-4" />
       </span>
     </Link>

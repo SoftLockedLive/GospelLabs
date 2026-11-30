@@ -20,11 +20,17 @@
  *      per date, keyed by the date). Purely additive, like versions 2 and 3:
  *      no other table or record changes, and older tabs (or a rollback) can
  *      still open the database and ignore the new table.
+ *   5  Gospel Labs 4.6: adds `puzzleDrafts` (a half-played puzzle, one per
+ *      daily date or pack puzzle, so a reload carries on). Purely additive,
+ *      like versions 2–4: no other table or record changes, so no data
+ *      migration runs, and a 4.5 tab (or a rollback) still opens the database
+ *      and ignores the table. Drafts are device state: never in a backup.
  *
  * New fields inside a record don't need a database version: their defaults
  * are filled in when older records are read (see the Zod schemas).
  */
 import Dexie, { type DexieOptions, type Table } from "dexie";
+import type { PuzzleDraft } from "@/domain/daily/drafts";
 import type { DailyResult } from "@/domain/daily/results";
 import type { Investigation } from "@/domain/investigation";
 import type { JournalEntry } from "@/domain/study/journal";
@@ -40,6 +46,7 @@ export class GospelLabsDatabase extends Dexie {
   explorations!: Table<Exploration, string>;
   journal!: Table<JournalEntry, string>;
   dailyResults!: Table<DailyResult, string>;
+  puzzleDrafts!: Table<PuzzleDraft, string>;
 
   constructor(name: string = DATABASE_NAME, options?: DexieOptions) {
     super(name, options);
@@ -59,6 +66,10 @@ export class GospelLabsDatabase extends Dexie {
     this.version(4).stores({
       // The id is the puzzle's date ("2026-11-30").
       dailyResults: "id, completedAt",
+    });
+    this.version(5).stores({
+      // "daily:2026-11-30" or "pack:<pack>:<puzzle>"; updatedAt for clearing old drafts.
+      puzzleDrafts: "id, updatedAt",
     });
   }
 }

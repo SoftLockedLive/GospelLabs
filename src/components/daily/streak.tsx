@@ -11,18 +11,30 @@ import { Flame, Sprout } from "lucide-react";
 import { useEffect, useState } from "react";
 import { addDays, type DateKey, WEEKDAYS, weekdayOf } from "@/domain/daily/date";
 import type { DailyResult } from "@/domain/daily/results";
-import { currentStreak, dates, type Milestone } from "@/domain/daily/streak";
+import { currentStreak, dates, type Milestone, type PuzzleDays } from "@/domain/daily/streak";
 import { cn } from "@/lib/cn";
 
-export function streakWords(results: readonly Pick<DailyResult, "date">[], today: DateKey): string | null {
-  const { days, playedToday } = currentStreak(dates(results), today);
+/** `hasPuzzle` says which days had a puzzle: a day without one is never a miss (streak.ts). */
+export function streakWords(results: readonly Pick<DailyResult, "date">[], today: DateKey, hasPuzzle: PuzzleDays): string | null {
+  const { days, playedToday } = currentStreak(dates(results), today, hasPuzzle);
   if (days > 0) return `${days}-day streak`;
   if (results.length === 0) return null;
-  return playedToday ? null : "Play today to start a new streak";
+  // No puzzle today: nothing to invite to.
+  return playedToday || !hasPuzzle(today) ? null : "Play today to start a new streak";
 }
 
-export function StreakLine({ results, today, className }: { results: readonly Pick<DailyResult, "date">[]; today: DateKey; className?: string }) {
-  const words = streakWords(results, today);
+export function StreakLine({
+  results,
+  today,
+  hasPuzzle,
+  className,
+}: {
+  results: readonly Pick<DailyResult, "date">[];
+  today: DateKey;
+  hasPuzzle: PuzzleDays;
+  className?: string;
+}) {
+  const words = streakWords(results, today, hasPuzzle);
   if (!words) return null;
   const active = !words.startsWith("Play");
   return (
@@ -37,10 +49,10 @@ const DAY_LETTERS = ["S", "M", "T", "W", "T", "F", "S"] as const;
 
 /**
  * This calendar week, Sunday to Saturday, as lights under their day letters: a filled light for a day played,
- * a plain ring for a day missed, a dashed ring for a day still to come, and today ringed and its letter bold.
- * The lights come in one after another (none with reduced motion).
+ * a plain ring for a day missed, a dashed ring for a day still to come or a day with no puzzle (it can't be
+ * missed), and today ringed and its letter bold. The lights come in one after another (none with reduced motion).
  */
-export function WeekLights({ results, today }: { results: readonly Pick<DailyResult, "date">[]; today: DateKey }) {
+export function WeekLights({ results, today, hasPuzzle }: { results: readonly Pick<DailyResult, "date">[]; today: DateKey; hasPuzzle: PuzzleDays }) {
   const played = new Set(dates(results));
   const sunday = addDays(today, -WEEKDAYS.indexOf(weekdayOf(today)));
   const week = DAY_LETTERS.map((letter, i) => ({ letter, day: addDays(sunday, i) }));
@@ -49,7 +61,7 @@ export function WeekLights({ results, today }: { results: readonly Pick<DailyRes
     <span data-daily-streak role="img" aria-label={`Played ${count} ${count === 1 ? "day" : "days"} this week`} className="inline-flex items-end gap-2">
       {week.map(({ letter, day }, index) => {
         const isToday = day === today;
-        const future = day > today;
+        const open = day > today || !hasPuzzle(day);
         return (
           <span key={day} aria-hidden className="flex w-4 flex-col items-center gap-1.5">
             <span className={cn("text-[0.6875rem] leading-none", isToday ? "font-bold text-fg" : "font-medium text-subtle")}>{letter}</span>
@@ -57,7 +69,7 @@ export function WeekLights({ results, today }: { results: readonly Pick<DailyRes
               style={{ "--motion-index": index } as React.CSSProperties}
               className={cn(
                 "motion-reveal size-3 rounded-full border-2",
-                played.has(day) ? "border-fg bg-fg" : future ? "border-dashed border-line-strong" : "border-line-strong",
+                played.has(day) ? "border-fg bg-fg" : open ? "border-dashed border-line-strong" : "border-line-strong",
                 isToday && "ring-2 ring-accent ring-offset-2 ring-offset-canvas",
               )}
             />

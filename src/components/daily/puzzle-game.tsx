@@ -4,8 +4,13 @@
  * The game for a puzzle of any type, shared by the daily puzzle page and puzzle packs. Each game reports how it
  * went as a ResultDetail: what the result screen shows, and what today's result stores.
  */
+import type { ConnectionsState } from "@/domain/daily/connections";
+import type { PuzzleProgress } from "@/domain/daily/drafts";
 import { connectionsDetail, detectiveDetail, whoAmIDetail, wordleDetail, type ResultDetail } from "@/domain/daily/results";
 import type { Puzzle } from "@/domain/daily/schema";
+import type { DetectiveState } from "@/domain/daily/verse-detective";
+import type { WordleState } from "@/domain/daily/verse-wordle";
+import type { WhoAmIState } from "@/domain/daily/who-am-i";
 import { ConnectionsGame } from "./connections-game";
 import { VerseDetectiveGame } from "./verse-detective-game";
 import { VerseWordleGame } from "./verse-wordle-game";
@@ -18,6 +23,10 @@ export interface PuzzleGameProps {
   confirmReveal?: boolean;
   /** Called on every move, so the page can keep this puzzle's date. */
   onMove?: () => void;
+  /** A half-played game to carry on from (4.6): checked against this puzzle by restoreProgress. */
+  initial?: PuzzleProgress;
+  /** The game's state after every move that changed it, while it's still going: saved as a draft. */
+  onProgress?: (state: PuzzleProgress) => void;
 }
 
 /** A short tap of the phone on a solve, where it can (never with motion turned off). */
@@ -30,8 +39,8 @@ function celebrate() {
   }
 }
 
-export function PuzzleGame({ puzzle, onFinish: report, confirmReveal, onMove }: PuzzleGameProps) {
-  const shared = { confirmReveal, onMove };
+export function PuzzleGame({ puzzle, onFinish: report, confirmReveal, onMove, initial, onProgress }: PuzzleGameProps) {
+  const shared = { confirmReveal, onMove, onProgress };
   const onFinish = (detail: ResultDetail) => {
     if (detail.outcome === "solved") celebrate();
     report(detail);
@@ -42,6 +51,7 @@ export function PuzzleGame({ puzzle, onFinish: report, confirmReveal, onMove }: 
         <WhoAmIGame
           {...shared}
           puzzle={puzzle}
+          initialState={initial as WhoAmIState | undefined}
           onFinish={(state, outcome) => onFinish(whoAmIDetail(puzzle, state, outcome))}
         />
       );
@@ -50,6 +60,7 @@ export function PuzzleGame({ puzzle, onFinish: report, confirmReveal, onMove }: 
         <VerseWordleGame
           {...shared}
           puzzle={puzzle}
+          initialState={initial as WordleState | undefined}
           onFinish={(state, outcome) => onFinish(wordleDetail(puzzle.answer.word, state, outcome))}
         />
       );
@@ -58,10 +69,11 @@ export function PuzzleGame({ puzzle, onFinish: report, confirmReveal, onMove }: 
         <VerseDetectiveGame
           {...shared}
           puzzle={puzzle}
+          initialState={initial as DetectiveState | undefined}
           onFinish={(state, outcome) => onFinish(detectiveDetail(puzzle, state, outcome))}
         />
       );
     case "connections":
-      return <ConnectionsGame {...shared} puzzle={puzzle} onFinish={(state, outcome) => onFinish(connectionsDetail(state, outcome))} />;
+      return <ConnectionsGame {...shared} puzzle={puzzle} initialState={initial as ConnectionsState | undefined} onFinish={(state, outcome) => onFinish(connectionsDetail(state, outcome))} />;
   }
 }

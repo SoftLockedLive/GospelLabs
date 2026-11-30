@@ -12,7 +12,7 @@ import type { PuzzleSummary } from "@/domain/daily/card";
 import { daysBetween, formatShortDateKey, localDateKey } from "@/domain/daily/date";
 import type { DailyResult } from "@/domain/daily/results";
 import { DAILY_TYPE_LABELS } from "@/domain/daily/schema";
-import { currentStreak, dates, personalBests } from "@/domain/daily/streak";
+import { currentStreak, dates, personalBests, puzzleDays } from "@/domain/daily/streak";
 import { usePreferences } from "@/lib/preferences";
 import { dailyHref } from "@/lib/routes";
 import { useDailyResults } from "@/persistence/study-hooks";
@@ -37,6 +37,7 @@ export function HistoryView({ puzzles }: { puzzles: PuzzleSummary[] }) {
   const records = results.status === "ready" ? results.value.records : [];
   const shown = puzzles.filter((puzzle) => daysBetween(puzzle.date, today) >= 0).sort((a, b) => b.date.localeCompare(a.date));
   const bests = personalBests(records);
+  const hasPuzzle = puzzleDays(puzzles);
 
   return (
     <div className="flex flex-col gap-8">
@@ -47,9 +48,9 @@ export function HistoryView({ puzzles }: { puzzles: PuzzleSummary[] }) {
       )}
       {!hideStreak && records.length > 0 && (
         <section aria-label="Your streak" className="flex flex-col gap-1.5">
-          <StreakLine results={records} today={today} className="text-base" />
+          <StreakLine results={records} today={today} hasPuzzle={hasPuzzle} className="text-base" />
           {/* Only once a missed day has been covered: before that it would explain something that hasn't happened. */}
-          {currentStreak(dates(records), today).graceDays > 0 && (
+          {currentStreak(dates(records), today, hasPuzzle).graceDays > 0 && (
             <p data-daily-streak className="text-sm leading-relaxed text-muted">
               You missed a day, and your streak kept going: one missed day a week is fine.
             </p>

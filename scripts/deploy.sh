@@ -19,6 +19,11 @@ if [ -n "$(git status --porcelain)" ]; then
   echo "Note: you have uncommitted changes; deploying them anyway."
 fi
 
+# The tests first, the runway alarm among them (src/lib/daily-runway.test.ts: at least 21 puzzle days written
+# after today). Any failure stops here, before anything is built or uploaded.
+echo "Running the tests..."
+npx vitest run || { echo "Tests failed; not deploying." >&2; exit 1; }
+
 rm -rf out
 npm run build
 [ -f out/index.html ] || { echo "Build did not produce out/index.html; not deploying." >&2; exit 1; }

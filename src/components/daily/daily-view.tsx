@@ -3,22 +3,27 @@
 /**
  * The daily puzzle page. Today's date is read once, when the page opens, on
  * this device's own calendar, so the puzzle never changes mid-game at
- * midnight. ?date= or ?puzzle= opens a past puzzle as practice (never a
- * future one). With no puzzle for today, the practice archive is shown.
+ * midnight. ?date= or ?puzzle= opens a past puzzle as practice, and
+ * today's as today's (a shared result links its own date). A puzzle dated
+ * after this device's today is never shown, even when a link from a time
+ * zone ahead asks for it: the page says it opens later and shows today's.
+ * With no puzzle for today, the practice archive is shown. A half-played
+ * puzzle carries on where it was left (resumable-game.tsx).
  */
 import { CalendarDays } from "lucide-react";
 import { useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { puzzleSummary } from "@/domain/daily/card";
 import { ButtonLink } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Skeleton, SkeletonText } from "@/components/ui/skeleton";
-import { daysBetween, formatLongDateKey, isDateKey, localDateKey, type DateKey } from "@/domain/daily/date";
+import { daysBetween, formatLongDateKey, localDateKey, type DateKey } from "@/domain/daily/date";
+import { dailyDraftId } from "@/domain/daily/drafts";
 import { keepGoing, type StepSummary } from "@/domain/daily/keep-going";
 import { puzzleResult, type DailyResult, type ResultDetail } from "@/domain/daily/results";
-import { pastPuzzles, puzzleForDate, puzzleNumber } from "@/domain/daily/rotation";
+import { pastPuzzles, puzzleForDate, puzzleNumber, requestedDate } from "@/domain/daily/rotation";
 import { DAILY_TYPE_LABELS, type DailyPuzzle, type DailySchedule } from "@/domain/daily/schema";
-import { milestoneToday } from "@/domain/daily/streak";
+import { milestoneToday, puzzleDays } from "@/domain/daily/streak";
 import { usePreferences } from "@/lib/preferences";
 import { connectHref, dailyHistoryHref } from "@/lib/routes";
 import { useDailyResults } from "@/persistence/study-hooks";
@@ -26,19 +31,13 @@ import { toStorageError } from "@/persistence/storage-errors";
 import { saveDailyResult } from "./daily-storage";
 import { useToday } from "./use-today";
 import { PuzzleList } from "./history-view";
-import { PuzzleGame } from "./puzzle-game";
+import { ResumableGame } from "./resumable-game";
 import { ResultView } from "./result-view";
 
 export interface DailyViewProps {
   puzzles: DailyPuzzle[];
   schedule: Pick<DailySchedule, "startDate">;
   steps: StepSummary[];
-}
-
-/** Which date the page is for: a past date asked for by ?date= or ?puzzle=, else today. */
-function targetDate(puzzles: readonly DailyPuzzle[], today: DateKey, params: URLSearchParams): DateKey {
-  const asked = params.get("date") ?? puzzles.find((puzzle) => puzzle.id === params.get("puzzle"))?.date ?? null;
-  return asked && isDateKey(asked) && daysBetween(asked, today) > 0 ? asked : today;
 }
 
 export function DailyView({ puzzles, schedule, steps }: DailyViewProps) {
@@ -55,10 +54,11 @@ export function DailyView({ puzzles, schedule, steps }: DailyViewProps) {
 
   if (!fresh || results.status === "loading") return <DailyLoading />;
   const today = pinned ?? fresh;
-  const date = targetDate(puzzles, today, params);
+  const { date, later } = requestedDate(puzzles, today, { date: params.get("date"), puzzle: params.get("puzzle") });
   const stored = results.status === "ready" ? results.value.records : [];
   return (
     <DailyFor
+      later={later}
       // A new date (a link to another puzzle) starts fresh.
       key={date}
       date={date}
@@ -76,6 +76,8 @@ export function DailyView({ puzzles, schedule, steps }: DailyViewProps) {
 
 interface DailyForProps extends DailyViewProps {
   date: DateKey;
+  /** A date after today that a link asked for: said, never shown. */
+  later?: DateKey;
   today: DateKey;
   results: DailyResult[];
   showStreak: boolean;
@@ -84,8 +86,7 @@ interface DailyForProps extends DailyViewProps {
   onBusy: (busy: boolean) => void;
 }
 
-function DailyFor({ date, today, puzzles, schedule, steps, results, showStreak, storageError, onBusy }: DailyForProps) {
-  const [startedAt] = useState(() => new Date());
+function DailyFor({ date, later, today, puzzles, schedule, steps, results, showStreak, storageError, onBusy }: DailyForProps) {
   const [practice, setPractice] = useState<{ round: number; detail?: ResultDetail }>({ round: 0 });
   const [justSaved, setJustSaved] = useState<DailyResult | null>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
@@ -93,8 +94,10 @@ function DailyFor({ date, today, puzzles, schedule, steps, results, showStreak, 
   const isToday = date === today;
   const puzzle = puzzleForDate(puzzles, date);
   const number = puzzleNumber(schedule, date);
+  const hasPuzzle = puzzleDays(puzzles);
+  const notYet = later && <OpensLater date={later} today={today} showingToday={!!puzzle} />;
 
-  if (!puzzle) return <NoPuzzleToday puzzles={puzzles} today={today} results={results} showStreak={showStreak} />;
+  if (!puzzle) return <NoPuzzleToday puzzles={puzzles} today={today} results={results} showStreak={showStreak} notice={notYet} />;
 
   const stored = justSaved ?? results.find((result) => result.date === date);
   const next = keepGoing(puzzle, steps);
@@ -128,6 +131,7 @@ function DailyFor({ date, today, puzzles, schedule, steps, results, showStreak, 
 
   const showResult = (detail: ResultDetail, mode: "today" | "practice", onPlayAgain?: () => void) => (
     <div className="flex flex-col gap-8">
+      {notYet}
       {header}
       {saveError && (
         <p role="alert" className="rounded-xl bg-danger-soft p-4 text-sm text-fg">
@@ -143,8 +147,9 @@ function DailyFor({ date, today, puzzles, schedule, steps, results, showStreak, 
         mode={mode}
         today={today}
         results={results}
+        hasPuzzle={hasPuzzle}
         showStreak={showStreak}
-        milestone={mode === "today" ? milestoneToday(justSaved && !results.some((r) => r.date === date) ? [...results, justSaved] : results, today) : null}
+        milestone={mode === "today" ? milestoneToday(justSaved && !results.some((r) => r.date === date) ? [...results, justSaved] : results, today, hasPuzzle) : null}
         next={next}
         onPlayAgain={onPlayAgain}
       />
@@ -158,9 +163,9 @@ function DailyFor({ date, today, puzzles, schedule, steps, results, showStreak, 
   // A past day that was played on the day: its result, with practice offered.
   if (!isToday && stored && practice.round === 0) return showResult(stored, "practice", () => setPractice({ round: 1 }));
 
-  const input = { puzzle, date, startedAt, completedAt: new Date() };
   return (
     <div className="flex flex-col gap-6">
+      {notYet}
       {header}
       {!isToday && <p className="border-l-2 border-line-strong pl-3 text-sm text-muted">{showStreak ? "Practice doesn’t change your streak." : "Play it as often as you like."}</p>}
       {storageError && isToday && (
@@ -168,19 +173,47 @@ function DailyFor({ date, today, puzzles, schedule, steps, results, showStreak, 
           Your past results couldn’t be loaded, so today’s may not be saved. {storageError}
         </p>
       )}
-      <PuzzleGame
+      <ResumableGame
         key={practice.round}
+        // One draft per date: today's, or a past date's practice. Only today's ever becomes a result.
+        draftId={dailyDraftId(date)}
+        kind="daily"
+        date={date}
+        // Today's draft goes with its result, in one transaction (recordDailyResult), so it's kept if that fails.
+        clearOnFinish={!isToday}
         puzzle={puzzle}
         confirmReveal={isToday}
         onMove={() => onBusy(true)}
-        onFinish={(detail) => finish(detail, puzzleResult({ ...input, completedAt: new Date() }, detail))}
+        onFinish={(detail, startedAt) => finish(detail, puzzleResult({ puzzle, date, startedAt, completedAt: new Date() }, detail))}
       />
     </div>
   );
 }
 
+/** A link asked for a puzzle after this device's today (sent from a time zone ahead): it isn't shown yet. */
+function OpensLater({ date, today, showingToday }: { date: DateKey; today: DateKey; showingToday: boolean }) {
+  return (
+    <p data-opens-later className="rounded-xl bg-surface-sunken p-4 text-sm text-fg">
+      {daysBetween(today, date) === 1 ? "This puzzle opens tomorrow." : `This puzzle opens on ${formatLongDateKey(date)}.`}
+      {showingToday && " Here’s today’s."}
+    </p>
+  );
+}
+
 /** No puzzle for today: the practice archive, never a blank page. */
-function NoPuzzleToday({ puzzles, today, results, showStreak }: { puzzles: DailyPuzzle[]; today: DateKey; results: DailyResult[]; showStreak: boolean }) {
+function NoPuzzleToday({
+  puzzles,
+  today,
+  results,
+  showStreak,
+  notice,
+}: {
+  puzzles: DailyPuzzle[];
+  today: DateKey;
+  results: DailyResult[];
+  showStreak: boolean;
+  notice?: ReactNode;
+}) {
   const past = pastPuzzles(puzzles, today);
   if (past.length === 0) {
     const first = puzzles[0];
@@ -196,6 +229,7 @@ function NoPuzzleToday({ puzzles, today, results, showStreak }: { puzzles: Daily
   }
   return (
     <div className="flex flex-col gap-6">
+      {notice}
       <header className="flex flex-col gap-2">
         <p className="kicker text-muted">{formatLongDateKey(today)}</p>
         <h1 className="text-title text-fg">No new puzzle today</h1>

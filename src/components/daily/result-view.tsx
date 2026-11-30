@@ -19,10 +19,10 @@ import type { StepSummary } from "@/domain/daily/keep-going";
 import type { DailyResult, ResultDetail } from "@/domain/daily/results";
 import type { Puzzle } from "@/domain/daily/schema";
 import { shareText } from "@/domain/daily/share";
-import { currentStreak, dates, type Milestone } from "@/domain/daily/streak";
+import { currentStreak, dates, type Milestone, type PuzzleDays } from "@/domain/daily/streak";
 import { answerPhrase } from "@/domain/daily/verse-detective";
 import { decodeMarks } from "@/domain/daily/verse-wordle";
-import { connectHref, dailyHistoryHref, explorerHref, notebookHref, puzzlesHref } from "@/lib/routes";
+import { connectHref, dailyHistoryHref, dailyHref, explorerHref, notebookHref, puzzlesHref } from "@/lib/routes";
 import { useDiscoveryCards } from "@/persistence/study-hooks";
 import { toStorageError } from "@/persistence/storage-errors";
 import { saveDailyCard } from "./daily-storage";
@@ -43,6 +43,8 @@ interface ResultViewProps {
   mode: "today" | "practice" | "pack";
   today: DateKey;
   results: readonly DailyResult[];
+  /** Which days had a puzzle, for the streak (a day without one is never missed). */
+  hasPuzzle: PuzzleDays;
   showStreak: boolean;
   milestone: Milestone | null;
   next?: StepSummary;
@@ -53,7 +55,7 @@ interface ResultViewProps {
   packLinks?: readonly { href: string; label: string; primary?: boolean }[];
 }
 
-export function ResultView({ puzzle, detail, number, mode, today, results, showStreak, milestone, next, onPlayAgain, packLinks, focusHeading = false }: ResultViewProps) {
+export function ResultView({ puzzle, detail, number, mode, today, results, hasPuzzle, showStreak, milestone, next, onPlayAgain, packLinks, focusHeading = false }: ResultViewProps) {
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     if (focusHeading) heading.current?.focus({ preventScroll: false });
@@ -79,7 +81,7 @@ export function ResultView({ puzzle, detail, number, mode, today, results, showS
         </h2>
         {(puzzle.type === "verse-wordle" || puzzle.type === "verse-detective") && <p className="scripture-caps text-muted">{answer}</p>}
         <ResultMarks puzzle={puzzle} detail={detail} />
-        {mode === "today" && showStreak && <StreakHero results={results} today={today} />}
+        {mode === "today" && showStreak && <StreakHero results={results} today={today} hasPuzzle={hasPuzzle} />}
         {mode === "today" && showStreak && milestone && <MilestoneNote milestone={milestone} />}
       </section>
 
@@ -191,16 +193,16 @@ function AnswerVerses({ puzzle }: { puzzle: Puzzle }) {
 }
 
 /** The streak as the result's second hero: the number, big, and this week's lights (Sunday to Saturday). */
-function StreakHero({ results, today }: { results: readonly DailyResult[]; today: DateKey }) {
-  const { days } = currentStreak(dates(results), today);
-  if (days === 0) return <StreakLine results={results} today={today} />;
+function StreakHero({ results, today, hasPuzzle }: { results: readonly DailyResult[]; today: DateKey; hasPuzzle: PuzzleDays }) {
+  const { days } = currentStreak(dates(results), today, hasPuzzle);
+  if (days === 0) return <StreakLine results={results} today={today} hasPuzzle={hasPuzzle} />;
   return (
     <div data-daily-streak className="flex flex-wrap items-center gap-x-6 gap-y-3">
       <p className="flex items-baseline gap-2 text-fg">
         <span className="font-serif text-[2.5rem] leading-none font-medium tabular-nums">{days}</span>{" "}
         <span className="text-base font-semibold">day streak</span>
       </p>
-      <WeekLights results={results} today={today} />
+      <WeekLights results={results} today={today} hasPuzzle={hasPuzzle} />
     </div>
   );
 }
@@ -313,7 +315,7 @@ function ShareResult({ puzzle, detail, number, date }: { puzzle: Puzzle; detail:
       tapsUsed: detail.tapsUsed,
       phraseCount: detail.phraseCount,
       tries: detail.tries,
-      url: `${window.location.origin}/daily`,
+      url: `${window.location.origin}${dailyHref({ date })}`,
     });
     try {
       if (navigator.share) {

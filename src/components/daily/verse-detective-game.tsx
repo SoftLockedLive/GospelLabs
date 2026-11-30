@@ -13,6 +13,7 @@ import type { PuzzleOutcome } from "@/domain/daily/who-am-i";
 import { cn } from "@/lib/cn";
 import { ClueDots } from "./marks";
 import { RevealButton } from "./reveal-button";
+import { useReportProgress } from "./use-progress";
 
 interface VerseDetectiveGameProps {
   puzzle: VerseDetectivePuzzle;
@@ -21,10 +22,15 @@ interface VerseDetectiveGameProps {
   confirmReveal?: boolean;
   /** Called on every move, so the page can keep this puzzle's date. */
   onMove?: () => void;
+  /** Where a half-played game stood (4.6): it carries on from here. */
+  initialState?: DetectiveState;
+  /** Called with the state after every move that changed it, while the game is still going. */
+  onProgress?: (state: DetectiveState) => void;
 }
 
-export function VerseDetectiveGame({ puzzle, onFinish, confirmReveal = false, onMove }: VerseDetectiveGameProps) {
-  const [state, setState] = useState<DetectiveState>(startDetective);
+export function VerseDetectiveGame({ puzzle, onFinish, confirmReveal = false, onMove, initialState, onProgress }: VerseDetectiveGameProps) {
+  const [state, setState] = useState<DetectiveState>(() => initialState ?? startDetective());
+  useReportProgress(state, onProgress);
   const [message, setMessage] = useState("");
   const finished = useRef(false);
   const { phrases, paraphrase } = puzzle.content;

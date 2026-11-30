@@ -25,6 +25,7 @@ import type { PuzzleOutcome } from "@/domain/daily/who-am-i";
 import { cn } from "@/lib/cn";
 import { GuessGrid } from "./marks";
 import { RevealButton } from "./reveal-button";
+import { useReportProgress } from "./use-progress";
 import { LetterKeyboard } from "./letter-keyboard";
 
 interface VerseWordleGameProps {
@@ -34,6 +35,10 @@ interface VerseWordleGameProps {
   confirmReveal?: boolean;
   /** Called on every move (a guess, a clue, a letter), so the page can keep this puzzle's date. */
   onMove?: () => void;
+  /** Where a half-played game stood (4.6): it carries on from here. */
+  initialState?: WordleState;
+  /** Called with the state after every move that changed it, while the game is still going. */
+  onProgress?: (state: WordleState) => void;
 }
 
 const REASONS = {
@@ -42,8 +47,9 @@ const REASONS = {
   over: "",
 } as const;
 
-export function VerseWordleGame({ puzzle, onFinish, confirmReveal = false, onMove }: VerseWordleGameProps) {
-  const [state, setState] = useState<WordleState>(startWordle);
+export function VerseWordleGame({ puzzle, onFinish, confirmReveal = false, onMove, initialState, onProgress }: VerseWordleGameProps) {
+  const [state, setState] = useState<WordleState>(() => initialState ?? startWordle());
+  useReportProgress(state, onProgress);
   const [typed, setTyped] = useState("");
   const [message, setMessage] = useState("");
   // The marks of the last guess in words, for screen readers only: the tiles and keys show them on screen.

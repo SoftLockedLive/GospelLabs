@@ -16,6 +16,7 @@ import type { PuzzleOutcome } from "@/domain/daily/who-am-i";
 import { cn } from "@/lib/cn";
 import { MistakeMarks } from "./marks";
 import { RevealButton } from "./reveal-button";
+import { useReportProgress } from "./use-progress";
 
 interface ConnectionsGameProps {
   puzzle: ConnectionsPuzzle;
@@ -24,10 +25,15 @@ interface ConnectionsGameProps {
   confirmReveal?: boolean;
   /** Called on every move, so the page can keep this puzzle's date. */
   onMove?: () => void;
+  /** Where a half-played game stood (4.6): it carries on from here. */
+  initialState?: ConnectionsState;
+  /** Called with the state after every move that changed it, while the game is still going. */
+  onProgress?: (state: ConnectionsState) => void;
 }
 
-export function ConnectionsGame({ puzzle, onFinish, confirmReveal = false, onMove }: ConnectionsGameProps) {
-  const [state, setState] = useState<ConnectionsState>(startConnections);
+export function ConnectionsGame({ puzzle, onFinish, confirmReveal = false, onMove, initialState, onProgress }: ConnectionsGameProps) {
+  const [state, setState] = useState<ConnectionsState>(() => initialState ?? startConnections());
+  useReportProgress(state, onProgress);
   const [picked, setPicked] = useState<string[]>([]);
   const [message, setMessage] = useState("");
   const finished = useRef(false);

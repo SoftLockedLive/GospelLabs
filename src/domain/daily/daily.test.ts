@@ -6,7 +6,7 @@ import { dailyResultSchema, firstCompletion, puzzleResult, whoAmIDetail, wordleD
 import { pastPuzzles, puzzleForDate, puzzleNumber, scheduledType, scheduleGaps } from "./rotation";
 import { dailyPuzzleSchema, type VerseWordlePuzzle, type WhoAmIPuzzle } from "./schema";
 import { clueDots, shareText } from "./share";
-import { currentStreak, GRACE_RULE, milestoneToday, personalBests } from "./streak";
+import { currentStreak, GRACE_RULE, milestoneToday, personalBests, puzzleDays } from "./streak";
 import { blankedVerse, decodeMarks, encodeMarks, keyboardMarks, markGuess, openVerses, revealWordle, startWordle, submitGuess } from "./verse-wordle";
 import { guessWhoAmI, openNextClue, revealWhoAmI, startWhoAmI } from "./who-am-i";
 import { containsLonger, countWord, mentions } from "./words";
@@ -272,56 +272,101 @@ describe("Missing word", () => {
 
 describe("streak", () => {
   const run = (from: string, days: number) => Array.from({ length: days }, (_, i) => addDays(from, i));
+  /** A calendar with a puzzle every day (the tests before 4.6, when every day had one). */
+  const EVERY_DAY = () => true;
 
   it("counts days played up to today, and isn't ended by today not being played yet", () => {
-    expect(currentStreak(run("2026-12-01", 3), "2026-12-03")).toEqual({ days: 3, graceDays: 0, playedToday: true });
-    expect(currentStreak(run("2026-12-01", 3), "2026-12-04")).toEqual({ days: 3, graceDays: 0, playedToday: false });
-    expect(currentStreak([], "2026-12-04").days).toBe(0);
+    expect(currentStreak(run("2026-12-01", 3), "2026-12-03", EVERY_DAY)).toEqual({ days: 3, graceDays: 0, playedToday: true });
+    expect(currentStreak(run("2026-12-01", 3), "2026-12-04", EVERY_DAY)).toEqual({ days: 3, graceDays: 0, playedToday: false });
+    expect(currentStreak([], "2026-12-04", EVERY_DAY).days).toBe(0);
   });
 
   it(`covers one missed day per ${GRACE_RULE.perDays} days`, () => {
     // Played Dec 1–3, missed Dec 4, played Dec 5–6.
     const played = [...run("2026-12-01", 3), ...run("2026-12-05", 2)];
-    expect(currentStreak(played, "2026-12-06")).toEqual({ days: 5, graceDays: 1, playedToday: true });
+    expect(currentStreak(played, "2026-12-06", EVERY_DAY)).toEqual({ days: 5, graceDays: 1, playedToday: true });
     // Missed yesterday, today not played yet: still going.
-    expect(currentStreak(run("2026-12-01", 3), "2026-12-05")).toMatchObject({ days: 3, graceDays: 1 });
+    expect(currentStreak(run("2026-12-01", 3), "2026-12-05", EVERY_DAY)).toMatchObject({ days: 3, graceDays: 1 });
   });
 
   it("starts again after two missed days within the window", () => {
     // Missed Dec 4 and Dec 7.
     const played = [...run("2026-12-01", 3), ...run("2026-12-05", 2), ...run("2026-12-08", 2)];
-    expect(currentStreak(played, "2026-12-09")).toEqual({ days: 2, graceDays: 0, playedToday: true });
+    expect(currentStreak(played, "2026-12-09", EVERY_DAY)).toEqual({ days: 2, graceDays: 0, playedToday: true });
     // Two days in a row missed.
-    expect(currentStreak(run("2026-12-01", 3), "2026-12-06").days).toBe(0);
+    expect(currentStreak(run("2026-12-01", 3), "2026-12-06", EVERY_DAY).days).toBe(0);
   });
 
   it("covers missing the same weekday every week (one grace day per 7 days)", () => {
     // Never on Sundays: Dec 6, 13, 20, 27 missed, every other day from Nov 30 to Dec 28 played.
     const played = run("2026-11-30", 29).filter((date) => weekdayOf(date) !== "sunday");
-    expect(currentStreak(played, "2026-12-28")).toEqual({ days: 25, graceDays: 4, playedToday: true });
+    expect(currentStreak(played, "2026-12-28", EVERY_DAY)).toEqual({ days: 25, graceDays: 4, playedToday: true });
     // Two misses six days apart still start it again.
     const closer = run("2026-11-30", 14).filter((date) => date !== "2026-12-02" && date !== "2026-12-08");
-    expect(currentStreak(closer, "2026-12-13").days).toBe(5);
+    expect(currentStreak(closer, "2026-12-13", EVERY_DAY).days).toBe(5);
   });
 
   it("covers missed days more than a week apart", () => {
     // Missed Dec 4 and Dec 12.
     const played = [...run("2026-12-01", 3), ...run("2026-12-05", 7), ...run("2026-12-13", 2)];
-    expect(currentStreak(played, "2026-12-14")).toEqual({ days: 12, graceDays: 2, playedToday: true });
+    expect(currentStreak(played, "2026-12-14", EVERY_DAY)).toEqual({ days: 12, graceDays: 2, playedToday: true });
   });
 
   it("is the same whatever order the history is in (merged from two devices)", () => {
     const played = [...run("2026-12-01", 3), ...run("2026-12-05", 2)];
-    expect(currentStreak([...played].reverse(), "2026-12-06")).toEqual(currentStreak(played, "2026-12-06"));
+    expect(currentStreak([...played].reverse(), "2026-12-06", EVERY_DAY)).toEqual(currentStreak(played, "2026-12-06", EVERY_DAY));
   });
 
   it("notes milestones only on the day they're reached", () => {
     const results = run("2026-12-01", 7).map((date) => ({ date }));
-    expect(milestoneToday(results, "2026-12-07")).toEqual({ kind: "days", days: 7 });
-    expect(milestoneToday(results, "2026-12-08")).toBeNull();
-    expect(milestoneToday(results.slice(0, 6), "2026-12-06")).toBeNull();
+    expect(milestoneToday(results, "2026-12-07", EVERY_DAY)).toEqual({ kind: "days", days: 7 });
+    expect(milestoneToday(results, "2026-12-08", EVERY_DAY)).toBeNull();
+    expect(milestoneToday(results.slice(0, 6), "2026-12-06", EVERY_DAY)).toBeNull();
     const hundred = run("2026-01-01", 100).map((date, i) => ({ date: i === 50 ? addDays(date, -400) : date }));
-    expect(milestoneToday(hundred, hundred[99].date)).toEqual({ kind: "puzzles", count: 100 });
+    expect(milestoneToday(hundred, hundred[99].date, EVERY_DAY)).toEqual({ kind: "puzzles", count: 100 });
+  });
+
+  describe("days with no puzzle", () => {
+    // The real calendar's shape: puzzles every day through Jan 31, nothing after.
+    const calendar = puzzleDays(run("2026-11-29", 64).map((date) => ({ date })));
+
+    it("never break the streak after the calendar ends (the Feb 1 edge)", () => {
+      const played = run("2027-01-20", 12); // Jan 20–31, every day.
+      expect(calendar("2027-01-31")).toBe(true);
+      expect(calendar("2027-02-01")).toBe(false);
+      // Feb 1: nothing to play, nothing missed, and the streak is still there.
+      expect(currentStreak(played, "2027-02-01", calendar)).toEqual({ days: 12, graceDays: 0, playedToday: false });
+      // Weeks later it still stands: no scheduled day has gone by unplayed.
+      expect(currentStreak(played, "2027-03-15", calendar)).toEqual({ days: 12, graceDays: 0, playedToday: false });
+      // With every day counted as a puzzle day, Feb 1–2 would have ended it: the old cliff.
+      expect(currentStreak(played, "2027-02-03", EVERY_DAY).days).toBe(0);
+    });
+
+    it("skip a gap inside the calendar without using a grace day", () => {
+      // No puzzle on Dec 4; played Dec 1–3 and 5–6.
+      const gappy = (date: string) => date !== "2026-12-04";
+      const played = [...run("2026-12-01", 3), ...run("2026-12-05", 2)];
+      expect(currentStreak(played, "2026-12-06", gappy)).toEqual({ days: 5, graceDays: 0, playedToday: true });
+      // So a real miss two days later is still covered by grace (it would not be if the gap counted).
+      const later = [...played, ...run("2026-12-08", 2)]; // missed Dec 7
+      expect(currentStreak(later, "2026-12-09", gappy)).toEqual({ days: 7, graceDays: 1, playedToday: true });
+      expect(currentStreak(later, "2026-12-09", EVERY_DAY)).toEqual({ days: 2, graceDays: 0, playedToday: true });
+    });
+
+    it("still use grace for a real miss before the calendar ends, and end on two close misses", () => {
+      // Missed Jan 29 (covered by grace), played Jan 30–31, then the calendar ends.
+      const played = [...run("2027-01-20", 9), ...run("2027-01-30", 2)];
+      expect(currentStreak(played, "2027-02-10", calendar)).toEqual({ days: 11, graceDays: 1, playedToday: false });
+      // Missed Jan 27 and Jan 31 (four days apart): the streak is what came after the newer miss, so none.
+      const twoMisses = [...run("2027-01-20", 7), ...run("2027-01-28", 3)];
+      expect(currentStreak(twoMisses, "2027-02-05", calendar).days).toBe(0);
+    });
+
+    it("count the last day's play, and the result screen's milestone on it", () => {
+      const played = run("2027-01-25", 7).map((date) => ({ date }));
+      expect(milestoneToday(played, "2027-01-31", calendar)).toEqual({ kind: "days", days: 7 });
+      expect(milestoneToday(played, "2027-02-01", calendar)).toBeNull();
+    });
   });
 
   it("finds personal bests among solved puzzles", () => {

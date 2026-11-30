@@ -14,6 +14,7 @@
  */
 import type { Table } from "dexie";
 import type { z } from "zod";
+import { dailyDraftId, DRAFT_KEEP_DAYS, puzzleDraftSchema, type PuzzleDraft } from "@/domain/daily/drafts";
 import { dailyResultSchema, type DailyResult } from "@/domain/daily/results";
 import { journalEntrySchema, type JournalEntry } from "@/domain/study/journal";
 import {
@@ -176,20 +177,48 @@ export function createStudyRepository(db: GospelLabsDatabase) {
     /**
      * Saves a finished daily puzzle, once per date. If that date already has a result (finished in another
      * tab, or imported), the stored one is kept and returned: results are history and are never changed.
+     * The date's half-played draft goes in the same transaction, so a result and its draft never both exist
+     * (and if saving fails, the draft stays, so a reload carries on from it).
      */
     recordDailyResult: (result: DailyResult) =>
       guard(() =>
-        db.transaction("rw", db.dailyResults, async (): Promise<DailyResult> => {
+        db.transaction("rw", db.dailyResults, db.puzzleDrafts, async (): Promise<DailyResult> => {
           const existing: unknown = await db.dailyResults.get(result.id);
           if (existing !== undefined) {
             const parsed = dailyResultSchema.safeParse(existing);
-            if (parsed.success) return parsed.data as DailyResult;
-            // Damaged or from a newer version: leave it alone.
-            throw unreadableError();
+            if (!parsed.success) throw unreadableError(); // Damaged or from a newer version: leave it alone.
+            await db.puzzleDrafts.delete(dailyDraftId(result.date));
+            return parsed.data as DailyResult;
           }
-          return daily.putInTransaction(result);
+          const saved = await daily.putInTransaction(result);
+          await db.puzzleDrafts.delete(dailyDraftId(result.date));
+          return saved;
         }),
       ),
+
+    /**
+     * Half-played puzzles (4.6): device state, never in a backup and never counted with the learner's data.
+     * A damaged draft reads as none (the puzzle just starts fresh), and drafts are only ever replaced whole.
+     */
+    drafts: {
+      get: (id: string) =>
+        guard(async (): Promise<PuzzleDraft | undefined> => {
+          const result = puzzleDraftSchema.safeParse(await db.puzzleDrafts.get(id));
+          return result.success ? result.data : undefined;
+        }),
+      /** Saves a draft, and clears drafts nobody has touched for DRAFT_KEEP_DAYS days. */
+      save: (draft: PuzzleDraft) =>
+        guard(() =>
+          db.transaction("rw", db.puzzleDrafts, async () => {
+            const valid = puzzleDraftSchema.parse(draft);
+            await db.puzzleDrafts.put(valid);
+            const cutoff = new Date(Date.parse(valid.updatedAt) - DRAFT_KEEP_DAYS * 86_400_000).toISOString();
+            await db.puzzleDrafts.where("updatedAt").below(cutoff).delete();
+            return valid;
+          }),
+        ),
+      delete: (id: string) => guard(() => db.puzzleDrafts.delete(id)),
+    },
 
     /**
      * Saves a completed investigation's progress and its new Discovery Card
@@ -274,15 +303,16 @@ export function createStudyRepository(db: GospelLabsDatabase) {
         daily: await db.dailyResults.count(),
       })),
 
-    /** Deletes all study data, returning how many records were removed. */
+    /** Deletes all study data, returning how many records were removed. Half-played drafts go too (not counted). */
     deleteAll: () =>
       guard(() =>
-        db.transaction("rw", tables, async () => {
+        db.transaction("rw", [...tables, db.puzzleDrafts], async () => {
           let removed = 0;
           for (const table of tables) {
             removed += await table.count();
             await table.clear();
           }
+          await db.puzzleDrafts.clear();
           return removed;
         }),
       ),

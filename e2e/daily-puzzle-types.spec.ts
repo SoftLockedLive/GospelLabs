@@ -84,6 +84,21 @@ test("Verse detective in a pack: solved, marked solved, and never a daily result
   expect(await readStore(page, "dailyResults")).toEqual([]);
 });
 
+test("a half-played pack puzzle carries on after a reload, and finishing it is never a daily result", async ({ page }) => {
+  const puzzle = packOf<VerseDetectivePuzzle>("verse-detective");
+  test.skip(!puzzle, "No Verse detective puzzle in a ready pack yet");
+  await page.goto(`/study/puzzles?puzzle=${puzzle!.id}`);
+  await phrase(page, decoyOf(puzzle!).phrase).click();
+  await expect(main(page).getByRole("img", { name: `1 of ${puzzle!.content.phrases.length} phrases tapped` })).toBeVisible();
+  await expectStored<{ id: string; kind: string }>(page, "puzzleDrafts", (records) => records.length === 1 && records[0].kind === "pack");
+  await page.reload();
+  await expect(main(page).getByRole("img", { name: `1 of ${puzzle!.content.phrases.length} phrases tapped` })).toBeVisible();
+  await phrase(page, answerOf(puzzle!).phrase).click();
+  await expect(main(page).getByText("Found it in 2 taps", { exact: true })).toBeVisible();
+  expect(await readStore(page, "dailyResults")).toEqual([]);
+  expect(await readStore(page, "puzzleDrafts")).toEqual([]);
+});
+
 // --- Groups of three -----------------------------------------------------------------------
 
 const textOf = (puzzle: ConnectionsPuzzle, id: string) => puzzle.content.tiles.find((tile) => tile.id === id)!.text;

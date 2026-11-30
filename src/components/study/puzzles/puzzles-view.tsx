@@ -13,7 +13,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { DailyHomeCard, type DailyHomeContent } from "@/components/daily/daily-home-card";
 import { AdventPackRow } from "@/components/study/advent/advent-entry";
 import { PuzzleList } from "@/components/daily/history-view";
-import { PuzzleGame } from "@/components/daily/puzzle-game";
+import { ResumableGame } from "@/components/daily/resumable-game";
 import { ResultView } from "@/components/daily/result-view";
 import { useToday } from "@/components/daily/use-today";
 import { BackLink } from "@/components/ui/back-link";
@@ -21,6 +21,7 @@ import { PageHeader } from "@/components/ui/page-header";
 import { Skeleton, SkeletonText } from "@/components/ui/skeleton";
 import { puzzleAnswerLabel, type PuzzleSummary } from "@/domain/daily/card";
 import { localDateKey } from "@/domain/daily/date";
+import { packDraftId } from "@/domain/daily/drafts";
 import { keepGoing, type StepSummary } from "@/domain/daily/keep-going";
 import { findPackPuzzle, packExplorationId, solvedInPack, withSolvedPuzzle, type PuzzlePack } from "@/domain/daily/packs";
 import { pastPuzzles } from "@/domain/daily/rotation";
@@ -154,6 +155,9 @@ function PackView({ pack }: { pack: PuzzlePack }) {
   );
 }
 
+/** A pack puzzle's result shows no streak. */
+const NO_STREAK = () => false;
+
 function PackPuzzle({ pack, puzzle, steps }: { pack: PuzzlePack; puzzle: Puzzle; steps: StepSummary[] }) {
   const record = useExplorationRecord(packExplorationId(pack.id));
   const [round, setRound] = useState(0);
@@ -200,6 +204,7 @@ function PackPuzzle({ pack, puzzle, steps }: { pack: PuzzlePack; puzzle: Puzzle;
           mode="pack"
           today=""
           results={[]}
+          hasPuzzle={NO_STREAK}
           showStreak={false}
           milestone={null}
           next={keepGoing(puzzle, steps)}
@@ -225,7 +230,8 @@ function PackPuzzle({ pack, puzzle, steps }: { pack: PuzzlePack; puzzle: Puzzle;
           What you’ve solved couldn’t be loaded, so this one may not be marked solved. {record.loadError}
         </p>
       )}
-      <PuzzleGame key={round} puzzle={puzzle} onFinish={finish} />
+      {/* A half-played pack puzzle carries on too; finishing it never writes a daily result. */}
+      <ResumableGame key={round} draftId={packDraftId(pack.id, puzzle.id)} kind="pack" puzzle={puzzle} onFinish={finish} />
     </div>
   );
 }

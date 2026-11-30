@@ -19,6 +19,8 @@
  * - **Previews** run the same planning as the import, so they report exactly
  *   what the import would do against the data stored right now.
  * - **Delete everything** clears every table in one transaction.
+ * - **Half-played puzzle drafts** (`puzzleDrafts`, 4.6) are device state: never exported, never imported,
+ *   left alone by Merge and Replace, and cleared by Delete everything.
  *
  * Callers wrap these in the repository's error guard (see
  * investigation-repository.ts), which also makes them wait for unsaved-edit
@@ -237,13 +239,15 @@ export function importBackup(
  * unsaved research edits (unsaved-copy.ts) go too, so deleted research can't come back from one.
  */
 export async function deleteEverything(db: GospelLabsDatabase, { store }: { store?: CopyStore | null } = {}): Promise<DataCounts> {
-  const removed = await db.transaction("rw", allTables(db), async () => {
+  const removed = await db.transaction("rw", [...allTables(db), db.puzzleDrafts], async () => {
     const counts = zeroCounts();
     for (const kind of DATA_KINDS) {
       const table = tableFor(db, kind);
       counts[kind] = await table.count();
       await table.clear();
     }
+    // Half-played puzzles (4.6) are device state, never in a backup or the counts, but they go too.
+    await db.puzzleDrafts.clear();
     return counts;
   });
   clearUnsavedCopies(store);
