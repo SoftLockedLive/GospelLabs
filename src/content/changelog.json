@@ -2,6 +2,18 @@
   "note": "What changed in each release, newest first, in plain words for learners. Drives the What's new card, the update notice, and Settings › About. Version numbers are MAJOR.MINOR.CONTENT.PATCH (docs/VERSIONING.md; three parts before 2.2.0.1); patches are listed only in Settings › About. The newest entry must match package.json (checked by tests).",
   "releases": [
     {
+   "version": "4.8.0.0",
+   "date": "2026-11-30",
+   "kind": "minor",
+   "title": "Friendly paintings and accounts",
+   "highlights": [
+    "Brighter, friendlier paintings, with 27 new ones.",
+    "New: an optional account to keep your streak, notebook and progress in sync across devices.",
+    "After today’s puzzle, Next takes you to today’s Connect moment.",
+    "Share your result as a picture for your story. Puzzles now run through February."
+   ]
+  },
+  {
       "version": "4.7.0.0",
       "date": "2026-11-30",
       "kind": "minor",
