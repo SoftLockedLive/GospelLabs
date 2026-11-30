@@ -24,6 +24,7 @@ import type { Difficulty } from "../vocabulary";
 import {
   findBranch,
   findStep,
+  isStepDone,
   mainPath,
   mainPathIndex,
   refKey,
@@ -124,7 +125,8 @@ export function startProgress(
     startedAt: options.now,
     updatedAt: options.now,
     difficulty: options.difficulty,
-    // Only for versions before 4.3, which require it ("deep" was every step there). Ignored since.
+    // Ignored since 4.3. Written only so versions before 4.3, which require the field, can still parse the record
+    // (they show it read-only, as progress from newer content).
     length: "deep",
     position: { stepId: first.id },
     steps: {},
@@ -362,6 +364,10 @@ function keptNotes(investigation: StudyInvestigation, progress: StudyProgress): 
  *     (`retiredSteps`, such as a deep step when 4.3 made one path) moves to
  *     the nearest earlier step still on it; on any other step that no longer
  *     exists, to the first step;
+ *   - unfinished progress (outside a side question) moves back to the first
+ *     path step not yet done, if that comes earlier: steps added before the
+ *     learner's place (deep steps folded into a 4.2 quick run) aren't passed
+ *     by unseen;
  *   - completedAt and the Discovery Card link are kept: the learner did
  *     complete it, and finishing again updates the same card.
  * Returns the same progress if the version already matches, and also if the
@@ -407,6 +413,15 @@ export function reconcileContentVersion(investigation: StudyInvestigation, progr
     const resume = next.position.branchId ? undefined : resumeStepId(investigation, next.position.stepId);
     const target = resume ?? mainPath(investigation)[0].id;
     next = ensureStep(investigation, { ...rest, position: { stepId: target } }, { stepId: target }, now);
+  }
+  // Steps added before where an unfinished learner stands (such as deep steps folded into a 4.2 quick run): start
+  // at the first one not done, so none is passed by unseen.
+  if (!next.completedAt && !next.position.branchId) {
+    const path = mainPath(investigation);
+    const firstOpen = path.findIndex((s) => !isStepDone(next.steps[stepKey(s.id)]));
+    if (firstOpen >= 0 && firstOpen < mainPathIndex(investigation, next)) {
+      next = moveTo(investigation, next, { stepId: path[firstOpen].id }, now);
+    }
   }
   return next;
 }

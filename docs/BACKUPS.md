@@ -16,6 +16,8 @@ Gospel Labs stores everything only in the browser's IndexedDB, on the device whe
 
 Curated content (questions, investigations, passages, attributes) is part of the app, not your data, and is never in a backup.
 
+**Going back to 4.2:** a guided investigation studied (or just opened) in 4.3 or later is read-only in 4.2, which sees it as progress from newer content. Nothing is lost; it opens normally again in 4.3.
+
 **Old research (4.2).** My research was retired in 4.2, but research saved on a device is never deleted by the update, and this file format didn't change. When the device has any, its old pages (`/library`, `/investigations/new`, `/investigations/view`) offer **Export your old research** (the Notebook links there: "Export it"); that button downloads the same full backup as Settings › Backup and data › Export backup. Backups with research (formats 1–5) still import it, with the same merge and replace rules; it just isn't shown in the app any more.
 
 ## Export

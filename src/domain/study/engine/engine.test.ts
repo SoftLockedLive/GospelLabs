@@ -359,6 +359,22 @@ describe("one path (4.3)", () => {
     expect(completionState(ONE_PATH, next)).toMatchObject({ total: 3, done: 2, currentIndex: 2, remaining: ["reflect"] });
   });
 
+  it("an unfinished quick run moves back to the first step folded into the path before its place", () => {
+    // 4.3 kept "go-deeper" on the path; a 4.2 quick run passed it by and is on "reflect".
+    const folded = investigation((raw) => {
+      raw.contentVersion = 2;
+      (raw.steps as unknown[]).splice(2, 0, structuredClone(WITH_DEEPER.steps[2]));
+    });
+    const quick = onToReflect(saved("quick", { type: "complete", step: NOTICE }, { type: "next" }, { type: "complete", step: CONNECT }));
+    const next = reconcileContentVersion(folded, quick, T2);
+    expect(next.position).toEqual(DEEPER);
+    expect(next.steps["go-deeper"]).toMatchObject({ status: "started" });
+    expect(next.steps.reflect).toMatchObject({ status: "started" });
+    expect(completionState(folded, next)).toMatchObject({ total: 4, done: 2, currentIndex: 2 });
+    // Finished stays where it is.
+    expect(reconcileContentVersion(folded, { ...quick, completedAt: T1 }, T2).position).toEqual(REFLECT);
+  });
+
   it("a deep run on a step taken off the path lands on the nearest earlier step, keeping the note written there", () => {
     const deep = saved("deep", { type: "complete", step: NOTICE }, { type: "next" }, { type: "complete", step: CONNECT }, { type: "next" }, { type: "reflect", step: DEEPER, text: "Mine" });
     expect(deep.position).toEqual(DEEPER);

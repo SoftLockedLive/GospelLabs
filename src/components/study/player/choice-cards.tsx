@@ -1,6 +1,6 @@
 "use client";
 
-/** A radio group of ChoiceCards with a legend (difficulty, session length). */
+/** A radio group of ChoiceCards with a legend (such as difficulty). */
 import { useId } from "react";
 import { ChoiceCard } from "@/components/ui/choice-card";
 import { cn } from "@/lib/cn";
