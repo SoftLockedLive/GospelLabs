@@ -62,7 +62,7 @@ test("Verse detective: a wrong tap is ruled out in words, the right phrase is fo
   await page.keyboard.press("Enter");
   await expect(main(page)).toContainText("You found it");
   await expect(main(page).getByRole("heading", { level: 2, name: `“${answer.phrase}”` })).toBeFocused();
-  await expect(main(page).getByRole("img", { name: `Found with 2 of ${phrases.length} taps` })).toBeVisible();
+  await expect(main(page).getByText("Found it in 2 taps", { exact: true })).toBeVisible();
   await expect(main(page).locator("mark").first()).toBeVisible();
   await expectNoScoring(page);
   await expectStored<DailyResult>(page, "dailyResults", (records) => records.length === 1 && records[0].type === "verse-detective" && records[0].tapsUsed === 2 && records[0].phraseCount === phrases.length);
@@ -78,7 +78,7 @@ test("Verse detective in a pack: solved, marked solved, and never a daily result
   await page.goto(`/study/puzzles?puzzle=${puzzle!.id}`);
   await expect(page.getByRole("heading", { level: 1, name: "Verse detective" })).toBeVisible();
   await phrase(page, answerOf(puzzle!).phrase).click();
-  await expect(main(page).getByRole("img", { name: `Found with 1 of ${puzzle!.content.phrases.length} taps` })).toBeVisible();
+  await expect(main(page).getByText("Found it in 1 tap", { exact: true })).toBeVisible();
   await expect(main(page).getByRole("button", { name: "Share" })).toHaveCount(0);
   await expectStored<{ completedActivities: string[] }>(page, "explorations", (records) => records.some((record) => record.completedActivities.includes(puzzle!.id)));
   expect(await readStore(page, "dailyResults")).toEqual([]);
@@ -123,7 +123,7 @@ test("Groups of three: picks are pressed buttons, a near miss says so, groups op
 
   await pick(page, puzzle!, second.tileIds);
   await expect(main(page)).toContainText("You found it");
-  await expect(main(page).getByRole("img", { name: "Found all three groups with 1 mistake" })).toBeVisible();
+  await expect(main(page).getByText("1 mistake", { exact: true })).toBeVisible();
   for (const group of [first, second, third]) await expect(main(page).getByRole("region", { name: "The groups and their verses" })).toContainText(group.label);
   await expectNoScoring(page);
   await expectStored<DailyResult>(page, "dailyResults", (records) => records.length === 1 && records[0].type === "connections" && records[0].tries === "mgg" && records[0].mistakes === 1);
@@ -153,7 +153,7 @@ test("Groups of three in a pack: the third mistake shows the groups, from the ke
     await page.keyboard.press("Enter");
   }
   await expect(main(page)).toContainText("Here’s the answer");
-  await expect(main(page).getByRole("img", { name: "Answer shown after 3 mistakes" })).toBeVisible();
+  await expect(main(page).getByText("Answer shown after 3 mistakes", { exact: true })).toBeVisible();
   await expect(main(page).locator("#result-heading")).toBeFocused();
   // None was found, so every group says it was shown.
   await expect(main(page).getByRole("region", { name: "The groups and their verses" }).getByText("Shown", { exact: true })).toHaveCount(3);

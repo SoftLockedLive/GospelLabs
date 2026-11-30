@@ -70,7 +70,7 @@ test("Who am I?: clues open one at a time, a wrong guess opens the next, and the
   await playWhoAmI(page, puzzle);
   await expect(main(page).getByRole("heading", { level: 2, name: "King Benjamin" })).toBeVisible();
   await expect(main(page)).toContainText("You found it");
-  await expect(main(page).getByRole("img", { name: "Found with 2 of 3 clues" })).toBeVisible();
+  await expect(main(page).getByText("Solved with 2 clues", { exact: true })).toBeVisible();
   // The game's buttons are gone, so focus moves to the answer.
   await expect(main(page).locator("#result-heading")).toBeFocused();
   // The verse in the app, with the Church link, and one paragraph, labeled as Gospel Labs' suggestion.
@@ -79,9 +79,9 @@ test("Who am I?: clues open one at a time, a wrong guess opens the next, and the
   await expect(main(page)).toContainText("Suggested by Gospel Labs");
   await expect(main(page)).toContainText(puzzle.reflection!);
   await expect(main(page).getByRole("link", { name: /Jesus Stood Still/ })).toHaveAttribute("href", "/connect?session=what-will-ye");
-  // The win: the streak as a big number with the week's days as pips.
-  await expect(main(page).locator("[data-daily-streak]").first()).toHaveText("1 day streak");
-  await expect(main(page).getByRole("img", { name: "Played 1 of the last 7 days" })).toBeVisible();
+  // The win: the streak as a big number, with this week (Sunday to Saturday) as lights under day letters.
+  await expect(main(page).locator("[data-daily-streak] p").first()).toHaveText("1 day streak");
+  await expect(main(page).getByRole("img", { name: "Played 1 day this week" })).toBeVisible();
   await expectNoScoring(page);
   // The next step comes right under the answer, before the verses.
   const order = await main(page).locator("a, button, h2").evaluateAll((elements) => elements.map((element) => element.textContent?.trim() ?? ""));
@@ -104,7 +104,7 @@ test("Who am I?: clues open one at a time, a wrong guess opens the next, and the
   // Coming back shows the same result, not a new game.
   await page.reload();
   await expect(main(page).getByRole("heading", { level: 2, name: "King Benjamin" })).toBeVisible();
-  await expect(main(page).getByRole("img", { name: "Found with 2 of 3 clues" })).toBeVisible();
+  await expect(main(page).getByText("Solved with 2 clues", { exact: true })).toBeVisible();
 });
 
 test("Missing word: marks every letter with a shape and words, opens a verse per wrong guess, and works from a real keyboard", async ({ page }) => {

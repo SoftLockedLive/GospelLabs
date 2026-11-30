@@ -138,10 +138,10 @@ for (const theme of THEMES) {
     await page.getByRole("radio", { name: "List", exact: true }).locator("xpath=ancestor::label[1]").click();
     await expectNoViolations(page, `/map List view (${theme.name})`);
     await page.goto("/connect");
-    // Today's moment varies by date: continue past its passage, open Go deeper, and take the pause.
+    // Today's moment varies by date: continue past its passage and open Go deeper; the pause is already there.
     await page.getByRole("main").getByRole("article").getByRole("button", { name: "Continue", exact: true }).click();
     await page.getByText("Go deeper", { exact: true }).click();
-    await page.getByRole("button", { name: "Take a moment" }).click();
+    await expect(page.getByRole("group", { name: "A quiet moment" })).toBeVisible();
     await expectNoViolations(page, `/connect at the end of a moment, with Go deeper open (${theme.name})`);
   });
 

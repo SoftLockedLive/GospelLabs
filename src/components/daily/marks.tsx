@@ -1,33 +1,54 @@
 /**
- * How a daily puzzle's result looks: clue dots for Who am I? and letter tiles
- * for the missing word. Every mark is a shape and an icon as well as a tone,
+ * How a daily puzzle's progress looks while it's played: clue dots for Who
+ * am I? and Verse detective, mistake marks for Groups of three, and letter
+ * tiles for the missing word (also kept on its result). Results otherwise say
+ * how it went in words (resultWords), since unlabeled dots didn't read. Every mark is a shape and an icon as well as a tone,
  * and has words for screen readers, so nothing rests on colour. The tones are
  * the page's own ink and paper, in every theme, plus the amber status tone
  * for "in the word, wrong spot" so it never looks like a letter being typed.
  */
 import { ArrowLeftRight, Check, X } from "lucide-react";
+import type { ResultDetail } from "@/domain/daily/results";
 import type { LetterMark } from "@/domain/daily/verse-wordle";
 import { cn } from "@/lib/cn";
 
 /** Filled dots for the clues used, open dots for the clues not needed. Never a number on screen. */
-export function ClueDots({ used, total, label, size = "md", className }: { used: number; total: number; label: string; size?: "sm" | "md" | "lg"; className?: string }) {
+export function ClueDots({ used, total, label, className }: { used: number; total: number; label: string; className?: string }) {
   return (
-    <span role="img" aria-label={label} className={cn("inline-flex items-center", size === "sm" ? "gap-1" : size === "lg" ? "gap-2.5" : "gap-1.5", className)}>
+    <span role="img" aria-label={label} className={cn("inline-flex items-center gap-1.5", className)}>
       {Array.from({ length: total }, (_, index) => (
-        <span
-          key={index}
-          aria-hidden
-          // The result's hero dots come in one after another (a short stagger; none with reduced motion).
-          style={size === "lg" ? ({ "--motion-index": index } as React.CSSProperties) : undefined}
-          className={cn(
-            "rounded-full border-2",
-            size === "sm" ? "size-2.5" : size === "lg" ? "motion-reveal size-6" : "size-3.5",
-            index < used ? "border-fg bg-fg" : "border-line-strong bg-transparent",
-          )}
-        />
+        <span key={index} aria-hidden className={cn("size-3.5 rounded-full border-2", index < used ? "border-fg bg-fg" : "border-line-strong bg-transparent")} />
       ))}
     </span>
   );
+}
+
+const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
+
+/**
+ * How a puzzle went, in words: "Solved with 2 clues", "Found it in 2 taps", "1 mistake". `short` is for a
+ * history row, where the answer is beside it ("2 clues", "Answer shown"). Null when there's nothing to say
+ * (the missing word shows its guess grid instead, except in a row).
+ */
+export function resultWords(type: string, detail: ResultDetail, { short = false }: { short?: boolean } = {}): string | null {
+  const solved = detail.outcome === "solved";
+  const said = (count: string) => (solved ? null : count ? `Answer shown after ${count}` : "Answer shown");
+  if (type === "who-am-i" && detail.cluesUsed) {
+    const clues = plural(detail.cluesUsed, "clue", "clues");
+    return short ? (solved ? clues : "Answer shown") : (said(clues) ?? `Solved with ${clues}`);
+  }
+  if (type === "verse-detective" && detail.tapsUsed !== undefined) {
+    const taps = detail.tapsUsed > 0 ? plural(detail.tapsUsed, "tap", "taps") : "";
+    return short ? (solved ? taps || "Found it" : "Answer shown") : (said(taps) ?? (taps ? `Found it in ${taps}` : "Found it"));
+  }
+  if (type === "connections" && detail.mistakes !== undefined) {
+    const made = detail.mistakes === 0 ? "No mistakes" : plural(detail.mistakes, "mistake", "mistakes");
+    return short ? (solved ? made : "Answer shown") : (said(detail.mistakes === 0 ? "" : made.toLowerCase()) ?? made);
+  }
+  if (type === "verse-wordle" && short && detail.guesses?.length) {
+    return solved ? plural(detail.guesses.length, "guess", "guesses") : "Answer shown";
+  }
+  return null;
 }
 
 export const MARK_WORDS: Record<LetterMark, string> = {
@@ -89,21 +110,16 @@ export function GuessGrid({ guesses, current, rows, size = "md", label }: { gues
 }
 
 /** Groups of three: a cross in a ring for each mistake made, an empty ring for each one left. Never a number on screen. */
-export function MistakeMarks({ used, total, label, size = "md", className }: { used: number; total: number; label: string; size?: "sm" | "md" | "lg"; className?: string }) {
+export function MistakeMarks({ used, total, label, className }: { used: number; total: number; label: string; className?: string }) {
   return (
-    <span role="img" aria-label={label} className={cn("inline-flex items-center", size === "sm" ? "gap-1" : size === "lg" ? "gap-2.5" : "gap-1.5", className)}>
+    <span role="img" aria-label={label} className={cn("inline-flex items-center gap-1.5", className)}>
       {Array.from({ length: total }, (_, index) => (
         <span
           key={index}
           aria-hidden
-          style={size === "lg" ? ({ "--motion-index": index } as React.CSSProperties) : undefined}
-          className={cn(
-            "inline-flex items-center justify-center rounded-full border-2",
-            size === "sm" ? "size-3.5" : size === "lg" ? "motion-reveal size-7" : "size-5",
-            index < used ? "border-fg bg-fg text-canvas" : "border-line-strong bg-transparent",
-          )}
+          className={cn("inline-flex size-5 items-center justify-center rounded-full border-2", index < used ? "border-fg bg-fg text-canvas" : "border-line-strong bg-transparent")}
         >
-          {index < used && <X className={size === "sm" ? "size-2.5" : size === "lg" ? "size-4" : "size-3.5"} strokeWidth={3} />}
+          {index < used && <X className="size-3.5" strokeWidth={3} />}
         </span>
       ))}
     </span>

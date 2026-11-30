@@ -16,7 +16,7 @@ import { currentStreak, dates, personalBests } from "@/domain/daily/streak";
 import { usePreferences } from "@/lib/preferences";
 import { dailyHref } from "@/lib/routes";
 import { useDailyResults } from "@/persistence/study-hooks";
-import { ClueDots } from "./marks";
+import { resultWords } from "./marks";
 import { StreakLine } from "./streak";
 import { useToday } from "./use-today";
 
@@ -66,9 +66,8 @@ export function HistoryView({ puzzles }: { puzzles: PuzzleSummary[] }) {
             {bests.whoAmI && (
               <div className="flex items-center justify-between gap-4 py-3">
                 <dt className="text-fg">{DAILY_TYPE_LABELS["who-am-i"]}</dt>
-                <dd className="flex items-center gap-3 text-sm text-muted">
-                  <ClueDots used={bests.whoAmI.cluesUsed} total={bests.whoAmI.clueCount} label={`Fewest clues: ${bests.whoAmI.cluesUsed} of ${bests.whoAmI.clueCount}`} />
-                  {formatShortDateKey(bests.whoAmI.date)}
+                <dd className="text-sm text-muted">
+                  {resultWords("who-am-i", { outcome: "solved", cluesUsed: bests.whoAmI.cluesUsed })} · {formatShortDateKey(bests.whoAmI.date)}
                 </dd>
               </div>
             )}
@@ -83,13 +82,8 @@ export function HistoryView({ puzzles }: { puzzles: PuzzleSummary[] }) {
             {bests.detective && (
               <div className="flex items-center justify-between gap-4 py-3">
                 <dt className="text-fg">{DAILY_TYPE_LABELS["verse-detective"]}</dt>
-                <dd className="flex items-center gap-3 text-sm text-muted">
-                  <ClueDots
-                    used={bests.detective.tapsUsed}
-                    total={bests.detective.phraseCount}
-                    label={`Fewest taps: ${bests.detective.tapsUsed} of ${bests.detective.phraseCount}`}
-                  />
-                  {formatShortDateKey(bests.detective.date)}
+                <dd className="text-sm text-muted">
+                  {resultWords("verse-detective", { outcome: "solved", tapsUsed: bests.detective.tapsUsed })} · {formatShortDateKey(bests.detective.date)}
                 </dd>
               </div>
             )}
@@ -149,26 +143,8 @@ export function PuzzleList({ puzzles, results, today }: { puzzles: readonly Puzz
   );
 }
 
+/** How it went, in a few words beside the answer: "2 clues", "No mistakes", "Answer shown". */
 function ResultSummary({ result }: { result: DailyResult }) {
-  if (result.cluesUsed && result.clueCount) {
-    return <ClueDots size="sm" used={result.cluesUsed} total={result.clueCount} label={result.outcome === "solved" ? `Found with ${result.cluesUsed} of ${result.clueCount} clues` : "Answer shown"} />;
-  }
-  if (result.tapsUsed !== undefined && result.phraseCount) {
-    return (
-      <ClueDots
-        size="sm"
-        used={result.tapsUsed}
-        total={result.phraseCount}
-        label={result.outcome === "solved" ? `Found with ${result.tapsUsed} of ${result.phraseCount} taps` : "Answer shown"}
-      />
-    );
-  }
-  if (result.mistakes !== undefined) {
-    const made = result.mistakes === 0 ? "No mistakes" : `${result.mistakes} ${result.mistakes === 1 ? "mistake" : "mistakes"}`;
-    return <span className="text-sm text-muted">{result.outcome === "solved" ? made : "Answer shown"}</span>;
-  }
-  if (result.guesses) {
-    return <span className="text-sm text-muted">{result.outcome === "solved" ? `${result.guesses.length} ${result.guesses.length === 1 ? "guess" : "guesses"}` : "Answer shown"}</span>;
-  }
-  return null;
+  const words = resultWords(result.type, result, { short: true });
+  return words ? <span className="shrink-0 text-sm text-muted">{words}</span> : null;
 }

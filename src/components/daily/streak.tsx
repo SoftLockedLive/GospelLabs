@@ -9,7 +9,7 @@
  */
 import { Flame, Sprout } from "lucide-react";
 import { useEffect, useState } from "react";
-import type { DateKey } from "@/domain/daily/date";
+import { addDays, type DateKey, WEEKDAYS, weekdayOf } from "@/domain/daily/date";
 import type { DailyResult } from "@/domain/daily/results";
 import { currentStreak, dates, type Milestone } from "@/domain/daily/streak";
 import { cn } from "@/lib/cn";
@@ -29,6 +29,41 @@ export function StreakLine({ results, today, className }: { results: readonly Pi
     <span data-daily-streak className={cn("inline-flex items-center gap-1.5 text-sm font-medium text-fg", className)}>
       {active ? <Flame aria-hidden className="size-4 text-muted" /> : <Sprout aria-hidden className="size-4 text-muted" />}
       {words}
+    </span>
+  );
+}
+
+const DAY_LETTERS = ["S", "M", "T", "W", "T", "F", "S"] as const;
+
+/**
+ * This calendar week, Sunday to Saturday, as lights under their day letters: a filled light for a day played,
+ * a plain ring for a day missed, a dashed ring for a day still to come, and today ringed and its letter bold.
+ * The lights come in one after another (none with reduced motion).
+ */
+export function WeekLights({ results, today }: { results: readonly Pick<DailyResult, "date">[]; today: DateKey }) {
+  const played = new Set(dates(results));
+  const sunday = addDays(today, -WEEKDAYS.indexOf(weekdayOf(today)));
+  const week = DAY_LETTERS.map((letter, i) => ({ letter, day: addDays(sunday, i) }));
+  const count = week.filter(({ day }) => played.has(day)).length;
+  return (
+    <span data-daily-streak role="img" aria-label={`Played ${count} ${count === 1 ? "day" : "days"} this week`} className="inline-flex items-end gap-2">
+      {week.map(({ letter, day }, index) => {
+        const isToday = day === today;
+        const future = day > today;
+        return (
+          <span key={day} aria-hidden className="flex w-4 flex-col items-center gap-1.5">
+            <span className={cn("text-[0.6875rem] leading-none", isToday ? "font-bold text-fg" : "font-medium text-subtle")}>{letter}</span>
+            <span
+              style={{ "--motion-index": index } as React.CSSProperties}
+              className={cn(
+                "motion-reveal size-3 rounded-full border-2",
+                played.has(day) ? "border-fg bg-fg" : future ? "border-dashed border-line-strong" : "border-line-strong",
+                isToday && "ring-2 ring-accent ring-offset-2 ring-offset-canvas",
+              )}
+            />
+          </span>
+        );
+      })}
     </span>
   );
 }

@@ -1,8 +1,8 @@
 "use client";
 
 /**
- * After a puzzle: what you did (clue or tap dots, the guess grid, or the
- * mistake marks), the answer, the verses in the app with the Church link (for
+ * After a puzzle: the answer, how it went (the guess grid for the missing
+ * word, otherwise in words: "Solved with 2 clues"), the verses in the app with the Church link (for
  * Groups of three, each group with its verse), one short paragraph on why it
  * matters, an optional question to think about, "Save as a Discovery Card",
  * and one short step to keep going.
@@ -14,22 +14,20 @@ import { ProvenanceLabel } from "@/components/study/shared/provenance";
 import { SourceCard } from "@/components/study/shared/source-card";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { findDailyCard, oneVerseReference, puzzleAnswerLabel, referenceSources, type PuzzleCardOrigin } from "@/domain/daily/card";
-import { addDays, type DateKey } from "@/domain/daily/date";
+import type { DateKey } from "@/domain/daily/date";
 import type { StepSummary } from "@/domain/daily/keep-going";
-import { MAX_MISTAKES } from "@/domain/daily/connections";
 import type { DailyResult, ResultDetail } from "@/domain/daily/results";
 import type { Puzzle } from "@/domain/daily/schema";
 import { shareText } from "@/domain/daily/share";
 import { currentStreak, dates, type Milestone } from "@/domain/daily/streak";
 import { answerPhrase } from "@/domain/daily/verse-detective";
 import { decodeMarks } from "@/domain/daily/verse-wordle";
-import { cn } from "@/lib/cn";
 import { connectHref, dailyHistoryHref, explorerHref, notebookHref, puzzlesHref } from "@/lib/routes";
 import { useDiscoveryCards } from "@/persistence/study-hooks";
 import { toStorageError } from "@/persistence/storage-errors";
 import { saveDailyCard } from "./daily-storage";
-import { ClueDots, GuessGrid, MistakeMarks } from "./marks";
-import { InstallHint, MilestoneNote, StreakLine } from "./streak";
+import { GuessGrid, resultWords } from "./marks";
+import { InstallHint, MilestoneNote, StreakLine, WeekLights } from "./streak";
 
 /** What the result screen shows of how it went: the stored result, or a practice run's (domain/daily/results.ts). */
 export type { ResultDetail };
@@ -192,29 +190,17 @@ function AnswerVerses({ puzzle }: { puzzle: Puzzle }) {
   );
 }
 
-/** The streak as the result's second hero: the number, big, and the last seven days as pips (played filled). */
+/** The streak as the result's second hero: the number, big, and this week's lights (Sunday to Saturday). */
 function StreakHero({ results, today }: { results: readonly DailyResult[]; today: DateKey }) {
   const { days } = currentStreak(dates(results), today);
   if (days === 0) return <StreakLine results={results} today={today} />;
-  const played = new Set(dates(results));
-  const week = Array.from({ length: 7 }, (_, i) => addDays(today, i - 6));
-  const count = week.filter((day) => played.has(day)).length;
   return (
-    <div data-daily-streak className="flex flex-wrap items-center gap-x-5 gap-y-2">
+    <div data-daily-streak className="flex flex-wrap items-center gap-x-6 gap-y-3">
       <p className="flex items-baseline gap-2 text-fg">
         <span className="font-serif text-[2.5rem] leading-none font-medium tabular-nums">{days}</span>{" "}
         <span className="text-base font-semibold">day streak</span>
       </p>
-      <span role="img" aria-label={`Played ${count} of the last 7 days`} className="inline-flex items-center gap-1.5">
-        {week.map((day, index) => (
-          <span
-            key={day}
-            aria-hidden
-            style={{ "--motion-index": index } as React.CSSProperties}
-            className={cn("motion-reveal size-3 rounded-full border-2", played.has(day) ? "border-fg bg-fg" : "border-line-strong", day === today && "size-3.5")}
-          />
-        ))}
-      </span>
+      <WeekLights results={results} today={today} />
     </div>
   );
 }
@@ -258,24 +244,8 @@ function GroupsAnswer({ puzzle, detail }: { puzzle: Extract<Puzzle, { type: "con
   );
 }
 
+/** How it went: the guess grid for the missing word (it speaks for itself), otherwise one line of words. */
 function ResultMarks({ puzzle, detail }: { puzzle: Puzzle; detail: ResultDetail }) {
-  if (puzzle.type === "verse-detective" && detail.tapsUsed !== undefined && detail.phraseCount) {
-    const taps = `${detail.tapsUsed} of ${detail.phraseCount} taps`;
-    const label = detail.outcome === "solved" ? `Found with ${taps}` : `Answer shown after ${taps}`;
-    return <ClueDots size="lg" used={detail.tapsUsed} total={detail.phraseCount} label={label} />;
-  }
-  if (puzzle.type === "connections" && detail.mistakes !== undefined) {
-    const made = detail.mistakes === 0 ? "no mistakes" : detail.mistakes === 1 ? "1 mistake" : `${detail.mistakes} mistakes`;
-    const label = detail.outcome === "solved" ? `Found all three groups with ${made}` : `Answer shown after ${made}`;
-    return <MistakeMarks size="lg" used={detail.mistakes} total={MAX_MISTAKES} label={label} />;
-  }
-  if (puzzle.type === "who-am-i" && detail.cluesUsed && detail.clueCount) {
-    const label =
-      detail.outcome === "solved"
-        ? `Found with ${detail.cluesUsed} of ${detail.clueCount} clues`
-        : `Answer shown after ${detail.cluesUsed} of ${detail.clueCount} clues`;
-    return <ClueDots size="lg" used={detail.cluesUsed} total={detail.clueCount} label={label} />;
-  }
   if (puzzle.type === "verse-wordle" && detail.guesses?.length) {
     return (
       <GuessGrid
@@ -285,7 +255,8 @@ function ResultMarks({ puzzle, detail }: { puzzle: Puzzle; detail: ResultDetail 
       />
     );
   }
-  return null;
+  const words = resultWords(puzzle.type, detail);
+  return words ? <p className="motion-reveal text-lg font-semibold text-fg">{words}</p> : null;
 }
 
 function SaveCard({ puzzle, origin }: { puzzle: Puzzle; origin: PuzzleCardOrigin }) {

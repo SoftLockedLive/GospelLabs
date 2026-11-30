@@ -63,14 +63,17 @@ test("a moment opens at once; formats can be switched and moments stepped throug
   await moments(page).getByRole("button", { name: "Next moment" }).click();
   await expect(session(page).getByRole("heading", { level: 2 })).toHaveText(after.title);
 
-  // Walk through to the end, with the optional pause: still nothing counted, and nothing changes while waiting.
+  // Walk through to the end: the optional pause is simply there (no button to open or close it), nothing is
+  // counted, and nothing changes while waiting.
   await readToTheEnd(page);
-  await page.getByRole("button", { name: "Take a moment" }).click();
-  await expect(page.getByRole("group", { name: "A quiet moment" })).toBeFocused();
+  const pause = page.getByRole("group", { name: "A quiet moment" });
+  await expect(pause).toBeVisible();
+  await expect(pause).toContainText("Be still.");
+  await expect(pause.getByRole("button")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Take a moment" })).toHaveCount(0);
   const before = await page.getByRole("main").innerText();
   await page.waitForTimeout(2_000);
   expect(await page.getByRole("main").innerText()).toBe(before);
-  await page.getByRole("button", { name: "Continue when you’re ready" }).click();
   await expectNothingCounted(page);
 
   // The only thing recorded is which sessions were opened (for rotation): no durations or counts.
