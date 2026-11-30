@@ -199,7 +199,13 @@ function letterSpaced(ctx: CanvasRenderingContext2D, text: string, x: number, y:
 
 /** The finished picture as a PNG. */
 export async function storyBlob(card: StoryCard, palette: StoryPalette): Promise<Blob> {
-  await document.fonts?.ready;
+  // `ready` only waits for faces already requested; ask for the ones the picture uses, so it never falls back.
+  const fonts = document.fonts;
+  if (fonts) {
+    const wanted = [`600 40px ${palette.sans}`, `400 40px ${palette.sans}`, `500 104px ${palette.serif}`];
+    await Promise.all(wanted.map((font) => fonts.load(font).catch(() => undefined)));
+    await fonts.ready;
+  }
   const canvas = document.createElement("canvas");
   canvas.width = W;
   canvas.height = H;

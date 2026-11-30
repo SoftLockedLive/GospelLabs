@@ -8,7 +8,7 @@ Challenges are never graded, scored, or required. A response is the user's own w
 
 ## Adding or editing challenges
 
-All challenges live in one file: [`src/data/research-challenges.json`](../src/data/research-challenges.json). Adding one means adding an object to its `challenges` array; no code changes are needed.
+All challenges lived in one file, `src/data/research-challenges.json` (removed with My research). Adding one meant adding an object to its `challenges` array; no code changes were needed.
 
 ```json
 {
