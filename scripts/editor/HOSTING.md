@@ -32,6 +32,11 @@ Node 22.18+ and git are the only requirements (`npm ci` for the schemas' zod; no
   `EDITOR_USERS`; missing or unknown is a 403. The page header shows who is signed in, the branch, and the
   last commit.
 - **Saves** also need `Origin: https://<host>` and JSON, exactly as local mode needs a local origin.
+- **Paintings:** `GET /art/<slug>-600.webp` and `-1200.webp` serve the images in `public/art` read-only (that
+  name pattern only, regular files only, `image/webp`), behind the same Host and `Remote-User` checks. Choosing a
+  painting (`POST /api/art-use`) is a save like any other: same Origin and JSON checks, same clean-tree check, and
+  a commit of `src/content/art.json` alone ("Set the painting for <type> <id>: <slug>", or "Use the default
+  painting for …" when the `uses` entry is removed).
 - **`GET /healthz`** answers `{"ok":true}` for any Host with no sign-in and no data, for the container
   healthcheck: `curl -fsS --unix-socket /run/editor/api.sock http://localhost/healthz`.
 - **Quotation and scripture checks** still fetch the originals from the Church's site (and BYU Speeches),

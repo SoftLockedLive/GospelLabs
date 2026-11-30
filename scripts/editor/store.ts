@@ -247,7 +247,12 @@ async function quotationErrors(verifier: Verifier, sources: unknown[], quotation
 let saveQueue: Promise<unknown> = Promise.resolve();
 
 export function saveItem(root: string, request: SaveRequest, verifier: Verifier = networkVerifier): Promise<SaveResult> {
-  const run = saveQueue.then(() => saveNow(root, request, verifier));
+  return inSaveQueue(() => saveNow(root, request, verifier));
+}
+
+/** Runs a write after every save before it has finished (art.ts's painting saves share the queue). */
+export function inSaveQueue<T>(task: () => Promise<T>): Promise<T> {
+  const run = saveQueue.then(task);
   saveQueue = run.catch(() => undefined);
   return run;
 }

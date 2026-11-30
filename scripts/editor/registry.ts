@@ -32,6 +32,11 @@ interface BaseType {
   goLive?: (item: Record<string, unknown>) => string | null;
   /** A short name for what kind of item it is within its type ("Missing word"). */
   kind?: (item: Record<string, unknown>) => string | null;
+  /**
+   * For items the app gives their own painting (src/lib/art.ts): the item's key in art.json's `uses`, and what
+   * the app shows when that key isn't there ("Default" in the editor's painting picker).
+   */
+  art?: { use: (id: string) => string; fallback: string };
 }
 
 /** One item per JSON file in a folder; the file name is the item's id. */
@@ -86,6 +91,8 @@ export const CONTENT_TYPES: readonly ContentType[] = [
     preview: (item) => `/connect?session=${encodeURIComponent(item.id)}`,
     crossCheck: "study",
     hasSources: true,
+    // connectArtUse() in src/lib/art.ts; without one, Home's Connect card shows the Connect section's painting.
+    art: { use: (id) => `connect:${id}`, fallback: "No painting on the moment; Home's Connect card shows the Connect section's painting" },
   },
   {
     id: "investigations",
@@ -96,6 +103,8 @@ export const CONTENT_TYPES: readonly ContentType[] = [
     preview: (item) => `/investigate/${item.id}`,
     crossCheck: "study",
     hasSources: true,
+    // ArtImage use={investigation.id}: the study's cover, library tile, and list thumbnails.
+    art: { use: (id) => id, fallback: "No painting: the study's cover and thumbnails are left out" },
   },
   {
     id: "attributes",

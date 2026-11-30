@@ -127,6 +127,51 @@
   .errors ul { margin: 4px 0 0; padding-left: 18px; font-weight: 400; color: var(--fg); }
   .notice { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: var(--fg); color: var(--canvas); padding: 10px 16px; border-radius: 8px; max-width: calc(100% - 32px); box-shadow: var(--elevation-2); font-size: 15px; }
 
+
+  /* Paintings: the field in the edit form, the picker, and the Paintings view. Thumbnails are the 600 files. */
+  .thumb { display: block; flex: none; object-fit: cover; border-radius: 8px; background: var(--sunken); box-shadow: inset 0 0 0 1px var(--line); }
+  .painting { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .painting .thumb { width: 96px; height: 72px; }
+  .painting .none { display: grid; place-items: center; width: 96px; height: 72px; border-radius: 8px; border: 1px dashed var(--line-strong); color: var(--subtle); font-size: 13px; }
+  .painting .what { flex: 1 1 220px; min-width: 0; }
+  .painting .label { display: block; font-size: 14px; font-weight: 600; color: var(--muted); }
+  .painting .name { display: block; font-weight: 600; color: var(--fg); overflow-wrap: anywhere; }
+  .painting .by, .painting .hint { display: block; font-size: 14px; color: var(--muted); }
+  dialog.picker { width: min(880px, calc(100% - 32px)); max-height: calc(100% - 32px); padding: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--fg); box-shadow: var(--elevation-2); }
+  dialog.picker::backdrop { background: rgb(8 10 22 / 0.55); }
+  .picker-body { display: flex; flex-direction: column; max-height: calc(100vh - 34px); }
+  .picker-head { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 16px 20px 12px; border-bottom: 1px solid var(--line); }
+  .picker-head h2 { margin: 0; flex: 1 1 260px; font: 500 22px/28px var(--serif); }
+  .picker-head h2 small { display: block; font: 400 14px/20px var(--sans); color: var(--muted); overflow-wrap: anywhere; }
+  .picker-head input[type=search] { flex: 1 1 100%; }
+  .picker-scroll { overflow-y: auto; padding: 14px 20px 20px; }
+  .art-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .art-option { display: flex; flex-direction: column; align-items: stretch; gap: 6px; width: 100%; height: 100%; padding: 6px 6px 10px; text-align: left; white-space: normal; font-weight: 400; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--fg); }
+  .art-option:hover { background: var(--raised); border-color: var(--line-strong); }
+  .art-option[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); background: var(--accent-soft); }
+  .art-option .thumb { width: 100%; aspect-ratio: 4 / 3; height: auto; }
+  .art-option b { font-weight: 600; font-size: 14px; line-height: 1.3; overflow-wrap: anywhere; }
+  .art-option span { font-size: 13px; line-height: 1.3; color: var(--muted); }
+  .art-option .current { color: var(--accent); font-weight: 600; }
+  .art-option.default .none { display: grid; place-items: center; aspect-ratio: 4 / 3; border-radius: 8px; border: 1px dashed var(--line-strong); color: var(--muted); font-weight: 600; }
+  .picker-empty { color: var(--muted); padding: 16px 0; }
+  .art-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .art-row { display: flex; gap: 16px; align-items: flex-start; padding: 14px 4px; border-bottom: 1px solid var(--line); }
+  .art-row .thumb { width: 120px; height: 90px; }
+  .art-row .what { flex: 1 1 auto; min-width: 0; }
+  .art-row .name { display: block; font-weight: 600; overflow-wrap: anywhere; }
+  .art-row .by { display: block; font-size: 14px; color: var(--muted); }
+  .art-row .used { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
+  .art-row .used b { color: var(--fg); }
+  .art-row .used.unused { color: var(--subtle); }
+  .art-row ul { margin: 4px 0 0; padding-left: 18px; font-size: 14px; }
+  .art-row li { margin: 2px 0; }
+  .art-row li .link { padding: 2px 0; font-weight: 400; }
+  .art-row .type { color: var(--subtle); }
+  h2.view-title { margin: 20px 0 8px; font: 500 20px/28px var(--serif); }
+  .sections .art-row .thumb { width: 72px; height: 54px; }
+  .sections .art-row { align-items: center; }
+
   /* Phones (hosted mode is used on one): 44px touch targets, 16px text so focus doesn't zoom, rows stack. */
   @media (max-width: 640px) {
     main { padding: 16px 16px 48px; }
@@ -149,6 +194,11 @@
     .lock { flex: 1 1 100%; min-height: 44px; }
     .lock input { width: 22px; height: 22px; }
     textarea { font-size: 16px; }
+    .art-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .picker-head, .picker-scroll { padding-left: 12px; padding-right: 12px; }
+    .art-row .thumb { width: 88px; height: 66px; }
+    .painting .what { flex-basis: calc(100% - 112px); }
+    .painting button { flex: 1 1 100%; }
   }
   @media (prefers-reduced-motion: reduce) { button:active { transform: none; } }
 </style>
@@ -165,8 +215,9 @@
     <div class="segmented" role="group" aria-label="View">
       <button type="button" id="view-queue" aria-pressed="true">Review queue</button>
       <button type="button" id="view-all" aria-pressed="false">All content</button>
+      <button type="button" id="view-paintings" aria-pressed="false">Paintings</button>
     </div>
-    <div class="filters">
+    <div class="filters" id="filters">
       <select id="type" aria-label="Type"><option value="">All types</option></select>
       <select id="status" aria-label="Review status"><option value="">Any status</option></select>
       <input type="search" id="search" placeholder="Search titles" aria-label="Search titles">
@@ -177,12 +228,14 @@
   <div id="load-error"></div>
   <p class="count" id="count" aria-live="polite"></p>
   <ul class="items" id="items"></ul>
+  <section id="paintings" aria-label="Paintings" hidden></section>
 </main>
+<dialog class="picker" id="picker" aria-labelledby="picker-title"></dialog>
 <div class="notice" id="notice" role="status" hidden></div>
 <script>
 "use strict";
 const $ = (id) => document.getElementById(id);
-const state = { config: null, items: [], view: "queue", open: new Map(), live: null, notLive: new Set(), onlyNotLive: false, onlyDue: false };
+const state = { config: null, items: [], art: null, paintingsQuery: "", view: "queue", open: new Map(), live: null, notLive: new Set(), onlyNotLive: false, onlyDue: false };
 
 /** Dates are learners' local dates (YYYY-MM-DD), as daily puzzles open; "today" is this device's. */
 const localDate = (offset = 0) => {
@@ -304,6 +357,11 @@ function render() {
   $("view-queue").textContent = `Review queue (${queueCount})`;
   $("view-queue").setAttribute("aria-pressed", String(state.view === "queue"));
   $("view-all").setAttribute("aria-pressed", String(state.view === "all"));
+  $("view-paintings").setAttribute("aria-pressed", String(state.view === "paintings"));
+  const paintings = state.view === "paintings";
+  for (const id of ["filters", "count", "items"]) $(id).hidden = paintings;
+  $("paintings").hidden = !paintings;
+  if (paintings) return renderPaintings();
   $("status").hidden = state.view === "queue";
   const known = Boolean(state.live?.known);
   $("not-live").hidden = !known;
@@ -488,9 +546,247 @@ async function openEditor(item, row) {
     el("label", { className: "lock" }, unlock, "Unlock scripture (checked against the originals before saving)"),
     el("span", { className: "file", textContent: detail.file }),
   );
-  box.replaceChildren(tools, errors, ...sections);
+  const painting = artTarget(item.type, item.id) ? el("div", { className: "painting-slot" }) : null;
+  if (painting) {
+    painting.dataset.type = item.type;
+    painting.dataset.id = item.id;
+    painting.append(paintingField(artTarget(item.type, item.id)));
+  }
+  box.replaceChildren(tools, errors, ...(painting ? [painting] : []), ...sections);
   box.querySelectorAll("details[open] textarea").forEach(autosize);
   box.querySelector("textarea:not([readonly])")?.focus({ preventScroll: true });
+}
+
+// --- Paintings (art.json): the field in the edit form, the picker, and the Paintings view -----------------
+
+const artSrc = (slug) => `/art/${encodeURIComponent(slug)}-600.webp`;
+const artwork = (slug) => state.art?.artworks.find((art) => art.slug === slug) ?? null;
+/** An item or section that can show its own painting, from /api/art; null for everything else. */
+const artTarget = (type, id) => state.art?.targets.find((target) => target.type === type && target.id === id) ?? null;
+const usedSlug = (target) => (Object.hasOwn(state.art.uses, target.use) ? state.art.uses[target.use] : null);
+const byLine = (art) => [art.artist, art.year].filter(Boolean).join(", ");
+const thumb = (slug, width, height) => el("img", { className: "thumb", src: artSrc(slug), alt: "", width, height, loading: "lazy", decoding: "async" });
+
+/** The painting an item shows, with Change. */
+function paintingField(target) {
+  const slug = usedSlug(target);
+  const art = slug && artwork(slug);
+  const change = el("button", { type: "button", textContent: "Change" });
+  change.setAttribute("aria-haspopup", "dialog");
+  change.onclick = () => openPicker(target, change);
+  const what = art
+    ? el("span", { className: "what" }, el("span", { className: "label", textContent: "Painting" }), el("span", { className: "name", textContent: art.title }), el("span", { className: "by", textContent: byLine(art) }))
+    : el("span", { className: "what" }, el("span", { className: "label", textContent: "Painting · Default" }), el("span", { className: "hint", textContent: target.fallback ?? "" }));
+  return el("div", { className: "painting" }, art ? thumb(art.slug, 96, 72) : el("span", { className: "none", textContent: "None", ariaHidden: "true" }), what, change);
+}
+
+/** Every painting field on the page, after a save changed art.json. */
+function refreshPaintingFields() {
+  for (const slot of document.querySelectorAll(".painting-slot")) {
+    const target = artTarget(slot.dataset.type, slot.dataset.id);
+    if (target) slot.replaceChildren(paintingField(target));
+  }
+  if (state.view === "paintings") renderPaintings();
+}
+
+let pickerReturn = null;
+/** The picker: every painting in art.json, filterable by title or artist, plus Default where the item has one. */
+function openPicker(target, opener) {
+  const dialog = $("picker");
+  pickerReturn = opener;
+  const current = usedSlug(target);
+  const errors = el("div");
+  const filter = el("input", { type: "search", placeholder: "Filter by title or artist", ariaLabel: "Filter paintings by title or artist" });
+  const close = el("button", { type: "button", textContent: "Close" });
+  close.onclick = () => dialog.close();
+  const grid = el("ul", { className: "art-grid", ariaLabel: "Paintings" });
+  const empty = el("p", { className: "picker-empty", textContent: "No paintings match.", hidden: true });
+  const options = [];
+  const choose = async (slug, button) => {
+    if (slug === current) return dialog.close();
+    for (const option of options) option.button.disabled = true;
+    button.querySelector(".state").textContent = "Saving…";
+    try {
+      const result = await api("/api/art-use", { type: target.type, id: target.id, slug, hash: state.art.hash });
+      if (!result.ok) {
+        errors.replaceChildren(errorBox(result.errors));
+        for (const option of options) option.button.disabled = false;
+        button.querySelector(".state").textContent = "";
+        return;
+      }
+      state.art = result.art;
+      if (result.commit) {
+        state.config.lastCommit = result.commit;
+        showSession();
+      }
+      const name = slug ? artwork(slug)?.title ?? slug : "the default";
+      dialog.close();
+      refreshPaintingFields();
+      notice(result.commit ? `Painting set to ${name}; committed ${result.commit.hash}.` : `Painting set to ${name}. Review it with git diff.`);
+    } catch (error) {
+      errors.replaceChildren(errorBox([error.message]));
+      for (const option of options) option.button.disabled = false;
+      button.querySelector(".state").textContent = "";
+    }
+  };
+  const addOption = (slug, content, label, text) => {
+    const button = el("button", { type: "button", className: `art-option${slug ? "" : " default"}`, ariaLabel: label }, ...content, el("span", { className: "state current", textContent: slug === current ? "Current" : "" }));
+    button.setAttribute("aria-pressed", String(slug === current));
+    button.onclick = () => choose(slug, button);
+    const li = el("li", {}, button);
+    grid.append(li);
+    options.push({ li, button, text: text.toLowerCase() });
+  };
+  if (target.fallback !== null) {
+    addOption(null, [el("span", { className: "none", textContent: "Default", ariaHidden: "true" }), el("span", { textContent: target.fallback })], `Default: ${target.fallback}`, "default");
+  }
+  for (const art of state.art.artworks) {
+    addOption(art.slug, [thumb(art.slug, 150, 112), el("b", { textContent: art.title }), el("span", { textContent: byLine(art) })], `${art.title}, ${byLine(art)}`, `${art.title} ${art.artist}`);
+  }
+  filter.oninput = () => {
+    const query = filter.value.trim().toLowerCase();
+    let shown = 0;
+    for (const option of options) {
+      option.li.hidden = Boolean(query) && !option.text.includes(query);
+      if (!option.li.hidden) shown++;
+    }
+    empty.hidden = shown > 0;
+  };
+  // Arrow keys move between paintings, row by row as the grid is laid out.
+  grid.addEventListener("keydown", (event) => {
+    const visible = options.filter((option) => !option.li.hidden).map((option) => option.button);
+    const index = visible.indexOf(document.activeElement);
+    if (index < 0) return;
+    const columns = getComputedStyle(grid).gridTemplateColumns.split(" ").length;
+    const step = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: columns, ArrowUp: -columns, Home: -index, End: visible.length - 1 - index }[event.key];
+    if (step === undefined) return;
+    event.preventDefault();
+    visible[Math.max(0, Math.min(visible.length - 1, index + step))].focus();
+  });
+  const title = el("h2", { id: "picker-title" }, "Choose a painting", el("small", { textContent: `For ${target.typeLabel === "Sections" ? "" : `${target.typeLabel.replace(/s$/, "")}: `}${target.title}` }));
+  dialog.replaceChildren(el("div", { className: "picker-body" }, el("div", { className: "picker-head" }, title, close, filter), el("div", { className: "picker-scroll" }, errors, grid, empty)));
+  dialog.showModal();
+  // Typing filters straight away; Tab goes on to Default and the paintings (the current one is marked).
+  filter.focus();
+  options.find((option) => option.button.getAttribute("aria-pressed") === "true")?.button.scrollIntoView({ block: "nearest" });
+}
+
+$("picker").addEventListener("close", () => {
+  $("picker").replaceChildren();
+  // Back to the Change button that opened it, if it's still on the page.
+  if (pickerReturn?.isConnected) pickerReturn.focus();
+  else document.querySelector(".painting-slot button")?.focus();
+  pickerReturn = null;
+});
+// Keep Tab inside the picker (showModal makes the page behind it inert; this also wraps at the ends).
+$("picker").addEventListener("keydown", (event) => {
+  if (event.key !== "Tab") return;
+  const focusable = [...$("picker").querySelectorAll("button:not(:disabled), input")].filter((node) => node.offsetParent !== null);
+  if (!focusable.length) return;
+  const first = focusable[0], last = focusable[focusable.length - 1];
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+});
+
+/** Opens an item's edit form in All content (from the Paintings view). */
+function goToItem(type, id) {
+  state.view = "all";
+  for (const filter of ["type", "status", "search"]) $(filter).value = "";
+  state.onlyDue = false;
+  state.onlyNotLive = false;
+  state.open.set(`${type}/${id}`, true);
+  render();
+  const row = [...$("items").children].find((node) => node.dataset.key === `${type}/${id}`);
+  row?.scrollIntoView({ block: "start" });
+  row?.querySelector(".actions button")?.focus({ preventScroll: true });
+}
+
+/** Every painting, with where it's used; and the sections, each with Change. */
+function renderPaintings() {
+  const box = $("paintings");
+  if (!state.art) return box.replaceChildren(el("p", { className: "loading", textContent: "Loading paintings…" }));
+  const usedBy = new Map();
+  for (const [use, slug] of Object.entries(state.art.uses)) {
+    const target = state.art.targets.find((entry) => entry.use === use) ?? { use, type: null, id: use, title: use, typeLabel: "Not in the editor" };
+    if (!usedBy.has(slug)) usedBy.set(slug, []);
+    usedBy.get(slug).push(target);
+  }
+  const query = state.paintingsQuery.trim().toLowerCase();
+  const search = el("input", { type: "search", value: state.paintingsQuery, placeholder: "Filter by title or artist", ariaLabel: "Filter paintings by title or artist" });
+  search.oninput = () => {
+    state.paintingsQuery = search.value;
+    renderPaintings();
+    $("paintings").querySelector("input[type=search]").focus();
+  };
+  const shown = state.art.artworks.filter((art) => !query || `${art.title} ${art.artist}`.toLowerCase().includes(query));
+  const list = el("ul", { className: "art-list" });
+  for (const art of shown) {
+    const uses = usedBy.get(art.slug) ?? [];
+    const used = uses.length
+      ? el("p", { className: "used" }, "Used by ", el("b", { textContent: String(uses.length) }))
+      : el("p", { className: "used unused", textContent: "Not used" });
+    const links = uses.length
+      ? el(
+          "ul",
+          {},
+          ...uses.map((target) => {
+            if (target.type && target.type !== "section") {
+              const link = el("a", { className: "link", href: "#", textContent: target.title });
+              link.onclick = (event) => {
+                event.preventDefault();
+                goToItem(target.type, target.id);
+              };
+              return el("li", {}, link, el("span", { className: "type", textContent: ` · ${target.typeLabel}` }));
+            }
+            return el("li", {}, target.title, el("span", { className: "type", textContent: ` · ${target.typeLabel}` }));
+          }),
+        )
+      : null;
+    list.append(el("li", { className: "art-row" }, thumb(art.slug, 120, 90), el("div", { className: "what" }, el("span", { className: "name", textContent: art.title }), el("span", { className: "by", textContent: byLine(art) }), used, links)));
+  }
+  const sections = el("ul", { className: "art-list sections" });
+  for (const target of state.art.targets.filter((entry) => entry.type === "section")) {
+    const slug = usedSlug(target);
+    const art = slug && artwork(slug);
+    const change = el("button", { type: "button", textContent: "Change" });
+    change.setAttribute("aria-haspopup", "dialog");
+    change.onclick = () => openPicker(target, change);
+    sections.append(el("li", { className: "art-row" }, art ? thumb(art.slug, 72, 54) : el("span", { className: "thumb", style: "width:72px;height:54px" }), el("div", { className: "what" }, el("span", { className: "name", textContent: target.title }), el("span", { className: "by", textContent: art ? `${art.title} · ${byLine(art)}` : "No painting" })), change));
+  }
+  const n = state.art.artworks.length;
+  box.replaceChildren(
+    el("div", { className: "toolbar" }, search),
+    el("p", { className: "count", textContent: `${shown.length === n ? n : `${shown.length} of ${n}`} paintings · ${state.art.file}` }),
+    shown.length ? list : el("p", { className: "empty" }, el("b", { textContent: "No paintings match" }), "Try another title or artist."),
+    el("h2", { className: "view-title", textContent: "Sections" }),
+    sections,
+  );
+}
+
+async function loadArt() {
+  try {
+    state.art = await api("/api/art");
+  } catch (error) {
+    $("load-error").replaceChildren(errorBox([`Couldn't load the paintings: ${error.message}`]));
+    return;
+  }
+  refreshPaintingFields();
+  // Edit forms opened before the paintings arrived get their field now.
+  for (const box of document.querySelectorAll(".editor")) {
+    const row = box.closest("li.row");
+    const item = row && state.items.find((entry) => key(entry) === row.dataset.key);
+    const tools = box.querySelector(".tools");
+    if (!item || !tools || box.querySelector(".painting-slot") || !artTarget(item.type, item.id)) continue;
+    const slot = el("div", { className: "painting-slot" }, paintingField(artTarget(item.type, item.id)));
+    slot.dataset.type = item.type;
+    slot.dataset.id = item.id;
+    tools.nextElementSibling.after(slot);
+  }
 }
 
 /** Hosted mode: who is signed in, the branch saves go to, and the last commit. */
@@ -545,6 +841,7 @@ async function load() {
     for (const value of state.config.reviewStatuses) $("status").append(el("option", { value, textContent: STATUS_LABELS[value] || value }));
     loadLive();
     state.items = await api("/api/items");
+    loadArt();
   } catch (error) {
     $("load-error").replaceChildren(errorBox([`Couldn't load content: ${error.message}`]));
     return;
@@ -554,6 +851,7 @@ async function load() {
 
 $("view-queue").onclick = () => ((state.view = "queue"), render());
 $("view-all").onclick = () => ((state.view = "all"), render());
+$("view-paintings").onclick = () => ((state.view = "paintings"), render());
 $("due").onclick = () => ((state.onlyDue = !state.onlyDue), render());
 $("not-live").onclick = () => ((state.onlyNotLive = !state.onlyNotLive), render());
 for (const id of ["type", "status", "search"]) $(id).addEventListener("input", render);

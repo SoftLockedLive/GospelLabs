@@ -14,6 +14,7 @@ import { chmod, chown, lstat, readFile, unlink } from "node:fs/promises";
 import type { IncomingMessage, Server, ServerResponse } from "node:http";
 import { REVIEW_STATUSES } from "../../src/domain/review-status";
 import { commitFiles, currentBranch, lastCommit, restoreFiles, uncommittedFiles, type GitAuthor } from "./git";
+import { ART_FILE, artCommitMessage, readArt, readArtImage, saveArtUse, type ArtUseRequest } from "./art";
 import { DEFAULT_LIVE_URL, liveReport, type Fetcher } from "./deployed";
 import { CONTENT_TYPES } from "./registry";
 import { getItem, listItems, saveItem, type SaveRequest, type Verifier } from "./store";
@@ -60,7 +61,9 @@ export const DEFAULT_BRANCH = "content";
 export { DEFAULT_LIVE_URL } from "./deployed";
 
 const PAGE_URL = new URL("./page.html", import.meta.url);
-const CSP = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'";
+const CSP = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'";
+/** /art/<slug>-600.webp or -1200.webp: the paintings, read-only (art.ts checks the name again). */
+const ART_ROUTE = /^\/art\/([a-z0-9-]+-(?:600|1200)\.webp)$/;
 
 type Handler = (req: IncomingMessage, res: ServerResponse) => Promise<void>;
 
@@ -121,7 +124,8 @@ export function createEditorHandler(options: EditorOptions): Handler {
     return run;
   };
 
-  async function hostedSave(opts: HostedOptions, request: SaveRequest, user: string): Promise<{ status: number; body: unknown }> {
+  /** Hosted: the branch must be the configured one and the working tree clean before anything is written. */
+  async function hostedTreeProblem(opts: HostedOptions): Promise<{ status: number; body: unknown } | null> {
     const branch = await currentBranch(opts.root);
     if (branch !== opts.branch) {
       return { status: 409, body: { ok: false, errors: [`The server has ${branch ? `"${branch}"` : "a detached HEAD"} checked out, not "${opts.branch}". Nothing was written.`] } };
@@ -130,6 +134,30 @@ export function createEditorHandler(options: EditorOptions): Handler {
     if (dirty.length) {
       return { status: 409, body: { ok: false, errors: [`The server's working tree has uncommitted changes (${dirty.join(", ")}). Nothing was written; commit or discard them on the server first.`] } };
     }
+    return null;
+  }
+
+  /** Hosted: commits the one file a save wrote; if that fails, puts the file back and reports nothing saved. */
+  async function commitOrUndo(opts: HostedOptions, file: string, message: string, done: (hash: string) => void, body: object): Promise<{ status: number; body: unknown }> {
+    try {
+      const commit = await commitFiles(opts.root, [file], message, opts.author);
+      done(commit.hash);
+      return { status: 200, body: { ...body, commit } };
+    } catch (error) {
+      const reason = error instanceof Error ? error.message : String(error);
+      try {
+        await restoreFiles(opts.root, [file]);
+      } catch (restoreError) {
+        console.error(restoreError);
+        return { status: 500, body: { ok: false, errors: [`Saved ${file} but couldn't commit it (${reason}), and couldn't undo the save either. Fix it on the server.`] } };
+      }
+      return { status: 500, body: { ok: false, errors: [`Couldn't commit the change, so it was undone and nothing was saved (${reason}).`] } };
+    }
+  }
+
+  async function hostedSave(opts: HostedOptions, request: SaveRequest, user: string): Promise<{ status: number; body: unknown }> {
+    const problem = await hostedTreeProblem(opts);
+    if (problem) return problem;
     const before = await getItem(opts.root, request.type, request.id);
     const result = await saveItem(opts.root, request, opts.verifier);
     if (!result.ok || !result.written) return { status: result.ok ? 200 : 422, body: result };
@@ -142,20 +170,16 @@ export function createEditorHandler(options: EditorOptions): Handler {
         }),
       ),
     ];
-    try {
-      const commit = await commitFiles(opts.root, [result.item.file], commitMessage(request, labels, user), opts.author);
-      log(`saved  ${result.item.file}  (${result.item.type}/${result.item.id})  commit ${commit.hash}  by ${user}`);
-      return { status: 200, body: { ...result, commit } };
-    } catch (error) {
-      const reason = error instanceof Error ? error.message : String(error);
-      try {
-        await restoreFiles(opts.root, [result.item.file]);
-      } catch (restoreError) {
-        console.error(restoreError);
-        return { status: 500, body: { ok: false, errors: [`Saved ${result.item.file} but couldn't commit it (${reason}), and couldn't undo the save either. Fix it on the server.`] } };
-      }
-      return { status: 500, body: { ok: false, errors: [`Couldn't commit the change, so it was undone and nothing was saved (${reason}).`] } };
-    }
+    return commitOrUndo(opts, result.item.file, commitMessage(request, labels, user), (hash) => log(`saved  ${result.item.file}  (${result.item.type}/${result.item.id})  commit ${hash}  by ${user}`), result);
+  }
+
+  async function hostedArtSave(opts: HostedOptions, request: ArtUseRequest, user: string): Promise<{ status: number; body: unknown }> {
+    const problem = await hostedTreeProblem(opts);
+    if (problem) return problem;
+    const result = await saveArtUse(opts.root, request);
+    if (!result.ok || !result.written) return { status: result.ok ? 200 : 422, body: result };
+    const what = `${result.target.type}/${result.target.id} → ${result.slug ?? "default"}`;
+    return commitOrUndo(opts, ART_FILE, artCommitMessage(result, user), (hash) => log(`saved  ${ART_FILE}  (${what})  commit ${hash}  by ${user}`), result);
   }
 
   return async (req, res) => {
@@ -197,13 +221,32 @@ export function createEditorHandler(options: EditorOptions): Handler {
         const item = await getItem(options.root, url.searchParams.get("type") ?? "", url.searchParams.get("id") ?? "");
         return item ? send(res, 200, item) : send(res, 404, { error: "Not found" });
       }
-      if (req.method === "POST" && url.pathname === "/api/save") {
+      if (req.method === "GET" && url.pathname === "/api/art") return send(res, 200, await readArt(options.root));
+      const image = req.method === "GET" ? ART_ROUTE.exec(url.pathname) : null;
+      if (image) {
+        const bytes = await readArtImage(options.root, image[1]);
+        if (!bytes) return send(res, 404, { error: "Not found" });
+        res.writeHead(200, { "Content-Type": "image/webp", "Content-Length": bytes.length, "Cache-Control": "private, max-age=3600", "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer" });
+        res.end(bytes);
+        return;
+      }
+      if (req.method === "POST" && (url.pathname === "/api/save" || url.pathname === "/api/art-use")) {
         // Same-origin JSON only: another site can't post here without a preflight this server never answers.
         const origin = req.headers.origin;
         if (hosted) {
           if (origin?.toLowerCase() !== hostedOrigin) return send(res, 403, { error: "Wrong origin" });
         } else if (origin && !localHosts.has(origin.replace(/^http:\/\//, ""))) return send(res, 403, { error: "Local only" });
         if (!String(req.headers["content-type"]).startsWith("application/json")) return send(res, 415, { error: "JSON only" });
+        if (url.pathname === "/api/art-use") {
+          const request = (await readBody(req)) as ArtUseRequest;
+          if (hosted) {
+            const { status, body } = await serialized(() => hostedArtSave(hosted, request, user));
+            return send(res, status, body);
+          }
+          const result = await saveArtUse(options.root, request);
+          if (result.ok && result.written) log(`saved  ${ART_FILE}  (${result.target.type}/${result.target.id} → ${result.slug ?? "default"})`);
+          return send(res, result.ok ? 200 : 422, result);
+        }
         const request = (await readBody(req)) as SaveRequest;
         if (hosted) {
           const { status, body } = await serialized(() => hostedSave(hosted, request, user));
