@@ -51,6 +51,7 @@ const PAGES = [
   "/settings/feedback",
   "/settings/about",
   "/library",
+  "/study/personal",
   "/questions",
 ];
 

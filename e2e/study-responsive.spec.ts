@@ -13,8 +13,8 @@ const WIDTHS = [320, 768, 1280] as const;
 
 /**
  * A 1.x research notebook as people really left them: no title (so its long
- * question names it), and a saved discovery with a pasted link in it. The
- * Notebook lists these under "From your research projects".
+ * question names it), and a saved discovery with a pasted link in it. My
+ * research was retired in 4.2, but the records stay on the device.
  */
 const LONG_RESEARCH_NOTEBOOK = {
   ...RECORD_FROM_1_1,
@@ -48,6 +48,7 @@ const PAGES = [
   "/character/meekness",
   "/connect",
   "/study",
+  "/study/personal",
   "/notebook",
   `/notebook?card=${CARD_FROM_2_0.id}`,
   "/map",

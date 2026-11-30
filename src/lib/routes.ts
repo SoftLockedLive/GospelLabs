@@ -16,7 +16,16 @@ export function investigationHref(id: string, section?: SectionId): string {
   return `/investigations/view?${params}`;
 }
 
+/**
+ * Where My research lived (retired in 4.2). The pages still open, with a short notice and, if the device has
+ * saved research, a way to export it.
+ */
+export const retiredResearchHref = () => "/library";
+
 // --- Gospel Labs 2.0 ---------------------------------------------------------
+
+/** Personal Study's start page (4.2): pick a passage or a topic, read, highlight, and save. */
+export const personalStudyHref = () => "/study/personal";
 
 /** The guided investigation library. */
 export const investigateHref = () => "/investigate";

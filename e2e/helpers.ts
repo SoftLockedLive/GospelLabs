@@ -1,4 +1,5 @@
 import { expect, type Page } from "@playwright/test";
+import { RECORD_FROM_1_1 } from "../src/persistence/legacy-fixtures";
 
 export const sections = (page: Page) => page.getByRole("navigation", { name: "Project steps" });
 
@@ -55,6 +56,19 @@ export async function addEvidence(page: Page, title: string, observation: string
   await page.getByRole("textbox", { name: "Observation" }).fill(observation);
   await page.locator("form").getByRole("button", { name: "Add evidence" }).click();
 }
+
+/**
+ * Saves a research project the way My research (retired in 4.2) left it on a device: straight into the
+ * `investigations` store. Opens Settings › Backup and data first, so the database exists.
+ */
+export async function seedResearch(page: Page, record: object = RECORD_FROM_1_1) {
+  await page.goto("/settings/data");
+  await expect(page.getByRole("list", { name: "Saved on this device" })).toBeVisible();
+  await putRawRecord(page, record);
+}
+
+/** A research project for seeding: RECORD_FROM_1_1 with its own id and title. */
+export const researchRecord = (id: string, title: string) => ({ ...RECORD_FROM_1_1, id, title });
 
 /**
  * Stores a record directly in the app's IndexedDB, exactly as given (for

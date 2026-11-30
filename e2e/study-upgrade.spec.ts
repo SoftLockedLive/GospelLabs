@@ -8,7 +8,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import type { StudyProgress } from "@/domain/study/user-data";
 import { RECORD_FROM_1_1 } from "../src/persistence/legacy-fixtures";
-import { getRawRecord, libraryItem } from "./helpers";
+import { getRawRecord } from "./helpers";
 import { investigation, pathSteps, readStore, solveStep, startInvestigation, stepArticle } from "./study-helpers";
 
 /** Dexie stores version n as IndexedDB version n × 10: 1.1's schema version 1 is 10. */
@@ -63,9 +63,9 @@ test("a database created by 1.1 opens in 2.0 with its investigation intact, and 
   await createDatabaseAs1_1(page);
   expect(await describeDatabase(page)).toEqual({ version: VERSION_1_1, stores: ["investigations"] });
 
-  // 2.0 opens it: the research notebook is there, exactly as 1.1 saved it.
+  // Today's app opens it: the research notebook is there, exactly as 1.1 saved it, and can be exported.
   await page.goto("/library");
-  await expect(libraryItem(page, RECORD_FROM_1_1.title)).toBeVisible();
+  await expect(page.getByRole("button", { name: "Export your old research" })).toBeVisible();
   const upgraded = await describeDatabase(page);
   expect(upgraded.version).toBeGreaterThan(VERSION_1_1);
   expect(upgraded.stores).toEqual(["dailyResults", "discoveries", "explorations", "investigations", "journal", "personalConnections", "studyProgress"]);
@@ -84,9 +84,8 @@ test("a database created by 1.1 opens in 2.0 with its investigation intact, and 
   const [progress] = await readStore<StudyProgress>(page, "studyProgress");
   expect(progress).toMatchObject({ id: inv.id, difficulty: "easy", length: "quick" });
 
-  // The research notebook still opens and its record is still untouched.
-  await page.goto("/library");
-  await libraryItem(page, RECORD_FROM_1_1.title).getByRole("link", { name: /^Resume/ }).click();
-  await expect(page.getByRole("heading", { level: 1, name: RECORD_FROM_1_1.title })).toBeVisible();
+  // Its old page still offers the export, and the record is still untouched.
+  await page.goto(`/investigations/view?id=${RECORD_FROM_1_1.id}`);
+  await expect(page.getByRole("button", { name: "Export your old research" })).toBeVisible();
   expect(await getRawRecord(page, RECORD_FROM_1_1.id)).toEqual(RECORD_FROM_1_1);
 });

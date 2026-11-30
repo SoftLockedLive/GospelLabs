@@ -12,7 +12,6 @@ import { NodePanel } from "./node-panel";
 import { PlacePanel } from "./place-panel";
 import { ConnectionDialog } from "./connection-dialog";
 import { DiscoveryCardItem } from "../notebook/discovery-card-item";
-import { ResearchDiscoveries } from "../notebook/research-discoveries";
 
 const card = discoveryCardSchema.parse({
   id: "card-1", createdAt: "2026-10-01T00:00:00.000Z", updatedAt: "2026-10-01T00:00:00.000Z",
@@ -60,6 +59,5 @@ describe("map and notebook components render", () => {
     renderToStaticMarkup(h(ConnectionDialog, { graph, editor: { mode: "create", from: "concept:atonement" }, onClose() {}, onSaved() {} }));
     renderToStaticMarkup(h(ConnectionDialog, { graph, editor: { mode: "edit", connection: mine }, onClose() {}, onSaved() {} }));
     expect(renderToStaticMarkup(h(DiscoveryCardItem, { card }))).toContain("He knows how to help");
-    renderToStaticMarkup(h(ResearchDiscoveries, { entries: [], searching: false }));
   });
 });

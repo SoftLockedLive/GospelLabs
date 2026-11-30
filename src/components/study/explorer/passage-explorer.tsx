@@ -35,10 +35,12 @@ import {
   type StoredActivityState,
   type WordRange,
 } from "@/domain/study/explorer";
+import { placeLabel } from "@/domain/study/journal";
 import type { PassageHighlight } from "@/domain/study/user-data";
 import { createId } from "@/lib/ids";
 import { currentMotionLevel } from "@/lib/preferences";
 import { explorerHref } from "@/lib/routes";
+import { WriteInJournal } from "../journal/write-in-journal";
 import { ActivitiesPanel } from "./activities-panel";
 import { HighlightList, NewHighlight, type HighlightDraft } from "./highlights";
 import { ContextPanel, KeyPhrasesPanel, ThemesPanel } from "./panels";
@@ -420,7 +422,10 @@ export function PassageExplorer({ bundle }: { bundle: PassageBundle }) {
 
       {comparing && <CompareView passage={passage} sources={sources} sourceId={comparing} onClose={() => setComparing(null)} />}
 
-      <SaveDiscovery bundle={bundle} exploration={exploration} explorationReady={ready} beforeSave={flush} />
+      <div className="flex flex-col gap-2">
+        <SaveDiscovery bundle={bundle} exploration={exploration} explorationReady={ready} beforeSave={flush} />
+        <WriteInJournal className="self-start" link={{ kind: "passage", contentId: passage.id, label: placeLabel("passage", passage.title) }} />
+      </div>
 
       <p className="text-xs leading-relaxed text-subtle">
         Explanations marked <ProvenanceLabel provenance="suggested" className="align-middle" /> are written by Gospel Labs from the cited

@@ -12,9 +12,8 @@ test("the Study tab links every way to study, and each opens its page", async ({
     [/^Scripture Explorer/, /\/explore$/],
     [/^Question Bank/, /\/questions$/],
     [/^Discovery Map/, /\/map$/],
-    [/^Study your own question/, /\/investigations\/new$/],
+    [/^Personal Study/, /\/study\/personal$/],
     [/^Character of Christ/, /\/character$/],
-    [/^My research$/, /\/library$/],
     [/^Past puzzles$/, /\/daily\/history$/],
   ];
   for (const [name, url] of links) {
@@ -27,7 +26,7 @@ test("the Study tab links every way to study, and each opens its page", async ({
 });
 
 test("every older page still opens at its own address", async ({ page }) => {
-  for (const path of ["/investigate", "/explore", "/character", "/connect", "/notebook", "/map", "/questions", "/library", "/daily", "/daily/history", "/settings/study"]) {
+  for (const path of ["/investigate", "/explore", "/character", "/connect", "/notebook", "/map", "/questions", "/library", "/investigations/new", "/investigations/view", "/daily", "/daily/history", "/settings/study"]) {
     const response = await page.goto(path);
     expect(response?.status(), path).toBe(200);
     await expect(page.locator("main h1").first(), path).toBeVisible();

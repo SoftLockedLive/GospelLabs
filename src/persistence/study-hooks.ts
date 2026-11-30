@@ -12,7 +12,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import type { DailyResult } from "@/domain/daily/results";
 import type { CompileJournalInput, JournalEntry } from "@/domain/study/journal";
 import type { DiscoveryCard, Exploration, ExplorationKind, PersonalConnection, StudyProgress } from "@/domain/study/user-data";
-import { getRepository, getStudyRepository } from "./client";
+import { getStudyRepository } from "./client";
 import type { AsyncState } from "./hooks";
 import type { RecordList } from "./study-repository";
 import { toStorageError } from "./storage-errors";
@@ -131,21 +131,22 @@ export function useDailyResults(): LiveState<RecordList<DailyResult>> {
   return useLiveStudyQuery(() => study().daily.readAll(), "daily:all");
 }
 
-/** Every record the compiled Journal reads (compileJournal), and how many stored records couldn't be read. */
-export type JournalSources = Required<Omit<CompileJournalInput, "places">> & { unreadable: number };
+/**
+ * Every record the compiled Journal reads (compileJournal), and how many stored records couldn't be read.
+ * Research saved by My research (retired in 4.2) stays on the device and in backups, but isn't shown.
+ */
+export type JournalSources = Required<Omit<CompileJournalInput, "places" | "investigations">> & { unreadable: number };
 
 /** Journal entries and everything written elsewhere, in one live query, so the compiled Journal follows every change. */
 export function useJournalSources(): LiveState<JournalSources> {
   return useLiveStudyQuery(async () => {
     const repository = study();
-    const [entries, progress, discoveries, personalConnections, explorations, research] = await Promise.all([
+    const [entries, progress, discoveries, personalConnections, explorations] = await Promise.all([
       repository.journal.readAll(),
       repository.progress.readAll(),
       repository.discoveries.readAll(),
       repository.personalConnections.readAll(),
       repository.explorations.readAll(),
-      // Safe inside a live query (see client.ts).
-      getRepository().list(),
     ]);
     const lists = [entries, progress, discoveries, personalConnections, explorations];
     return {
@@ -154,8 +155,7 @@ export function useJournalSources(): LiveState<JournalSources> {
       discoveries: discoveries.records,
       personalConnections: personalConnections.records,
       explorations: explorations.records,
-      investigations: research.investigations,
-      unreadable: lists.reduce((sum, list) => sum + list.unreadable, research.unreadable),
+      unreadable: lists.reduce((sum, list) => sum + list.unreadable, 0),
     };
   }, "journal:sources");
 }

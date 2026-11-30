@@ -5,7 +5,6 @@ import {
   HOME_ITEM,
   INVESTIGATE_ITEM,
   isNavItemActive,
-  LIBRARY_ITEM,
   NAV_GROUPS,
   NAV_ITEMS,
   SETTINGS_ITEM,
@@ -34,12 +33,10 @@ describe("navigation", () => {
   it("matches nested routes and extra prefixes", () => {
     expect(isNavItemActive(INVESTIGATE_ITEM, "/investigate/one-by-one")).toBe(true);
     expect(isNavItemActive(INVESTIGATE_ITEM, "/investigations/view")).toBe(false);
-    expect(isNavItemActive(LIBRARY_ITEM, "/investigations/view")).toBe(true);
-    expect(isNavItemActive(LIBRARY_ITEM, "/library")).toBe(true);
   });
 
   it("marks Study as the current tab on every study mode", () => {
-    for (const path of ["/study", "/investigate/one-by-one", "/explore", "/character/meekness", "/questions", "/map", "/library", "/investigations/view"]) {
+    for (const path of ["/study", "/study/personal", "/investigate/one-by-one", "/explore", "/character/meekness", "/questions", "/map", "/library", "/investigations/view"]) {
       expect(activeNavHref(TAB_ITEMS, path), path).toBe(STUDY_ITEM.href);
     }
     expect(activeNavHref(TAB_ITEMS, "/connect")).toBe(CONNECT_ITEM.href);
@@ -50,7 +47,8 @@ describe("navigation", () => {
   it("marks one sidebar item: the mode's own, not Study as well", () => {
     expect(activeNavHref(sidebarItems, "/investigate/one-by-one")).toBe(INVESTIGATE_ITEM.href);
     expect(activeNavHref(sidebarItems, "/study")).toBe(STUDY_ITEM.href);
-    // My research isn't in the sidebar; Study stands for it.
+    expect(activeNavHref(sidebarItems, "/study/personal")).toBe(STUDY_ITEM.href);
+    // My research's retired pages count as Study.
     expect(activeNavHref(sidebarItems, "/library")).toBe(STUDY_ITEM.href);
     expect(activeNavHref(sidebarItems, "/daily")).toBe("/");
   });
@@ -60,11 +58,11 @@ describe("navigation", () => {
     expect(NAV_GROUPS[1].items.map((item) => item.href)).toEqual(["/investigate", "/explore", "/questions", "/map", "/character"]);
   });
 
-  it("lists every destination once, with My research and Settings outside the sidebar groups", () => {
+  it("lists every destination once, with Settings outside the sidebar groups, and no My research (retired in 4.2)", () => {
     const hrefs = NAV_ITEMS.map((item) => item.href);
     expect(new Set(hrefs).size).toBe(hrefs.length);
-    expect(sidebarItems.map((item) => item.href)).not.toContain(LIBRARY_ITEM.href);
     expect(sidebarItems.map((item) => item.href)).not.toContain(SETTINGS_ITEM.href);
-    expect(hrefs).toEqual(expect.arrayContaining([LIBRARY_ITEM.href, SETTINGS_ITEM.href]));
+    expect(hrefs).toContain(SETTINGS_ITEM.href);
+    expect(hrefs.some((href) => href === "/library" || href.startsWith("/investigations"))).toBe(false);
   });
 });

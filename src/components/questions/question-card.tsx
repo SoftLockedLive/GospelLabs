@@ -1,11 +1,10 @@
-import { ArrowRight, Lightbulb, NotebookTabs, Route, ScrollText } from "lucide-react";
+import { ArrowRight, Lightbulb, Route, ScrollText } from "lucide-react";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { DIFFICULTY_LABELS, type CuratedQuestion } from "@/domain/question-bank";
 import { getTrailForQuestion } from "@/lib/discovery-trails";
-import { newInvestigationHref } from "@/lib/routes";
 
 export function QuestionCard({ question }: { question: CuratedQuestion }) {
   const referenceCount = question.suggestedReferences.length;
@@ -61,15 +60,6 @@ export function QuestionCard({ question }: { question: CuratedQuestion }) {
         <ButtonLink href={`/questions/${question.id}`} variant="ghost" size="sm" aria-label={`View details: ${question.question}`}>
           View details
           <ArrowRight aria-hidden />
-        </ButtonLink>
-        <ButtonLink
-          href={newInvestigationHref(question.id)}
-          variant="secondary"
-          size="sm"
-          aria-label={`Start a research project: ${question.question}`}
-        >
-          <NotebookTabs aria-hidden />
-          Start a research project
         </ButtonLink>
       </CardFooter>
     </Card>

@@ -2,6 +2,18 @@
   "note": "What changed in each release, newest first, in plain words for learners. Drives the What's new card, the update notice, and Settings › About. Version numbers are MAJOR.MINOR.CONTENT.PATCH (docs/VERSIONING.md; three parts before 2.2.0.1); patches are listed only in Settings › About. The newest entry must match package.json (checked by tests).",
   "releases": [
     {
+      "version": "4.2.0.0",
+      "date": "2026-11-29",
+      "kind": "minor",
+      "title": "Personal Study",
+      "highlights": [
+        "New: Personal Study. Pick a passage or a topic, highlight, write a note, and save it to your Notebook. Find it in Study.",
+        "My research is retired. Your old projects are still saved on this device.",
+        "To keep a copy, tap Export it in your Notebook. Old backups still import.",
+        "Write in your journal from any Scripture Explorer passage."
+      ]
+    },
+    {
       "version": "4.1.0.0",
       "date": "2026-11-29",
       "kind": "minor",

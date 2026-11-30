@@ -27,7 +27,7 @@ export function InvestigationLibrary({ items }: { items: readonly InvestigationS
         icon={Telescope}
         headingLevel={2}
         title="Investigations are on their way"
-        description="Guided investigations are being written and checked against their sources. Until they’re ready, the Question Bank and My research are open."
+        description="Guided investigations are being written and checked against their sources. Until they’re ready, try Personal Study."
       />
     );
   }

@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
-import { BACKUP_FROM_1_0, RECORD_FROM_1_0, RECORD_FROM_1_0_AS_READ } from "../src/persistence/legacy-fixtures";
-import { createInvestigation, libraryItem } from "./helpers";
+import { BACKUP_FROM_1_0, RECORD_FROM_1_0_AS_READ } from "../src/persistence/legacy-fixtures";
+import { getRawRecord, researchRecord, seedResearch } from "./helpers";
 
 /** The per-kind summary in Settings › Your data. */
 const savedData = (page: Page) => page.getByRole("list", { name: "Saved on this device" }).getByRole("listitem");
@@ -25,9 +25,9 @@ test("delete everything removes the display name, and keeps other preferences", 
   await page.getByRole("textbox", { name: /Your name/ }).fill("Sam");
   await page.goto("/settings/study");
   await page.getByRole("radio", { name: /^Deep study/ }).check({ force: true });
-  await createInvestigation(page, "Grace and works");
+  await seedResearch(page, researchRecord("grace-and-works", "Grace and works"));
 
-  await page.goto("/settings/data");
+  await page.reload();
   await page.getByRole("button", { name: "Delete all data" }).click();
   const dialog = page.getByRole("dialog", { name: "Delete all data?" });
   await expect(dialog).toContainText("Your name is removed too.");
@@ -43,18 +43,12 @@ test("delete everything removes the display name, and keeps other preferences", 
 });
 
 test("export, delete everything, and restore with merge", async ({ page }, testInfo) => {
-  await createInvestigation(page, "Grace and works");
+  const saved = researchRecord("grace-and-works", "Grace and works");
+  await seedResearch(page, saved);
   const backupPath = testInfo.outputPath("backup.json");
   const backup = await exportBackup(page, backupPath);
   expect(backup).toMatchObject({ format: "gospel-labs-backup", version: 5, study: NO_STUDY_DATA });
-  expect(backup.investigations).toHaveLength(1);
-  expect(backup.investigations[0]).toMatchObject({
-    evidenceConnections: [],
-    discoveryHighlights: [],
-    challengeResponses: [],
-    trailProgress: [],
-    christReflection: {},
-  });
+  expect(backup.investigations).toEqual([saved]);
 
   // Delete everything (requires acknowledgement, and lists what will go).
   await page.getByRole("button", { name: "Delete all data" }).click();
@@ -73,18 +67,15 @@ test("export, delete everything, and restore with merge", async ({ page }, testI
   await importDialog.getByRole("button", { name: "Import", exact: true }).click();
   await expect(page.getByText("Imported: 1 new, 0 updated, 0 unchanged.")).toBeVisible();
 
-  // The restored investigation opens with its evidence.
-  await page.goto("/library");
-  await libraryItem(page, "Grace and works").getByRole("link", { name: /^Resume/ }).click();
-  await page.getByRole("navigation", { name: "Project steps" }).getByRole("button", { name: /Research/ }).click();
-  await expect(page.getByText("Following Christ is described as a daily choice.").filter({ visible: true })).toBeVisible();
+  // The restored research is stored exactly as before.
+  expect(await getRawRecord(page, saved.id)).toEqual(saved);
 });
 
 test("replace warns before deleting current data", async ({ page }, testInfo) => {
-  await createInvestigation(page, "Kept in backup");
+  await seedResearch(page, researchRecord("kept-in-backup", "Kept in backup"));
   const backupPath = testInfo.outputPath("backup.json");
   await exportBackup(page, backupPath);
-  await createInvestigation(page, "Created after backup");
+  await seedResearch(page, researchRecord("created-after-backup", "Created after backup"));
 
   await page.goto("/settings/data");
   await page.locator('input[type="file"]').setInputFiles(backupPath);
@@ -98,13 +89,12 @@ test("replace warns before deleting current data", async ({ page }, testInfo) =>
   await dialog.getByRole("button", { name: "Replace all data" }).click();
   await expect(page.getByText("Replaced your data with 1 research project from the backup.")).toBeVisible();
 
-  await page.goto("/library");
-  await expect(libraryItem(page, "Kept in backup")).toBeVisible();
-  await expect(libraryItem(page, "Created after backup")).toHaveCount(0);
+  expect(await getRawRecord(page, "kept-in-backup")).toMatchObject({ title: "Kept in backup" });
+  expect(await getRawRecord(page, "created-after-backup")).toBeUndefined();
 });
 
 test("damaged and incompatible files are rejected without changing data", async ({ page }, testInfo) => {
-  await createInvestigation(page, "Untouched");
+  await seedResearch(page, researchRecord("untouched", "Untouched"));
   const backupPath = testInfo.outputPath("backup.json");
   const backup = await exportBackup(page, backupPath);
 
@@ -133,10 +123,9 @@ test("a backup exported by Gospel Labs 1.0 imports with all of its data", async 
   await dialog.getByRole("button", { name: "Import", exact: true }).click();
   await expect(page.getByText("Imported: 1 new, 0 updated, 0 unchanged.")).toBeVisible();
 
+  // My research is retired, but the imported research can be exported from its old page.
   await page.goto("/library");
-  await libraryItem(page, RECORD_FROM_1_0.title).getByRole("link", { name: /^Resume/ }).click();
-  await expect(page.getByRole("textbox", { name: "Analysis notes" })).toHaveValue(RECORD_FROM_1_0.analysisNotes);
-  await expect(page.getByRole("list", { name: "Evidence linked to point 1" })).toContainText("Luke 9:23");
+  await expect(page.getByRole("button", { name: "Export your old research" })).toBeVisible();
 
   // Exporting again writes the current format, with the 1.0 data unchanged.
   const reexported = await exportBackup(page, testInfo.outputPath("reexported.json"));

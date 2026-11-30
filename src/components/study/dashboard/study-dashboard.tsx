@@ -9,7 +9,6 @@ import { inProgressInvestigations, studyPosition, suggestInvestigations } from "
 import type { StudyLength } from "@/domain/study/vocabulary";
 import { updatePreferences, usePreferences } from "@/lib/preferences";
 import { investigateHref } from "@/lib/routes";
-import { useInvestigationList } from "@/persistence/hooks";
 import { useDiscoveryCards, useExplorations, useStudyProgressList } from "@/persistence/study-hooks";
 import { ContinueList } from "./continue-list";
 import { DashboardHero, type HeroFocus } from "./dashboard-hero";
@@ -25,7 +24,7 @@ const SUGGESTION_COUNT = 3;
 
 /**
  * Home (4.1). Content summaries come from the page; everything personal
- * (progress, discoveries, research projects, the name) is read live from this
+ * (progress, discoveries, the name) is read live from this
  * device. Today's puzzle on top, one clear next step, then what's in progress,
  * Recommended, today's Connect moment, recent discoveries, and what's new.
  * Every other way to study is on the Study tab.
@@ -36,13 +35,10 @@ export function StudyDashboard({ content }: { content: DashboardContent }) {
   const progressState = useStudyProgressList();
   const discoveriesState = useDiscoveryCards();
   const connectState = useExplorations("connect");
-  const researchState = useInvestigationList();
 
   const storageError =
     progressState.status === "error" ? progressState.error : discoveriesState.status === "error" ? discoveriesState.error : null;
-  // Research projects count too: the in-progress row appearing late pushed everything below it down.
-  const loading =
-    !storageError && (progressState.status === "loading" || discoveriesState.status === "loading" || researchState.status === "loading");
+  const loading = !storageError && (progressState.status === "loading" || discoveriesState.status === "loading");
   const progress = progressState.status === "ready" ? progressState.value.records : [];
   const discoveries = discoveriesState.status === "ready" ? discoveriesState.value.records : [];
 
@@ -65,10 +61,6 @@ export function StudyDashboard({ content }: { content: DashboardContent }) {
   // Don't offer the hero's investigation twice.
   const listed = focus.kind === "start" ? suggestions.slice(1) : suggestions.slice(0, SUGGESTION_COUNT);
 
-  const research =
-    researchState.status === "ready" && researchState.value.investigations.length > 0
-      ? { latest: researchState.value.investigations[0], count: researchState.value.investigations.length }
-      : undefined;
   const othersInProgress = inProgress.slice(1);
 
   const recentCards = [...discoveries].sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt)).slice(0, RECENT_DISCOVERIES);
@@ -100,9 +92,9 @@ export function StudyDashboard({ content }: { content: DashboardContent }) {
       {/* For someone new: after the first study, so its Start button stays on a phone's first screen. */}
       <WelcomeCard />
 
-      {!loading && (othersInProgress.length > 0 || research) && (
+      {!loading && othersInProgress.length > 0 && (
         <DashboardSection id="continue" title={focus.kind === "continue" ? "Also in progress" : "In progress"}>
-          <ContinueList items={othersInProgress} research={research} now={now} />
+          <ContinueList items={othersInProgress} now={now} />
         </DashboardSection>
       )}
 

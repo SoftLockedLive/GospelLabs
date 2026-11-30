@@ -5,7 +5,6 @@ import {
   GraduationCap,
   HandHeart,
   House,
-  Library,
   NotebookPen,
   Settings,
   Sunrise,
@@ -86,14 +85,6 @@ export const QUESTION_BANK_ITEM: NavItem = {
   description: "Questions to research on your own",
 };
 
-export const LIBRARY_ITEM: NavItem = {
-  href: "/library",
-  label: "My research",
-  icon: Library,
-  matches: ["/investigations"],
-  description: "Your research projects",
-};
-
 export const SETTINGS_ITEM: NavItem = {
   href: "/settings",
   label: "Settings",
@@ -113,7 +104,7 @@ export const TAB_ITEMS: readonly NavItem[] = [
     href: "/study",
     label: "Study",
     icon: GraduationCap,
-    // Every study mode lives under the Study hub.
+    // Every study mode lives under the Study hub, and so did My research (retired in 4.2; its pages say so).
     matches: ["/investigate", "/explore", "/character", "/questions", "/map", "/library", "/investigations"],
     description: "Every way to study",
   },
@@ -128,11 +119,8 @@ export const NAV_GROUPS: readonly NavGroup[] = [
   { id: "study", label: "Ways to study", items: [INVESTIGATE_ITEM, EXPLORER_ITEM, QUESTION_BANK_ITEM, MAP_ITEM, CHARACTER_ITEM] },
 ];
 
-/**
- * Every destination with a place in the navigation or on the Study hub (kept for code written against 1.x).
- * My research is only on the Study hub, under a quiet link, until it's retired.
- */
-export const NAV_ITEMS: readonly NavItem[] = [...NAV_GROUPS.flatMap((group) => group.items), LIBRARY_ITEM, SETTINGS_ITEM];
+/** Every destination with a place in the navigation (kept for code written against 1.x). My research was retired in 4.2. */
+export const NAV_ITEMS: readonly NavItem[] = [...NAV_GROUPS.flatMap((group) => group.items), SETTINGS_ITEM];
 
 export function isNavItemActive(item: NavItem, pathname: string): boolean {
   const under = (prefix: string) => (prefix === "/" ? pathname === "/" : pathname === prefix || pathname.startsWith(`${prefix}/`));

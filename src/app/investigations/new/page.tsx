@@ -1,18 +1,14 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
-import { NewInvestigation } from "@/components/investigations/new-investigation";
 import { PageContainer } from "@/components/layout/app-shell";
-import { WorkspaceSkeleton } from "@/components/workspace/workspace-skeleton";
+import { RetiredResearch } from "@/components/investigations/retired-research";
 
-export const metadata: Metadata = { title: "New research project" };
+export const metadata: Metadata = { title: "My research" };
 
-/** A static shell; the draft is created in the browser, so this works offline too. */
+/** My research was retired in 4.2: a notice, and a way to export any research saved on this device. */
 export default function NewInvestigationPage() {
   return (
     <PageContainer>
-      <Suspense fallback={<WorkspaceSkeleton />}>
-        <NewInvestigation />
-      </Suspense>
+      <RetiredResearch />
     </PageContainer>
   );
 }

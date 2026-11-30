@@ -2,13 +2,13 @@ import { ChevronRight, PenLine, Puzzle, type LucideIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageContainer } from "@/components/layout/app-shell";
-import { CHARACTER_ITEM, EXPLORER_ITEM, INVESTIGATE_ITEM, LIBRARY_ITEM, MAP_ITEM, QUESTION_BANK_ITEM } from "@/components/layout/nav-items";
+import { CHARACTER_ITEM, EXPLORER_ITEM, INVESTIGATE_ITEM, MAP_ITEM, QUESTION_BANK_ITEM } from "@/components/layout/nav-items";
 import { PageHeader } from "@/components/ui/page-header";
-import { dailyHistoryHref, newInvestigationHref } from "@/lib/routes";
+import { dailyHistoryHref, personalStudyHref } from "@/lib/routes";
 
 export const metadata: Metadata = {
   title: "Study",
-  description: "Follow a guided study, explore the scriptures, or study a question of your own.",
+  description: "Follow a guided study, explore the scriptures, or study on your own.",
 };
 
 interface StudyLink {
@@ -37,7 +37,7 @@ const MODES: readonly { id: string; title: string; links: readonly StudyLink[] }
   {
     id: "own",
     title: "Your own study",
-    links: [{ href: newInvestigationHref(), title: "Study your own question", detail: "Work it out from the scriptures", icon: PenLine }],
+    links: [{ href: personalStudyHref(), title: "Personal Study", detail: "Pick a passage or a topic", icon: PenLine }],
   },
   {
     id: "know-him",
@@ -63,11 +63,6 @@ export default function StudyPage() {
               </li>
             ))}
           </ul>
-          {mode.id === "own" && (
-            <Link href={LIBRARY_ITEM.href} className="mt-2 inline-flex min-h-11 items-center rounded-lg text-sm font-semibold text-accent hover:text-accent-strong">
-              {LIBRARY_ITEM.label}
-            </Link>
-          )}
         </section>
       ))}
       <Link

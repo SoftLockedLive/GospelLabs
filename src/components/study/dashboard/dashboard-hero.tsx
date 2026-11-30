@@ -12,7 +12,7 @@ import { Skeleton, SkeletonText } from "@/components/ui/skeleton";
 import { describeReason, minutesFor, sessionSteps, type StudyPositionSummary, type Suggestion } from "@/domain/study/suggestions";
 import type { StudyProgress } from "@/domain/study/user-data";
 import { studyLengthMinutes, type StudyLength } from "@/domain/study/vocabulary";
-import { connectHref, investigateHref, newInvestigationHref, resumeInvestigationHref, studyInvestigationHref } from "@/lib/routes";
+import { connectHref, investigateHref, personalStudyHref, resumeInvestigationHref, studyInvestigationHref } from "@/lib/routes";
 import { formatLongDate, formatShortDate, greetingFor } from "./time";
 import type { InvestigationSummary } from "./types";
 
@@ -207,16 +207,14 @@ function BrowseFocus({ hasInvestigations }: { hasInvestigations: boolean }) {
       </div>
     );
   }
-  // Guided investigations aren't published yet: offer a research project instead.
+  // Guided investigations aren't published yet: offer Personal Study instead.
   return (
     <div className="motion-reveal">
-      <p className="kicker text-muted">Research</p>
-      <h2 className="mt-1.5 font-serif text-[1.375rem] leading-[1.75rem] font-medium text-fg sm:text-2xl">Bring a question of your own</h2>
-      <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">
-        Gather what the scriptures and Church resources say, and reach your own understanding at your own pace.
-      </p>
-      <ButtonLink href={newInvestigationHref()} size="lg" className="mt-5 w-full">
-        Start a research project
+      <p className="kicker text-muted">Personal Study</p>
+      <h2 className="mt-1.5 font-serif text-[1.375rem] leading-[1.75rem] font-medium text-fg sm:text-2xl">Pick a passage</h2>
+      <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">Read it, highlight what stands out, and save it.</p>
+      <ButtonLink href={personalStudyHref()} size="lg" className="mt-5 w-full">
+        Start Personal Study
         <ArrowRight aria-hidden />
       </ButtonLink>
       <Link href="/questions" className="mt-3 flex min-h-11 items-center justify-center gap-2 rounded-lg text-sm font-semibold text-accent hover:text-accent-strong">

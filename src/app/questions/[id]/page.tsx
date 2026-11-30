@@ -1,8 +1,8 @@
-import { Lightbulb, NotebookTabs, Route, ScrollText } from "lucide-react";
+import { Lightbulb, PenLine, Route, ScrollText } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageContainer } from "@/components/layout/app-shell";
-import { newInvestigationHref } from "@/lib/routes";
+import { personalStudyHref } from "@/lib/routes";
 import { RandomQuestionButton } from "@/components/questions/random-question-button";
 import { ReferenceList } from "@/components/questions/reference-list";
 import { BackLink } from "@/components/ui/back-link";
@@ -51,9 +51,9 @@ export default async function QuestionDetailPage({ params }: PageProps<"/questio
           </ul>
         )}
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href={newInvestigationHref(question.id)} size="lg">
-            <NotebookTabs aria-hidden />
-            Start a research project
+          <ButtonLink href={personalStudyHref()} size="lg">
+            <PenLine aria-hidden />
+            Start Personal Study
           </ButtonLink>
           <RandomQuestionButton
             questionIds={QUESTION_BANK.map((q) => q.id)}
@@ -103,9 +103,6 @@ export default async function QuestionDetailPage({ params }: PageProps<"/questio
                   </li>
                 ))}
               </ol>
-              <p className="mt-5 text-xs leading-relaxed text-subtle">
-                Start a research project to take this trail. It&rsquo;s in the Research step.
-              </p>
             </CardContent>
           </Card>
         </section>

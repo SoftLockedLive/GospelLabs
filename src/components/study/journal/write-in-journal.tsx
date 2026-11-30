@@ -15,7 +15,8 @@ import { journalHref } from "@/lib/routes";
 import { JournalComposer } from "./journal-composer";
 
 interface WriteInJournalProps {
-  link: JournalLink;
+  /** Where the thought came up; without one, a plain entry. */
+  link?: JournalLink;
   initialKind?: JournalEntryKind;
   label?: string;
   className?: string;
