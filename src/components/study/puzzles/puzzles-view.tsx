@@ -231,7 +231,7 @@ function PackPuzzle({ pack, puzzle, steps }: { pack: PuzzlePack; puzzle: Puzzle;
         </p>
       )}
       {/* A half-played pack puzzle carries on too; finishing it never writes a daily result. */}
-      <ResumableGame key={round} draftId={packDraftId(pack.id, puzzle.id)} kind="pack" puzzle={puzzle} onFinish={finish} />
+      <ResumableGame key={round} draftId={packDraftId(pack.id, puzzle.id)} kind="pack" fresh={round > 0} puzzle={puzzle} onFinish={finish} />
     </div>
   );
 }

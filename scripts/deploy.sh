@@ -20,7 +20,9 @@ if [ -n "$(git status --porcelain)" ]; then
 fi
 
 # The tests first, the runway alarm among them (src/lib/daily-runway.test.ts: at least 21 puzzle days written
-# after today). Any failure stops here, before anything is built or uploaded.
+# after today). Any failure stops here, before anything is built or uploaded. SKIP_RUNWAY=1 skips only the
+# runway check, for a deliberate hotfix deploy before more days are written.
+[ "${SKIP_RUNWAY:-}" = "1" ] && echo "SKIP_RUNWAY=1: the runway check is skipped for this deploy."
 echo "Running the tests..."
 npx vitest run || { echo "Tests failed; not deploying." >&2; exit 1; }
 

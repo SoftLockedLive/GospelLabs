@@ -98,6 +98,16 @@ describe("the draft store", () => {
     expect(await study.drafts.get(dailyDraftId("2026-12-02"))).toBeDefined();
   });
 
+  it("is never written for a date that already has a result (a tab still open after another finished)", async () => {
+    const { db, study } = createTestStudyRepository();
+    await study.recordDailyResult(result());
+    expect(await study.drafts.save(draft())).toBeUndefined();
+    expect(await db.puzzleDrafts.count()).toBe(0);
+    // Another date, and pack drafts (no date), still save.
+    expect(await study.drafts.save(draft("2026-12-02"))).toBeDefined();
+    expect(await study.drafts.save({ ...draft(), id: packDraftId("miracles", "lazarus"), kind: "pack", date: undefined })).toBeDefined();
+  });
+
   it("is never counted with the learner's data, and goes with Delete all data", async () => {
     const { db, study } = createTestStudyRepository();
     await study.drafts.save(draft());

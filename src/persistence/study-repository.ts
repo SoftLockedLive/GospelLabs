@@ -206,11 +206,16 @@ export function createStudyRepository(db: GospelLabsDatabase) {
           const result = puzzleDraftSchema.safeParse(await db.puzzleDrafts.get(id));
           return result.success ? result.data : undefined;
         }),
-      /** Saves a draft, and clears drafts nobody has touched for DRAFT_KEEP_DAYS days. */
+      /**
+       * Saves a draft, and clears drafts nobody has touched for DRAFT_KEEP_DAYS days. Nothing is written for
+       * a date that already has a result: a tab still open must not bring back a draft another tab finished.
+       * Returns undefined when it skipped.
+       */
       save: (draft: PuzzleDraft) =>
         guard(() =>
-          db.transaction("rw", db.puzzleDrafts, async () => {
+          db.transaction("rw", db.puzzleDrafts, db.dailyResults, async (): Promise<PuzzleDraft | undefined> => {
             const valid = puzzleDraftSchema.parse(draft);
+            if (valid.date && (await db.dailyResults.get(valid.date)) !== undefined) return undefined;
             await db.puzzleDrafts.put(valid);
             const cutoff = new Date(Date.parse(valid.updatedAt) - DRAFT_KEEP_DAYS * 86_400_000).toISOString();
             await db.puzzleDrafts.where("updatedAt").below(cutoff).delete();

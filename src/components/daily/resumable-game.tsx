@@ -24,6 +24,8 @@ export interface ResumableGameProps extends Omit<PuzzleGameProps, "initial" | "o
   onFinish: (detail: ResultDetail, startedAt: Date) => void;
   /** False when the caller deletes the draft itself (today's result does, with the result). */
   clearOnFinish?: boolean;
+  /** A new round (Play again): start fresh, and delete any draft left for it. */
+  fresh?: boolean;
 }
 
 interface Opened {
@@ -33,14 +35,15 @@ interface Opened {
 
 const ignore = () => {};
 
-export function ResumableGame({ draftId, kind, date, onFinish, clearOnFinish = true, ...game }: ResumableGameProps) {
+export function ResumableGame({ draftId, kind, date, onFinish, clearOnFinish = true, fresh = false, ...game }: ResumableGameProps) {
   const { puzzle } = game;
   const [opened, setOpened] = useState<Opened | null>(null);
 
   useEffect(() => {
     let active = true;
-    getStudyRepository()
-      .drafts.get(draftId)
+    const drafts = getStudyRepository().drafts;
+    // A new round never carries on an old one: whatever draft is left goes before it starts.
+    (fresh ? drafts.delete(draftId).then(() => undefined) : drafts.get(draftId))
       .then(
         (draft) => {
           if (!active) return;
@@ -53,7 +56,7 @@ export function ResumableGame({ draftId, kind, date, onFinish, clearOnFinish = t
     return () => {
       active = false;
     };
-  }, [draftId, puzzle]);
+  }, [draftId, puzzle, fresh]);
 
   if (!opened) {
     return (
@@ -74,8 +77,15 @@ export function ResumableGame({ draftId, kind, date, onFinish, clearOnFinish = t
           .catch(ignore);
       }}
       onFinish={(detail) => {
-        if (clearOnFinish) getStudyRepository().drafts.delete(draftId).catch(ignore);
-        onFinish(detail, opened.startedAt);
+        if (!clearOnFinish) {
+          onFinish(detail, opened.startedAt);
+          return;
+        }
+        // The draft is gone before the result shows, so Play again (or a reload) never finds it.
+        getStudyRepository()
+          .drafts.delete(draftId)
+          .catch(ignore)
+          .then(() => onFinish(detail, opened.startedAt));
       }}
     />
   );

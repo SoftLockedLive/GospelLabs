@@ -1,7 +1,9 @@
 /**
  * The runway alarm (4.6): fails when fewer than RUNWAY_DAYS dated puzzle days are written after today, the
  * real current date on this machine (not the calendar's start date). scripts/deploy.sh runs the tests
- * before uploading, so a calendar about to run out stops the deploy until more days are written.
+ * before uploading, so a calendar about to run out stops the deploy until more days are written. With the
+ * calendar ending 2027-01-31, it starts failing on 2027-01-11. For a deliberate hotfix deploy before more days
+ * are written, `SKIP_RUNWAY=1 npm run deploy` skips this one check (every other test still runs).
  */
 import { describe, expect, it } from "vitest";
 import { addDays, localDateKey } from "@/domain/daily/date";
@@ -9,7 +11,7 @@ import { runwayDays, RUNWAY_DAYS } from "@/domain/daily/rotation";
 import { DAILY_CONTENT } from "./daily-content";
 
 describe("daily puzzle runway", () => {
-  it(`has at least ${RUNWAY_DAYS} puzzle days written after today`, () => {
+  it.skipIf(process.env.SKIP_RUNWAY === "1")(`has at least ${RUNWAY_DAYS} puzzle days written after today`, () => {
     const today = localDateKey(new Date());
     const ahead = runwayDays(DAILY_CONTENT.puzzles, today);
     const last = DAILY_CONTENT.puzzles.map((puzzle) => puzzle.date).sort().at(-1);

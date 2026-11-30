@@ -85,7 +85,7 @@ npm start            # http://localhost:3000
 | `npm run dev` | Development server with hot reload |
 | `npm run build` | Production build (validates all curated content; invalid content fails the build), then checks `out/` contains none of the content editor |
 | `npm start` | Serve the static build in `out/` the way it's served in production (`scripts/serve-out.mjs`) |
-| `npm run deploy` | Build and publish to Atlas ([docs/HOSTING.md](docs/HOSTING.md)) |
+| `npm run deploy` | Run the unit tests, then build and publish to Atlas ([docs/HOSTING.md](docs/HOSTING.md)). Any failing test stops it, including the runway alarm: fewer than 21 daily puzzle days written after today (with the calendar ending 2027-01-31, it starts failing ~Jan 11). For a deliberate hotfix before more days are written: `SKIP_RUNWAY=1 npm run deploy` |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | TypeScript (run `build` or `dev` once first so route types exist) |
 | `npm test` | Unit and integration tests (Vitest; IndexedDB via fake-indexeddb), including content validation |

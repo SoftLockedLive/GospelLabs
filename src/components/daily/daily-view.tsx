@@ -181,6 +181,7 @@ function DailyFor({ date, later, today, puzzles, schedule, steps, results, showS
         date={date}
         // Today's draft goes with its result, in one transaction (recordDailyResult), so it's kept if that fails.
         clearOnFinish={!isToday}
+        fresh={practice.round > 0}
         puzzle={puzzle}
         confirmReveal={isToday}
         onMove={() => onBusy(true)}

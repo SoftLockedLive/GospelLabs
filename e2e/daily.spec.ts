@@ -368,6 +368,9 @@ test("Who am I? carries on with its clues open and wrong guesses ruled out; prac
   await expect(main(page).getByRole("heading", { level: 2, name: "Ruth" })).toBeVisible();
   expect(await readStore(page, "dailyResults")).toEqual([]);
   expect(await readStore(page, "puzzleDrafts")).toEqual([]);
+  // Play again starts a fresh round, never the old draft.
+  await main(page).getByRole("button", { name: "Play it again" }).click();
+  await expect(main(page).getByRole("listitem", { name: /^Clue/ })).toHaveCount(1);
 });
 
 test("a shared link opens the sharer's puzzle, and one dated after the reader's today never shows it", async ({ page }) => {

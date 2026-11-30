@@ -44,10 +44,11 @@ npm run deploy
 
 [`scripts/deploy.sh`](../scripts/deploy.sh):
 
-1. Builds a fresh `out/`, and stops if the build didn't produce `out/index.html`.
-2. Streams the files over SSH to Atlas, into a temporary folder next to the live site.
-3. Swaps the folders: the live site becomes the previous build (only one previous build is kept), and the new upload becomes live. Visitors never see a half-uploaded site.
-4. Checks that the home page answers `200`.
+1. Runs the unit tests (`npx vitest run`) and stops if any fail, including the runway alarm (`src/lib/daily-runway.test.ts`: fewer than 21 dated daily puzzles after today; it starts failing ~Jan 11 with the calendar ending 2027-01-31). `SKIP_RUNWAY=1 npm run deploy` skips only that check, for a deliberate hotfix.
+2. Builds a fresh `out/`, and stops if the build didn't produce `out/index.html`.
+3. Streams the files over SSH to Atlas, into a temporary folder next to the live site.
+4. Swaps the folders: the live site becomes the previous build (only one previous build is kept), and the new upload becomes live. Visitors never see a half-uploaded site.
+5. Checks that the home page answers `200`.
 
 It needs SSH access to Atlas under the host name used in the script; that access is configured on the deploying computer, not in this repository.
 
