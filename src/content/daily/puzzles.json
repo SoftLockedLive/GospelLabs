@@ -7214,13 +7214,12 @@
       "type": "verse-wordle",
       "id": "john-21-15",
       "date": "2027-02-17",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "title": "From John",
       "content": {
         "sourceId": "daily-john-21-15-17",
         "verse": 15,
         "reveal": [
-          16,
           17
         ]
       },
@@ -7418,7 +7417,7 @@
           },
           {
             "id": "widow",
-            "label": "What the widow had left",
+            "label": "What the widow had",
             "tileIds": [
               "meal",
               "oil",
@@ -8003,7 +8002,7 @@
         "groups": [
           {
             "id": "hebrews",
-            "label": "By faith, says Hebrews 11",
+            "label": "By faith, before the Flood (Hebrews 11)",
             "tileIds": [
               "abel",
               "enoch",
