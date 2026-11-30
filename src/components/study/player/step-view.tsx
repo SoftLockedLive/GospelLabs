@@ -126,15 +126,10 @@ export function StepView(props: StepViewProps) {
   return (
     <article aria-labelledby={`step-${key}`} className="xl:mx-auto xl:max-w-3xl">
       <div className="flex min-w-0 flex-col gap-7">
-        {/* Set like a chapter of the printed scriptures: the count in spaced capitals and a serif title. The
-            question comes next; the introduction waits, folded, below the activity. */}
+        {/* Set like a chapter of the printed scriptures: a serif title (the stepper above already says which step).
+            The question comes next; the introduction waits, folded, below the activity. */}
         <header className="motion-reveal flex flex-col gap-3">
           <StepTags method={step.method} />
-          {!inBranch && (
-            <p className="scripture-caps text-center text-muted">
-              Step {index + 1} of {steps.length}
-            </p>
-          )}
           <h2 id={`step-${key}`} ref={headingRef} tabIndex={-1} className="text-title text-center text-fg outline-none">
             {step.title}
           </h2>
@@ -162,10 +157,14 @@ export function StepView(props: StepViewProps) {
             }
             onComplete={onComplete}
           />
-          <StepMore key={key} intro={step.intro} sources={stepSources} shown={shownHere} />
+          <StepMore
+            key={key}
+            intro={step.intro}
+            sources={stepSources}
+            shown={shownHere}
+            words={!done && concepts.length > 0 ? <WordsInStep concepts={concepts} assistant={assistant} /> : undefined}
+          />
         </VerseLinks>
-
-        {!done && <WordsInStep concepts={concepts} assistant={assistant} />}
 
         {status === "skipped" && (
           <p className="border-l-2 border-line-strong py-1 pl-4 text-sm leading-relaxed text-muted">
@@ -217,7 +216,7 @@ export function StepView(props: StepViewProps) {
 
         {done && !inBranch && isLast && !completion.complete && remaining.length > 0 && (
           <section aria-label="Steps still open" className="border-t border-line pt-5">
-            <p className="text-sm leading-relaxed text-fg">Finish or skip these steps to complete the investigation.</p>
+            <p className="text-sm leading-relaxed text-fg">Finish or skip these steps to finish the study.</p>
             <ul className="mt-3 flex flex-wrap gap-2">
               {remaining.map((s) => (
                 <li key={s.id}>
@@ -231,7 +230,7 @@ export function StepView(props: StepViewProps) {
         )}
 
         <nav aria-label="Step navigation" className="flex flex-col-reverse gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
-          {/* On a side question's first step, the side-question banner's "Return to the investigation" is the way back. */}
+          {/* On a side question's first step, the side-question banner's "Back to the study" is the way back. */}
           {index > 0 ? (
             <Button variant="ghost" size="lg" onClick={() => dispatch({ type: "previous" })} className="w-full sm:w-auto">
               <ArrowLeft aria-hidden />
@@ -243,7 +242,7 @@ export function StepView(props: StepViewProps) {
           {done &&
             (inBranch ? (
               <Button size="lg" onClick={() => dispatch(isLast ? { type: "returnFromBranch" } : { type: "next" })} className="w-full sm:w-auto">
-                {isLast ? "Return to the investigation" : "Next step"}
+                {isLast ? "Back to the study" : "Next step"}
                 {isLast ? <CornerDownLeft aria-hidden /> : <ArrowRight aria-hidden />}
               </Button>
             ) : isLast ? (

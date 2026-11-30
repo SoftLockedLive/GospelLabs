@@ -4,11 +4,11 @@
  * The opening of a guided investigation: the question and why it matters,
  * what learners asked, the primary question it rests on, and the choice of
  * difficulty. Resuming shows where the learner left off.
- * The way in (Begin, or Resume) is offered right under the question too, so
- * nobody has to scroll past the introduction to start; the full setup below
- * is where difficulty changes. Beginning or resuming saves the level as the
- * learner's preference, so the next investigation
- * opens the same way.
+ * The one way in (Begin, or Resume) sits right under the question, with the
+ * level beside it ("Easy, about 15 min. Change"); Change opens the difficulty
+ * choice in place. Beginning or resuming saves the level as the learner's
+ * preference, so the next study opens the same way. A finished study, or one
+ * whose progress can't be read, has its setup further down instead.
  *
  * When the session is blocked, nothing here can replace the stored progress:
  * progress saved by a newer version is shown read-only with a reload, and
@@ -62,6 +62,8 @@ export function StartScreen({ investigation, progress, preferences, blocked = nu
   // Choices default to the saved progress, else the learner's preferences (which load after hydration).
   const [difficultyChoice, setDifficulty] = useState<Difficulty | null>(null);
   const [confirmRestart, setConfirmRestart] = useState(false);
+  const [picking, setPicking] = useState(false);
+  const pickerId = useId();
   const difficulty = difficultyChoice ?? progress?.difficulty ?? preferences.difficulty;
   const completion = progress ? completionState(investigation, progress) : null;
   const completed = !!progress?.completedAt;
@@ -98,30 +100,52 @@ export function StartScreen({ investigation, progress, preferences, blocked = nu
       </header>
 
       {!completed && !blocked && (
-        <section
-          aria-label={progress ? "Continue" : "Begin"}
-          className="motion-reveal flex flex-col gap-3 rounded-xl bg-surface-sunken p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5"
-        >
-          <p className="text-[0.9375rem] leading-relaxed text-fg">
-            {progress && completion
-              ? `You’re on step ${Math.min(completion.currentIndex + 1, completion.total)} of ${completion.total}.`
-              : `${DIFFICULTY_LABELS[difficulty]}, about ${investigation.estimatedMinutes} min.`}{" "}
-            <a href="#study-setup" className="text-accent underline underline-offset-2 hover:text-accent-strong">
-              {progress ? "Change level" : "Change"}
-            </a>
-          </p>
-          <Button size="lg" onClick={begin} className="shrink-0">
-            {progress ? "Resume" : "Begin"}
-            <ArrowRight aria-hidden />
-          </Button>
+        <section aria-label={progress ? "Continue" : "Begin"} className="motion-reveal flex flex-col gap-4 border-y border-line py-4">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-base leading-relaxed text-fg">
+              {`${DIFFICULTY_LABELS[difficulty]}, about ${investigation.estimatedMinutes} min.`}{" "}
+              <button
+                type="button"
+                aria-expanded={picking}
+                aria-controls={pickerId}
+                onClick={() => setPicking((open) => !open)}
+                className="inline-flex min-h-11 items-center rounded-md text-accent underline underline-offset-2 hover:text-accent-strong sm:min-h-0"
+              >
+                Change
+                <span className="sr-only"> difficulty</span>
+              </button>
+            </p>
+            <div className="flex flex-col gap-2 sm:flex-row-reverse sm:items-center">
+              <Button size="lg" onClick={begin} className="w-full shrink-0 sm:w-auto">
+                {progress && completion ? `Resume · step ${Math.min(completion.currentIndex + 1, completion.total)} of ${completion.total}` : "Begin"}
+                <ArrowRight aria-hidden />
+              </Button>
+              {progress && (
+                <Button variant="ghost" size="lg" onClick={() => setConfirmRestart(true)} className="w-full sm:w-auto">
+                  <RotateCcw aria-hidden />
+                  Start over
+                </Button>
+              )}
+            </div>
+          </div>
+          <div id={pickerId} hidden={!picking}>
+            {picking && (
+              <ChoiceCards
+                legend="Difficulty"
+                value={difficulty}
+                onChange={setDifficulty}
+                options={DIFFICULTIES.map((value) => ({ value, label: DIFFICULTY_LABELS[value], description: DIFFICULTY_DESCRIPTIONS[value] }))}
+              />
+            )}
+          </div>
         </section>
       )}
 
       {completed && progress?.completedAt && (
         <section aria-label="Completed" className="flex flex-col gap-3 rounded-xl border border-green/40 bg-green-soft p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
-          <p className="flex items-start gap-2.5 text-[0.9375rem] leading-relaxed text-fg">
+          <p className="flex items-start gap-2.5 text-base leading-relaxed text-fg">
             <CircleCheck aria-hidden className="mt-0.5 size-4 shrink-0 text-green" />
-            You completed this investigation on {formatDate(progress.completedAt)}.
+            You finished this study on {formatDate(progress.completedAt)}.
           </p>
           {!blocked && (
             <Button variant="secondary" onClick={onReview} className="shrink-0">
@@ -166,13 +190,13 @@ export function StartScreen({ investigation, progress, preferences, blocked = nu
           </div>
           <StorageNotice title="Your progress is kept as it was saved." message={blocked.message} detail="" onRetry={reload} retryLabel="Reload" />
         </section>
-      ) : (
+      ) : (completed || blocked) ? (
         <section aria-labelledby="study-setup" className="flex flex-col gap-6 border-t border-line pt-6">
           <div>
             <h2 id="study-setup" className="text-heading text-fg">
-              {progress && !completed ? "Pick up where you left off" : "How would you like to study?"}
+              How would you like to study?
             </h2>
-            <p className="mt-1 text-[0.9375rem] leading-relaxed text-muted">You can change it any time.</p>
+            <p className="mt-1 text-base leading-relaxed text-muted">You can change it any time.</p>
           </div>
           {blocked && (
             <StorageNotice
@@ -192,13 +216,7 @@ export function StartScreen({ investigation, progress, preferences, blocked = nu
           />
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <Button size="lg" onClick={begin} className="w-full sm:w-auto">
-              {blocked
-                ? "Study without saving"
-                : progress && !completed && completion
-                  ? `Resume · step ${Math.min(completion.currentIndex + 1, completion.total)} of ${completion.total}`
-                  : completed
-                    ? "Look through the steps"
-                    : "Begin"}
+              {blocked ? "Study without saving" : "Look through the steps"}
               <ArrowRight aria-hidden />
             </Button>
             {progress && !blocked && (
@@ -209,7 +227,7 @@ export function StartScreen({ investigation, progress, preferences, blocked = nu
             )}
           </div>
         </section>
-      )}
+      ) : null}
 
       <Dialog
         open={confirmRestart}
@@ -218,7 +236,7 @@ export function StartScreen({ investigation, progress, preferences, blocked = nu
         description={
           completed
             ? "Your steps start fresh. Your Discovery Card stays in your Notebook, and finishing again updates it."
-            : "Your answers in this investigation start fresh. Anything already in your Notebook stays."
+            : "Your answers in this study start fresh. Anything already in your Notebook stays."
         }
         footer={
           <>
@@ -259,13 +277,13 @@ function PrimaryQuestionCard({ investigation }: { investigation: StudyInvestigat
         The question beneath this one
       </h2>
       <p className="mt-3 font-serif text-xl leading-snug text-fg">{PRIMARY_QUESTION_TEXT[id]}</p>
-      <p className="measure mt-2 text-[0.9375rem] leading-relaxed text-muted">{note}</p>
+      <p className="measure mt-2 text-base leading-relaxed text-muted">{note}</p>
       <button
         type="button"
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}
-        className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-md text-[0.9375rem] font-semibold text-accent hover:text-accent-strong sm:min-h-0 sm:py-1"
+        className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-md text-base font-semibold text-accent hover:text-accent-strong sm:min-h-0 sm:py-1"
       >
         Where this idea comes from
         <ChevronDown aria-hidden className={cn("size-4 transition-transform", open && "rotate-180")} />

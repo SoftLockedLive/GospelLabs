@@ -30,14 +30,13 @@ test("a step opens on its question, with the verses open under it and in view wh
   expect(await top(question)).toBeLessThan(await top(dock));
   expect(await top(dock)).toBeLessThan(await top(section.getByRole("radio").first()));
 
-  // The introduction and the step's other sources are folded below the activity, one tap each.
-  await expect(article.getByText(first.intro!)).toBeHidden();
-  await article.getByText("Introduction", { exact: true }).click();
-  await expect(article.getByText(first.intro!)).toBeVisible();
+  // The introduction and the step's other sources are folded below the activity, together, one tap away.
   const others = first.sourceIds.filter((id) => !activitySourceIds(activity).includes(id)).map((id) => getSource(id)!);
   expect(others.length).toBeGreaterThan(0);
+  await expect(article.getByText(first.intro!)).toBeHidden();
   await expect(article.getByRole("heading", { name: others[0].label })).toBeHidden();
-  await article.getByText(`Also for this step (${others.length})`).click();
+  await article.getByText("More for this step", { exact: true }).click();
+  await expect(article.getByText(first.intro!)).toBeVisible();
   await expect(article.getByRole("heading", { name: others[0].label })).toBeVisible();
 
   // Scrolled down to answer on a phone: the study bar and the verses are still pinned at the top, and Check is

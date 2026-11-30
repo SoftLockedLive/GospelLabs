@@ -6,7 +6,7 @@
  * (role="button", aria-pressed) rather than <button>s, because buttons can't
  * wrap across lines like the words of a verse. Enter and Space toggle them.
  */
-import { Fragment, type KeyboardEvent } from "react";
+import { Fragment, useState, type KeyboardEvent } from "react";
 import type { HighlightResponse } from "@/domain/study/activities";
 import { targetsRequired, toggleChunk } from "@/domain/study/activities/highlight";
 import type { ActivityOf } from "@/domain/study/content-schema";
@@ -35,8 +35,14 @@ export function HighlightActivity(props: Props) {
     else verses.push({ number: chunk.verse, chunks: [{ index, text: chunk.text }] });
   });
 
+  // The phrase boundaries (dotted underlines) show once the learner has tapped a phrase, and on a focused phrase
+  // before that, so the verses first read as verses rather than a page of links.
+  const [touched, setTouched] = useState(response.selected.length > 0 || !!props.checked);
+
   function toggle(index: number) {
-    if (!readOnly) onChange(toggleChunk(response, index));
+    if (readOnly) return;
+    setTouched(true);
+    onChange(toggleChunk(response, index));
   }
 
   function onKeyDown(event: KeyboardEvent<HTMLSpanElement>, index: number) {
@@ -48,8 +54,8 @@ export function HighlightActivity(props: Props) {
 
   return (
     <div className="flex flex-col gap-4">
-      {/* The prompt says which phrases to tap; the dotted underlines show where each one starts and ends. */}
-      {readOnly && <p className="text-[0.9375rem] leading-relaxed text-muted">The phrases that answer the question are marked.</p>}
+      {/* The prompt says which phrases to tap; after the first tap, dotted underlines show where each one starts and ends. */}
+      {readOnly && <p className="text-base leading-relaxed text-muted">The phrases that answer the question are marked.</p>}
 
       {/* Set like the printed scriptures: the reference in spaced capitals, bold verse numbers, and the learner's
           choices marked as if with a highlighter. */}
@@ -81,8 +87,10 @@ export function HighlightActivity(props: Props) {
                       className={cn(
                         "rounded-[3px] px-0.5 py-0.5 [box-decoration-break:clone] transition-colors [-webkit-box-decoration-break:clone]",
                         !readOnly && "cursor-pointer hover:bg-surface-raised",
-                        // A faint dotted underline marks each tappable phrase, so its boundaries show on touch screens (no hover).
-                        !readOnly && !isSelected && "underline decoration-accent/45 decoration-dotted decoration-[1.5px] underline-offset-[6px]",
+                        // A faint dotted underline marks each tappable phrase, so its boundaries show on touch screens (no hover):
+                        // on every phrase once one has been tapped, and before that only on the focused one.
+                        !readOnly && !isSelected && "decoration-accent/45 decoration-dotted decoration-[1.5px] underline-offset-[6px]",
+                        !readOnly && !isSelected && (touched ? "underline" : "focus-visible:underline"),
                         // Marked like a highlighter, with a solid underline too, so the choice doesn't rest on color alone.
                         isSelected && "bg-highlight text-highlight-fg underline decoration-highlight-line decoration-2 underline-offset-[6px]",
                         mark === "correct" && (revealed ? "bg-accent-soft decoration-accent" : "bg-green-soft decoration-green"),

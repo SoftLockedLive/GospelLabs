@@ -171,7 +171,7 @@ for (const theme of THEMES) {
     await expectNoViolations(page, `a finished step with a side question offered (${theme.name})`);
     await page.getByRole("complementary", { name: "Side question" }).getByRole("button", { name: "Explore" }).click();
     await expectNoViolations(page, `inside a side question (${theme.name})`);
-    await page.getByRole("region", { name: "Side question" }).getByRole("button", { name: "Return to the investigation" }).click();
+    await page.getByRole("region", { name: "Side question" }).getByRole("button", { name: "Back to the study" }).click();
 
     // Each remaining activity type on the way, then the completion view.
     await page.getByRole("button", { name: "Next step" }).click();
@@ -273,6 +273,12 @@ async function expectVisibleFocus(page: Page, what: string) {
 
 test("keyboard focus is always visible on study controls", async ({ page }) => {
   await page.goto("/investigate/one-by-one");
+  // "Change" opens the difficulty choice in place, from the keyboard too.
+  const change = page.getByRole("button", { name: "Change difficulty", exact: true });
+  for (let i = 0; i < 60 && !(await change.evaluate((el) => el === document.activeElement)); i++) await page.keyboard.press("Tab");
+  await expectVisibleFocus(page, "the Change button");
+  await page.keyboard.press("Enter");
+  await expect(change).toHaveAttribute("aria-expanded", "true");
   // A difficulty card (a visually hidden radio inside its label). Tab enters the group at the chosen one (Easy, for a new learner).
   const easy = page.getByRole("radio", { name: /^Easy/ });
   for (let i = 0; i < 60 && !(await easy.evaluate((el) => el === document.activeElement)); i++) await page.keyboard.press("Tab");
@@ -282,8 +288,9 @@ test("keyboard focus is always visible on study controls", async ({ page }) => {
   await expect(page.getByRole("radio", { name: /^Medium/ })).toBeFocused();
   await expect(page.getByRole("radio", { name: /^Medium/ })).toBeChecked();
   await expectVisibleFocus(page, "the next difficulty choice");
-  const begin = page.getByRole("region", { name: "How would you like to study?" }).getByRole("button", { name: "Begin", exact: true });
-  for (let i = 0; i < 20 && !(await begin.evaluate((el) => el === document.activeElement)); i++) await page.keyboard.press("Tab");
+  const begin = page.getByRole("region", { name: "Begin" }).getByRole("button", { name: "Begin", exact: true });
+  // Begin sits before the choice (beside the level line), so it's back up the page.
+  for (let i = 0; i < 20 && !(await begin.evaluate((el) => el === document.activeElement)); i++) await page.keyboard.press("Shift+Tab");
   await expectVisibleFocus(page, "the Begin button");
   await page.keyboard.press("Enter");
   // A control inside the first activity (a matching board).

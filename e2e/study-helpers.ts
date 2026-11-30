@@ -54,8 +54,8 @@ export const checkButton = (scope: Page | Locator) => scope.getByRole("button", 
 /** The success panel shown when an activity is worked out. */
 export const fitsTheEvidence = (scope: Page | Locator) => scope.getByRole("status").filter({ hasText: "That fits the evidence" });
 
-/** The main-path step buttons in the progress path ("Investigation steps"). */
-export const progressSteps = (page: Page) => page.getByRole("navigation", { name: "Investigation steps" }).getByRole("button");
+/** The main-path step buttons in the progress path ("Study steps"). */
+export const progressSteps = (page: Page) => page.getByRole("navigation", { name: "Study steps" }).getByRole("button");
 
 /**
  * Chooses a radio button the way a learner does: by clicking its label.
@@ -71,11 +71,20 @@ export async function pick(radio: Locator) {
 
 // --- Starting -------------------------------------------------------------------------
 
-/** On an investigation's start screen: chooses the difficulty. */
+/** On a guided study's start screen: chooses the difficulty (opening the choice with "Change" if it's folded away). */
 export async function chooseStudySettings(scope: Page | Locator, settings: { difficulty?: Difficulty }) {
   if (settings.difficulty) {
+    await openDifficulty(scope);
     await pick(scope.getByRole("group", { name: "Difficulty" }).getByRole("radio", { name: startsWith(DIFFICULTY_LABELS[settings.difficulty]) }));
   }
+}
+
+/** Opens the difficulty choice on a start screen, if it isn't already showing. */
+export async function openDifficulty(scope: Page | Locator) {
+  const group = scope.getByRole("group", { name: "Difficulty" });
+  if (await group.isVisible()) return;
+  await scope.getByRole("button", { name: "Change difficulty", exact: true }).click();
+  await expect(group).toBeVisible();
 }
 
 /** Opens an investigation and begins it with these settings; resolves once the first step is shown. */
@@ -84,7 +93,7 @@ export async function startInvestigation(page: Page, id: string, settings: { dif
   await page.goto(`/investigate/${id}`);
   await expect(page.getByRole("heading", { level: 1, name: inv.title })).toBeVisible();
   await chooseStudySettings(page, settings);
-  await page.getByRole("region", { name: "How would you like to study?" }).getByRole("button", { name: "Begin", exact: true }).click();
+  await page.getByRole("region", { name: "Begin" }).getByRole("button", { name: "Begin", exact: true }).click();
   await expect(stepArticle(page, pathSteps(inv)[0])).toBeVisible();
   return inv;
 }

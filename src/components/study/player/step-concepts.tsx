@@ -2,13 +2,12 @@
 
 /**
  * The concepts and words a step works with. Before the step is finished,
- * "Words in this step" explains them from Gospel Labs' curated descriptions
+ * "Words in this step" (inside "More for this step") explains them from Gospel Labs' curated descriptions
  * (through the study assistant); afterwards they're listed with whether the
  * learner worked them out or saw them suggested.
  */
-import { BookText, CircleCheck } from "lucide-react";
-import { useState } from "react";
-import { Disclosure } from "@/components/ui/disclosure";
+import { CircleCheck } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import type { BundledConcept } from "@/domain/study/engine/bundle";
 import { ASSIST_SOURCE_NOTE, type StudyAssistant } from "@/lib/assist";
 import { cn } from "@/lib/cn";
@@ -17,27 +16,25 @@ import { ProvenanceLabel } from "../shared/provenance";
 export function WordsInStep({ concepts, assistant }: { concepts: readonly BundledConcept[]; assistant: StudyAssistant }) {
   const [explanations, setExplanations] = useState<Record<string, string>>({});
 
-  // Explanations come from the study assistant when the panel is first opened.
-  function onToggle(open: boolean) {
-    if (!open || Object.keys(explanations).length) return;
+  // Explanations come from the study assistant, once per set of words (the step re-renders often).
+  const key = concepts.map((concept) => concept.ref).join(" ");
+  const requested = useRef<string | null>(null);
+  useEffect(() => {
+    if (requested.current === key) return;
+    requested.current = key;
     Promise.all(concepts.map(async (concept) => [concept.ref, (await assistant.explainTerm(concept.label))?.text ?? concept.description] as const)).then(
       (entries) => setExplanations(Object.fromEntries(entries)),
       () => undefined,
     );
-  }
+  }, [key, concepts, assistant]);
 
   if (concepts.length === 0) return null;
   return (
-    <Disclosure
-      onToggle={onToggle}
-      summary={
-        <span className="flex items-center gap-2">
-          <BookText aria-hidden className="size-4 text-accent" />
-          Words in this step
-        </span>
-      }
-    >
-      <dl className="flex flex-col gap-3">
+    <section aria-labelledby={headingId(concepts)}>
+      <h4 id={headingId(concepts)} className="text-base font-semibold text-fg">
+        Words in this step
+      </h4>
+      <dl className="mt-2 flex flex-col gap-3">
         {concepts.map((concept) => (
           <div key={concept.ref}>
             <dt className="text-sm font-semibold text-fg">{concept.label}</dt>
@@ -55,9 +52,11 @@ export function WordsInStep({ concepts, assistant }: { concepts: readonly Bundle
           </>
         )}
       </p>
-    </Disclosure>
+    </section>
   );
 }
+
+const headingId = (concepts: readonly BundledConcept[]) => `words-${concepts.map((c) => c.ref).join("-").replace(/[^a-z0-9-]/gi, "-")}`;
 
 /** Concepts of a finished step, with provenance. */
 export function StepConceptList({ concepts, demonstrated }: { concepts: readonly BundledConcept[]; demonstrated: boolean }) {

@@ -11,8 +11,8 @@
  *                  scroll padding grows by its height (globals.css, `data-dock`), so a control reached with the
  *                  keyboard is never hidden under it. If the learner hides it, it stays hidden from step to step
  *                  (for this visit).
- *   StepMore       the step's introduction and its other sources, folded below the activity. Each opens with
- *                  one tap.
+ *   StepMore       the step's introduction, its other sources, and its words, in one fold below the activity
+ *                  ("More for this step"), one tap away.
  *
  * A hint or a wrong-answer note that names a verse opens it in whichever of these shows it, marked (`Shown`).
  */
@@ -87,7 +87,7 @@ export function EvidenceDock({ sources, shown }: { sources: readonly Source[]; s
         onClick={() => setDockOpen(!open)}
         className="flex min-h-12 w-full items-center justify-between gap-3 px-5 text-left sm:px-6 lg:px-4"
       >
-        <span className="flex items-center gap-2 text-[0.9375rem] font-semibold text-fg">
+        <span className="flex items-center gap-2 text-base font-semibold text-fg">
           <BookOpen aria-hidden className="size-4 text-muted" />
           Evidence ({sources.length})
         </span>
@@ -109,32 +109,35 @@ export function EvidenceDock({ sources, shown }: { sources: readonly Source[]; s
 }
 
 /** The step's introduction and its other sources, folded away until the learner wants them. */
-export function StepMore({ intro, sources, shown }: { intro?: string; sources: readonly Source[]; shown?: Shown | null }) {
+export function StepMore({ intro, sources, shown, words }: { intro?: string; sources: readonly Source[]; shown?: Shown | null; words?: ReactNode }) {
   const list = useRef<HTMLDivElement>(null);
   const mine = shownIn(shown, sources);
-  const [sourcesOpen, setSourcesOpen] = useState(false);
-  // A hint that names one of these sources opens them first.
+  const [open, setOpen] = useState(false);
+  // A hint that names one of these sources opens the fold.
   const [opened, setOpened] = useState<Shown | null>(null);
   if (mine && mine !== opened) {
     setOpened(mine);
-    setSourcesOpen(true);
+    setOpen(true);
   }
   useShowVerse(mine, list);
-  if (!intro && sources.length === 0) return null;
+  if (!intro && sources.length === 0 && !words) return null;
   return (
-    <div className="flex flex-col divide-y divide-line border-y border-line">
-      {intro && (
-        <Fold summary="Introduction">
-          <p className="headnote text-muted">{intro}</p>
-        </Fold>
-      )}
-      {sources.length > 0 && (
-        <Fold summary={`Also for this step (${sources.length})`} open={sourcesOpen} onToggle={setSourcesOpen}>
-          <div ref={list}>
-            <SourceList sources={sources} shown={mine} />
-          </div>
-        </Fold>
-      )}
+    <div className="border-y border-line">
+      <Fold summary="More for this step" open={open} onToggle={setOpen}>
+        <div className="flex flex-col gap-6">
+          {intro && (
+            <section aria-label="Introduction">
+              <p className="headnote text-muted">{intro}</p>
+            </section>
+          )}
+          {sources.length > 0 && (
+            <section aria-label="Also for this step" ref={list}>
+              <SourceList sources={sources} shown={mine} />
+            </section>
+          )}
+          {words}
+        </div>
+      </Fold>
     </div>
   );
 }
@@ -153,7 +156,7 @@ function SourceList({ sources, shown }: { sources: readonly Source[]; shown: Sho
 function Fold({ summary, children, open, onToggle }: { summary: string; children: ReactNode; open?: boolean; onToggle?: (open: boolean) => void }) {
   return (
     <details open={open} onToggle={onToggle && ((event) => onToggle(event.currentTarget.open))} className="group">
-      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-lg text-[0.9375rem] font-semibold text-fg select-none hover:text-accent [&::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-lg text-base font-semibold text-fg select-none hover:text-accent [&::-webkit-details-marker]:hidden">
         {summary}
         <ChevronDown aria-hidden className="size-4 shrink-0 text-subtle transition-transform group-open:rotate-180" />
       </summary>

@@ -369,14 +369,14 @@ export const ACTIVITY_TYPES = [
 ] as const satisfies readonly ActivityType[];
 
 export const ACTIVITY_TYPE_LABELS: Record<ActivityType, string> = {
-  "evidence-connect": "Evidence Connections",
-  clue: "Follow the Clues",
-  "build-principle": "Build the Principle",
-  compare: "Compare Perspectives",
-  "scripture-connect": "Scripture Connections",
-  "vocab-match": "Vocabulary Matching",
-  sort: "Sort It Out",
-  highlight: "Find It in the Text",
+  "evidence-connect": "Evidence connections",
+  clue: "Follow the clues",
+  "build-principle": "Build the principle",
+  compare: "Compare perspectives",
+  "scripture-connect": "Scripture connections",
+  "vocab-match": "Vocabulary matching",
+  sort: "Sort it out",
+  highlight: "Find it in the text",
   reflect: "Reflection",
 };
 

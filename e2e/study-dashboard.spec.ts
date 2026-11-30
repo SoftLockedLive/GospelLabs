@@ -6,7 +6,7 @@
  */
 import { expect, test } from "@playwright/test";
 import type { DiscoveryCard } from "@/domain/study/user-data";
-import { completeInvestigation, expectNoScoring, investigation, pathSteps, readStore, solveStep, startInvestigation, stepArticle } from "./study-helpers";
+import { completeInvestigation, expectNoScoring, investigation, openDifficulty, pathSteps, readStore, solveStep, startInvestigation, stepArticle } from "./study-helpers";
 
 const hero = (page: import("@playwright/test").Page) => page.getByRole("region", { name: "Your study" });
 
@@ -22,7 +22,7 @@ test("starting to study takes two interactions from the dashboard's study card",
   // 1: the study card's action; 2: begin with the defaults.
   await start.click();
   await expect(page.getByRole("heading", { level: 1, name: suggested.title })).toBeVisible();
-  await page.getByRole("region", { name: "How would you like to study?" }).getByRole("button", { name: "Begin", exact: true }).click();
+  await page.getByRole("region", { name: "Begin" }).getByRole("button", { name: "Begin", exact: true }).click();
   await expect(stepArticle(page, pathSteps(suggested)[0])).toBeVisible();
   await expectNoScoring(page);
 });
@@ -36,6 +36,7 @@ test("each investigation has one length: no quick or deep choice anywhere, and a
   await expect(page.getByRole("group", { name: "How much time do you have?" })).toHaveCount(0);
 
   await hero(page).getByRole("link", { name: /Start this study$/ }).click();
+  await openDifficulty(page);
   await expect(page.getByRole("group", { name: "Difficulty" })).toBeVisible();
   await expect(page.getByRole("group", { name: "Session" })).toHaveCount(0);
   await expect(page.getByText(/about 15 min\./)).toBeVisible();
