@@ -154,7 +154,7 @@ test("saving to the Notebook & Map creates one card with the highlight, and savi
   await newHighlight(page).getByRole("button", { name: "Save highlight" }).click();
 
   const save = page.getByRole("region", { name: "Keep what you’ve studied" });
-  await expect(save.getByRole("listitem").filter({ hasText: "highlight" }).first()).toContainText("1");
+  await expect(save.getByText(/^1 highlight · /)).toBeVisible();
   await save.getByRole("button", { name: "Save to Notebook" }).click();
   await expect(save.getByText("Saved to your Notebook.")).toBeVisible();
   await expect(save.getByRole("button", { name: "Update Discovery Card" })).toBeVisible();

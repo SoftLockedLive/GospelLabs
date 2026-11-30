@@ -262,7 +262,7 @@ test("difficulty can change mid-way without losing finished steps; side question
 
   await page.reload();
   await expect(page.getByRole("region", { name: "Continue" })).toBeVisible();
-  await expect(page.getByRole("radio", { name: /^Easy/ })).toBeChecked();
+  await expect(page.getByRole("region", { name: "Continue" })).toContainText("Easy, about");
   await page.getByRole("button", { name: `Resume · step 3 of ${path.length}` }).click();
   await expect(thirdArticle).toBeVisible();
   await expect(thirdArticle.getByRole("group", { name: firstItem.text, exact: true }).getByRole("radio", { name: firstCategory.label, exact: true })).toBeChecked();

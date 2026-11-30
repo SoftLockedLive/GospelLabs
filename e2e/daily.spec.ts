@@ -81,7 +81,7 @@ test("Who am I?: clues open one at a time, a wrong guess opens the next, and the
   // Share: spoiler-free, with the number, date, dots and link; never the streak.
   await main(page).getByRole("button", { name: "Share" }).click();
   const shared = await page.evaluate(() => (window as unknown as { __shared: string }).__shared);
-  expect(shared).toBe("Gospel Labs daily puzzle #3 · Dec 1\nWho am I?\n●●○\n\nhttp://localhost:3210/daily");
+  expect(shared).toBe(`Gospel Labs daily puzzle #3 · Dec 1\nWho am I?\n●●○\n\nhttp://localhost:${process.env.E2E_PORT ?? 3210}/daily`);
 
   // Save as a Discovery Card.
   await main(page).getByRole("button", { name: "Save as a Discovery Card" }).click();
