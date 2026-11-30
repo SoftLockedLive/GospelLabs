@@ -25,8 +25,8 @@ const SUGGESTION_COUNT = 3;
 /**
  * Home (4.5: puzzles first). Content summaries come from the page; everything personal (progress, discoveries,
  * the name) is read live from this device. The greeting, today's puzzle, big, and once it's done "Keep playing"
- * (pack puzzles); then today's Connect moment, the current study and Recommended (smaller), recent
- * discoveries, and what's new. Every other way to study is on the Study tab.
+ * (one primary button, then more pack puzzles); then today's Connect moment, the current study and Recommended (smaller), recent
+ * discoveries (once there are any), and what's new. Every other way to study is on the Study tab.
  */
 export function StudyDashboard({ content }: { content: DashboardContent }) {
   const { displayName } = usePreferences();
@@ -75,7 +75,7 @@ export function StudyDashboard({ content }: { content: DashboardContent }) {
           <div>
             <p className="text-sm font-semibold text-fg">Your saved study couldn&rsquo;t be loaded</p>
             <p className="mt-1 text-sm leading-relaxed text-muted">
-              {storageError.message} You can still open any investigation or study tool below.
+              {storageError.message} You can still open any study below.
             </p>
           </div>
         </div>
@@ -107,7 +107,7 @@ export function StudyDashboard({ content }: { content: DashboardContent }) {
           title="Recommended"
           action={
             <Link href={investigateHref()} className="inline-flex min-h-11 items-center gap-1.5 rounded-lg text-[0.9375rem] font-semibold text-accent hover:text-accent-strong">
-              All investigations
+              All guided studies
               <ArrowRight aria-hidden className="size-4" />
             </Link>
           }
@@ -135,25 +135,16 @@ export function StudyDashboard({ content }: { content: DashboardContent }) {
         </DashboardSection>
       )}
 
-      <DashboardSection
-        id="discoveries"
-        title="Your discoveries"
-        action={
-          discoveries.length > 0 ? (
-            <p className="text-sm text-muted">{discoveries.length === 1 ? "1 discovery" : `${discoveries.length} discoveries`}</p>
-          ) : undefined
-        }
-      >
-        {loading ? (
-          <div role="status" aria-label="Loading your discoveries" className="flex flex-col gap-3">
-            {Array.from({ length: 3 }, (_, i) => (
-              <Skeleton key={i} className="h-20" />
-            ))}
-          </div>
-        ) : (
-          <RecentDiscoveries cards={recentCards} total={discoveries.length} now={now} />
-        )}
-      </DashboardSection>
+      {/* Only once there's something saved: no empty box on a first visit. */}
+      {!loading && discoveries.length > 0 && (
+        <DashboardSection
+          id="discoveries"
+          title="Your discoveries"
+          action={<p className="text-sm text-muted">{discoveries.length === 1 ? "1 discovery" : `${discoveries.length} discoveries`}</p>}
+        >
+          <RecentDiscoveries cards={recentCards} now={now} />
+        </DashboardSection>
+      )}
 
       <WhatsNewRow />
     </div>

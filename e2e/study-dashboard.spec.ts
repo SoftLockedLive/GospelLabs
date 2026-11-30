@@ -12,7 +12,7 @@ const hero = (page: import("@playwright/test").Page) => page.getByRole("region",
 
 test("starting to study takes two interactions from the dashboard's study card", async ({ page }) => {
   await page.goto("/");
-  const start = hero(page).getByRole("link", { name: "Start this investigation" });
+  const start = hero(page).getByRole("link", { name: /Start this study$/ });
   await expect(start).toBeVisible();
   const href = await start.getAttribute("href");
   const id = href!.split("/").pop()!;
@@ -35,7 +35,7 @@ test("each investigation has one length: no quick or deep choice anywhere, and a
   await expect(hero(page).getByText(/About 15 min/)).toBeVisible();
   await expect(page.getByRole("group", { name: "How much time do you have?" })).toHaveCount(0);
 
-  await hero(page).getByRole("link", { name: "Start this investigation" }).click();
+  await hero(page).getByRole("link", { name: /Start this study$/ }).click();
   await expect(page.getByRole("group", { name: "Difficulty" })).toBeVisible();
   await expect(page.getByRole("group", { name: "Session" })).toHaveCount(0);
   await expect(page.getByText(/about 15 min\./)).toBeVisible();
@@ -72,7 +72,7 @@ test("an investigation in progress is offered first, and others under Also in pr
   await expect(suggested.getByRole("link", { name: second.title })).toHaveCount(0);
 
   // The investigations page shows the same progress on each card.
-  await page.getByRole("link", { name: "All investigations" }).click();
+  await page.getByRole("link", { name: "All guided studies" }).click();
   const card = (title: string) => page.getByRole("article").filter({ has: page.getByRole("heading", { level: 2, name: title, exact: true }) });
   await expect(card(first.title)).toContainText(`Step 2 of ${pathSteps(first).length}`);
   await expect(card(first.title)).toContainText("Continue");
@@ -87,7 +87,7 @@ test("an investigation in progress is offered first, and others under Also in pr
 
   // So does the study card's "Continue studying".
   await page.goto("/");
-  await focus.getByRole("link", { name: "Continue studying" }).click();
+  await focus.getByRole("link", { name: /Continue studying$/ }).click();
   await expect(stepArticle(page, pathSteps(second)[0])).toBeVisible();
 });
 
@@ -99,7 +99,7 @@ test("a finished investigation's Discovery Card appears under Your discoveries",
   const discoveries = page.getByRole("region", { name: "Your discoveries" });
   await expect(discoveries.getByText("1 discovery", { exact: true })).toBeVisible();
   const item = discoveries.getByRole("article").filter({ hasText: done.title });
-  await expect(item).toContainText("Investigation");
+  await expect(item).toContainText("Guided study");
   await expect(item).toContainText(done.question);
   await expect(item).toContainText("Saved today");
   // It's no longer in progress, so the hero suggests something new.

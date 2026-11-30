@@ -1,6 +1,7 @@
 /**
- * 4.5's Home: puzzles first. Today's puzzle is the big card at the top; once it's done, "Keep playing" offers
- * pack puzzles not yet solved; then Connect, the current study, Recommended, discoveries, and What's new. From
+ * 4.5's Home: puzzles first, with one primary button. Today's puzzle is the big card at the top (Play); once it's
+ * done the button is "Keep playing" and "More puzzles" lists pack puzzles not yet solved; then Connect, the
+ * current study (a secondary row), Recommended, discoveries (only once there are any), and What's new. From
  * December 1 to January 6 (the learner's own date) the puzzle card wears a small star, and nothing else.
  */
 import { expect, test, type Page } from "@playwright/test";
@@ -18,6 +19,9 @@ async function openHome(page: Page, date: string, time = "12:00:00") {
   await page.goto("/");
 }
 
+/** Home's primary buttons (solid accent), in the page itself. */
+const primaries = (page: Page) => main(page).locator(".bg-accent");
+
 /** Ends today's puzzle with Show me the answer (it counts as played). */
 async function finishToday(page: Page) {
   await page.goto("/daily");
@@ -34,14 +38,19 @@ test("Home leads with today's puzzle, then Connect, the current study, Recommend
   // Play is on a phone's first screen.
   await expect(play.getByText("Play", { exact: true })).toBeInViewport();
   // Nothing to keep playing until today's puzzle is done.
-  await expect(main(page).getByRole("region", { name: "Keep playing" })).toHaveCount(0);
+  await expect(main(page).getByRole("region", { name: "More puzzles" })).toHaveCount(0);
+  await expect(main(page).getByRole("link", { name: /^Keep playing/ })).toHaveCount(0);
+  // One primary button on Home: Play.
+  await expect(primaries(page)).toHaveCount(1);
+  await expect(primaries(page)).toHaveText(/Play/);
+  // No empty discoveries box on a first visit.
+  await expect(main(page).getByRole("region", { name: "Your discoveries" })).toHaveCount(0);
 
   const order = [
     play,
     main(page).getByRole("heading", { level: 2, name: "Connect with Christ" }),
     main(page).getByRole("region", { name: "Your study" }),
     main(page).getByRole("region", { name: "Recommended" }),
-    main(page).getByRole("region", { name: "Your discoveries" }),
     main(page).getByRole("region", { name: "What’s new" }),
   ];
   const tops: number[] = [];
@@ -50,17 +59,22 @@ test("Home leads with today's puzzle, then Connect, the current study, Recommend
     tops.push((await item.boundingBox())!.y);
   }
   expect(tops).toEqual([...tops].sort((a, b) => a - b));
-  // The study is a quiet secondary action under the puzzle's Play.
-  await expect(main(page).getByRole("region", { name: "Your study" }).getByRole("link", { name: "Start this investigation" })).toBeVisible();
+  // The study is a quiet secondary row under the puzzle's Play.
+  await expect(main(page).getByRole("region", { name: "Your study" }).getByRole("link", { name: /Start this study$/ })).toBeVisible();
   await expect(main(page).getByRole("link", { name: /^Only a few minutes\?/ })).toHaveCount(0);
 });
 
-test("once today's puzzle is done, Keep playing offers unsolved pack puzzles, a started pack first", async ({ page }) => {
+test("once today's puzzle is done, Keep playing opens an unsolved pack puzzle, a started pack first", async ({ page }) => {
   await openHome(page, "2026-12-01");
   await finishToday(page);
-  const row = main(page).getByRole("region", { name: "Keep playing" });
+  const row = main(page).getByRole("region", { name: "More puzzles" });
   const links = row.getByRole("list").getByRole("link");
+  const keep = main(page).getByRole("link", { name: /^Keep playing/ });
   const expected = keepPlaying(PACKS, []);
+  // Still one primary button: Keep playing, to the first one listed.
+  await expect(primaries(page)).toHaveCount(1);
+  await expect(keep).toHaveClass(/bg-accent/);
+  await expect(keep).toHaveAttribute("href", `/study/puzzles?pack=${expected[0].pack.id}&puzzle=${expected[0].puzzle.id}`);
   expect(expected).toHaveLength(3);
   await expect(links).toHaveCount(3);
   for (const [index, { pack, puzzle }] of expected.entries()) {
@@ -82,10 +96,11 @@ test("once today's puzzle is done, Keep playing offers unsolved pack puzzles, a 
   const next = keepPlaying(PACKS, [{ id: packExplorationId(miracles.id), completedActivities: ["lazarus"] }]);
   await expect(links).toHaveCount(next.length);
   await expect(links.first()).toHaveAttribute("href", `/study/puzzles?pack=${next[0].pack.id}&puzzle=${next[0].puzzle.id}`);
+  await expect(keep).toHaveAttribute("href", `/study/puzzles?pack=${next[0].pack.id}&puzzle=${next[0].puzzle.id}`);
   await expect(row.locator('a[href$="puzzle=lazarus"]')).toHaveCount(0);
 
-  // A Keep playing puzzle opens on its pack's page.
-  await links.first().click();
+  // Keep playing opens the puzzle on its pack's page.
+  await keep.click();
   await expect(page).toHaveURL(`/study/puzzles?pack=${next[0].pack.id}&puzzle=${next[0].puzzle.id}`);
   await expect(main(page)).toContainText(`${next[0].pack.title} ·`);
 });

@@ -1,5 +1,6 @@
 /**
- * Home's "Keep playing" row (4.5): once today's puzzle is done, a few pack puzzles not yet solved. Packs already
+ * Home's "Keep playing" (4.5): once today's puzzle is done, a few pack puzzles not yet solved (the button opens the
+ * first, "More puzzles" lists them all). Packs already
  * started come first, so a learner partway through one is offered its next puzzle; then the others in their
  * order. One puzzle from each pack in turn, so the row mixes topics.
  */

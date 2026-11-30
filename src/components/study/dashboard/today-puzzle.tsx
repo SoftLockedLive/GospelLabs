@@ -1,8 +1,9 @@
 "use client";
 
 /**
- * The top of Home (4.5): today's puzzle, big. Once it's done (or when there's no new one today), "Keep playing"
- * offers a few pack puzzles not yet solved. From December 1 to January 6 the card wears a small star in the warm
+ * The top of Home (4.5): today's puzzle, big, with Home's one primary button (Play). Once it's done, that button
+ * becomes "Keep playing" (the first pack puzzle not yet solved), and "More puzzles" lists a few of them; with no
+ * new puzzle today the list shows too. From December 1 to January 6 the card wears a small star in the warm
  * `season` colour; nothing moves, so it's the same with reduced motion.
  */
 import { ArrowRight, Check, ChevronRight, Puzzle, Star } from "lucide-react";
@@ -10,7 +11,7 @@ import Link from "next/link";
 import type { DailyHomeContent } from "@/components/daily/daily-home-card";
 import { StreakLine, streakWords } from "@/components/daily/streak";
 import { useToday } from "@/components/daily/use-today";
-import { buttonClasses } from "@/components/ui/button";
+import { ButtonLink, buttonClasses } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { daysBetween, localDateKey } from "@/domain/daily/date";
 import { puzzleForDate, puzzleNumber } from "@/domain/daily/rotation";
@@ -20,16 +21,18 @@ import { usePreferences } from "@/lib/preferences";
 import { dailyHistoryHref, dailyHref, puzzlesHref } from "@/lib/routes";
 import { isChristmasSeason } from "@/lib/season";
 import { useDailyResults, useExplorations } from "@/persistence/study-hooks";
-import { keepPlaying, type PackSummary } from "./keep-playing";
+import { keepPlaying, type KeepPlayingItem, type PackSummary } from "./keep-playing";
 
 const CARD = "w-full max-w-xl rounded-xl border bg-surface p-5 sm:p-6";
 
 export function TodayPuzzle({ content, packs }: { content: DailyHomeContent; packs: readonly PackSummary[] }) {
   const now = useToday();
   const results = useDailyResults();
+  const packProgress = useExplorations("puzzle-pack");
   const { hideStreak } = usePreferences();
   if (content.puzzles.length === 0) return null;
   if (!now || results.status === "loading") return <PuzzleSkeleton />;
+  const more = packProgress.status === "loading" ? [] : keepPlaying(packs, packProgress.status === "ready" ? packProgress.value : []);
 
   const today = localDateKey(now);
   const season = isChristmasSeason(now);
@@ -70,6 +73,12 @@ export function TodayPuzzle({ content, packs }: { content: DailyHomeContent; pac
             {season && <SeasonStar />}
           </p>
           {streak && <span className="block">{streak}</span>}
+          {more[0] && (
+            <ButtonLink href={puzzlesHref({ pack: more[0].pack.id, puzzle: more[0].puzzle.id })} size="lg" className="mt-4 w-full">
+              Keep playing
+              <ArrowRight aria-hidden />
+            </ButtonLink>
+          )}
           <span className="mt-1 flex flex-wrap gap-x-5">
             <Link href={dailyHref()} className="inline-flex min-h-11 items-center text-sm font-semibold text-accent hover:text-accent-strong">
               See it again
@@ -94,7 +103,7 @@ export function TodayPuzzle({ content, packs }: { content: DailyHomeContent; pac
           </Link>
         )
       )}
-      <KeepPlaying packs={packs} />
+      <MorePuzzles items={more} />
     </div>
   );
 }
@@ -115,16 +124,14 @@ function PuzzleSkeleton() {
   );
 }
 
-function KeepPlaying({ packs }: { packs: readonly PackSummary[] }) {
-  const progress = useExplorations("puzzle-pack");
-  if (progress.status === "loading") return null;
-  const items = keepPlaying(packs, progress.status === "ready" ? progress.value : []);
+/** Pack puzzles not yet solved (the first is the one "Keep playing" opens). */
+function MorePuzzles({ items }: { items: readonly KeepPlayingItem[] }) {
   if (items.length === 0) return null;
   return (
-    <section aria-labelledby="keep-playing-heading" className="motion-reveal min-w-0">
+    <section aria-labelledby="more-puzzles-heading" className="motion-reveal min-w-0">
       <div className="mb-3 flex items-end justify-between gap-4">
-        <h2 id="keep-playing-heading" className="text-heading text-fg">
-          Keep playing
+        <h2 id="more-puzzles-heading" className="text-heading text-fg">
+          More puzzles
         </h2>
         <Link href={puzzlesHref()} className="inline-flex min-h-11 items-center gap-1.5 text-[0.9375rem] font-semibold text-accent hover:text-accent-strong">
           All puzzles

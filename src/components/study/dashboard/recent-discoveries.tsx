@@ -4,12 +4,11 @@ import type { CSSProperties } from "react";
 import { ArtImage } from "@/components/ui/art-image";
 import { buttonClasses } from "@/components/ui/button";
 import type { DiscoveryCard, DiscoveryOrigin } from "@/domain/study/user-data";
-import { cn } from "@/lib/cn";
-import { investigateHref, journalHref, mapHref, notebookHref } from "@/lib/routes";
+import { journalHref, mapHref, notebookHref } from "@/lib/routes";
 import { relativeDay } from "./time";
 
 const ORIGIN_LABELS: Record<DiscoveryOrigin, string> = {
-  investigation: "Investigation",
+  investigation: "Guided study",
   passage: "Scripture Explorer",
   attribute: "Character of Christ",
   connect: "Connect with Christ",
@@ -27,23 +26,8 @@ const artForCard = (card: DiscoveryCard) =>
 /** How many recent cards the dashboard shows. */
 export const RECENT_DISCOVERIES = 3;
 
-/** The latest Discovery Cards, with ways into the Notebook and the Map. */
-export function RecentDiscoveries({ cards, total, now }: { cards: readonly DiscoveryCard[]; total: number; now: Date | null }) {
-  if (total === 0) {
-    return (
-      <div className="flex flex-col items-start gap-4 rounded-xl bg-surface-sunken p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
-        <div>
-          <p className="max-w-lg text-[0.9375rem] leading-relaxed text-muted">
-            Finish an investigation to save your first Discovery Card.
-          </p>
-        </div>
-        <Link href={investigateHref()} className={cn(buttonClasses({ variant: "secondary" }), "w-full sm:w-auto")}>
-          Browse investigations
-        </Link>
-      </div>
-    );
-  }
-
+/** The latest Discovery Cards, with ways into the Notebook and the Map. Home shows it only once there is one. */
+export function RecentDiscoveries({ cards, now }: { cards: readonly DiscoveryCard[]; now: Date | null }) {
   return (
     <div className="flex flex-col gap-5">
       <ul className="flex flex-col divide-y divide-line border-y border-line">
