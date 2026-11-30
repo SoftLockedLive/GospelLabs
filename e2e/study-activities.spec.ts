@@ -201,7 +201,7 @@ test("an answer can be changed before checking, and Check waits until every item
   await group.getByRole("radio", { name: other.label, exact: true }).check();
   await expect(section.getByText(`1 of ${activity.items.length} placed`)).toBeVisible();
   await expect(checkButton(section)).toBeDisabled();
-  await expect(section.getByText("Place every item to check.")).toBeVisible();
+  await expect(section.getByText(`Place ${activity.items.length - 1} more to check.`)).toBeVisible();
   // Changing the choice moves it, without counting twice.
   await group.getByRole("radio", { name: right.label, exact: true }).check();
   await expect(group.getByRole("radio", { name: other.label, exact: true })).not.toBeChecked();

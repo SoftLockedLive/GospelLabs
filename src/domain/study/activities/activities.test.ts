@@ -347,14 +347,16 @@ describe("compare", () => {
     expect(isComplete(compareActivity, { verdicts: { p1: "supported", p2: "beyond", p3: "beyond" } })).toBe(true);
   });
 
-  it("gives feedback based on the verdict chosen", () => {
+  it("gives feedback based on the verdict chosen, once, in the summary", () => {
     const result = check(compareActivity, { verdicts: { p1: "beyond", p2: "beyond", p3: "supported" } });
     expect(result.marks).toEqual({ p1: "incorrect", p2: "correct", p3: "incorrect" });
-    expect(result.feedback).toEqual([
-      { itemId: "p1", message: VERDICT_FEEDBACK.beyond },
-      { itemId: "p3", message: VERDICT_FEEDBACK.supported },
-    ]);
-    expect(result.summary).toBe("Two judgments still need another look; they’re marked.");
+    expect(result.feedback).toEqual([]);
+    expect(result.summary).toBe(`Two judgments still need another look; they’re marked. ${VERDICT_FEEDBACK.beyond} ${VERDICT_FEEDBACK.supported}`);
+  });
+
+  it("says a verdict's hint once, however many statements chose it", () => {
+    const result = check(compareActivity, { verdicts: { p1: "contradicted", p2: "contradicted", p3: "supported" } });
+    expect(result.summary).toBe(`Three judgments still need another look; they’re marked. ${VERDICT_FEEDBACK.contradicted} ${VERDICT_FEEDBACK.supported}`);
   });
 
   it("ignores unknown verdicts in stored responses", () => {

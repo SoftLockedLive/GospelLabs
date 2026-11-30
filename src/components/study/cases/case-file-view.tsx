@@ -8,7 +8,7 @@
  *
  * Nothing is scored: the board shows only what's marked. Progress is saved in one Exploration (case-files.ts).
  */
-import { ArrowRight, Check, ChevronLeft, CircleDashed, Lock, SkipForward } from "lucide-react";
+import { ArrowRight, Check, ChevronLeft, ChevronRight, CircleDashed, Lock, SkipForward } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ActivityRenderer } from "@/components/study/activities/activity-renderer";
@@ -160,7 +160,7 @@ export function CaseFileView({ caseFile, conceptLabels, minutes }: CaseFileViewP
         </div>
         {storage}
         <header className="flex flex-col gap-1">
-          <p className="scripture-caps text-muted">
+          <p className="kicker text-muted">
             {evidence ? `${evidenceLabel(open.kind === "evidence" ? open.index : 0)} · ${sources[evidence.sourceId]?.label ?? ""}` : open.kind === "connect" ? "Put it together" : "Your conclusion"}
           </p>
           <h1 className="font-serif text-2xl leading-tight font-medium text-fg">{evidence ? evidence.title : caseFile.question}</h1>
@@ -216,7 +216,7 @@ export function CaseFileView({ caseFile, conceptLabels, minutes }: CaseFileViewP
         <BackLink href={caseFilesHref()}>Case files</BackLink>
         {storage}
         <header className="flex flex-col gap-2">
-          <p className="scripture-caps text-muted">
+          <p className="kicker text-muted">
             Case file · {caseFile.evidence.length} passages · About {minutes} min
           </p>
           <h1 ref={boardRef} tabIndex={-1} className="text-title text-fg outline-none">
@@ -230,15 +230,15 @@ export function CaseFileView({ caseFile, conceptLabels, minutes }: CaseFileViewP
       {progress.concluded ? (
         <CaseFound caseFile={caseFile} cardId={card?.id} cardError={cardError} />
       ) : (
-        <p className="-mt-4 max-w-[38em] text-[0.9375rem] text-fg">{caseFile.briefing}</p>
+        <p className="-mt-4 max-w-[38em] text-base text-fg">{caseFile.briefing}</p>
       )}
 
       <section aria-labelledby="board-heading" className="flex flex-col gap-3">
         <h2 id="board-heading" className="text-heading text-fg">
           The evidence
         </h2>
-        {/* The board: a sunken well with each piece pinned on it as one tappable slip. */}
-        <ol className="grid gap-3 rounded-xl bg-surface-sunken p-3 sm:grid-cols-2 sm:p-4">
+        {/* The board: a plain list between hairlines, each piece one tappable row with a status line. */}
+        <ol className="flex flex-col divide-y divide-line border-y border-line">
           {caseFile.evidence.map((item, index) => {
             const state = states[item.activity.id] as (ActivityState & { skipped?: boolean }) | undefined;
             const marked = progress.marked.includes(item.id);
@@ -254,7 +254,7 @@ export function CaseFileView({ caseFile, conceptLabels, minutes }: CaseFileViewP
               </li>
             );
           })}
-          <li className="sm:col-span-2">
+          <li>
             <Slip
               onOpen={() => setOpen({ kind: "connect" })}
               kicker="Put it together"
@@ -263,7 +263,7 @@ export function CaseFileView({ caseFile, conceptLabels, minutes }: CaseFileViewP
               lockedNote="Mark every passage first"
             />
           </li>
-          <li className="sm:col-span-2">
+          <li>
             <Slip
               onOpen={() => setOpen({ kind: "conclusion" })}
               kicker="Your conclusion"
@@ -320,17 +320,19 @@ function Slip({ onOpen, kicker, title, status, lockedNote }: { onOpen: () => voi
       aria-disabled={locked || undefined}
       data-slip-status={status}
       className={cn(
-        "group flex h-full min-h-24 w-full flex-col gap-1.5 rounded-xl border bg-surface p-4 text-left transition-colors",
-        locked ? "cursor-not-allowed border-dashed border-line-strong bg-transparent" : "border-line hover:bg-surface-raised",
-        status === "next" && "border-accent",
+        "group flex w-full items-start gap-3 rounded-lg py-4 text-left transition-colors sm:px-2",
+        locked ? "cursor-not-allowed" : "hover:bg-surface-raised",
       )}
     >
-      <span className="scripture-caps text-muted">{kicker}</span>
+      <span className="flex min-w-0 flex-1 flex-col gap-1">
+      <span className="kicker text-muted">{kicker}</span>
       <span className={cn("font-serif text-lg leading-snug", locked ? "text-muted" : "text-fg")}>{title}</span>
-      <span className={cn("mt-auto inline-flex items-center gap-1.5 text-sm", status === "next" ? "font-semibold text-accent" : "text-muted")}>
+      <span className={cn("inline-flex items-center gap-1.5 text-sm", status === "next" ? "font-semibold text-accent" : "text-muted")}>
         <Icon aria-hidden className={cn("size-4", (status === "marked" || status === "shown") && "text-green")} />
         {locked ? lockedNote : STATUS_TEXT[status]}
       </span>
+      </span>
+      {!locked && <ChevronRight aria-hidden className="mt-1 size-5 shrink-0 text-muted transition-transform group-hover:translate-x-0.5" />}
     </button>
   );
 }

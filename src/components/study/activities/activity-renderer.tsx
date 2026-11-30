@@ -16,7 +16,15 @@
 import { ArrowRight, ChevronDown, CircleCheck, Compass, Eye, Lightbulb } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode, type Ref } from "react";
 import { Button } from "@/components/ui/button";
-import { isComplete, parseResponse } from "@/domain/study/activities";
+import {
+  isComplete,
+  parseResponse,
+  type BuildPrincipleResponse,
+  type CompareResponse,
+  type EvidenceConnectResponse,
+  type ScriptureConnectResponse,
+  type SortResponse,
+} from "@/domain/study/activities";
 import { ACTIVITY_TYPE_LABELS, type Activity, type CheckedActivity as CheckedActivityType, type Source } from "@/domain/study/content-schema";
 import { evidencePointer, helpOptions, hintsOf } from "@/domain/study/engine/hints";
 import { DIFFICULTY_LABELS } from "@/domain/study/vocabulary";
@@ -274,7 +282,7 @@ function CheckedActivityView({
               )}
             </div>
           )}
-          {!ready && !checked && incompleteNote(activity) && <p className="text-sm text-muted">{incompleteNote(activity)}</p>}
+          {!ready && missingNote(activity, response) && <p className="text-sm text-muted">{missingNote(activity, response)}</p>}
           {/* Check and a hint stay in reach at the bottom of a phone screen while the learner reads and taps; the
               tab bar is hidden during a step, so the bar sits on the bottom edge. In embedded activities (and from
               `sm` up) it's an ordinary row. */}
@@ -286,12 +294,15 @@ function CheckedActivityView({
                 : "max-sm:sticky max-sm:bottom-0 max-sm:z-10 max-sm:-mx-5 max-sm:border-t max-sm:border-line max-sm:bg-canvas max-sm:px-4 max-sm:pt-3 max-sm:[padding-bottom:max(0.75rem,env(safe-area-inset-bottom))]",
             )}
           >
-            {/* aria-disabled rather than disabled: after a check that didn't fit, focus stays on Check instead of being lost. */}
+            {/* aria-disabled rather than disabled: after a check that didn't fit, focus stays on Check instead of being lost.
+                While it's waiting it's a plain outlined button at full strength, not a faded primary that looks broken;
+                the line above it says what's still missing. */}
             <Button
               size="lg"
+              variant={!ready || staleWrong ? "secondary" : "primary"}
               onClick={() => ready && !staleWrong && onCheck()}
               aria-disabled={!ready || staleWrong}
-              className={cn(compact ? "w-full sm:w-auto" : "flex-1 sm:flex-none")}
+              className={cn(compact ? "w-full sm:w-auto" : "flex-1 sm:flex-none", "aria-disabled:text-muted aria-disabled:opacity-100")}
             >
               Check
             </Button>
@@ -327,24 +338,37 @@ function CheckedActivityView({
   );
 }
 
-/** What "Check" is waiting for, in plain words. Clues have none: their question says what it's waiting for. */
-function incompleteNote(activity: CheckedActivityType): string | null {
+/** What "Check" is still waiting for, in plain words, with how many are left. Clues have none: their question says it. */
+function missingNote(activity: CheckedActivityType, response: unknown): string | null {
+  // "Mark all 3 to check." before any, then "Mark 2 more to check."
+  const left = (total: number, done: number) => (done === 0 && total > 1 ? `all ${total}` : `${Math.max(0, total - done)} more`);
   switch (activity.type) {
-    case "evidence-connect":
+    case "evidence-connect": {
+      const { pairs } = response as EvidenceConnectResponse;
+      return `Match ${left(activity.left.items.length, activity.left.items.filter((item) => pairs[item.id]).length)} to check.`;
+    }
     case "vocab-match":
-      return "Match every item to check.";
-    case "sort":
-      return "Place every item to check.";
-    case "compare":
-      return "Answer every statement to check.";
+      return "Match every term to check.";
+    case "sort": {
+      const { placements } = response as SortResponse;
+      return `Place ${left(activity.items.length, activity.items.filter((item) => placements[item.id]).length)} to check.`;
+    }
+    case "compare": {
+      const { verdicts } = response as CompareResponse;
+      return `Mark ${left(activity.perspectives.length, activity.perspectives.filter((p) => verdicts[p.id]).length)} to check.`;
+    }
     case "clue":
       return null;
-    case "build-principle":
-      return "Add at least two pieces to check your principle.";
+    case "build-principle": {
+      const n = 2 - (response as BuildPrincipleResponse).order.length;
+      return `Add ${n === 1 ? "1 more piece" : "at least two pieces"} to check your principle.`;
+    }
     case "highlight":
-      return "Tap at least one phrase to check.";
-    case "scripture-connect":
-      return "Answer each question to check.";
+      return "Tap a phrase to check.";
+    case "scripture-connect": {
+      const { answers } = response as ScriptureConnectResponse;
+      return `Answer ${left(activity.questions.length, activity.questions.filter((q) => (answers[q.id] ?? []).length > 0).length)} to check.`;
+    }
   }
 }
 

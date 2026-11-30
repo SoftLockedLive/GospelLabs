@@ -1,8 +1,8 @@
 "use client";
 
 /**
- * The case files, as slips on the case board: each one's question, how many passages, about how long, and (once
- * the device's progress has loaded) whether it's started or finished. Never a score.
+ * The case files, as a plain list between hairlines: each one's question, how many passages, about how long, and
+ * (once the device's progress has loaded) whether it's started or finished. Never a score.
  */
 import { Check, ChevronRight } from "lucide-react";
 import Link from "next/link";
@@ -26,22 +26,22 @@ export function CaseFileList({ cases }: { cases: readonly CaseFileSummary[] }) {
   const explorations = useExplorations("case-file");
   const records = explorations.status === "ready" ? explorations.value : [];
   return (
-    <ol className="flex flex-col gap-3 rounded-xl bg-surface-sunken p-3 sm:p-4">
+    <ol className="flex flex-col divide-y divide-line border-y border-line">
       {cases.map((item, index) => {
         const record = records.find((exploration) => exploration.id === caseExplorationId(item.id));
         const progress = record ? caseProgress(item.shape, record) : null;
         const state = progress?.concluded ? "Finished" : progress && (progress.marked.length > 0 || progress.connected) ? "Started" : null;
         return (
           <li key={item.id}>
-            <Link href={caseFileHref(item.id)} className="group flex items-start gap-4 rounded-xl border border-line bg-surface p-4 hover:bg-surface-raised sm:p-5">
+            <Link href={caseFileHref(item.id)} className="group flex items-start gap-4 rounded-lg py-4 hover:bg-surface-raised sm:px-2">
               <span className="flex min-w-0 flex-1 flex-col gap-1.5">
-                <span className="scripture-caps text-muted">
+                <span className="kicker text-muted">
                   Case file {index + 1} · {item.passages} passages · About {item.minutes} min
                 </span>
                 <span className="font-serif text-xl leading-snug font-medium text-fg">{item.question}</span>
                 <span className="text-sm leading-relaxed text-muted">{item.hook}</span>
                 {state && (
-                  <span className="mt-1 inline-flex items-center gap-1.5 text-sm text-muted">
+                  <span className="inline-flex items-center gap-1.5 text-sm text-muted">
                     {state === "Finished" && <Check aria-hidden className="size-4 text-green" />}
                     {state}
                   </span>

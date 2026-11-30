@@ -42,7 +42,12 @@ export function JournalComposer({ link: initialLink, initialKind = "thought", on
 
   async function save(event: FormEvent) {
     event.preventDefault();
-    if (!text.trim() || saving) return;
+    if (saving) return;
+    // Nothing written yet: Save isn't greyed out (that reads as broken); it takes the learner to the box instead.
+    if (!text.trim()) {
+      document.getElementById(textId)?.focus();
+      return;
+    }
     setSaving(true);
     try {
       const entry = await getStudyRepository().journal.put(newJournalEntry({ id: createId(), now: new Date(), text, kind, link }));
@@ -65,7 +70,7 @@ export function JournalComposer({ link: initialLink, initialKind = "thought", on
             <label
               key={value}
               className={cn(
-                "motion-press inline-flex min-h-11 cursor-pointer items-center rounded-full border px-4 text-[0.9375rem] font-semibold transition-colors select-none sm:min-h-9",
+                "motion-press inline-flex min-h-11 cursor-pointer items-center rounded-full border px-4 text-base font-semibold transition-colors select-none sm:min-h-9",
                 "has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent",
                 kind === value ? "border-accent bg-accent-soft text-accent" : "border-line-strong text-fg hover:bg-surface-raised",
               )}
@@ -116,7 +121,7 @@ export function JournalComposer({ link: initialLink, initialKind = "thought", on
       )}
       <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-muted">Private: saved only on this device.</p>
-        <Button type="submit" disabled={!text.trim() || saving} className="w-full sm:w-auto">
+        <Button type="submit" variant={text.trim() ? "primary" : "secondary"} disabled={saving} className="w-full sm:w-auto">
           {saving ? "Saving…" : "Save to journal"}
         </Button>
       </div>
