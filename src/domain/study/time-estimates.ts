@@ -33,20 +33,31 @@ export const ACTIVITY_SECONDS: Record<ActivityType, number> = {
   reflect: 60,
 };
 
-/** Words a minute for Connect with Christ, which asks to be read slowly. */
-export const CONNECT_READING_WPM = 120;
+/**
+ * Words a minute for Connect with Christ. Was 120 (read "slowly"), which the owner found far too slow after
+ * timing their own moments (2026-11-30: "you think people read and ponder way to slow"). An engaged teen reads
+ * plain prose silently at roughly 200–250 words a minute; a short passage of King James English on a phone, read
+ * with attention rather than skimmed, sits at the low end of that, so 200.
+ */
+export const CONNECT_READING_WPM = 200;
 
-/** Seconds a Connect moment gives each part beyond reading it. */
+/**
+ * Seconds a Connect moment gives each part beyond reading it: the time an engaged teen actually stays, not the
+ * time we'd hope for. Were 30/30/60/60, which assumed a long, still pause and a long prayer.
+ */
 export const CONNECT_SECONDS = {
-  /** Staying with the moment's phrase. */
-  reflection: 30,
-  /** Pondering its question. */
+  /** Staying with one phrase: read it again and think about its short question (was 30). */
+  reflection: 20,
+  /** Pondering a question: the moment's main thinking, so the longest (unchanged at 30). */
   question: 30,
-  /** The optional "Take a moment" pause. */
-  pause: 60,
-  /** The optional invitation to pray. */
-  prayer: 60,
+  /** "Take a moment", the optional pause: about one slow breath of its breathing circle before most move on (was 60). */
+  pause: 15,
+  /** The optional invitation to pray: read it, and a short prayer for those who say one (was 60). */
+  prayer: 30,
 } as const;
+
+/** Every Connect moment should take about five minutes: its estimate stays within this range (a content check). */
+export const CONNECT_MINUTES_RANGE: readonly [number, number] = [4.5, 6];
 
 /** Investigation labels are rounded to this many minutes ("about 15 min"). */
 export const STUDY_MINUTES_ROUNDING = 5;
@@ -232,13 +243,14 @@ export function caseFileMinutes(caseFile: EstimatedCaseFile): number {
 
 export type EstimatedConnectSession = Pick<
   ConnectSession,
-  "sourceId" | "intro" | "question" | "notice" | "insights" | "phrases" | "witness" | "ponder" | "prayer"
+  "sourceId" | "intro" | "question" | "notice" | "insights" | "phrases" | "witness" | "ponder" | "prayer" | "moment"
 >;
 
 /**
  * A Connect moment, read the way it asks to be read. Counted: the setting, the question (Understand Christ), the
- * passage, the details that open from its phrases (the moment asks for each to be tapped), the phrase to stay with
- * and its question, the question to ponder, the pause, and the prayer. What waits under "Go deeper" isn't counted.
+ * passage, the details that open from its phrases (the moment asks for each to be tapped), each phrase it shows with
+ * its question, the witness when it's shown (its note and verses), each question to ponder, the pause, and the
+ * prayer. What waits under "Go deeper" isn't counted.
  */
 export function estimateConnectMoment(session: EstimatedConnectSession, sources: SourceLookup): { minutes: number; words: number } {
   const moment = connectMoment(session);
@@ -246,15 +258,19 @@ export function estimateConnectMoment(session: EstimatedConnectSession, sources:
     session.intro,
     session.question ?? "",
     ...moment.noticesAt.map((notice) => notice.text),
-    moment.reflection ? `${moment.reflection.phrase} ${moment.reflection.prompt}` : "",
-    moment.question ?? "",
+    ...moment.reflections.map((reflection) => `${reflection.phrase} ${reflection.prompt}`),
+    moment.witness?.note ?? "",
+    ...moment.questions,
     session.prayer ?? "",
   ];
-  const words = texts.reduce((sum, text) => sum + wordCount(text), 0) + verseWords(lookup(sources, session.sourceId));
+  const words =
+    texts.reduce((sum, text) => sum + wordCount(text), 0) +
+    verseWords(lookup(sources, session.sourceId)) +
+    (moment.witness ? verseWords(lookup(sources, moment.witness.sourceId)) : 0);
   const seconds =
     (words / CONNECT_READING_WPM) * 60 +
-    (moment.reflection !== undefined ? CONNECT_SECONDS.reflection : 0) +
-    (moment.question !== undefined ? CONNECT_SECONDS.question : 0) +
+    moment.reflections.length * CONNECT_SECONDS.reflection +
+    moment.questions.length * CONNECT_SECONDS.question +
     CONNECT_SECONDS.pause +
     (session.prayer !== undefined ? CONNECT_SECONDS.prayer : 0);
   return { minutes: seconds / 60, words };

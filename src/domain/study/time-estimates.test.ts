@@ -61,13 +61,13 @@ describe("estimateInvestigation", () => {
 describe("estimateConnectMoment", () => {
   const base = { sourceId: "s", intro: "", notice: [], insights: [], phrases: [], ponder: [] };
 
-  it("reads slowly and adds the pause", () => {
+  it("reads at the Connect pace and adds the pause", () => {
     expect(estimateConnectMoment({ ...base, intro: words(CONNECT_READING_WPM) }, {}).minutes).toBeCloseTo(1 + CONNECT_SECONDS.pause / 60, 5);
   });
 
   it("counts the passage, one phrase and one question, and nothing under Go deeper", () => {
-    const sources = { s: { verses: [{ text: words(60) }] }, w: { verses: [{ text: words(600) }] } };
-    const phrase = { verse: 1, phrase: "word", prompt: words(59) };
+    const sources = { s: { verses: [{ text: words(CONNECT_READING_WPM / 2) }] }, w: { verses: [{ text: words(600) }] } };
+    const phrase = { verse: 1, phrase: "word", prompt: words(CONNECT_READING_WPM / 2 - 1) };
     const { minutes } = estimateConnectMoment(
       {
         ...base,
@@ -78,8 +78,17 @@ describe("estimateConnectMoment", () => {
       },
       sources,
     );
-    // 60 words of scripture and 60 of the phrase: one minute; then the reflection, the question, and the pause.
+    // Half a minute's words of scripture and half of the phrase: one minute; then the reflection, the question, and the pause.
     expect(minutes).toBeCloseTo(1 + (CONNECT_SECONDS.reflection + CONNECT_SECONDS.question + CONNECT_SECONDS.pause) / 60, 5);
+  });
+
+  it("counts what the session's moment shows: more phrases and questions, and the witness's note and verses", () => {
+    const sources = { s: { verses: [{ text: "" }] }, w: { verses: [{ text: words(CONNECT_READING_WPM / 2) }] } };
+    const phrase = { verse: 1, phrase: "word", prompt: "" };
+    const session = { ...base, phrases: [phrase, phrase, phrase], ponder: ["", "", ""], witness: { sourceId: "w", note: words(CONNECT_READING_WPM / 2 - 2) } };
+    const { minutes } = estimateConnectMoment({ ...session, moment: { phrases: 2, questions: 3, witness: true } }, sources);
+    // The two phrases shown (a word each) and the witness: one minute; then two reflections, three questions, and the pause.
+    expect(minutes).toBeCloseTo(1 + (2 * CONNECT_SECONDS.reflection + 3 * CONNECT_SECONDS.question + CONNECT_SECONDS.pause) / 60, 5);
   });
 });
 

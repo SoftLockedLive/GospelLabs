@@ -167,36 +167,49 @@ test("a note is never saved over a session record that can't be read", async ({ 
   expect(await storedSession(page, id)).toEqual(damaged);
 });
 
-test("a moment is short: one phrase and one question, with the rest of the session folded under Go deeper", async ({ page }) => {
-  const chosen = sessions.find((s) => s.format === "reflect" && s.phrases.length >= 3) ?? sessions[0];
+test("a moment shows the phrases, witness and questions its session names, with the rest folded under Go deeper", async ({ page }) => {
+  // A moment with something left under Go deeper: a phrase and a question beyond the ones it shows.
+  const chosen = sessions.find((s) => {
+    const m = connectMoment(s);
+    return m.reflections.length >= 2 && m.deeper.phrases.length > 0 && m.deeper.questions.length > 0;
+  })!;
   const moment = connectMoment(chosen);
   const witness = getSource(chosen.witness!.sourceId)!;
   await page.goto(`/connect?session=${chosen.id}`);
   const article = session(page);
   await article.getByRole("button", { name: "Continue", exact: true }).click();
 
-  // One phrase to stay with, focused, and one question.
-  await expect(article.getByText(moment.reflection!.phrase, { exact: true })).toBeFocused();
-  await expect(article.getByText(moment.reflection!.prompt, { exact: true })).toBeVisible();
-  await expect(article.getByRole("region", { name: "Ponder" })).toContainText(moment.question!);
+  // The first phrase to stay with is focused; every phrase and question the moment shows is there.
+  // (A phrase can also be marked in the passage, so look in the phrase sections.)
+  const staying = article.getByRole("region", { name: "A phrase to stay with" });
+  await expect(staying).toHaveCount(moment.reflections.length);
+  await expect(staying.getByText(moment.reflection!.phrase, { exact: true })).toBeFocused();
+  for (const reflection of moment.reflections) {
+    await expect(staying.getByText(reflection.phrase, { exact: true })).toBeVisible();
+    await expect(staying.getByText(reflection.prompt, { exact: true })).toBeVisible();
+  }
+  for (const question of moment.questions) await expect(article.getByRole("region", { name: "Ponder" })).toContainText(question);
+  const another = article.getByRole("region", { name: "Another witness" });
+  if (moment.witness) {
+    await expect(another).toBeVisible();
+    await expect(another).toContainText(chosen.witness!.note);
+    await expect(another.getByRole("heading", { name: witness.label })).toBeVisible();
+    await expect(another.getByText("Suggested by Gospel Labs")).toBeVisible();
+  } else {
+    await expect(another).toBeHidden();
+  }
 
   // The rest waits, folded.
   const deeper = article.locator("details").filter({ has: page.getByText("Go deeper", { exact: true }) });
-  const another = article.getByRole("region", { name: "Another witness" });
-  await expect(another).toBeHidden();
-  await expect(article.getByText(moment.deeper.phrases[0].phrase, { exact: true })).toBeHidden();
+  await expect(deeper.getByText(moment.deeper.phrases[0].phrase, { exact: true })).toBeHidden();
   await deeper.getByText("Go deeper", { exact: true }).click();
-  await expect(another).toBeVisible();
-  await expect(another).toContainText(chosen.witness!.note);
-  await expect(another.getByRole("heading", { name: witness.label })).toBeVisible();
-  await expect(another.getByText("Suggested by Gospel Labs")).toBeVisible();
   for (const phrase of moment.deeper.phrases) await expect(deeper.getByText(phrase.phrase, { exact: true })).toBeVisible();
   for (const question of moment.deeper.questions) await expect(deeper.getByText(question, { exact: true })).toBeVisible();
 
   // The end offers the next moment.
   await moments(page).getByRole("button", { name: "Next moment" }).click();
-  const reflect = sessions.filter((s) => s.format === "reflect");
-  await expect(article.getByRole("heading", { level: 2 })).toHaveText(reflect[(reflect.indexOf(chosen) + 1) % reflect.length].title);
+  const sameFormat = sessions.filter((s) => s.format === chosen.format);
+  await expect(article.getByRole("heading", { level: 2 })).toHaveText(sameFormat[(sameFormat.indexOf(chosen) + 1) % sameFormat.length].title);
   await expectNothingCounted(page);
 });
 

@@ -634,9 +634,9 @@ export const connectWitnessSchema = z.strictObject({
 });
 
 /**
- * A Connect with Christ session. It's shown as a moment of about five unhurried minutes (connect-moment.ts,
- * estimateConnectMoment): its passage, one phrase to stay with and one question, with the rest of the session
- * folded under "Go deeper". Nothing is scored, counted, or required.
+ * A Connect with Christ session. It's shown as a moment of about five minutes (connect-moment.ts,
+ * estimateConnectMoment): its passage, the phrases, witness and questions its `moment` names, with the rest of the
+ * session folded under "Go deeper". Nothing is scored, counted, or required.
  */
 export const connectSessionSchema = z.strictObject({
   id: contentIdSchema,
@@ -653,14 +653,26 @@ export const connectSessionSchema = z.strictObject({
   question: text(240).optional(),
   /** What the sources show, each with its evidence. Labeled as suggested by Gospel Labs. */
   insights: z.array(z.strictObject({ text: text(500), sourceIds: z.array(contentIdSchema).min(1) })).max(5).default([]),
-  /** Phrases from the scripture to read slowly. The first is the moment's reflection. A ready session has two to four. */
+  /** Phrases from the scripture to read slowly, strongest first: the moment shows the first (or as many as `moment.phrases`). A ready session has two to four. */
   phrases: z.array(connectPhraseSchema).max(4).default([]),
   /** Another witness: a ready session has one. */
   witness: connectWitnessSchema.optional(),
-  /** Things to ponder. The first is the moment's question; the rest wait under "Go deeper". */
+  /** Things to ponder. The moment shows the first (or as many as `moment.questions`); the rest wait under "Go deeper". */
   ponder: z.array(text(240)).max(4).default([]),
   /** An optional, gentle invitation to pray. Never asks the learner to report feelings. */
   prayer: text(300).optional(),
+  /**
+   * What the moment shows before "Go deeper" (connect-moment.ts): the first `phrases` phrases, the first `questions`
+   * things to ponder, and the witness if `witness`. Set so the moment takes about five minutes (`npm run times`; a
+   * test keeps it within CONNECT_MINUTES_RANGE). Without it, one phrase and one question.
+   */
+  moment: z
+    .strictObject({
+      phrases: z.number().int().min(1).max(4),
+      questions: z.number().int().min(1).max(4),
+      witness: z.boolean(),
+    })
+    .optional(),
   sources: z.array(sourceSchema).min(1),
 });
 export type ConnectSession = z.infer<typeof connectSessionSchema>;

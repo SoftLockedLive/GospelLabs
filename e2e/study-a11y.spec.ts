@@ -138,8 +138,9 @@ for (const theme of THEMES) {
     await page.goto("/map");
     await page.getByRole("radio", { name: "List", exact: true }).locator("xpath=ancestor::label[1]").click();
     await expectNoViolations(page, `/map List view (${theme.name})`);
-    await page.goto("/connect");
-    // Today's moment varies by date: continue past its passage and open Go deeper; the pause is already there.
+    // A moment that still folds something under Go deeper (many show everything since Connect moments came to ~5 minutes):
+    // continue past its passage and open Go deeper; the pause is already there.
+    await page.goto("/connect?session=tarry-a-little-longer");
     await page.getByRole("main").getByRole("article").getByRole("button", { name: "Continue", exact: true }).click();
     await page.getByText("Go deeper", { exact: true }).click();
     await expect(page.getByRole("group", { name: "A quiet moment" })).toBeVisible();

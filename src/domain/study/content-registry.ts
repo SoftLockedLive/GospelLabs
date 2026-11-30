@@ -439,6 +439,12 @@ export function buildContentRegistry(raw: RawStudyContent): { registry: StudyCon
       if (sourceId === session.sourceId) report(file, `${session.id}.witness: must be a different scripture from the session's own`);
       else if (!sources.get(sourceId)?.verses) report(file, `${session.id}.witness: "${sourceId}" must be a scripture source with verses`);
     }
+    if (session.moment) {
+      const { phrases, questions, witness } = session.moment;
+      if (phrases > session.phrases.length) report(file, `${session.id}.moment: shows ${phrases} phrases, but the session has ${session.phrases.length}`);
+      if (questions > session.ponder.length) report(file, `${session.id}.moment: shows ${questions} questions, but the session has ${session.ponder.length}`);
+      if (witness && !session.witness) report(file, `${session.id}.moment: shows the witness, but the session has none`);
+    }
     if (session.status === "ready") {
       if (session.phrases.length < 2) report(file, `${session.id}: a ready session needs two to four phrases to read slowly`);
       if (!session.witness) report(file, `${session.id}: a ready session needs another witness`);

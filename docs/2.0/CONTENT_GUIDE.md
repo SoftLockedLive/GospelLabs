@@ -93,10 +93,13 @@ it opens by tapping the phrase. A detail that quotes nothing in the passage stay
 and waits under "Go deeper".
 
 A session is shown as a **moment** of about five minutes: its painting (`connect:<id>` in
-`src/content/art.json`, only where a painting there fits), title, setting, passage, the first
-`phrases` entry as the reflection, and the first `ponder` question. Everything else (insights,
-untied details, more phrases, the witness, more questions) is folded under "Go deeper", so put
-the strongest phrase and question first. Run `npm run times` to see each moment's estimate.
+`src/content/art.json`, only where a painting there fits), title, setting, passage, then what its
+`moment` names: the first `phrases` (each with its prompt), the witness if `"witness": true`, and the
+first `questions` of `ponder` (without `moment`, one phrase and one question). Everything else
+(insights, untied details, the remaining phrases, witness and questions) is folded under "Go deeper",
+so put the strongest phrase and question first. Set `moment` so `npm run times` shows 4:30–6:00 (a
+test keeps every moment in `CONNECT_MINUTES_RANGE`); a moment that's still short needs another real
+phrase or question, never longer prose.
 
 **Seasonal series** (4.5): a few moments read in order, offered first during their season. They're listed by id in
 `src/domain/study/connect-series.ts` (the Christmas series, Dec 1–Jan 6 by local date); their sessions are ordinary

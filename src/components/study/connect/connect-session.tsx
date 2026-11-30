@@ -45,9 +45,9 @@ interface ConnectSessionViewProps {
  * One Connect with Christ session, shown as a moment of about five minutes
  * (connect-moment.ts): its painting where one fits, title, setting, and
  * passage (in See, details worth noticing open from their phrases in the
- * verses); then one phrase to stay with and one question to ponder. The rest
- * of the session (what the sources show, more details, more phrases, another
- * witness, more questions) waits under "Go deeper". Then an optional pause, an
+ * verses); then the phrases to stay with, another witness, and the questions
+ * to ponder that the session's moment shows. The rest of the session (what the
+ * sources show, more details, phrases and questions) waits under "Go deeper". Then an optional pause, an
  * optional invitation to pray, an optional private note, and an optional save
  * to the Notebook. Nothing is required, scored, or timed.
  */
@@ -69,7 +69,8 @@ export function ConnectSessionView({
   const ponderId = `${id}-ponder`;
   const source = sources[session.sourceId];
   const moment = connectMoment(session);
-  const witness = moment.deeper.witness ? sources[moment.deeper.witness.sourceId] : undefined;
+  const witnessEntry = moment.witness ?? moment.deeper.witness;
+  const witness = witnessEntry ? sources[witnessEntry.sourceId] : undefined;
   const artUse = connectArtUse(session.id);
   const artwork = artFor(artUse);
   /** The moment opens on its passage; Continue shows the rest. */
@@ -137,30 +138,38 @@ export function ConnectSessionView({
 
       {reflecting && (
         <div className="motion-reveal">
-          {moment.reflection && source && (
-            <section aria-labelledby={`${reflectionId}-heading`}>
+          {source &&
+            moment.reflections.map((reflection, index) => (
+              <section key={`${reflection.verse}-${reflection.phrase}`} aria-labelledby={`${reflectionId}-heading-${index}`}>
+                <Rest />
+                <div className="text-center">
+                  <h3 id={`${reflectionId}-heading-${index}`} className="sr-only">
+                    A phrase to stay with
+                  </h3>
+                  {/* A one-verse passage needs no reference on the phrase. */}
+                  {(source.verses?.length ?? 0) > 1 && (
+                    <p className="mb-3 scripture-caps text-sacred-accent">{verseReference(source.label, reflection.verse)}</p>
+                  )}
+                  <p
+                    id={index === 0 ? reflectionId : undefined}
+                    tabIndex={index === 0 ? -1 : undefined}
+                    className="mx-auto max-w-md rounded-lg font-serif text-[1.375rem] leading-snug text-balance text-sacred-fg outline-none sm:text-2xl"
+                  >
+                    {reflection.phrase}
+                  </p>
+                  <p className="mx-auto mt-4 max-w-sm font-serif text-lg leading-relaxed text-pretty text-sacred-muted italic">{reflection.prompt}</p>
+                </div>
+              </section>
+            ))}
+
+          {moment.witness && witness && (
+            <>
               <Rest />
-              <div className="text-center">
-                <h3 id={`${reflectionId}-heading`} className="sr-only">
-                  A phrase to stay with
-                </h3>
-                {/* A one-verse passage needs no reference on the phrase. */}
-                {(source.verses?.length ?? 0) > 1 && (
-                  <p className="mb-3 scripture-caps text-sacred-accent">{verseReference(source.label, moment.reflection.verse)}</p>
-                )}
-                <p
-                  id={reflectionId}
-                  tabIndex={-1}
-                  className="mx-auto max-w-md rounded-lg font-serif text-[1.375rem] leading-snug text-balance text-sacred-fg outline-none sm:text-2xl"
-                >
-                  {moment.reflection.phrase}
-                </p>
-                <p className="mx-auto mt-4 max-w-sm font-serif text-lg leading-relaxed text-pretty text-sacred-muted italic">{moment.reflection.prompt}</p>
-              </div>
-            </section>
+              <AnotherWitness id={`${session.id}-witness`} note={moment.witness.note} source={witness} />
+            </>
           )}
 
-          {moment.question && (
+          {moment.questions.length > 0 && (
             <section aria-labelledby={ponderId}>
               <Rest />
               <div className="text-center">
@@ -171,7 +180,11 @@ export function ConnectSessionView({
                 >
                   Ponder
                 </h3>
-                <p className="mx-auto mt-5 max-w-md font-serif text-lg leading-relaxed text-pretty italic">{moment.question}</p>
+                {moment.questions.map((question) => (
+                  <p key={question} className="mx-auto mt-5 max-w-md font-serif text-lg leading-relaxed text-pretty italic">
+                    {question}
+                  </p>
+                ))}
               </div>
             </section>
           )}
@@ -339,16 +352,7 @@ function GoDeeper({
         </section>
       )}
 
-      {moment.deeper.witness && witness && (
-        <section aria-labelledby={`${session.id}-witness`}>
-          <h3 id={`${session.id}-witness`} className="text-center font-serif text-xl font-medium">
-            Another witness
-          </h3>
-          <p className="mt-6 font-serif text-[1.0625rem] leading-relaxed text-pretty">{moment.deeper.witness.note}</p>
-          <ProvenanceLabel provenance="suggested" className="mt-2" />
-          <Scripture source={witness} className="mt-6" />
-        </section>
-      )}
+      {moment.deeper.witness && witness && <AnotherWitness id={`${session.id}-witness`} note={moment.deeper.witness.note} source={witness} />}
 
       {questions.length > 0 && (
         <section aria-labelledby={`${session.id}-more-ponder`}>
@@ -365,6 +369,20 @@ function GoDeeper({
         </section>
       )}
     </div>
+  );
+}
+
+/** A second scripture that echoes the passage, with Gospel Labs' note on how. Shown in the moment or under Go deeper. */
+function AnotherWitness({ id, note, source }: { id: string; note: string; source: Source }) {
+  return (
+    <section aria-labelledby={id}>
+      <h3 id={id} className="text-center font-serif text-xl font-medium">
+        Another witness
+      </h3>
+      <p className="mt-6 font-serif text-[1.0625rem] leading-relaxed text-pretty">{note}</p>
+      <ProvenanceLabel provenance="suggested" className="mt-2" />
+      <Scripture source={source} className="mt-6" />
+    </section>
   );
 }
 

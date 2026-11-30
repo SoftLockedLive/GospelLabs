@@ -12,7 +12,8 @@ import { buildContentRegistry, normalizeVerseText } from "./content-registry";
 import { CHRISTMAS_SERIES } from "./connect-series";
 import { CONNECT_FORMATS, noticesAt, noticesListed } from "./content-schema";
 import { SAMPLE_CONTENT } from "./test-fixtures";
-import { estimateConnectMoment } from "./time-estimates";
+import { connectMoment } from "./connect-moment";
+import { CONNECT_MINUTES_RANGE, estimateConnectMoment } from "./time-estimates";
 
 const sessions = STUDY_CONTENT.connectSessions;
 const sources = STUDY_CONTENT.sources;
@@ -66,15 +67,26 @@ describe("Connect sessions", () => {
     }
   });
 
-  it("takes about five unhurried minutes each as a moment", () => {
+  it("takes about five minutes each as a moment, at a real pace", () => {
     const minutes = sessions.map((session) => estimateConnectMoment(session, sources).minutes);
     sessions.forEach((session, index) => {
-      expect(minutes[index], `${session.id}: ${minutes[index].toFixed(1)} min`).toBeGreaterThanOrEqual(3.5);
-      expect(minutes[index], `${session.id}: ${minutes[index].toFixed(1)} min`).toBeLessThanOrEqual(7.5);
+      expect(minutes[index], `${session.id}: ${minutes[index].toFixed(1)} min`).toBeGreaterThanOrEqual(CONNECT_MINUTES_RANGE[0]);
+      expect(minutes[index], `${session.id}: ${minutes[index].toFixed(1)} min`).toBeLessThanOrEqual(CONNECT_MINUTES_RANGE[1]);
     });
     const average = minutes.reduce((sum, value) => sum + value, 0) / minutes.length;
-    expect(average).toBeGreaterThanOrEqual(4.5);
-    expect(average).toBeLessThanOrEqual(5.5);
+    expect(average).toBeGreaterThanOrEqual(4.75);
+    expect(average).toBeLessThanOrEqual(5.25);
+  });
+
+  it("shows only phrases, questions and a witness the session has, and keeps the moment's first phrase and question", () => {
+    for (const session of sessions) {
+      const moment = connectMoment(session);
+      expect(moment.reflection, session.id).toEqual(session.phrases[0]);
+      expect(moment.question, session.id).toEqual(session.ponder[0]);
+      expect([...moment.reflections, ...moment.deeper.phrases], session.id).toEqual(session.phrases);
+      expect([...moment.questions, ...moment.deeper.questions], session.id).toEqual(session.ponder);
+      expect(moment.witness ?? moment.deeper.witness, session.id).toEqual(session.witness);
+    }
   });
 
   it("gives every moment a phrase to stay with and a question to ponder", () => {
