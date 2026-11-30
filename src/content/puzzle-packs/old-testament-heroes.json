@@ -6,62 +6,52 @@
   "description": "Faith when it was hard.",
   "puzzles": [
     {
-      "type": "who-am-i",
-      "id": "moses",
+      "type": "verse-detective",
+      "id": "moses-burning-bush",
       "difficulty": "easy",
-      "title": "An Old Testament person",
+      "title": "A bush on fire",
       "content": {
-        "category": "person",
-        "prompt": "Who is it?",
-        "clues": [
+        "paraphrase": "God told Moses to take his sandals off.",
+        "sourceId": "pack-ex-3-2-5",
+        "phrases": [
           {
-            "id": "clue-1",
-            "sourceId": "pack-ex-2-3",
-            "lead": "A mother hides her baby:"
+            "id": "consumed",
+            "verse": 2,
+            "phrase": "the bush was not consumed",
+            "feedback": "That’s what Moses saw. Look for what God told him to do."
           },
           {
-            "id": "clue-2",
-            "sourceId": "pack-ex-3-2",
-            "lead": "Years later, while he kept sheep:"
+            "id": "aside",
+            "verse": 3,
+            "phrase": "I will now turn aside, and see this great sight",
+            "feedback": "That’s what Moses decided. Look for what God told him."
           },
           {
-            "id": "clue-3",
-            "sourceId": "pack-ex-14-16",
-            "lead": "At the edge of the sea, the Lord told him:"
-          }
-        ],
-        "options": [
-          {
-            "id": "moses",
-            "text": "Moses"
+            "id": "here",
+            "verse": 4,
+            "phrase": "Here am I",
+            "feedback": "That’s Moses answering. Look for what God said next."
           },
           {
-            "id": "noah",
-            "text": "Noah",
-            "feedback": "Noah built an ark of wood, not of bulrushes. Read the next clue."
+            "id": "shoes",
+            "verse": 5,
+            "phrase": "put off thy shoes from off thy feet"
           },
           {
-            "id": "joshua",
-            "text": "Joshua",
-            "feedback": "Joshua led Israel later, into the promised land."
-          },
-          {
-            "id": "aaron",
-            "text": "Aaron",
-            "feedback": "Aaron helped him speak. Read the next clue."
+            "id": "holy",
+            "verse": 5,
+            "phrase": "the place whereon thou standest is holy ground",
+            "feedback": "That’s the reason. Look for what God told him to do."
           }
         ]
       },
       "answer": {
-        "optionId": "moses",
-        "names": [
-          "Moses"
-        ]
+        "phraseId": "shoes"
       },
-      "context": "Moses was born in Egypt while the Israelites were slaves there.",
-      "explanation": "God protected Moses as a baby and called him from a burning bush. Through him, God led Israel out of slavery and through the sea.",
+      "context": "Moses was keeping his father-in-law’s sheep near Horeb, the mountain of God.",
+      "explanation": "God called Moses from a burning bush. The ground was holy because God was there. Through Moses, God would lead Israel out of slavery.",
       "references": [
-        "pack-ex-14-21"
+        "pack-ex-3-2-5"
       ],
       "reflection": "When has God helped you through something that looked impossible?",
       "related": {
@@ -74,117 +64,77 @@
       ],
       "sources": [
         {
-          "id": "pack-ex-2-3",
+          "id": "pack-ex-3-2-5",
           "kind": "scripture",
-          "label": "Exodus 2:3",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/ex/2?lang=eng&id=p3#p3",
-          "verses": [
-            {
-              "number": 3,
-              "text": "And when she could not longer hide him, she took for him an ark of bulrushes, and daubed it with slime and with pitch, and put the child therein; and she laid it in the flags by the river’s brink."
-            }
-          ]
-        },
-        {
-          "id": "pack-ex-3-2",
-          "kind": "scripture",
-          "label": "Exodus 3:2",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/ex/3?lang=eng&id=p2#p2",
+          "label": "Exodus 3:2–5",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/ex/3?lang=eng&id=p2-p5#p2",
           "verses": [
             {
               "number": 2,
               "text": "And the angel of the Lord appeared unto him in a flame of fire out of the midst of a bush: and he looked, and, behold, the bush burned with fire, and the bush was not consumed."
-            }
-          ]
-        },
-        {
-          "id": "pack-ex-14-16",
-          "kind": "scripture",
-          "label": "Exodus 14:16",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/ex/14?lang=eng&id=p16#p16",
-          "verses": [
+            },
             {
-              "number": 16,
-              "text": "But lift thou up thy rod, and stretch out thine hand over the sea, and divide it: and the children of Israel shall go on dry ground through the midst of the sea."
-            }
-          ]
-        },
-        {
-          "id": "pack-ex-14-21",
-          "kind": "scripture",
-          "label": "Exodus 14:21",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/ex/14?lang=eng&id=p21#p21",
-          "verses": [
+              "number": 3,
+              "text": "And Moses said, I will now turn aside, and see this great sight, why the bush is not burnt."
+            },
             {
-              "number": 21,
-              "text": "And Moses stretched out his hand over the sea; and the Lord caused the sea to go back by a strong east wind all that night, and made the sea dry land, and the waters were divided."
+              "number": 4,
+              "text": "And when the Lord saw that he turned aside to see, God called unto him out of the midst of the bush, and said, Moses, Moses. And he said, Here am I."
+            },
+            {
+              "number": 5,
+              "text": "And he said, Draw not nigh hither: put off thy shoes from off thy feet, for the place whereon thou standest is holy ground."
             }
           ]
         }
       ],
       "reviewStatus": "ai-draft",
       "review": {
-        "notes": []
+        "notes": [
+          "Context from Exodus 3:1, not shown."
+        ]
       }
     },
     {
-      "type": "who-am-i",
-      "id": "elijah",
+      "type": "verse-detective",
+      "id": "elijah-on-the-mount",
       "difficulty": "medium",
-      "title": "An Old Testament prophet",
+      "title": "On the mount",
       "content": {
-        "category": "person",
-        "prompt": "Who is it?",
-        "clues": [
+        "paraphrase": "The Lord wasn’t in the loud, scary things. He came quietly.",
+        "sourceId": "pack-1-kgs-19-11-12",
+        "phrases": [
           {
-            "id": "clue-1",
-            "sourceId": "pack-1-kgs-19-12",
-            "lead": "God spoke to this prophet, but not loudly:"
+            "id": "wind",
+            "verse": 11,
+            "phrase": "a great and strong wind rent the mountains",
+            "feedback": "That was loud, and the Lord wasn’t in it. Look for something quiet."
           },
           {
-            "id": "clue-2",
-            "sourceId": "pack-1-kgs-17-6",
-            "lead": "While he hid by a brook:"
+            "id": "earthquake",
+            "verse": 11,
+            "phrase": "the Lord was not in the earthquake",
+            "feedback": "That says where He wasn’t. Look for how He came."
           },
           {
-            "id": "clue-3",
-            "sourceId": "pack-1-kgs-18-38",
-            "lead": "After he prayed on Mount Carmel:"
-          }
-        ],
-        "options": [
-          {
-            "id": "elijah",
-            "text": "Elijah"
+            "id": "fire",
+            "verse": 12,
+            "phrase": "after the earthquake a fire",
+            "feedback": "The Lord wasn’t in the fire either. Look for something quiet."
           },
           {
-            "id": "elisha",
-            "text": "Elisha",
-            "feedback": "Elisha came after this prophet. Read the next clue."
-          },
-          {
-            "id": "isaiah",
-            "text": "Isaiah",
-            "feedback": "Isaiah wrote a long book of prophecy. Read the next clue."
-          },
-          {
-            "id": "jonah",
-            "text": "Jonah",
-            "feedback": "Jonah ran from God. This prophet stood up for Him."
+            "id": "voice",
+            "verse": 12,
+            "phrase": "a still small voice"
           }
         ]
       },
       "answer": {
-        "optionId": "elijah",
-        "names": [
-          "Elijah",
-          "Elias"
-        ]
+        "phraseId": "voice"
       },
       "context": "Elijah was a prophet in Israel when King Ahab and many people worshipped the idol Baal.",
-      "explanation": "Elijah saw God send fire from heaven. Later, when he felt alone, God spoke to him in a still, small voice.",
+      "explanation": "Elijah had seen God send fire from heaven. Now, when he felt alone, the Lord came to him in a still small voice, not in the wind, earthquake or fire.",
       "references": [
-        "pack-1-kgs-18-38-39",
         "pack-1-kgs-19-11-12"
       ],
       "reflection": "How does God speak to you?",
@@ -197,58 +147,6 @@
         "prayer"
       ],
       "sources": [
-        {
-          "id": "pack-1-kgs-19-12",
-          "kind": "scripture",
-          "label": "1 Kings 19:12",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/1-kgs/19?lang=eng&id=p12#p12",
-          "verses": [
-            {
-              "number": 12,
-              "text": "And after the earthquake a fire; but the Lord was not in the fire: and after the fire a still small voice."
-            }
-          ]
-        },
-        {
-          "id": "pack-1-kgs-17-6",
-          "kind": "scripture",
-          "label": "1 Kings 17:6",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/1-kgs/17?lang=eng&id=p6#p6",
-          "verses": [
-            {
-              "number": 6,
-              "text": "And the ravens brought him bread and flesh in the morning, and bread and flesh in the evening; and he drank of the brook."
-            }
-          ]
-        },
-        {
-          "id": "pack-1-kgs-18-38",
-          "kind": "scripture",
-          "label": "1 Kings 18:38",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/1-kgs/18?lang=eng&id=p38#p38",
-          "verses": [
-            {
-              "number": 38,
-              "text": "Then the fire of the Lord fell, and consumed the burnt sacrifice, and the wood, and the stones, and the dust, and licked up the water that was in the trench."
-            }
-          ]
-        },
-        {
-          "id": "pack-1-kgs-18-38-39",
-          "kind": "scripture",
-          "label": "1 Kings 18:38–39",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/1-kgs/18?lang=eng&id=p38-p39#p38",
-          "verses": [
-            {
-              "number": 38,
-              "text": "Then the fire of the Lord fell, and consumed the burnt sacrifice, and the wood, and the stones, and the dust, and licked up the water that was in the trench."
-            },
-            {
-              "number": 39,
-              "text": "And when all the people saw it, they fell on their faces: and they said, The Lord, he is the God; the Lord, he is the God."
-            }
-          ]
-        },
         {
           "id": "pack-1-kgs-19-11-12",
           "kind": "scripture",

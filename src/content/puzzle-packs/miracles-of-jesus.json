@@ -6,62 +6,52 @@
   "description": "What He did, and what it shows about Him.",
   "puzzles": [
     {
-      "type": "who-am-i",
-      "id": "water-into-wine",
+      "type": "verse-detective",
+      "id": "the-good-wine",
       "difficulty": "easy",
-      "title": "His first miracle",
+      "title": "A wedding in Cana",
       "content": {
-        "category": "event",
-        "prompt": "What happened?",
-        "clues": [
+        "paraphrase": "The best was saved for last.",
+        "sourceId": "pack-john-2-7-10",
+        "phrases": [
           {
-            "id": "clue-1",
-            "sourceId": "pack-john-2-5",
-            "lead": "At a wedding, a mother tells the servants:"
+            "id": "fill",
+            "verse": 7,
+            "phrase": "Fill the waterpots with water",
+            "feedback": "That’s what Jesus asked. Look for what the governor said."
           },
           {
-            "id": "clue-2",
-            "sourceId": "pack-john-2-7",
-            "lead": "Then He tells them:"
+            "id": "brim",
+            "verse": 7,
+            "phrase": "they filled them up to the brim",
+            "feedback": "That’s what the servants did. Look for what the governor said."
           },
           {
-            "id": "clue-3",
-            "sourceId": "pack-john-2-9",
-            "lead": "Then:"
-          }
-        ],
-        "options": [
-          {
-            "id": "water-into-wine",
-            "text": "He turns water into wine"
+            "id": "draw",
+            "verse": 8,
+            "phrase": "Draw out now, and bear unto the governor of the feast",
+            "feedback": "That’s the next step. Look for what the governor noticed."
           },
           {
-            "id": "walks-on-water",
-            "text": "He walks on the water",
-            "feedback": "That happened at sea, at night. These clues are at a wedding."
+            "id": "made-wine",
+            "verse": 9,
+            "phrase": "the water that was made wine",
+            "feedback": "That’s the miracle. Look for what the governor said about it."
           },
           {
-            "id": "widows-son",
-            "text": "He raises a widow’s son",
-            "feedback": "That happened at a funeral. These clues are at a wedding."
-          },
-          {
-            "id": "heals-a-servant",
-            "text": "He heals a servant from far away",
-            "feedback": "Here the servants are filling waterpots. Read what they draw out."
+            "id": "until-now",
+            "verse": 10,
+            "phrase": "thou hast kept the good wine until now"
           }
         ]
       },
       "answer": {
-        "optionId": "water-into-wine",
-        "names": [
-          "water into wine"
-        ]
+        "phraseId": "until-now"
       },
       "context": "Jesus, His mother, and His disciples were at a wedding in Cana of Galilee. The wine ran out.",
       "explanation": "John calls this the beginning of His miracles. Jesus cared about a family’s wedding day, and His disciples believed on Him.",
       "references": [
-        "pack-john-2-1-11"
+        "pack-john-2-7-10"
       ],
       "reflection": "Jesus helped when a party ran out of wine. What small thing could you ask Him for help with?",
       "concepts": [
@@ -70,71 +60,11 @@
       ],
       "sources": [
         {
-          "id": "pack-john-2-5",
+          "id": "pack-john-2-7-10",
           "kind": "scripture",
-          "label": "John 2:5",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/john/2?lang=eng&id=p5#p5",
+          "label": "John 2:7–10",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/john/2?lang=eng&id=p7-p10#p7",
           "verses": [
-            {
-              "number": 5,
-              "text": "His mother saith unto the servants, Whatsoever he saith unto you, do it."
-            }
-          ]
-        },
-        {
-          "id": "pack-john-2-7",
-          "kind": "scripture",
-          "label": "John 2:7",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/john/2?lang=eng&id=p7#p7",
-          "verses": [
-            {
-              "number": 7,
-              "text": "Jesus saith unto them, Fill the waterpots with water. And they filled them up to the brim."
-            }
-          ]
-        },
-        {
-          "id": "pack-john-2-9",
-          "kind": "scripture",
-          "label": "John 2:9",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/john/2?lang=eng&id=p9#p9",
-          "verses": [
-            {
-              "number": 9,
-              "text": "When the ruler of the feast had tasted the water that was made wine, and knew not whence it was: (but the servants which drew the water knew;) the governor of the feast called the bridegroom,"
-            }
-          ]
-        },
-        {
-          "id": "pack-john-2-1-11",
-          "kind": "scripture",
-          "label": "John 2:1–11",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/john/2?lang=eng&id=p1-p11#p1",
-          "verses": [
-            {
-              "number": 1,
-              "text": "And the third day there was a marriage in Cana of Galilee; and the mother of Jesus was there:"
-            },
-            {
-              "number": 2,
-              "text": "And both Jesus was called, and his disciples, to the marriage."
-            },
-            {
-              "number": 3,
-              "text": "And when they wanted wine, the mother of Jesus saith unto him, They have no wine."
-            },
-            {
-              "number": 4,
-              "text": "Jesus saith unto her, Woman, what have I to do with thee? mine hour is not yet come."
-            },
-            {
-              "number": 5,
-              "text": "His mother saith unto the servants, Whatsoever he saith unto you, do it."
-            },
-            {
-              "number": 6,
-              "text": "And there were set there six waterpots of stone, after the manner of the purifying of the Jews, containing two or three firkins apiece."
-            },
             {
               "number": 7,
               "text": "Jesus saith unto them, Fill the waterpots with water. And they filled them up to the brim."
@@ -150,10 +80,6 @@
             {
               "number": 10,
               "text": "And saith unto him, Every man at the beginning doth set forth good wine; and when men have well drunk, then that which is worse: but thou hast kept the good wine until now."
-            },
-            {
-              "number": 11,
-              "text": "This beginning of miracles did Jesus in Cana of Galilee, and manifested forth his glory; and his disciples believed on him."
             }
           ]
         }
@@ -164,63 +90,52 @@
       }
     },
     {
-      "type": "who-am-i",
-      "id": "lazarus",
+      "type": "verse-detective",
+      "id": "lazarus-come-forth",
       "difficulty": "medium",
-      "title": "A friend of Jesus",
+      "title": "At a tomb in Bethany",
       "content": {
-        "category": "person",
-        "prompt": "Who is it?",
-        "clues": [
+        "paraphrase": "Jesus called His friend out of the tomb.",
+        "sourceId": "pack-john-11-41-44",
+        "phrases": [
           {
-            "id": "clue-1",
-            "sourceId": "pack-john-11-3",
-            "lead": "Two sisters send word to Jesus:"
+            "id": "thank",
+            "verse": 41,
+            "phrase": "Father, I thank thee that thou hast heard me",
+            "feedback": "That’s His prayer. Look for what He said to His friend."
           },
           {
-            "id": "clue-2",
-            "sourceId": "pack-john-11-39",
-            "lead": "At the grave, one of the sisters says:"
+            "id": "always",
+            "verse": 42,
+            "phrase": "I knew that thou hearest me always",
+            "feedback": "That’s still His prayer. Look for His call."
           },
           {
-            "id": "clue-3",
-            "sourceId": "pack-john-11-44",
-            "lead": "Then Jesus calls him, and:"
-          }
-        ],
-        "options": [
-          {
-            "id": "lazarus",
-            "text": "Lazarus"
+            "id": "come-forth",
+            "verse": 43,
+            "phrase": "Lazarus, come forth"
           },
           {
-            "id": "bartimaeus",
-            "text": "Bartimaeus",
-            "feedback": "Bartimaeus was blind, and Jesus healed him by the road. This man was sick, and then he died."
+            "id": "graveclothes",
+            "verse": 44,
+            "phrase": "bound hand and foot with graveclothes",
+            "feedback": "That’s how he came out. Look for what Jesus called."
           },
           {
-            "id": "nicodemus",
-            "text": "Nicodemus",
-            "feedback": "Nicodemus came to Jesus at night with questions. Read the clue about the grave."
-          },
-          {
-            "id": "jairus",
-            "text": "Jairus",
-            "feedback": "Jairus asked Jesus to heal his daughter. Here, two sisters send for Jesus."
+            "id": "loose",
+            "verse": 44,
+            "phrase": "Loose him, and let him go",
+            "feedback": "That’s what came after. Look for the call itself."
           }
         ]
       },
       "answer": {
-        "optionId": "lazarus",
-        "names": [
-          "Lazarus"
-        ]
+        "phraseId": "come-forth"
       },
       "context": "Lazarus lived in Bethany with his sisters, Mary and Martha. Jesus loved all three of them.",
       "explanation": "Jesus wept with His friends before He raised Lazarus. He has power over death, and He also feels sorrow with the people He loves.",
       "references": [
-        "pack-john-11-1-5",
-        "pack-john-11-38-44"
+        "pack-john-11-41-44"
       ],
       "reflection": "Jesus wept even though He knew He would raise Lazarus. What does that tell you about Him?",
       "related": {
@@ -233,87 +148,11 @@
       ],
       "sources": [
         {
-          "id": "pack-john-11-3",
+          "id": "pack-john-11-41-44",
           "kind": "scripture",
-          "label": "John 11:3",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/john/11?lang=eng&id=p3#p3",
+          "label": "John 11:41–44",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/john/11?lang=eng&id=p41-p44#p41",
           "verses": [
-            {
-              "number": 3,
-              "text": "Therefore his sisters sent unto him, saying, Lord, behold, he whom thou lovest is sick."
-            }
-          ]
-        },
-        {
-          "id": "pack-john-11-39",
-          "kind": "scripture",
-          "label": "John 11:39",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/john/11?lang=eng&id=p39#p39",
-          "verses": [
-            {
-              "number": 39,
-              "text": "Jesus said, Take ye away the stone. Martha, the sister of him that was dead, saith unto him, Lord, by this time he stinketh: for he hath been dead four days."
-            }
-          ]
-        },
-        {
-          "id": "pack-john-11-44",
-          "kind": "scripture",
-          "label": "John 11:44",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/john/11?lang=eng&id=p44#p44",
-          "verses": [
-            {
-              "number": 44,
-              "text": "And he that was dead came forth, bound hand and foot with graveclothes: and his face was bound about with a napkin. Jesus saith unto them, Loose him, and let him go."
-            }
-          ]
-        },
-        {
-          "id": "pack-john-11-1-5",
-          "kind": "scripture",
-          "label": "John 11:1–5",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/john/11?lang=eng&id=p1-p5#p1",
-          "verses": [
-            {
-              "number": 1,
-              "text": "Now a certain man was sick, named Lazarus, of Bethany, the town of Mary and her sister Martha."
-            },
-            {
-              "number": 2,
-              "text": "(It was that Mary which anointed the Lord with ointment, and wiped his feet with her hair, whose brother Lazarus was sick.)"
-            },
-            {
-              "number": 3,
-              "text": "Therefore his sisters sent unto him, saying, Lord, behold, he whom thou lovest is sick."
-            },
-            {
-              "number": 4,
-              "text": "When Jesus heard that, he said, This sickness is not unto death, but for the glory of God, that the Son of God might be glorified thereby."
-            },
-            {
-              "number": 5,
-              "text": "Now Jesus loved Martha, and her sister, and Lazarus."
-            }
-          ]
-        },
-        {
-          "id": "pack-john-11-38-44",
-          "kind": "scripture",
-          "label": "John 11:38–44",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/john/11?lang=eng&id=p38-p44#p38",
-          "verses": [
-            {
-              "number": 38,
-              "text": "Jesus therefore again groaning in himself cometh to the grave. It was a cave, and a stone lay upon it."
-            },
-            {
-              "number": 39,
-              "text": "Jesus said, Take ye away the stone. Martha, the sister of him that was dead, saith unto him, Lord, by this time he stinketh: for he hath been dead four days."
-            },
-            {
-              "number": 40,
-              "text": "Jesus saith unto her, Said I not unto thee, that, if thou wouldest believe, thou shouldest see the glory of God?"
-            },
             {
               "number": 41,
               "text": "Then they took away the stone from the place where the dead was laid. And Jesus lifted up his eyes, and said, Father, I thank thee that thou hast heard me."
@@ -507,62 +346,52 @@
       }
     },
     {
-      "type": "who-am-i",
-      "id": "through-the-roof",
-      "difficulty": "hard",
-      "title": "A miracle in Capernaum",
+      "type": "verse-detective",
+      "id": "uncovered-the-roof",
+      "difficulty": "medium",
+      "title": "A crowded house",
       "content": {
-        "category": "event",
-        "prompt": "What happened?",
-        "clues": [
+        "paraphrase": "They made a hole above Jesus to get their friend to Him.",
+        "sourceId": "pack-mark-2-3-5",
+        "phrases": [
           {
-            "id": "clue-1",
-            "sourceId": "pack-mark-2-12",
-            "lead": "A crowd is amazed:"
+            "id": "four",
+            "verse": 3,
+            "phrase": "borne of four",
+            "feedback": "That’s how they carried him. Look for how they got him in."
           },
           {
-            "id": "clue-2",
-            "sourceId": "pack-mark-2-5",
-            "lead": "Before that, Jesus says to a sick man:"
+            "id": "press",
+            "verse": 4,
+            "phrase": "they could not come nigh unto him for the press",
+            "feedback": "That’s the problem. Look for what they did about it."
           },
           {
-            "id": "clue-3",
-            "sourceId": "pack-mark-2-4",
-            "lead": "How the man got there:"
-          }
-        ],
-        "options": [
-          {
-            "id": "through-the-roof",
-            "text": "Friends lower a man through a roof"
+            "id": "roof",
+            "verse": 4,
+            "phrase": "they uncovered the roof where he was"
           },
           {
-            "id": "ten-lepers",
-            "text": "Ten lepers are healed",
-            "feedback": "Ten lepers were healed on a road. Here, one man is carried to Jesus."
+            "id": "faith",
+            "verse": 5,
+            "phrase": "When Jesus saw their faith",
+            "feedback": "That’s what Jesus saw. Look for what the friends did."
           },
           {
-            "id": "pool",
-            "text": "A man is healed at a pool",
-            "feedback": "The man at the pool had no one to help him. This man had friends who carried him."
-          },
-          {
-            "id": "born-blind",
-            "text": "A man born blind is healed",
-            "feedback": "That man washed in a pool and came back seeing. This man was carried on a bed."
+            "id": "forgiven",
+            "verse": 5,
+            "phrase": "Son, thy sins be forgiven thee",
+            "feedback": "That’s what Jesus said. Look for what the friends did first."
           }
         ]
       },
       "answer": {
-        "optionId": "through-the-roof",
-        "names": [
-          "through a roof"
-        ]
+        "phraseId": "roof"
       },
       "context": "Jesus was teaching in a house in Capernaum. So many people came that no one else could get near the door.",
       "explanation": "Four people carried a man to Jesus and didn’t give up. Jesus forgave his sins first, then healed him, so everyone would know He has power to forgive.",
       "references": [
-        "pack-mark-2-1-12"
+        "pack-mark-2-3-5"
       ],
       "reflection": "These friends carried someone to Jesus. Who could you help bring closer to Him?",
       "concepts": [
@@ -571,55 +400,11 @@
       ],
       "sources": [
         {
-          "id": "pack-mark-2-12",
+          "id": "pack-mark-2-3-5",
           "kind": "scripture",
-          "label": "Mark 2:12",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/mark/2?lang=eng&id=p12#p12",
+          "label": "Mark 2:3–5",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/mark/2?lang=eng&id=p3-p5#p3",
           "verses": [
-            {
-              "number": 12,
-              "text": "And immediately he arose, took up the bed, and went forth before them all; insomuch that they were all amazed, and glorified God, saying, We never saw it on this fashion."
-            }
-          ]
-        },
-        {
-          "id": "pack-mark-2-5",
-          "kind": "scripture",
-          "label": "Mark 2:5",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/mark/2?lang=eng&id=p5#p5",
-          "verses": [
-            {
-              "number": 5,
-              "text": "When Jesus saw their faith, he said unto the sick of the palsy, Son, thy sins be forgiven thee."
-            }
-          ]
-        },
-        {
-          "id": "pack-mark-2-4",
-          "kind": "scripture",
-          "label": "Mark 2:4",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/mark/2?lang=eng&id=p4#p4",
-          "verses": [
-            {
-              "number": 4,
-              "text": "And when they could not come nigh unto him for the press, they uncovered the roof where he was: and when they had broken it up, they let down the bed wherein the sick of the palsy lay."
-            }
-          ]
-        },
-        {
-          "id": "pack-mark-2-1-12",
-          "kind": "scripture",
-          "label": "Mark 2:1–12",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/mark/2?lang=eng&id=p1-p12#p1",
-          "verses": [
-            {
-              "number": 1,
-              "text": "And again he entered into Capernaum after some days; and it was noised that he was in the house."
-            },
-            {
-              "number": 2,
-              "text": "And straightway many were gathered together, insomuch that there was no room to receive them, no, not so much as about the door: and he preached the word unto them."
-            },
             {
               "number": 3,
               "text": "And they come unto him, bringing one sick of the palsy, which was borne of four."
@@ -631,34 +416,6 @@
             {
               "number": 5,
               "text": "When Jesus saw their faith, he said unto the sick of the palsy, Son, thy sins be forgiven thee."
-            },
-            {
-              "number": 6,
-              "text": "But there were certain of the scribes sitting there, and reasoning in their hearts,"
-            },
-            {
-              "number": 7,
-              "text": "Why doth this man thus speak blasphemies? who can forgive sins but God only?"
-            },
-            {
-              "number": 8,
-              "text": "And immediately when Jesus perceived in his spirit that they so reasoned within themselves, he said unto them, Why reason ye these things in your hearts?"
-            },
-            {
-              "number": 9,
-              "text": "Whether is it easier to say to the sick of the palsy, Thy sins be forgiven thee; or to say, Arise, and take up thy bed, and walk?"
-            },
-            {
-              "number": 10,
-              "text": "But that ye may know that the Son of man hath power on earth to forgive sins, (he saith to the sick of the palsy,)"
-            },
-            {
-              "number": 11,
-              "text": "I say unto thee, Arise, and take up thy bed, and go thy way into thine house."
-            },
-            {
-              "number": 12,
-              "text": "And immediately he arose, took up the bed, and went forth before them all; insomuch that they were all amazed, and glorified God, saying, We never saw it on this fashion."
             }
           ]
         }
@@ -669,61 +426,52 @@
       }
     },
     {
-      "type": "who-am-i",
-      "id": "feeding-the-five-thousand",
+      "type": "verse-detective",
+      "id": "a-boys-lunch",
       "difficulty": "easy",
-      "title": "A New Testament event",
+      "title": "On a hillside",
       "content": {
-        "category": "event",
-        "prompt": "What happened?",
-        "clues": [
+        "paraphrase": "A boy had a little food: some bread and a couple of fish.",
+        "sourceId": "pack-john-6-9-11",
+        "phrases": [
           {
-            "id": "clue-1",
-            "sourceId": "pack-john-6-12"
+            "id": "loaves",
+            "verse": 9,
+            "phrase": "five barley loaves, and two small fishes"
           },
           {
-            "id": "clue-2",
-            "sourceId": "pack-john-6-9",
-            "lead": "Earlier, one of the disciples said:"
+            "id": "many",
+            "verse": 9,
+            "phrase": "what are they among so many?",
+            "feedback": "That’s the worry. Look for what the boy had."
           },
           {
-            "id": "clue-3",
-            "sourceId": "pack-john-6-11"
-          }
-        ],
-        "options": [
-          {
-            "id": "feeds-five-thousand",
-            "text": "Jesus feeds the five thousand"
+            "id": "sit",
+            "verse": 10,
+            "phrase": "Make the men sit down",
+            "feedback": "That’s what Jesus said. Look for the food."
           },
           {
-            "id": "cana",
-            "text": "The wedding at Cana",
-            "feedback": "At Cana, Jesus turned water into wine. Read the next clue."
+            "id": "thanks",
+            "verse": 11,
+            "phrase": "when he had given thanks",
+            "feedback": "That’s what Jesus did. Look for what the boy had."
           },
           {
-            "id": "last-supper",
-            "text": "The Last Supper",
-            "feedback": "The Last Supper was with the Twelve. This was a great crowd."
-          },
-          {
-            "id": "manna",
-            "text": "Manna in the wilderness",
-            "feedback": "Manna fell from heaven for Israel. Here, the food started as one boy’s lunch."
+            "id": "much",
+            "verse": 11,
+            "phrase": "as much as they would",
+            "feedback": "That’s how much they ate. Look for what there was at first."
           }
         ]
       },
       "answer": {
-        "optionId": "feeds-five-thousand",
-        "names": [
-          "five thousand"
-        ]
+        "phraseId": "loaves"
       },
       "context": "A huge crowd had followed Jesus to a hillside near the Sea of Galilee. There was nothing for them to eat.",
       "explanation": "A boy’s small lunch didn’t look like much, but in Jesus’ hands it fed everyone, with twelve baskets left over. He even made sure nothing was wasted.",
       "references": [
-        "pack-john-6-10",
-        "pack-john-6-11"
+        "pack-john-6-9-11"
       ],
       "reflection": "What small thing could you offer the Lord today?",
       "related": {
@@ -736,50 +484,22 @@
       ],
       "sources": [
         {
-          "id": "pack-john-6-12",
+          "id": "pack-john-6-9-11",
           "kind": "scripture",
-          "label": "John 6:12",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/john/6?lang=eng&id=p12#p12",
-          "verses": [
-            {
-              "number": 12,
-              "text": "When they were filled, he said unto his disciples, Gather up the fragments that remain, that nothing be lost."
-            }
-          ]
-        },
-        {
-          "id": "pack-john-6-9",
-          "kind": "scripture",
-          "label": "John 6:9",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/john/6?lang=eng&id=p9#p9",
+          "label": "John 6:9–11",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/john/6?lang=eng&id=p9-p11#p9",
           "verses": [
             {
               "number": 9,
               "text": "There is a lad here, which hath five barley loaves, and two small fishes: but what are they among so many?"
-            }
-          ]
-        },
-        {
-          "id": "pack-john-6-11",
-          "kind": "scripture",
-          "label": "John 6:11",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/john/6?lang=eng&id=p11#p11",
-          "verses": [
-            {
-              "number": 11,
-              "text": "And Jesus took the loaves; and when he had given thanks, he distributed to the disciples, and the disciples to them that were set down; and likewise of the fishes as much as they would."
-            }
-          ]
-        },
-        {
-          "id": "pack-john-6-10",
-          "kind": "scripture",
-          "label": "John 6:10",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/john/6?lang=eng&id=p10#p10",
-          "verses": [
+            },
             {
               "number": 10,
               "text": "And Jesus said, Make the men sit down. Now there was much grass in the place. So the men sat down, in number about five thousand."
+            },
+            {
+              "number": 11,
+              "text": "And Jesus took the loaves; and when he had given thanks, he distributed to the disciples, and the disciples to them that were set down; and likewise of the fishes as much as they would."
             }
           ]
         }
@@ -790,60 +510,52 @@
       }
     },
     {
-      "type": "who-am-i",
-      "id": "calming-the-storm",
+      "type": "verse-detective",
+      "id": "peace-be-still",
       "difficulty": "easy",
-      "title": "A New Testament event",
+      "title": "A storm at sea",
       "content": {
-        "category": "event",
-        "prompt": "What happened?",
-        "clues": [
+        "paraphrase": "Jesus told the wind and the waves to calm down.",
+        "sourceId": "pack-mark-4-38-40",
+        "phrases": [
           {
-            "id": "clue-1",
-            "sourceId": "pack-mark-4-38"
+            "id": "pillow",
+            "verse": 38,
+            "phrase": "asleep on a pillow",
+            "feedback": "That’s where He was. Look for what He told the sea."
           },
           {
-            "id": "clue-2",
-            "sourceId": "pack-mark-4-41"
+            "id": "carest",
+            "verse": 38,
+            "phrase": "Master, carest thou not that we perish?",
+            "feedback": "That’s the disciples’ question. Look for what Jesus said to the sea."
           },
           {
-            "id": "clue-3",
-            "sourceId": "pack-mark-4-39"
-          }
-        ],
-        "options": [
-          {
-            "id": "calms-the-storm",
-            "text": "Jesus calms the storm"
+            "id": "still",
+            "verse": 39,
+            "phrase": "Peace, be still"
           },
           {
-            "id": "walks-on-water",
-            "text": "Jesus walks on the water",
-            "feedback": "In that account, Jesus came to the boat across the water. Here, He was already on board."
+            "id": "calm",
+            "verse": 39,
+            "phrase": "there was a great calm",
+            "feedback": "That’s what happened after. Look for what He said."
           },
           {
-            "id": "jonah",
-            "text": "Jonah and the great fish",
-            "feedback": "Jonah slept in a ship in a storm too, but read what happened when this man woke up."
-          },
-          {
-            "id": "catch-of-fish",
-            "text": "The great catch of fish",
-            "feedback": "That account is about nets full of fish. Read what the clues say about the wind."
+            "id": "faith",
+            "verse": 40,
+            "phrase": "how is it that ye have no faith?",
+            "feedback": "That’s His question to them. Look for what He said to the sea."
           }
         ]
       },
       "answer": {
-        "optionId": "calms-the-storm",
-        "names": [
-          "calms the storm"
-        ]
+        "phraseId": "still"
       },
       "context": "Jesus and His disciples were crossing the Sea of Galilee in the evening when a great storm hit. He was asleep in the back of the boat.",
       "explanation": "The disciples asked if He cared. He did, and with a few words the wind stopped. Then He asked them about their faith, and they were left asking who He really is.",
       "references": [
-        "pack-mark-4-39",
-        "pack-mark-4-40"
+        "pack-mark-4-38-40"
       ],
       "reflection": "What storm in your life would you like to bring to the Savior?",
       "related": {
@@ -856,47 +568,19 @@
       ],
       "sources": [
         {
-          "id": "pack-mark-4-38",
+          "id": "pack-mark-4-38-40",
           "kind": "scripture",
-          "label": "Mark 4:38",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/mark/4?lang=eng&id=p38#p38",
+          "label": "Mark 4:38–40",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/mark/4?lang=eng&id=p38-p40#p38",
           "verses": [
             {
               "number": 38,
               "text": "And he was in the hinder part of the ship, asleep on a pillow: and they awake him, and say unto him, Master, carest thou not that we perish?"
-            }
-          ]
-        },
-        {
-          "id": "pack-mark-4-41",
-          "kind": "scripture",
-          "label": "Mark 4:41",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/mark/4?lang=eng&id=p41#p41",
-          "verses": [
-            {
-              "number": 41,
-              "text": "And they feared exceedingly, and said one to another, What manner of man is this, that even the wind and the sea obey him?"
-            }
-          ]
-        },
-        {
-          "id": "pack-mark-4-39",
-          "kind": "scripture",
-          "label": "Mark 4:39",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/mark/4?lang=eng&id=p39#p39",
-          "verses": [
+            },
             {
               "number": 39,
               "text": "And he arose, and rebuked the wind, and said unto the sea, Peace, be still. And the wind ceased, and there was a great calm."
-            }
-          ]
-        },
-        {
-          "id": "pack-mark-4-40",
-          "kind": "scripture",
-          "label": "Mark 4:40",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/mark/4?lang=eng&id=p40#p40",
-          "verses": [
+            },
             {
               "number": 40,
               "text": "And he said unto them, Why are ye so fearful? how is it that ye have no faith?"

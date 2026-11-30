@@ -6,63 +6,46 @@
   "description": "Faithful women, and what they did.",
   "puzzles": [
     {
-      "type": "who-am-i",
-      "id": "esther",
+      "type": "verse-detective",
+      "id": "such-a-time",
       "difficulty": "medium",
-      "title": "An Old Testament person",
+      "title": "A queen in Persia",
       "content": {
-        "category": "person",
-        "prompt": "Who is it?",
-        "clues": [
+        "paraphrase": "Mordecai said maybe this was the very reason she had become queen.",
+        "sourceId": "pack-esth-4-14-16",
+        "phrases": [
           {
-            "id": "clue-1",
-            "sourceId": "pack-esth-8-6",
-            "lead": "She pleads with a king:"
+            "id": "peace",
+            "verse": 14,
+            "phrase": "thou altogether holdest thy peace at this time",
+            "feedback": "That’s if she stays quiet. Look for why she might be queen."
           },
           {
-            "id": "clue-2",
-            "sourceId": "pack-esth-4-16",
-            "lead": "Before going to the king without being called, she says:"
+            "id": "time",
+            "verse": 14,
+            "phrase": "who knoweth whether thou art come to the kingdom for such a time as this?"
           },
           {
-            "id": "clue-3",
-            "sourceId": "pack-esth-4-14",
-            "lead": "Her cousin tells her:"
-          }
-        ],
-        "options": [
-          {
-            "id": "esther",
-            "text": "Esther"
+            "id": "fast",
+            "verse": 16,
+            "phrase": "fast ye for me",
+            "feedback": "That’s what Esther asked. Look for what Mordecai said."
           },
           {
-            "id": "ruth",
-            "text": "Ruth",
-            "feedback": "Ruth was loyal to her mother-in-law. This woman went before a king."
-          },
-          {
-            "id": "deborah",
-            "text": "Deborah",
-            "feedback": "Deborah was a judge in Israel. This woman lived in a king’s palace far from Israel."
-          },
-          {
-            "id": "miriam",
-            "text": "Miriam",
-            "feedback": "Miriam was Moses’ sister. Read the next clue."
+            "id": "perish",
+            "verse": 16,
+            "phrase": "if I perish, I perish",
+            "feedback": "That’s Esther’s courage. Look for what Mordecai said first."
           }
         ]
       },
       "answer": {
-        "optionId": "esther",
-        "names": [
-          "Esther"
-        ]
+        "phraseId": "time"
       },
       "context": "Esther was a young Jewish woman who became queen of Persia. When a law was made to destroy her people, she was the one who could ask the king to stop it.",
       "explanation": "Going to the king without being called could cost her life. Esther asked her people to fast with her, then went anyway. The king held out his sceptre, and she was able to plead for her people.",
       "references": [
-        "pack-esth-5-2",
-        "pack-esth-4-14"
+        "pack-esth-4-14-16"
       ],
       "reflection": "Could you be where you are right now for a reason?",
       "related": {
@@ -74,50 +57,22 @@
       ],
       "sources": [
         {
-          "id": "pack-esth-8-6",
+          "id": "pack-esth-4-14-16",
           "kind": "scripture",
-          "label": "Esther 8:6",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/esth/8?lang=eng&id=p6#p6",
-          "verses": [
-            {
-              "number": 6,
-              "text": "For how can I endure to see the evil that shall come unto my people? or how can I endure to see the destruction of my kindred?"
-            }
-          ]
-        },
-        {
-          "id": "pack-esth-4-16",
-          "kind": "scripture",
-          "label": "Esther 4:16",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/esth/4?lang=eng&id=p16#p16",
-          "verses": [
-            {
-              "number": 16,
-              "text": "Go, gather together all the Jews that are present in Shushan, and fast ye for me, and neither eat nor drink three days, night or day: I also and my maidens will fast likewise; and so will I go in unto the king, which is not according to the law: and if I perish, I perish."
-            }
-          ]
-        },
-        {
-          "id": "pack-esth-4-14",
-          "kind": "scripture",
-          "label": "Esther 4:14",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/esth/4?lang=eng&id=p14#p14",
+          "label": "Esther 4:14–16",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/esth/4?lang=eng&id=p14-p16#p14",
           "verses": [
             {
               "number": 14,
               "text": "For if thou altogether holdest thy peace at this time, then shall there enlargement and deliverance arise to the Jews from another place; but thou and thy father’s house shall be destroyed: and who knoweth whether thou art come to the kingdom for such a time as this?"
-            }
-          ]
-        },
-        {
-          "id": "pack-esth-5-2",
-          "kind": "scripture",
-          "label": "Esther 5:2",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/esth/5?lang=eng&id=p2#p2",
-          "verses": [
+            },
             {
-              "number": 2,
-              "text": "And it was so, when the king saw Esther the queen standing in the court, that she obtained favour in his sight: and the king held out to Esther the golden sceptre that was in his hand. So Esther drew near, and touched the top of the sceptre."
+              "number": 15,
+              "text": "¶ Then Esther bade them return Mordecai this answer,"
+            },
+            {
+              "number": 16,
+              "text": "Go, gather together all the Jews that are present in Shushan, and fast ye for me, and neither eat nor drink three days, night or day: I also and my maidens will fast likewise; and so will I go in unto the king, which is not according to the law: and if I perish, I perish."
             }
           ]
         }
@@ -128,58 +83,52 @@
       }
     },
     {
-      "type": "who-am-i",
-      "id": "abish",
+      "type": "verse-detective",
+      "id": "abish-ran",
       "difficulty": "hard",
-      "title": "A Book of Mormon woman",
+      "title": "In King Lamoni’s house",
       "content": {
-        "category": "person",
-        "prompt": "Who is it?",
-        "clues": [
+        "paraphrase": "She hurried all over town telling people what had happened.",
+        "sourceId": "pack-alma-19-16-17",
+        "phrases": [
           {
-            "id": "clue-1",
-            "sourceId": "pack-alma-19-28",
-            "lead": "While a crowd argued:"
+            "id": "converted",
+            "verse": 16,
+            "phrase": "converted unto the Lord for many years",
+            "feedback": "That’s how long she had believed. Look for what she did now."
           },
           {
-            "id": "clue-2",
-            "sourceId": "pack-alma-19-29",
-            "lead": "Then she:"
+            "id": "vision",
+            "verse": 16,
+            "phrase": "a remarkable vision of her father",
+            "feedback": "That’s how she was converted. Look for what she did now."
           },
           {
-            "id": "clue-3",
-            "sourceId": "pack-alma-19-17",
-            "lead": "Earlier, when the king and queen fell:"
-          }
-        ],
-        "options": [
-          {
-            "id": "abish",
-            "text": "Abish"
+            "id": "never",
+            "verse": 17,
+            "phrase": "never having made it known",
+            "feedback": "That’s before. Look for what she did now."
           },
           {
-            "id": "queen",
-            "text": "Lamoni’s queen",
-            "feedback": "The queen had fallen to the earth. This woman helped her up."
+            "id": "power",
+            "verse": 17,
+            "phrase": "she knew that it was the power of God",
+            "feedback": "That’s what she knew. Look for what she did."
           },
           {
-            "id": "sariah",
-            "text": "Sariah",
-            "feedback": "Sariah lived long before, with Lehi’s family."
+            "id": "ran",
+            "verse": 17,
+            "phrase": "she ran forth from house to house"
           }
         ]
       },
       "answer": {
-        "optionId": "abish",
-        "names": [
-          "Abish"
-        ]
+        "phraseId": "ran"
       },
       "context": "Ammon taught King Lamoni. The king, the queen and their servants fell to the earth, overcome by the Spirit.",
       "explanation": "Abish had believed quietly for years. When the moment came, she ran to gather people and helped the queen rise. One person’s faith helped many believe.",
       "references": [
-        "pack-alma-19-16",
-        "pack-alma-19-29"
+        "pack-alma-19-16-17"
       ],
       "reflection": "How could your quiet faith help someone else?",
       "related": {
@@ -192,50 +141,18 @@
       ],
       "sources": [
         {
-          "id": "pack-alma-19-28",
+          "id": "pack-alma-19-16-17",
           "kind": "scripture",
-          "label": "Alma 19:28",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/19?lang=eng&id=p28#p28",
-          "verses": [
-            {
-              "number": 28,
-              "text": "And thus the contention began to be exceedingly sharp among them. And while they were thus contending, the woman servant who had caused the multitude to be gathered together came, and when she saw the contention which was among the multitude she was exceedingly sorrowful, even unto tears."
-            }
-          ]
-        },
-        {
-          "id": "pack-alma-19-29",
-          "kind": "scripture",
-          "label": "Alma 19:29",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/19?lang=eng&id=p29#p29",
-          "verses": [
-            {
-              "number": 29,
-              "text": "And it came to pass that she went and took the queen by the hand, that perhaps she might raise her from the ground; and as soon as she touched her hand she arose and stood upon her feet, and cried with a loud voice, saying: O blessed Jesus, who has saved me from an awful hell! O blessed God, have mercy on this people!"
-            }
-          ]
-        },
-        {
-          "id": "pack-alma-19-17",
-          "kind": "scripture",
-          "label": "Alma 19:17",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/19?lang=eng&id=p17#p17",
-          "verses": [
-            {
-              "number": 17,
-              "text": "Thus, having been converted to the Lord, and never having made it known, therefore, when she saw that all the servants of Lamoni had fallen to the earth, and also her mistress, the queen, and the king, and Ammon lay prostrate upon the earth, she knew that it was the power of God; and supposing that this opportunity, by making known unto the people what had happened among them, that by beholding this scene it would cause them to believe in the power of God, therefore she ran forth from house to house, making it known unto the people."
-            }
-          ]
-        },
-        {
-          "id": "pack-alma-19-16",
-          "kind": "scripture",
-          "label": "Alma 19:16",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/19?lang=eng&id=p16#p16",
+          "label": "Alma 19:16–17",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/19?lang=eng&id=p16-p17#p16",
           "verses": [
             {
               "number": 16,
               "text": "And it came to pass that they did call on the name of the Lord, in their might, even until they had all fallen to the earth, save it were one of the Lamanitish women, whose name was Abish, she having been converted unto the Lord for many years, on account of a remarkable vision of her father—"
+            },
+            {
+              "number": 17,
+              "text": "Thus, having been converted to the Lord, and never having made it known, therefore, when she saw that all the servants of Lamoni had fallen to the earth, and also her mistress, the queen, and the king, and Ammon lay prostrate upon the earth, she knew that it was the power of God; and supposing that this opportunity, by making known unto the people what had happened among them, that by beholding this scene it would cause them to believe in the power of God, therefore she ran forth from house to house, making it known unto the people."
             }
           ]
         }

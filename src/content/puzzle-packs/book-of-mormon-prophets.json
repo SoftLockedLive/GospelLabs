@@ -6,62 +6,51 @@
   "description": "Who they were, in their own words.",
   "puzzles": [
     {
-      "type": "who-am-i",
-      "id": "lehi",
+      "type": "verse-detective",
+      "id": "lehi-tree",
       "difficulty": "easy",
-      "title": "A Book of Mormon prophet",
+      "title": "A father’s dream",
       "content": {
-        "category": "person",
-        "prompt": "Who is it?",
-        "clues": [
+        "paraphrase": "The first thing Lehi wanted after tasting the fruit was for his family to have it too.",
+        "sourceId": "pack-1-nephi-8-10-12",
+        "phrases": [
           {
-            "id": "clue-1",
-            "sourceId": "pack-1-nephi-2-15",
-            "lead": "His son writes about him:"
+            "id": "happy",
+            "verse": 10,
+            "phrase": "whose fruit was desirable to make one happy",
+            "feedback": "That’s what the fruit was like. Look for what Lehi wanted next."
           },
           {
-            "id": "clue-2",
-            "sourceId": "pack-1-nephi-2-4",
-            "lead": "The Lord had told him in a dream to leave Jerusalem, so:"
+            "id": "sweet",
+            "verse": 11,
+            "phrase": "most sweet, above all that I ever before tasted",
+            "feedback": "That’s how it tasted. Look for who he thought of."
           },
           {
-            "id": "clue-3",
-            "sourceId": "pack-1-nephi-8-12",
-            "lead": "Later, in a dream of a tree, he says:"
-          }
-        ],
-        "options": [
-          {
-            "id": "lehi",
-            "text": "Lehi"
+            "id": "white",
+            "verse": 11,
+            "phrase": "white, to exceed all the whiteness",
+            "feedback": "That’s how it looked. Look for who he wanted to share it with."
           },
           {
-            "id": "nephi",
-            "text": "Nephi",
-            "feedback": "Nephi is the son writing about his father here. Read the clue about the dream."
+            "id": "joy",
+            "verse": 12,
+            "phrase": "it filled my soul with exceedingly great joy",
+            "feedback": "That’s how he felt. Look for what he wanted next."
           },
           {
-            "id": "ishmael",
-            "text": "Ishmael",
-            "feedback": "Ishmael’s family joined them later. This man left his house first."
-          },
-          {
-            "id": "jacob",
-            "text": "Jacob",
-            "feedback": "Jacob was born in the wilderness. This man left his home in Jerusalem."
+            "id": "family",
+            "verse": 12,
+            "phrase": "I began to be desirous that my family should partake of it also"
           }
         ]
       },
       "answer": {
-        "optionId": "lehi",
-        "names": [
-          "Lehi"
-        ]
+        "phraseId": "family"
       },
-      "context": "Lehi was a prophet in Jerusalem. The Lord warned him in a dream to take his family into the wilderness.",
-      "explanation": "Lehi left his house, his gold, and his silver, and took his family. In his dream, the first thing he wanted after tasting the fruit was for his family to have it too.",
+      "context": "Lehi was a prophet who took his family into the wilderness. There he had a dream about a tree.",
+      "explanation": "In his dream, the first thing Lehi wanted after tasting the fruit was for his family to have it too. Nephi later learned the tree stood for the love of God (1 Nephi 11:21–22).",
       "references": [
-        "pack-1-nephi-2-1-4",
         "pack-1-nephi-8-10-12"
       ],
       "reflection": "Lehi wanted his family to have what made him happy. Who would you want to share that with?",
@@ -70,66 +59,6 @@
         "eternal-families"
       ],
       "sources": [
-        {
-          "id": "pack-1-nephi-2-15",
-          "kind": "scripture",
-          "label": "1 Nephi 2:15",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/1-ne/2?lang=eng&id=p15#p15",
-          "verses": [
-            {
-              "number": 15,
-              "text": "And my father dwelt in a tent."
-            }
-          ]
-        },
-        {
-          "id": "pack-1-nephi-2-4",
-          "kind": "scripture",
-          "label": "1 Nephi 2:4",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/1-ne/2?lang=eng&id=p4#p4",
-          "verses": [
-            {
-              "number": 4,
-              "text": "And it came to pass that he departed into the wilderness. And he left his house, and the land of his inheritance, and his gold, and his silver, and his precious things, and took nothing with him, save it were his family, and provisions, and tents, and departed into the wilderness."
-            }
-          ]
-        },
-        {
-          "id": "pack-1-nephi-8-12",
-          "kind": "scripture",
-          "label": "1 Nephi 8:12",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/1-ne/8?lang=eng&id=p12#p12",
-          "verses": [
-            {
-              "number": 12,
-              "text": "And as I partook of the fruit thereof it filled my soul with exceedingly great joy; wherefore, I began to be desirous that my family should partake of it also; for I knew that it was desirable above all other fruit."
-            }
-          ]
-        },
-        {
-          "id": "pack-1-nephi-2-1-4",
-          "kind": "scripture",
-          "label": "1 Nephi 2:1–4",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/1-ne/2?lang=eng&id=p1-p4#p1",
-          "verses": [
-            {
-              "number": 1,
-              "text": "For behold, it came to pass that the Lord spake unto my father, yea, even in a dream, and said unto him: Blessed art thou Lehi, because of the things which thou hast done; and because thou hast been faithful and declared unto this people the things which I commanded thee, behold, they seek to take away thy life."
-            },
-            {
-              "number": 2,
-              "text": "And it came to pass that the Lord commanded my father, even in a dream, that he should take his family and depart into the wilderness."
-            },
-            {
-              "number": 3,
-              "text": "And it came to pass that he was obedient unto the word of the Lord, wherefore he did as the Lord commanded him."
-            },
-            {
-              "number": 4,
-              "text": "And it came to pass that he departed into the wilderness. And he left his house, and the land of his inheritance, and his gold, and his silver, and his precious things, and took nothing with him, save it were his family, and provisions, and tents, and departed into the wilderness."
-            }
-          ]
-        },
         {
           "id": "pack-1-nephi-8-10-12",
           "kind": "scripture",
@@ -157,62 +86,51 @@
       }
     },
     {
-      "type": "who-am-i",
-      "id": "abinadi",
+      "type": "verse-detective",
+      "id": "abinadi-stands",
       "difficulty": "medium",
-      "title": "A Book of Mormon prophet",
+      "title": "Before king Noah",
       "content": {
-        "category": "person",
-        "prompt": "Who is it?",
-        "clues": [
+        "paraphrase": "Abinadi wouldn’t take back what he had taught, because it was true.",
+        "sourceId": "pack-mosiah-17-9-10",
+        "phrases": [
           {
-            "id": "clue-1",
-            "sourceId": "pack-mosiah-17-10",
-            "lead": "Told to take back his words or die, a prophet says:"
+            "id": "recall",
+            "verse": 9,
+            "phrase": "I will not recall the words which I have spoken unto you concerning this people, for they are true"
           },
           {
-            "id": "clue-2",
-            "sourceId": "pack-mosiah-13-3",
-            "lead": "Earlier, when priests tried to grab him, he said:"
+            "id": "hands",
+            "verse": 9,
+            "phrase": "I have suffered myself that I have fallen into your hands",
+            "feedback": "That’s why he let himself be taken. Look for what he wouldn’t do."
           },
           {
-            "id": "clue-3",
-            "sourceId": "pack-mosiah-12-3",
-            "lead": "He warns a wicked king:"
-          }
-        ],
-        "options": [
-          {
-            "id": "abinadi",
-            "text": "Abinadi"
+            "id": "death",
+            "verse": 10,
+            "phrase": "I will suffer even until death",
+            "feedback": "That’s how far he would go. Look for what he refused to do."
           },
           {
-            "id": "samuel",
-            "text": "Samuel the Lamanite",
-            "feedback": "Samuel preached from a city wall. This prophet stood before a king."
+            "id": "testimony",
+            "verse": 10,
+            "phrase": "they shall stand as a testimony against you",
+            "feedback": "That’s what his words would do. Look for why he kept them."
           },
           {
-            "id": "ammon",
-            "text": "Ammon",
-            "feedback": "Ammon served a Lamanite king and kept his flocks. Read the clue that names the king."
-          },
-          {
-            "id": "lehi",
-            "text": "Lehi",
-            "feedback": "Lehi warned the people of Jerusalem. The king in these clues is named Noah."
+            "id": "blood",
+            "verse": 10,
+            "phrase": "ye will shed innocent blood",
+            "feedback": "That’s a warning to the king. Look for what Abinadi refused to do."
           }
         ]
       },
       "answer": {
-        "optionId": "abinadi",
-        "names": [
-          "Abinadi"
-        ]
+        "phraseId": "recall"
       },
       "context": "Abinadi was a prophet sent to king Noah and his people, who had turned away from the Lord.",
-      "explanation": "Abinadi would not take back the words the Lord gave him, even to save his life. While he spoke, his face shone, and no one could lay a hand on him.",
+      "explanation": "Abinadi would not take back the words the Lord gave him, even to save his life.",
       "references": [
-        "pack-mosiah-13-3-5",
         "pack-mosiah-17-9-10"
       ],
       "reflection": "Abinadi stood by what the Lord told him to say. What is one thing you know is true?",
@@ -221,62 +139,6 @@
         "discipleship"
       ],
       "sources": [
-        {
-          "id": "pack-mosiah-17-10",
-          "kind": "scripture",
-          "label": "Mosiah 17:10",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/17?lang=eng&id=p10#p10",
-          "verses": [
-            {
-              "number": 10,
-              "text": "Yea, and I will suffer even until death, and I will not recall my words, and they shall stand as a testimony against you. And if ye slay me ye will shed innocent blood, and this shall also stand as a testimony against you at the last day."
-            }
-          ]
-        },
-        {
-          "id": "pack-mosiah-13-3",
-          "kind": "scripture",
-          "label": "Mosiah 13:3",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/13?lang=eng&id=p3#p3",
-          "verses": [
-            {
-              "number": 3,
-              "text": "Touch me not, for God shall smite you if ye lay your hands upon me, for I have not delivered the message which the Lord sent me to deliver; neither have I told you that which ye requested that I should tell; therefore, God will not suffer that I shall be destroyed at this time."
-            }
-          ]
-        },
-        {
-          "id": "pack-mosiah-12-3",
-          "kind": "scripture",
-          "label": "Mosiah 12:3",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/12?lang=eng&id=p3#p3",
-          "verses": [
-            {
-              "number": 3,
-              "text": "And it shall come to pass that the life of king Noah shall be valued even as a garment in a hot furnace; for he shall know that I am the Lord."
-            }
-          ]
-        },
-        {
-          "id": "pack-mosiah-13-3-5",
-          "kind": "scripture",
-          "label": "Mosiah 13:3–5",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/13?lang=eng&id=p3-p5#p3",
-          "verses": [
-            {
-              "number": 3,
-              "text": "Touch me not, for God shall smite you if ye lay your hands upon me, for I have not delivered the message which the Lord sent me to deliver; neither have I told you that which ye requested that I should tell; therefore, God will not suffer that I shall be destroyed at this time."
-            },
-            {
-              "number": 4,
-              "text": "But I must fulfil the commandments wherewith God has commanded me; and because I have told you the truth ye are angry with me. And again, because I have spoken the word of God ye have judged me that I am mad."
-            },
-            {
-              "number": 5,
-              "text": "Now it came to pass after Abinadi had spoken these words that the people of king Noah durst not lay their hands on him, for the Spirit of the Lord was upon him; and his face shone with exceeding luster, even as Moses’ did while in the mount of Sinai, while speaking with the Lord."
-            }
-          ]
-        },
         {
           "id": "pack-mosiah-17-9-10",
           "kind": "scripture",
@@ -296,68 +158,52 @@
       ],
       "reviewStatus": "ai-draft",
       "review": {
-        "notes": []
+        "notes": [
+          "Abinadi’s death follows these verses; the puzzle stops before it."
+        ]
       }
     },
     {
-      "type": "who-am-i",
-      "id": "samuel-the-lamanite",
+      "type": "verse-detective",
+      "id": "samuel-on-the-wall",
       "difficulty": "medium",
-      "title": "A Book of Mormon prophet",
+      "title": "Back to Zarahemla",
       "content": {
-        "category": "person",
-        "prompt": "Who is it?",
-        "clues": [
+        "paraphrase": "Shut out of the city, he climbed up and preached from the top of it.",
+        "sourceId": "pack-helaman-13-3-4",
+        "phrases": [
           {
-            "id": "clue-1",
-            "sourceId": "pack-helaman-14-2",
-            "lead": "A prophet tells the people:"
+            "id": "return",
+            "verse": 3,
+            "phrase": "the voice of the Lord came unto him, that he should return again",
+            "feedback": "That’s why he came back. Look for what he did when they shut him out."
           },
           {
-            "id": "clue-2",
-            "sourceId": "pack-helaman-14-3",
-            "lead": "He tells them of a sign:"
+            "id": "enter",
+            "verse": 4,
+            "phrase": "they would not suffer that he should enter into the city",
+            "feedback": "That’s the problem. Look for what he did about it."
           },
           {
-            "id": "clue-3",
-            "sourceId": "pack-helaman-13-4",
-            "lead": "Kept out of the city, he:"
-          }
-        ],
-        "options": [
-          {
-            "id": "samuel",
-            "text": "Samuel the Lamanite"
+            "id": "wall",
+            "verse": 4,
+            "phrase": "got upon the wall thereof"
           },
           {
-            "id": "abinadi",
-            "text": "Abinadi",
-            "feedback": "Abinadi spoke to king Noah in his court. This prophet stood on a city wall."
-          },
-          {
-            "id": "nephi",
-            "text": "Nephi, son of Helaman",
-            "feedback": "Nephi lived in Zarahemla at this time. This prophet wasn’t let into the city."
-          },
-          {
-            "id": "ammon",
-            "text": "Ammon",
-            "feedback": "Ammon went to teach in another land. This prophet preached from a wall."
+            "id": "cried",
+            "verse": 4,
+            "phrase": "stretched forth his hand and cried with a loud voice",
+            "feedback": "That’s how he preached. Look for where he stood."
           }
         ]
       },
       "answer": {
-        "optionId": "samuel",
-        "names": [
-          "Samuel",
-          "Lamanite"
-        ]
+        "phraseId": "wall"
       },
       "context": "Samuel came to the land of Zarahemla to preach repentance. The people cast him out, but the Lord told him to go back.",
       "explanation": "The people would not let Samuel into the city, so he got up on the wall and taught anyway. He gave them signs of Jesus Christ’s birth, and when they shot arrows at him, they could not hit him.",
       "references": [
-        "pack-helaman-13-2-4",
-        "pack-helaman-16-1-3"
+        "pack-helaman-13-3-4"
       ],
       "reflection": "Samuel taught even when people didn’t want to hear. When is it hard for you to stand up for what you believe?",
       "concepts": [
@@ -366,51 +212,11 @@
       ],
       "sources": [
         {
-          "id": "pack-helaman-14-2",
+          "id": "pack-helaman-13-3-4",
           "kind": "scripture",
-          "label": "Helaman 14:2",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/hel/14?lang=eng&id=p2#p2",
+          "label": "Helaman 13:3–4",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/hel/13?lang=eng&id=p3-p4#p3",
           "verses": [
-            {
-              "number": 2,
-              "text": "And behold, he said unto them: Behold, I give unto you a sign; for five years more cometh, and behold, then cometh the Son of God to redeem all those who shall believe on his name."
-            }
-          ]
-        },
-        {
-          "id": "pack-helaman-14-3",
-          "kind": "scripture",
-          "label": "Helaman 14:3",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/hel/14?lang=eng&id=p3#p3",
-          "verses": [
-            {
-              "number": 3,
-              "text": "And behold, this will I give unto you for a sign at the time of his coming; for behold, there shall be great lights in heaven, insomuch that in the night before he cometh there shall be no darkness, insomuch that it shall appear unto man as if it was day."
-            }
-          ]
-        },
-        {
-          "id": "pack-helaman-13-4",
-          "kind": "scripture",
-          "label": "Helaman 13:4",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/hel/13?lang=eng&id=p4#p4",
-          "verses": [
-            {
-              "number": 4,
-              "text": "And it came to pass that they would not suffer that he should enter into the city; therefore he went and got upon the wall thereof, and stretched forth his hand and cried with a loud voice, and prophesied unto the people whatsoever things the Lord put into his heart."
-            }
-          ]
-        },
-        {
-          "id": "pack-helaman-13-2-4",
-          "kind": "scripture",
-          "label": "Helaman 13:2–4",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/hel/13?lang=eng&id=p2-p4#p2",
-          "verses": [
-            {
-              "number": 2,
-              "text": "And it came to pass that in this year there was one Samuel, a Lamanite, came into the land of Zarahemla, and began to preach unto the people. And it came to pass that he did preach, many days, repentance unto the people, and they did cast him out, and he was about to return to his own land."
-            },
             {
               "number": 3,
               "text": "But behold, the voice of the Lord came unto him, that he should return again, and prophesy unto the people whatsoever things should come into his heart."
@@ -420,31 +226,13 @@
               "text": "And it came to pass that they would not suffer that he should enter into the city; therefore he went and got upon the wall thereof, and stretched forth his hand and cried with a loud voice, and prophesied unto the people whatsoever things the Lord put into his heart."
             }
           ]
-        },
-        {
-          "id": "pack-helaman-16-1-3",
-          "kind": "scripture",
-          "label": "Helaman 16:1–3",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/hel/16?lang=eng&id=p1-p3#p1",
-          "verses": [
-            {
-              "number": 1,
-              "text": "And now, it came to pass that there were many who heard the words of Samuel, the Lamanite, which he spake upon the walls of the city. And as many as believed on his word went forth and sought for Nephi; and when they had come forth and found him they confessed unto him their sins and denied not, desiring that they might be baptized unto the Lord."
-            },
-            {
-              "number": 2,
-              "text": "But as many as there were who did not believe in the words of Samuel were angry with him; and they cast stones at him upon the wall, and also many shot arrows at him as he stood upon the wall; but the Spirit of the Lord was with him, insomuch that they could not hit him with their stones neither with their arrows."
-            },
-            {
-              "number": 3,
-              "text": "Now when they saw that they could not hit him, there were many more who did believe on his words, insomuch that they went away unto Nephi to be baptized."
-            }
-          ]
         }
       ],
       "reviewStatus": "ai-draft",
       "review": {
-        "notes": []
+        "notes": [
+          "The explanation mentions the arrows that couldn’t hit him (Helaman 16:2), which isn’t shown."
+        ]
       }
     },
     {

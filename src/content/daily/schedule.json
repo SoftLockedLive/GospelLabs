@@ -1,14 +1,16 @@
 {
-  "note": "Which puzzle type each day gets. Change a weekday to change the rotation, or add a date under overrides (\"2026-12-25\": \"who-am-i\"). Types: who-am-i (Who am I?), verse-wordle (Missing word), verse-detective (Verse detective), connections (Groups of three). Puzzle #1 is on startDate. A test fails if any of the 64 days from startDate (through 2027-01-31) has no puzzle of its scheduled type in puzzles.json.",
+  "note": "Which puzzle type each day gets. Change a weekday to change the rotation, or add a date under overrides (\"2026-12-25\": \"connections\"). Types: verse-wordle (Missing word), verse-detective (Verse detective), connections (Groups of three), and who-am-i (Who am I?, dropped from the rotation on 2026-11-30; puzzle #1 keeps it through its override). Puzzle #1 is on startDate. A test fails if any of the 64 days from startDate (through 2027-01-31) has no puzzle of its scheduled type in puzzles.json.",
   "startDate": "2026-11-29",
   "weekdays": {
-    "sunday": "who-am-i",
+    "sunday": "verse-detective",
     "monday": "verse-wordle",
-    "tuesday": "who-am-i",
-    "wednesday": "verse-detective",
-    "thursday": "verse-wordle",
+    "tuesday": "verse-detective",
+    "wednesday": "verse-wordle",
+    "thursday": "verse-detective",
     "friday": "connections",
     "saturday": "verse-wordle"
   },
-  "overrides": {}
+  "overrides": {
+    "2026-11-29": "who-am-i"
+  }
 }

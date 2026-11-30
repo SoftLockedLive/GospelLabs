@@ -6,61 +6,52 @@
   "description": "The plates, the keys, and the Prophet’s witness.",
   "puzzles": [
     {
-      "type": "who-am-i",
-      "id": "first-vision",
+      "type": "verse-detective",
+      "id": "hear-him",
       "difficulty": "easy",
-      "title": "A Pearl of Great Price event",
+      "title": "In the grove",
       "content": {
-        "category": "event",
-        "prompt": "What happened?",
-        "clues": [
+        "paraphrase": "The Father pointed to His Son and told Joseph to listen to Him.",
+        "sourceId": "pack-js-h-1-16-17",
+        "phrases": [
           {
-            "id": "clue-1",
-            "sourceId": "pack-js-h-1-12",
-            "lead": "A boy reads a verse in the Bible and writes:"
+            "id": "pillar",
+            "verse": 16,
+            "phrase": "I saw a pillar of light exactly over my head",
+            "feedback": "That’s what came first. Look for what the Father said."
           },
           {
-            "id": "clue-2",
-            "sourceId": "pack-js-h-1-14"
+            "id": "descended",
+            "verse": 16,
+            "phrase": "descended gradually until it fell upon me",
+            "feedback": "That’s the light. Look for the Father’s words."
           },
           {
-            "id": "clue-3",
-            "sourceId": "pack-js-h-1-17"
-          }
-        ],
-        "options": [
-          {
-            "id": "first-vision",
-            "text": "The First Vision"
+            "id": "personages",
+            "verse": 17,
+            "phrase": "two Personages, whose brightness and glory defy all description",
+            "feedback": "That’s who Joseph saw. Look for what one of Them said."
           },
           {
-            "id": "moroni",
-            "text": "Moroni’s first visit",
-            "feedback": "Moroni came to Joseph’s room at night, years later. Look at where this happened."
+            "id": "name",
+            "verse": 17,
+            "phrase": "calling me by name",
+            "feedback": "That’s how They spoke to him. Look for what was said about the Son."
           },
           {
-            "id": "priesthood",
-            "text": "The priesthood is restored",
-            "feedback": "That happened by a river in 1829. Check the year in the clues."
-          },
-          {
-            "id": "kirtland",
-            "text": "The Kirtland Temple is dedicated",
-            "feedback": "That was in a temple in 1836. Read where this boy went to pray."
+            "id": "hear",
+            "verse": 17,
+            "phrase": "This is My Beloved Son. Hear Him!"
           }
         ]
       },
       "answer": {
-        "optionId": "first-vision",
-        "names": [
-          "First Vision"
-        ]
+        "phraseId": "hear"
       },
       "context": "In 1820, young Joseph Smith wanted to know which church to join. After reading James 1:5, he went into the woods near his home to pray.",
       "explanation": "Joseph’s prayer was answered by Heavenly Father and His Son, Jesus Christ. It began the Restoration of the gospel, and it started with a teenager asking a sincere question.",
       "references": [
-        "pack-js-h-1-16",
-        "pack-js-h-1-17"
+        "pack-js-h-1-16-17"
       ],
       "reflection": "What question would you like to ask Heavenly Father?",
       "related": {
@@ -74,50 +65,18 @@
       ],
       "sources": [
         {
-          "id": "pack-js-h-1-12",
+          "id": "pack-js-h-1-16-17",
           "kind": "scripture",
-          "label": "Joseph Smith—History 1:12",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/pgp/js-h/1?lang=eng&id=p12#p12",
-          "verses": [
-            {
-              "number": 12,
-              "text": "Never did any passage of scripture come with more power to the heart of man than this did at this time to mine. It seemed to enter with great force into every feeling of my heart. I reflected on it again and again, knowing that if any person needed wisdom from God, I did; for how to act I did not know, and unless I could get more wisdom than I then had, I would never know; for the teachers of religion of the different sects understood the same passages of scripture so differently as to destroy all confidence in settling the question by an appeal to the Bible."
-            }
-          ]
-        },
-        {
-          "id": "pack-js-h-1-14",
-          "kind": "scripture",
-          "label": "Joseph Smith—History 1:14",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/pgp/js-h/1?lang=eng&id=p14#p14",
-          "verses": [
-            {
-              "number": 14,
-              "text": "So, in accordance with this, my determination to ask of God, I retired to the woods to make the attempt. It was on the morning of a beautiful, clear day, early in the spring of eighteen hundred and twenty. It was the first time in my life that I had made such an attempt, for amidst all my anxieties I had never as yet made the attempt to pray vocally."
-            }
-          ]
-        },
-        {
-          "id": "pack-js-h-1-17",
-          "kind": "scripture",
-          "label": "Joseph Smith—History 1:17",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/pgp/js-h/1?lang=eng&id=p17#p17",
-          "verses": [
-            {
-              "number": 17,
-              "text": "It no sooner appeared than I found myself delivered from the enemy which held me bound. When the light rested upon me I saw two Personages, whose brightness and glory defy all description, standing above me in the air. One of them spake unto me, calling me by name and said, pointing to the other—This is My Beloved Son. Hear Him!"
-            }
-          ]
-        },
-        {
-          "id": "pack-js-h-1-16",
-          "kind": "scripture",
-          "label": "Joseph Smith—History 1:16",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/pgp/js-h/1?lang=eng&id=p16#p16",
+          "label": "Joseph Smith—History 1:16–17",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/pgp/js-h/1?lang=eng&id=p16-p17#p16",
           "verses": [
             {
               "number": 16,
               "text": "But, exerting all my powers to call upon God to deliver me out of the power of this enemy which had seized upon me, and at the very moment when I was ready to sink into despair and abandon myself to destruction—not to an imaginary ruin, but to the power of some actual being from the unseen world, who had such marvelous power as I had never before felt in any being—just at this moment of great alarm, I saw a pillar of light exactly over my head, above the brightness of the sun, which descended gradually until it fell upon me."
+            },
+            {
+              "number": 17,
+              "text": "It no sooner appeared than I found myself delivered from the enemy which held me bound. When the light rested upon me I saw two Personages, whose brightness and glory defy all description, standing above me in the air. One of them spake unto me, calling me by name and said, pointing to the other—This is My Beloved Son. Hear Him!"
             }
           ]
         }
@@ -130,57 +89,52 @@
       }
     },
     {
-      "type": "who-am-i",
-      "id": "emma-smith",
+      "type": "verse-detective",
+      "id": "song-of-the-heart",
       "difficulty": "medium",
-      "title": "A woman of the Restoration",
+      "title": "A revelation for Emma",
       "content": {
-        "category": "person",
-        "prompt": "Who is it?",
-        "clues": [
+        "paraphrase": "To the Lord, when good people sing, it’s like praying.",
+        "sourceId": "pack-dc-25-11-13",
+        "phrases": [
           {
-            "id": "clue-1",
-            "sourceId": "pack-dc-25-11",
-            "lead": "The Lord asked a woman to:"
+            "id": "hymns",
+            "verse": 11,
+            "phrase": "make a selection of sacred hymns",
+            "feedback": "That’s Emma’s task. Look for what the Lord says singing is."
           },
           {
-            "id": "clue-2",
-            "sourceId": "pack-dc-25-3",
-            "lead": "He told her:"
+            "id": "delighteth",
+            "verse": 12,
+            "phrase": "my soul delighteth in the song of the heart",
+            "feedback": "That’s how the Lord feels about it. Look for what He calls it."
           },
           {
-            "id": "clue-3",
-            "sourceId": "pack-dc-25-5"
-          }
-        ],
-        "options": [
-          {
-            "id": "emma-smith",
-            "text": "Emma Smith"
+            "id": "prayer",
+            "verse": 12,
+            "phrase": "the song of the righteous is a prayer unto me"
           },
           {
-            "id": "lucy-mack-smith",
-            "text": "Lucy Mack Smith",
-            "feedback": "Read the next clue."
+            "id": "rejoice",
+            "verse": 13,
+            "phrase": "lift up thy heart and rejoice",
+            "feedback": "That’s a command to Emma. Look for what singing is to the Lord."
           },
           {
-            "id": "eliza-r-snow",
-            "text": "Eliza R. Snow",
-            "feedback": "Read the next clue."
+            "id": "covenants",
+            "verse": 13,
+            "phrase": "cleave unto the covenants which thou hast made",
+            "feedback": "That’s about her covenants. Look for what the Lord says about singing."
           }
         ]
       },
       "answer": {
-        "optionId": "emma-smith",
-        "names": [
-          "Emma",
-          "Emma Smith"
-        ]
+        "phraseId": "prayer"
       },
       "context": "Doctrine and Covenants 25 is a revelation given through Joseph Smith to his wife, Emma, in 1830.",
       "explanation": "The Lord called Emma an elect lady and gave her work: helping Joseph, writing, and choosing hymns for the Church. He said the song of the righteous is a prayer to Him.",
       "references": [
-        "pack-dc-25-11-12"
+        "pack-dc-25-11-13"
       ],
       "reflection": "What song helps you feel close to God?",
       "related": {
@@ -193,46 +147,10 @@
       ],
       "sources": [
         {
-          "id": "pack-dc-25-11",
+          "id": "pack-dc-25-11-13",
           "kind": "scripture",
-          "label": "Doctrine and Covenants 25:11",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/dc-testament/dc/25?lang=eng&id=p11#p11",
-          "verses": [
-            {
-              "number": 11,
-              "text": "And it shall be given thee, also, to make a selection of sacred hymns, as it shall be given thee, which is pleasing unto me, to be had in my church."
-            }
-          ]
-        },
-        {
-          "id": "pack-dc-25-3",
-          "kind": "scripture",
-          "label": "Doctrine and Covenants 25:3",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/dc-testament/dc/25?lang=eng&id=p3#p3",
-          "verses": [
-            {
-              "number": 3,
-              "text": "Behold, thy sins are forgiven thee, and thou art an elect lady, whom I have called."
-            }
-          ]
-        },
-        {
-          "id": "pack-dc-25-5",
-          "kind": "scripture",
-          "label": "Doctrine and Covenants 25:5",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/dc-testament/dc/25?lang=eng&id=p5#p5",
-          "verses": [
-            {
-              "number": 5,
-              "text": "And the office of thy calling shall be for a comfort unto my servant, Joseph Smith, Jun., thy husband, in his afflictions, with consoling words, in the spirit of meekness."
-            }
-          ]
-        },
-        {
-          "id": "pack-dc-25-11-12",
-          "kind": "scripture",
-          "label": "Doctrine and Covenants 25:11–12",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/dc-testament/dc/25?lang=eng&id=p11-p12#p11",
+          "label": "Doctrine and Covenants 25:11–13",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/dc-testament/dc/25?lang=eng&id=p11-p13#p11",
           "verses": [
             {
               "number": 11,
@@ -241,6 +159,10 @@
             {
               "number": 12,
               "text": "For my soul delighteth in the song of the heart; yea, the song of the righteous is a prayer unto me, and it shall be answered with a blessing upon their heads."
+            },
+            {
+              "number": 13,
+              "text": "Wherefore, lift up thy heart and rejoice, and cleave unto the covenants which thou hast made."
             }
           ]
         }

@@ -6,63 +6,52 @@
   "description": "Stories Jesus told, and what they teach.",
   "puzzles": [
     {
-      "type": "who-am-i",
-      "id": "good-samaritan",
+      "type": "verse-detective",
+      "id": "samaritan-stops",
       "difficulty": "easy",
-      "title": "A parable in Luke",
+      "title": "On the road to Jericho",
       "content": {
-        "category": "event",
-        "prompt": "Which parable is it?",
-        "clues": [
+        "paraphrase": "When he saw the hurt man, he felt deeply for him.",
+        "sourceId": "pack-luke-10-33-35",
+        "phrases": [
           {
-            "id": "clue-1",
-            "sourceId": "pack-luke-10-30"
+            "id": "compassion",
+            "verse": 33,
+            "phrase": "he had compassion on him"
           },
           {
-            "id": "clue-2",
-            "sourceId": "pack-luke-10-34",
-            "lead": "Then a traveler:"
+            "id": "wounds",
+            "verse": 34,
+            "phrase": "bound up his wounds",
+            "feedback": "That’s what he did. Look for what he felt first."
           },
           {
-            "id": "clue-3",
-            "sourceId": "pack-luke-10-35",
-            "lead": "The next day:"
-          }
-        ],
-        "options": [
-          {
-            "id": "good-samaritan",
-            "text": "The good Samaritan"
+            "id": "inn",
+            "verse": 34,
+            "phrase": "brought him to an inn",
+            "feedback": "That’s where he took him. Look for what he felt."
           },
           {
-            "id": "prodigal-son",
-            "text": "The prodigal son",
-            "feedback": "That son left home. This story is about a stranger who helps."
+            "id": "pence",
+            "verse": 35,
+            "phrase": "he took out two pence",
+            "feedback": "That’s what he paid. Look for what he felt when he saw him."
           },
           {
-            "id": "sower",
-            "text": "The sower",
-            "feedback": "The sower is about seeds and soil."
-          },
-          {
-            "id": "lost-sheep",
-            "text": "The lost sheep",
-            "feedback": "That one is about a shepherd. Read the next clue."
+            "id": "repay",
+            "verse": 35,
+            "phrase": "when I come again, I will repay thee",
+            "feedback": "That’s his promise to the host. Look for what he felt."
           }
         ]
       },
       "answer": {
-        "optionId": "good-samaritan",
-        "names": [
-          "Samaritan",
-          "good Samaritan"
-        ]
+        "phraseId": "compassion"
       },
       "context": "A lawyer asked Jesus who his neighbor was. Jesus answered with a story.",
       "explanation": "The one who stopped to help was the outsider. Jesus said to go and do the same: help whoever needs it.",
       "references": [
-        "pack-luke-10-33",
-        "pack-luke-10-36-37"
+        "pack-luke-10-33-35"
       ],
       "reflection": "Who might need you to stop and help?",
       "related": {
@@ -75,75 +64,29 @@
       ],
       "sources": [
         {
-          "id": "pack-luke-10-30",
+          "id": "pack-luke-10-33-35",
           "kind": "scripture",
-          "label": "Luke 10:30",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/10?lang=eng&id=p30#p30",
-          "verses": [
-            {
-              "number": 30,
-              "text": "And Jesus answering said, A certain man went down from Jerusalem to Jericho, and fell among thieves, which stripped him of his raiment, and wounded him, and departed, leaving him half dead."
-            }
-          ]
-        },
-        {
-          "id": "pack-luke-10-34",
-          "kind": "scripture",
-          "label": "Luke 10:34",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/10?lang=eng&id=p34#p34",
-          "verses": [
-            {
-              "number": 34,
-              "text": "And went to him, and bound up his wounds, pouring in oil and wine, and set him on his own beast, and brought him to an inn, and took care of him."
-            }
-          ]
-        },
-        {
-          "id": "pack-luke-10-35",
-          "kind": "scripture",
-          "label": "Luke 10:35",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/10?lang=eng&id=p35#p35",
-          "verses": [
-            {
-              "number": 35,
-              "text": "And on the morrow when he departed, he took out two pence, and gave them to the host, and said unto him, Take care of him; and whatsoever thou spendest more, when I come again, I will repay thee."
-            }
-          ]
-        },
-        {
-          "id": "pack-luke-10-33",
-          "kind": "scripture",
-          "label": "Luke 10:33",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/10?lang=eng&id=p33#p33",
+          "label": "Luke 10:33–35",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/10?lang=eng&id=p33-p35#p33",
           "verses": [
             {
               "number": 33,
               "text": "But a certain Samaritan, as he journeyed, came where he was: and when he saw him, he had compassion on him,"
-            }
-          ]
-        },
-        {
-          "id": "pack-luke-10-36-37",
-          "kind": "scripture",
-          "label": "Luke 10:36–37",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/10?lang=eng&id=p36-p37#p36",
-          "verses": [
-            {
-              "number": 36,
-              "text": "Which now of these three, thinkest thou, was neighbour unto him that fell among the thieves?"
             },
             {
-              "number": 37,
-              "text": "And he said, He that shewed mercy on him. Then said Jesus unto him, Go, and do thou likewise."
+              "number": 34,
+              "text": "And went to him, and bound up his wounds, pouring in oil and wine, and set him on his own beast, and brought him to an inn, and took care of him."
+            },
+            {
+              "number": 35,
+              "text": "And on the morrow when he departed, he took out two pence, and gave them to the host, and said unto him, Take care of him; and whatsoever thou spendest more, when I come again, I will repay thee."
             }
           ]
         }
       ],
       "reviewStatus": "ai-draft",
       "review": {
-        "notes": [
-          "Every clue is Jesus’ own words in the parable; only which story it is gets guessed."
-        ]
+        "notes": []
       }
     },
     {
@@ -522,63 +465,52 @@
       }
     },
     {
-      "type": "who-am-i",
-      "id": "talents",
+      "type": "verse-detective",
+      "id": "well-done",
       "difficulty": "medium",
-      "title": "A parable in Matthew",
+      "title": "Five more",
       "content": {
-        "category": "event",
-        "prompt": "Which parable is it?",
-        "clues": [
+        "paraphrase": "His master praised him for doing a good job.",
+        "sourceId": "pack-matt-25-19-21",
+        "phrases": [
           {
-            "id": "clue-1",
-            "sourceId": "pack-matt-25-14"
+            "id": "long",
+            "verse": 19,
+            "phrase": "After a long time the lord of those servants cometh",
+            "feedback": "That’s when the master came back. Look for what he said."
           },
           {
-            "id": "clue-2",
-            "sourceId": "pack-matt-25-18",
-            "lead": "One of them:"
+            "id": "gained",
+            "verse": 20,
+            "phrase": "I have gained beside them five talents more",
+            "feedback": "That’s what the servant said. Look for his master’s answer."
           },
           {
-            "id": "clue-3",
-            "sourceId": "pack-matt-25-21",
-            "lead": "To another, the master said:"
-          }
-        ],
-        "options": [
-          {
-            "id": "talents",
-            "text": "The talents"
+            "id": "well-done",
+            "verse": 21,
+            "phrase": "Well done, thou good and faithful servant"
           },
           {
-            "id": "ten-virgins",
-            "text": "The ten virgins",
-            "feedback": "That one is about lamps and oil. Read the next clue."
+            "id": "ruler",
+            "verse": 21,
+            "phrase": "I will make thee ruler over many things",
+            "feedback": "That’s his reward. Look for the praise."
           },
           {
-            "id": "sower",
-            "text": "The sower",
-            "feedback": "The sower is about seeds and soil. Read the next clue."
-          },
-          {
-            "id": "prodigal-son",
-            "text": "The prodigal son",
-            "feedback": "That one is about a son who left home."
+            "id": "joy",
+            "verse": 21,
+            "phrase": "enter thou into the joy of thy lord",
+            "feedback": "That’s an invitation. Look for the praise."
           }
         ]
       },
       "answer": {
-        "optionId": "talents",
-        "names": [
-          "talent",
-          "talents"
-        ]
+        "phraseId": "well-done"
       },
       "context": "Jesus told this story near the end of His life, along with the parable of the ten virgins.",
       "explanation": "The servants who used what they were given grew it. Heavenly Father gives each of us gifts and wants us to use them, not hide them.",
       "references": [
-        "pack-matt-25-14-15",
-        "pack-matt-25-21"
+        "pack-matt-25-19-21"
       ],
       "reflection": "What gift has God given you that you could use more?",
       "related": {
@@ -590,63 +522,29 @@
       ],
       "sources": [
         {
-          "id": "pack-matt-25-14",
+          "id": "pack-matt-25-19-21",
           "kind": "scripture",
-          "label": "Matthew 25:14",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/25?lang=eng&id=p14#p14",
+          "label": "Matthew 25:19–21",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/25?lang=eng&id=p19-p21#p19",
           "verses": [
             {
-              "number": 14,
-              "text": "¶ For the kingdom of heaven is as a man travelling into a far country, who called his own servants, and delivered unto them his goods."
-            }
-          ]
-        },
-        {
-          "id": "pack-matt-25-18",
-          "kind": "scripture",
-          "label": "Matthew 25:18",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/25?lang=eng&id=p18#p18",
-          "verses": [
+              "number": 19,
+              "text": "After a long time the lord of those servants cometh, and reckoneth with them."
+            },
             {
-              "number": 18,
-              "text": "But he that had received one went and digged in the earth, and hid his lord’s money."
-            }
-          ]
-        },
-        {
-          "id": "pack-matt-25-21",
-          "kind": "scripture",
-          "label": "Matthew 25:21",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/25?lang=eng&id=p21#p21",
-          "verses": [
+              "number": 20,
+              "text": "And so he that had received five talents came and brought other five talents, saying, Lord, thou deliveredst unto me five talents: behold, I have gained beside them five talents more."
+            },
             {
               "number": 21,
               "text": "His lord said unto him, Well done, thou good and faithful servant: thou hast been faithful over a few things, I will make thee ruler over many things: enter thou into the joy of thy lord."
-            }
-          ]
-        },
-        {
-          "id": "pack-matt-25-14-15",
-          "kind": "scripture",
-          "label": "Matthew 25:14–15",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/25?lang=eng&id=p14-p15#p14",
-          "verses": [
-            {
-              "number": 14,
-              "text": "¶ For the kingdom of heaven is as a man travelling into a far country, who called his own servants, and delivered unto them his goods."
-            },
-            {
-              "number": 15,
-              "text": "And unto one he gave five talents, to another two, and to another one; to every man according to his several ability; and straightway took his journey."
             }
           ]
         }
       ],
       "reviewStatus": "ai-draft",
       "review": {
-        "notes": [
-          "Every clue is Jesus’ own words in the parable; only which story it is gets guessed."
-        ]
+        "notes": []
       }
     }
   ]

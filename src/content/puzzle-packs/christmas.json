@@ -6,62 +6,46 @@
   "description": "The Savior’s birth, from both sides of the world.",
   "puzzles": [
     {
-      "type": "who-am-i",
-      "id": "simeon",
+      "type": "verse-detective",
+      "id": "simeon-holds-him",
       "difficulty": "medium",
-      "title": "A man in the Christmas story",
+      "title": "In the temple",
       "content": {
-        "category": "person",
-        "prompt": "Who is it?",
-        "clues": [
+        "paraphrase": "Simeon said he had now seen the Savior with his own eyes.",
+        "sourceId": "pack-luke-2-28-30",
+        "phrases": [
           {
-            "id": "clue-1",
-            "sourceId": "pack-luke-2-29-30",
-            "lead": "A man at the temple holds a baby and says:"
+            "id": "arms",
+            "verse": 28,
+            "phrase": "took he him up in his arms",
+            "feedback": "That’s what Simeon did. Look for what he said he had seen."
           },
           {
-            "id": "clue-2",
-            "sourceId": "pack-luke-2-26",
-            "lead": "The Holy Ghost had told him:"
+            "id": "blessed",
+            "verse": 28,
+            "phrase": "blessed God",
+            "feedback": "That’s his praise. Look for what he had seen."
           },
           {
-            "id": "clue-3",
-            "sourceId": "pack-luke-2-27-28",
-            "lead": "That day:"
-          }
-        ],
-        "options": [
-          {
-            "id": "simeon",
-            "text": "Simeon"
+            "id": "depart",
+            "verse": 29,
+            "phrase": "now lettest thou thy servant depart in peace",
+            "feedback": "That’s about the end of his life. Look for what he had seen."
           },
           {
-            "id": "zacharias",
-            "text": "Zacharias",
-            "feedback": "Zacharias was the father of John the Baptist. Read what the Holy Ghost told this man."
-          },
-          {
-            "id": "herod",
-            "text": "King Herod",
-            "feedback": "Herod wanted to find the child and destroy Him. This man blessed God."
-          },
-          {
-            "id": "shepherd",
-            "text": "A shepherd",
-            "feedback": "The shepherds found the baby in a manger. This man was at the temple."
+            "id": "salvation",
+            "verse": 30,
+            "phrase": "mine eyes have seen thy salvation"
           }
         ]
       },
       "answer": {
-        "optionId": "simeon",
-        "names": [
-          "Simeon"
-        ]
+        "phraseId": "salvation"
       },
       "context": "When Jesus was a baby, His parents brought Him to the temple. A man named Simeon was there.",
       "explanation": "The Holy Ghost had promised Simeon he would see the Lord’s Christ before he died. When he held the baby Jesus, he knew who He was and blessed God.",
       "references": [
-        "pack-luke-2-25-32"
+        "pack-luke-2-28-30"
       ],
       "reflection": "Simeon knew who Jesus was because of the Holy Ghost. How do you come to know who Jesus is?",
       "concepts": [
@@ -70,67 +54,11 @@
       ],
       "sources": [
         {
-          "id": "pack-luke-2-29-30",
+          "id": "pack-luke-2-28-30",
           "kind": "scripture",
-          "label": "Luke 2:29–30",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/2?lang=eng&id=p29-p30#p29",
+          "label": "Luke 2:28–30",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/2?lang=eng&id=p28-p30#p28",
           "verses": [
-            {
-              "number": 29,
-              "text": "Lord, now lettest thou thy servant depart in peace, according to thy word:"
-            },
-            {
-              "number": 30,
-              "text": "For mine eyes have seen thy salvation,"
-            }
-          ]
-        },
-        {
-          "id": "pack-luke-2-26",
-          "kind": "scripture",
-          "label": "Luke 2:26",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/2?lang=eng&id=p26#p26",
-          "verses": [
-            {
-              "number": 26,
-              "text": "And it was revealed unto him by the Holy Ghost, that he should not see death, before he had seen the Lord’s Christ."
-            }
-          ]
-        },
-        {
-          "id": "pack-luke-2-27-28",
-          "kind": "scripture",
-          "label": "Luke 2:27–28",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/2?lang=eng&id=p27-p28#p27",
-          "verses": [
-            {
-              "number": 27,
-              "text": "And he came by the Spirit into the temple: and when the parents brought in the child Jesus, to do for him after the custom of the law,"
-            },
-            {
-              "number": 28,
-              "text": "Then took he him up in his arms, and blessed God, and said,"
-            }
-          ]
-        },
-        {
-          "id": "pack-luke-2-25-32",
-          "kind": "scripture",
-          "label": "Luke 2:25–32",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/2?lang=eng&id=p25-p32#p25",
-          "verses": [
-            {
-              "number": 25,
-              "text": "And, behold, there was a man in Jerusalem, whose name was Simeon; and the same man was just and devout, waiting for the consolation of Israel: and the Holy Ghost was upon him."
-            },
-            {
-              "number": 26,
-              "text": "And it was revealed unto him by the Holy Ghost, that he should not see death, before he had seen the Lord’s Christ."
-            },
-            {
-              "number": 27,
-              "text": "And he came by the Spirit into the temple: and when the parents brought in the child Jesus, to do for him after the custom of the law,"
-            },
             {
               "number": 28,
               "text": "Then took he him up in his arms, and blessed God, and said,"
@@ -142,21 +70,15 @@
             {
               "number": 30,
               "text": "For mine eyes have seen thy salvation,"
-            },
-            {
-              "number": 31,
-              "text": "Which thou hast prepared before the face of all people;"
-            },
-            {
-              "number": 32,
-              "text": "A light to lighten the Gentiles, and the glory of thy people Israel."
             }
           ]
         }
       ],
       "reviewStatus": "ai-draft",
       "review": {
-        "notes": []
+        "notes": [
+          "The explanation refers to the Holy Ghost’s promise (Luke 2:26), which isn’t shown."
+        ]
       }
     },
     {
@@ -250,66 +172,46 @@
       }
     },
     {
-      "type": "who-am-i",
-      "id": "night-without-darkness",
+      "type": "verse-detective",
+      "id": "no-darkness",
       "difficulty": "medium",
-      "title": "A sign in the Book of Mormon",
+      "title": "The night of the sign",
       "content": {
-        "category": "event",
-        "prompt": "What happened?",
-        "clues": [
+        "paraphrase": "When the sun went down, the night didn’t get dark.",
+        "sourceId": "pack-3-nephi-1-15-17",
+        "phrases": [
           {
-            "id": "clue-1",
-            "sourceId": "pack-3-nephi-1-13",
-            "lead": "The night before, the Lord tells a prophet:"
+            "id": "fulfilled",
+            "verse": 15,
+            "phrase": "the words which came unto Nephi were fulfilled",
+            "feedback": "That says the promise came true. Look for what happened at sunset."
           },
           {
-            "id": "clue-2",
-            "sourceId": "pack-helaman-14-3",
-            "lead": "Years earlier, a prophet had promised:"
+            "id": "sun",
+            "verse": 15,
+            "phrase": "at the going down of the sun there was no darkness"
           },
           {
-            "id": "clue-3",
-            "sourceId": "pack-3-nephi-1-19"
+            "id": "fell",
+            "verse": 16,
+            "phrase": "fell to the earth and became as if they were dead",
+            "feedback": "That’s how some people reacted. Look for what happened at sunset."
           },
           {
-            "id": "clue-4",
-            "sourceId": "pack-3-nephi-1-21"
-          }
-        ],
-        "options": [
-          {
-            "id": "stayed-light",
-            "text": "A night that stayed light"
-          },
-          {
-            "id": "three-days-dark",
-            "text": "Three days of darkness",
-            "feedback": "That came at the time of His death. These clues are about His birth."
-          },
-          {
-            "id": "earthquake",
-            "text": "A great earthquake",
-            "feedback": "Read the clue about the night. What didn’t happen when the sun went down?"
-          },
-          {
-            "id": "angels",
-            "text": "Angels sing to shepherds",
-            "feedback": "That happened in Bethlehem, in the Bible. These verses are from the Book of Mormon."
+            "id": "appear",
+            "verse": 17,
+            "phrase": "the Son of God must shortly appear",
+            "feedback": "That’s what they began to know. Look for what happened in the sky."
           }
         ]
       },
       "answer": {
-        "optionId": "stayed-light",
-        "names": [
-          "stayed light"
-        ]
+        "phraseId": "sun"
       },
       "context": "Unbelievers set a day to put to death everyone who believed the prophets’ words, unless the sign came first. Nephi prayed all day.",
       "explanation": "The night Jesus was born, the sun went down but it didn’t get dark. Prophets had testified He would come, and He came, just as they said.",
       "references": [
-        "pack-3-nephi-1-9-13",
-        "pack-3-nephi-1-15-21"
+        "pack-3-nephi-1-15-17"
       ],
       "reflection": "The people watched for the sign. What helps you notice the Lord in your life?",
       "concepts": [
@@ -318,86 +220,10 @@
       ],
       "sources": [
         {
-          "id": "pack-3-nephi-1-13",
+          "id": "pack-3-nephi-1-15-17",
           "kind": "scripture",
-          "label": "3 Nephi 1:13",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/3-ne/1?lang=eng&id=p13#p13",
-          "verses": [
-            {
-              "number": 13,
-              "text": "Lift up your head and be of good cheer; for behold, the time is at hand, and on this night shall the sign be given, and on the morrow come I into the world, to show unto the world that I will fulfil all that which I have caused to be spoken by the mouth of my holy prophets."
-            }
-          ]
-        },
-        {
-          "id": "pack-helaman-14-3",
-          "kind": "scripture",
-          "label": "Helaman 14:3",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/hel/14?lang=eng&id=p3#p3",
-          "verses": [
-            {
-              "number": 3,
-              "text": "And behold, this will I give unto you for a sign at the time of his coming; for behold, there shall be great lights in heaven, insomuch that in the night before he cometh there shall be no darkness, insomuch that it shall appear unto man as if it was day."
-            }
-          ]
-        },
-        {
-          "id": "pack-3-nephi-1-19",
-          "kind": "scripture",
-          "label": "3 Nephi 1:19",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/3-ne/1?lang=eng&id=p19#p19",
-          "verses": [
-            {
-              "number": 19,
-              "text": "And it came to pass that there was no darkness in all that night, but it was as light as though it was mid-day. And it came to pass that the sun did rise in the morning again, according to its proper order; and they knew that it was the day that the Lord should be born, because of the sign which had been given."
-            }
-          ]
-        },
-        {
-          "id": "pack-3-nephi-1-21",
-          "kind": "scripture",
-          "label": "3 Nephi 1:21",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/3-ne/1?lang=eng&id=p21#p21",
-          "verses": [
-            {
-              "number": 21,
-              "text": "And it came to pass also that a new star did appear, according to the word."
-            }
-          ]
-        },
-        {
-          "id": "pack-3-nephi-1-9-13",
-          "kind": "scripture",
-          "label": "3 Nephi 1:9–13",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/3-ne/1?lang=eng&id=p9-p13#p9",
-          "verses": [
-            {
-              "number": 9,
-              "text": "Now it came to pass that there was a day set apart by the unbelievers, that all those who believed in those traditions should be put to death except the sign should come to pass, which had been given by Samuel the prophet."
-            },
-            {
-              "number": 10,
-              "text": "Now it came to pass that when Nephi, the son of Nephi, saw this wickedness of his people, his heart was exceedingly sorrowful."
-            },
-            {
-              "number": 11,
-              "text": "And it came to pass that he went out and bowed himself down upon the earth, and cried mightily to his God in behalf of his people, yea, those who were about to be destroyed because of their faith in the tradition of their fathers."
-            },
-            {
-              "number": 12,
-              "text": "And it came to pass that he cried mightily unto the Lord all that day; and behold, the voice of the Lord came unto him, saying:"
-            },
-            {
-              "number": 13,
-              "text": "Lift up your head and be of good cheer; for behold, the time is at hand, and on this night shall the sign be given, and on the morrow come I into the world, to show unto the world that I will fulfil all that which I have caused to be spoken by the mouth of my holy prophets."
-            }
-          ]
-        },
-        {
-          "id": "pack-3-nephi-1-15-21",
-          "kind": "scripture",
-          "label": "3 Nephi 1:15–21",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/3-ne/1?lang=eng&id=p15-p21#p15",
+          "label": "3 Nephi 1:15–17",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/3-ne/1?lang=eng&id=p15-p17#p15",
           "verses": [
             {
               "number": 15,
@@ -410,22 +236,6 @@
             {
               "number": 17,
               "text": "And they began to know that the Son of God must shortly appear; yea, in fine, all the people upon the face of the whole earth from the west to the east, both in the land north and in the land south, were so exceedingly astonished that they fell to the earth."
-            },
-            {
-              "number": 18,
-              "text": "For they knew that the prophets had testified of these things for many years, and that the sign which had been given was already at hand; and they began to fear because of their iniquity and their unbelief."
-            },
-            {
-              "number": 19,
-              "text": "And it came to pass that there was no darkness in all that night, but it was as light as though it was mid-day. And it came to pass that the sun did rise in the morning again, according to its proper order; and they knew that it was the day that the Lord should be born, because of the sign which had been given."
-            },
-            {
-              "number": 20,
-              "text": "And it had come to pass, yea, all things, every whit, according to the words of the prophets."
-            },
-            {
-              "number": 21,
-              "text": "And it came to pass also that a new star did appear, according to the word."
             }
           ]
         }
@@ -433,7 +243,7 @@
       "reviewStatus": "ai-draft",
       "review": {
         "notes": [
-          "Uses Helaman 14:3, also a clue in the Book of Mormon prophets pack (Samuel the Lamanite)."
+          "A daily Groups of three (2026-12-25) uses 3 Nephi 1:19–21 for the same sign; different verses and no shared answer."
         ]
       }
     },

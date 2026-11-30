@@ -193,108 +193,77 @@
       }
     },
     {
-      "type": "who-am-i",
-      "id": "king-benjamin",
+      "type": "verse-detective",
+      "id": "king-benjamin-angel",
       "date": "2026-12-01",
       "difficulty": "easy",
-      "title": "A Book of Mormon person",
+      "title": "What an angel told a king",
       "content": {
-        "category": "person",
-        "prompt": "Who is it?",
-        "clues": [
+        "paraphrase": "An angel told King Benjamin the name of the Savior’s mother.",
+        "sourceId": "daily-mosiah-3-7-8",
+        "phrases": [
           {
-            "id": "clue-1",
-            "sourceId": "daily-mosiah-3-8",
-            "lead": "An angel told this man about the Savior:"
+            "id": "suffer",
+            "verse": 7,
+            "phrase": "he shall suffer temptations, and pain of body",
+            "feedback": "That’s what He would go through. Look for a name."
           },
           {
-            "id": "clue-2",
-            "sourceId": "daily-mosiah-2-14",
-            "lead": "He told his people:"
+            "id": "fatigue",
+            "verse": 7,
+            "phrase": "hunger, thirst, and fatigue",
+            "feedback": "That’s what He would feel. Look for someone in His family."
           },
           {
-            "id": "clue-3",
-            "sourceId": "daily-mosiah-2-17"
-          }
-        ],
-        "options": [
-          {
-            "id": "king-benjamin",
-            "text": "King Benjamin"
+            "id": "called",
+            "verse": 8,
+            "phrase": "he shall be called Jesus Christ, the Son of God",
+            "feedback": "That’s His own name. Look for someone else’s."
           },
           {
-            "id": "abinadi",
-            "text": "Abinadi",
-            "feedback": "Abinadi taught about Christ too. Read the next clue."
+            "id": "creator",
+            "verse": 8,
+            "phrase": "the Creator of all things from the beginning",
+            "feedback": "That says who He is. Look for His family."
           },
           {
-            "id": "alma",
-            "text": "Alma",
-            "feedback": "Alma also knew Christ would come. Read the next clue."
-          },
-          {
-            "id": "samuel-the-lamanite",
-            "text": "Samuel the Lamanite",
-            "feedback": "Samuel told of signs at His birth. Read the next clue."
+            "id": "mother",
+            "verse": 8,
+            "phrase": "his mother shall be called Mary"
           }
         ]
       },
       "answer": {
-        "optionId": "king-benjamin",
-        "names": [
-          "Benjamin",
-          "King Benjamin"
-        ]
+        "phraseId": "mother"
       },
-      "context": "King Benjamin gathered his people at the temple near the end of his life. He shared what an angel had told him.",
-      "explanation": "Long before Jesus was born, an angel told King Benjamin the Savior’s name and even His mother’s name. Benjamin also taught that serving others is serving God.",
+      "context": "King Benjamin gathered his people at the temple near the end of his life. He shared what an angel had told him about the Savior.",
+      "explanation": "Long before Jesus was born, an angel told King Benjamin what the Savior would be called, and even His mother’s name.",
       "references": [
-        "daily-mosiah-3-8",
-        "daily-mosiah-2-17"
+        "daily-mosiah-3-7-8"
       ],
-      "reflection": "Who could you serve this week?",
+      "reflection": "Why do you think the angel told Benjamin even His mother’s name?",
       "related": {
         "kind": "connect",
-        "id": "what-will-ye"
+        "id": "unto-us-a-child-is-born"
       },
       "concepts": [
         "jesus-christ",
-        "discipleship"
+        "revelation"
       ],
       "sources": [
         {
-          "id": "daily-mosiah-3-8",
+          "id": "daily-mosiah-3-7-8",
           "kind": "scripture",
-          "label": "Mosiah 3:8",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/3?lang=eng&id=p8#p8",
+          "label": "Mosiah 3:7–8",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/3?lang=eng&id=p7-p8#p7",
           "verses": [
+            {
+              "number": 7,
+              "text": "And lo, he shall suffer temptations, and pain of body, hunger, thirst, and fatigue, even more than man can suffer, except it be unto death; for behold, blood cometh from every pore, so great shall be his anguish for the wickedness and the abominations of his people."
+            },
             {
               "number": 8,
               "text": "And he shall be called Jesus Christ, the Son of God, the Father of heaven and earth, the Creator of all things from the beginning; and his mother shall be called Mary."
-            }
-          ]
-        },
-        {
-          "id": "daily-mosiah-2-14",
-          "kind": "scripture",
-          "label": "Mosiah 2:14",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/2?lang=eng&id=p14#p14",
-          "verses": [
-            {
-              "number": 14,
-              "text": "And even I, myself, have labored with mine own hands that I might serve you, and that ye should not be laden with taxes, and that there should nothing come upon you which was grievous to be borne—and of all these things which I have spoken, ye yourselves are witnesses this day."
-            }
-          ]
-        },
-        {
-          "id": "daily-mosiah-2-17",
-          "kind": "scripture",
-          "label": "Mosiah 2:17",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/2?lang=eng&id=p17#p17",
-          "verses": [
-            {
-              "number": 17,
-              "text": "And behold, I tell you these things that ye may learn wisdom; that ye may learn that when ye are in the service of your fellow beings ye are only in the service of your God."
             }
           ]
         }
@@ -302,14 +271,88 @@
       "reviewStatus": "ai-draft",
       "review": {
         "notes": [
+          "Mosiah 3:7 describes His suffering (“blood cometh from every pore”); shown as written, not a marked phrase.",
           "Mosiah 3:8 calls Christ “the Father of heaven and earth”; shown as written and not explained."
+        ]
+      }
+    },
+    {
+      "type": "verse-wordle",
+      "id": "isaiah-9-2",
+      "date": "2026-12-02",
+      "difficulty": "easy",
+      "title": "From Isaiah",
+      "content": {
+        "sourceId": "daily-isa-9-2-4",
+        "verse": 2,
+        "reveal": [
+          3,
+          4
+        ]
+      },
+      "answer": {
+        "word": "light"
+      },
+      "context": "Isaiah was an Old Testament prophet. He wrote this hundreds of years before Jesus was born.",
+      "explanation": "Isaiah promised that people living in darkness would see a great light. Matthew quotes these words about Jesus.",
+      "references": [
+        "daily-isa-9-2-4",
+        "daily-matt-4-16"
+      ],
+      "reflection": "Where do you see His light in your life?",
+      "related": {
+        "kind": "connect",
+        "id": "unto-us-a-child-is-born"
+      },
+      "concepts": [
+        "jesus-christ",
+        "hope"
+      ],
+      "sources": [
+        {
+          "id": "daily-isa-9-2-4",
+          "kind": "scripture",
+          "label": "Isaiah 9:2–4",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/isa/9?lang=eng&id=p2-p4#p2",
+          "verses": [
+            {
+              "number": 2,
+              "text": "The people that walked in darkness have seen a great light: they that dwell in the land of the shadow of death, upon them hath the light shined."
+            },
+            {
+              "number": 3,
+              "text": "Thou hast multiplied the nation, and not increased the joy: they joy before thee according to the joy in harvest, and as men rejoice when they divide the spoil."
+            },
+            {
+              "number": 4,
+              "text": "For thou hast broken the yoke of his burden, and the staff of his shoulder, the rod of his oppressor, as in the day of Midian."
+            }
+          ]
+        },
+        {
+          "id": "daily-matt-4-16",
+          "kind": "scripture",
+          "label": "Matthew 4:16",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/4?lang=eng&id=p16#p16",
+          "verses": [
+            {
+              "number": 16,
+              "text": "The people which sat in darkness saw great light; and to them which sat in the region and shadow of death light is sprung up."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": [
+          "Hides the word “light” in Isaiah 9:2 while it’s played; the whole verse is shown after."
         ]
       }
     },
     {
       "type": "verse-detective",
       "id": "lehi-six-hundred-years",
-      "date": "2026-12-02",
+      "date": "2026-12-03",
       "difficulty": "easy",
       "title": "A father’s prophecy",
       "content": {
@@ -389,79 +432,6 @@
       "reviewStatus": "ai-draft",
       "review": {
         "notes": []
-      }
-    },
-    {
-      "type": "verse-wordle",
-      "id": "isaiah-9-2",
-      "date": "2026-12-03",
-      "difficulty": "easy",
-      "title": "From Isaiah",
-      "content": {
-        "sourceId": "daily-isa-9-2-4",
-        "verse": 2,
-        "reveal": [
-          3,
-          4
-        ]
-      },
-      "answer": {
-        "word": "light"
-      },
-      "context": "Isaiah was an Old Testament prophet. He wrote this hundreds of years before Jesus was born.",
-      "explanation": "Isaiah promised that people living in darkness would see a great light. Matthew quotes these words about Jesus.",
-      "references": [
-        "daily-isa-9-2-4",
-        "daily-matt-4-16"
-      ],
-      "reflection": "Where do you see His light in your life?",
-      "related": {
-        "kind": "connect",
-        "id": "unto-us-a-child-is-born"
-      },
-      "concepts": [
-        "jesus-christ",
-        "hope"
-      ],
-      "sources": [
-        {
-          "id": "daily-isa-9-2-4",
-          "kind": "scripture",
-          "label": "Isaiah 9:2–4",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/isa/9?lang=eng&id=p2-p4#p2",
-          "verses": [
-            {
-              "number": 2,
-              "text": "The people that walked in darkness have seen a great light: they that dwell in the land of the shadow of death, upon them hath the light shined."
-            },
-            {
-              "number": 3,
-              "text": "Thou hast multiplied the nation, and not increased the joy: they joy before thee according to the joy in harvest, and as men rejoice when they divide the spoil."
-            },
-            {
-              "number": 4,
-              "text": "For thou hast broken the yoke of his burden, and the staff of his shoulder, the rod of his oppressor, as in the day of Midian."
-            }
-          ]
-        },
-        {
-          "id": "daily-matt-4-16",
-          "kind": "scripture",
-          "label": "Matthew 4:16",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/4?lang=eng&id=p16#p16",
-          "verses": [
-            {
-              "number": 16,
-              "text": "The people which sat in darkness saw great light; and to them which sat in the region and shadow of death light is sprung up."
-            }
-          ]
-        }
-      ],
-      "reviewStatus": "ai-draft",
-      "review": {
-        "notes": [
-          "Hides the word “light” in Isaiah 9:2 while it’s played; the whole verse is shown after."
-        ]
       }
     },
     {
@@ -672,61 +642,53 @@
       }
     },
     {
-      "type": "who-am-i",
-      "id": "david",
+      "type": "verse-detective",
+      "id": "david-anointed",
       "date": "2026-12-06",
       "difficulty": "medium",
-      "title": "An Old Testament person",
+      "title": "Sent to Bethlehem",
       "content": {
-        "category": "person",
-        "prompt": "Who is it?",
-        "clues": [
+        "paraphrase": "The Lord told Samuel that this boy was the one He had chosen.",
+        "sourceId": "daily-1-sam-16-11-13",
+        "phrases": [
           {
-            "id": "clue-1",
-            "sourceId": "daily-1-sam-16-11",
-            "lead": "A prophet asks a father about his sons:"
+            "id": "youngest",
+            "verse": 11,
+            "phrase": "There remaineth yet the youngest",
+            "feedback": "That’s Jesse talking. Look for what the Lord said."
           },
           {
-            "id": "clue-2",
-            "sourceId": "daily-1-sam-16-12"
+            "id": "sit",
+            "verse": 11,
+            "phrase": "we will not sit down till he come hither",
+            "feedback": "That’s Samuel waiting. Look for the Lord’s words."
           },
           {
-            "id": "clue-3",
-            "sourceId": "daily-1-sam-17-40",
-            "lead": "Later, facing a giant:"
-          }
-        ],
-        "options": [
-          {
-            "id": "david",
-            "text": "David"
+            "id": "ruddy",
+            "verse": 12,
+            "phrase": "he was ruddy, and withal of a beautiful countenance",
+            "feedback": "That’s how he looked. Look for what the Lord said about him."
           },
           {
-            "id": "saul",
-            "text": "Saul",
-            "feedback": "Saul was the first king, and he was tall. This one was the youngest."
+            "id": "this-is-he",
+            "verse": 12,
+            "phrase": "Arise, anoint him: for this is he"
           },
           {
-            "id": "samuel",
-            "text": "Samuel",
-            "feedback": "Samuel is the prophet in this story. Look for who he was sent to find."
-          },
-          {
-            "id": "jonathan",
-            "text": "Jonathan",
-            "feedback": "Jonathan was a king’s son. This one kept his father’s sheep."
+            "id": "spirit",
+            "verse": 13,
+            "phrase": "the Spirit of the Lord came upon David from that day forward",
+            "feedback": "That happened after. Look for the moment God chose him."
           }
         ]
       },
       "answer": {
-        "optionId": "david",
-        "names": [
-          "David"
-        ]
+        "phraseId": "this-is-he"
       },
-      "context": "The prophet Samuel was sent to Jesse’s family in Bethlehem to anoint a new king.",
-      "explanation": "Jesus was born into David’s family line, in David’s town. The angel told Mary that God would give her Son the throne of His father David.",
+      "context": "The prophet Samuel was sent to Jesse’s family in Bethlehem to anoint a new king. He met Jesse’s older sons first.",
+      "explanation": "God chose the youngest son, the one out with the sheep. Jesus was born into David’s family line, in David’s town, and the angel told Mary that God would give her Son “the throne of his father David.”",
       "references": [
+        "daily-1-sam-16-11-13",
         "daily-luke-1-32"
       ],
       "reflection": "David was the youngest, and God still chose him. When has God used someone you didn’t expect?",
@@ -740,38 +702,22 @@
       ],
       "sources": [
         {
-          "id": "daily-1-sam-16-11",
+          "id": "daily-1-sam-16-11-13",
           "kind": "scripture",
-          "label": "1 Samuel 16:11",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/1-sam/16?lang=eng&id=p11#p11",
+          "label": "1 Samuel 16:11–13",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/1-sam/16?lang=eng&id=p11-p13#p11",
           "verses": [
             {
               "number": 11,
               "text": "And Samuel said unto Jesse, Are here all thy children? And he said, There remaineth yet the youngest, and, behold, he keepeth the sheep. And Samuel said unto Jesse, Send and fetch him: for we will not sit down till he come hither."
-            }
-          ]
-        },
-        {
-          "id": "daily-1-sam-16-12",
-          "kind": "scripture",
-          "label": "1 Samuel 16:12",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/1-sam/16?lang=eng&id=p12#p12",
-          "verses": [
+            },
             {
               "number": 12,
               "text": "And he sent, and brought him in. Now he was ruddy, and withal of a beautiful countenance, and goodly to look to. And the Lord said, Arise, anoint him: for this is he."
-            }
-          ]
-        },
-        {
-          "id": "daily-1-sam-17-40",
-          "kind": "scripture",
-          "label": "1 Samuel 17:40",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/1-sam/17?lang=eng&id=p40#p40",
-          "verses": [
+            },
             {
-              "number": 40,
-              "text": "And he took his staff in his hand, and chose him five smooth stones out of the brook, and put them in a shepherd’s bag which he had, even in a scrip; and his sling was in his hand: and he drew near to the Philistine."
+              "number": 13,
+              "text": "Then Samuel took the horn of oil, and anointed him in the midst of his brethren: and the Spirit of the Lord came upon David from that day forward. So Samuel rose up, and went to Ramah."
             }
           ]
         },
@@ -871,145 +817,9 @@
       }
     },
     {
-      "type": "who-am-i",
-      "id": "zacharias",
-      "date": "2026-12-08",
-      "difficulty": "medium",
-      "title": "A New Testament person",
-      "content": {
-        "category": "person",
-        "prompt": "Who is it?",
-        "clues": [
-          {
-            "id": "clue-1",
-            "sourceId": "daily-luke-1-9",
-            "lead": "One day this man had a special job:"
-          },
-          {
-            "id": "clue-2",
-            "sourceId": "daily-luke-1-22",
-            "lead": "After an angel spoke to him:"
-          },
-          {
-            "id": "clue-3",
-            "sourceId": "daily-luke-1-63",
-            "lead": "Months later, when his son was born:"
-          }
-        ],
-        "options": [
-          {
-            "id": "zacharias",
-            "text": "Zacharias"
-          },
-          {
-            "id": "simeon",
-            "text": "Simeon",
-            "feedback": "Simeon was in the temple too, but he could still speak. Read the next clue."
-          },
-          {
-            "id": "joseph",
-            "text": "Joseph",
-            "feedback": "An angel came to Joseph in a dream, not in the temple."
-          },
-          {
-            "id": "peter",
-            "text": "Peter",
-            "feedback": "Peter was a fisherman, not a priest in the temple."
-          }
-        ]
-      },
-      "answer": {
-        "optionId": "zacharias",
-        "names": [
-          "Zacharias"
-        ]
-      },
-      "context": "Zacharias was a priest. He and his wife, Elisabeth, were old and had no children. An angel came to him in the temple.",
-      "explanation": "The angel promised Zacharias a son who would prepare the way for the Lord. Zacharias doubted and couldn’t speak until the baby was named John. Then he praised God.",
-      "references": [
-        "daily-luke-1-13",
-        "daily-luke-1-64"
-      ],
-      "reflection": "Zacharias’s first words were praise. What would you praise God for?",
-      "related": {
-        "kind": "connect",
-        "id": "good-tidings"
-      },
-      "concepts": [
-        "prayer",
-        "faith"
-      ],
-      "sources": [
-        {
-          "id": "daily-luke-1-9",
-          "kind": "scripture",
-          "label": "Luke 1:9",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/1?lang=eng&id=p9#p9",
-          "verses": [
-            {
-              "number": 9,
-              "text": "According to the custom of the priest’s office, his lot was to burn incense when he went into the temple of the Lord."
-            }
-          ]
-        },
-        {
-          "id": "daily-luke-1-22",
-          "kind": "scripture",
-          "label": "Luke 1:22",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/1?lang=eng&id=p22#p22",
-          "verses": [
-            {
-              "number": 22,
-              "text": "And when he came out, he could not speak unto them: and they perceived that he had seen a vision in the temple: for he beckoned unto them, and remained speechless."
-            }
-          ]
-        },
-        {
-          "id": "daily-luke-1-63",
-          "kind": "scripture",
-          "label": "Luke 1:63",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/1?lang=eng&id=p63#p63",
-          "verses": [
-            {
-              "number": 63,
-              "text": "And he asked for a writing table, and wrote, saying, His name is John. And they marvelled all."
-            }
-          ]
-        },
-        {
-          "id": "daily-luke-1-13",
-          "kind": "scripture",
-          "label": "Luke 1:13",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/1?lang=eng&id=p13#p13",
-          "verses": [
-            {
-              "number": 13,
-              "text": "But the angel said unto him, Fear not, Zacharias: for thy prayer is heard; and thy wife Elisabeth shall bear thee a son, and thou shalt call his name John."
-            }
-          ]
-        },
-        {
-          "id": "daily-luke-1-64",
-          "kind": "scripture",
-          "label": "Luke 1:64",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/1?lang=eng&id=p64#p64",
-          "verses": [
-            {
-              "number": 64,
-              "text": "And his mouth was opened immediately, and his tongue loosed, and he spake, and praised God."
-            }
-          ]
-        }
-      ],
-      "reviewStatus": "ai-draft",
-      "review": {
-        "notes": []
-      }
-    },
-    {
       "type": "verse-detective",
       "id": "luke-1-13-17",
-      "date": "2026-12-09",
+      "date": "2026-12-08",
       "difficulty": "medium",
       "title": "An angel’s promise",
       "content": {
@@ -1101,57 +911,52 @@
     },
     {
       "type": "verse-wordle",
-      "id": "luke-1-33",
-      "date": "2026-12-10",
-      "difficulty": "easy",
-      "title": "From Luke",
+      "id": "mosiah-3-5",
+      "date": "2026-12-09",
+      "difficulty": "medium",
+      "title": "From Mosiah",
       "content": {
-        "sourceId": "daily-luke-1-30-33",
-        "verse": 33,
+        "sourceId": "daily-mosiah-3-3-5",
+        "verse": 5,
         "reveal": [
-          32,
-          31,
-          30
+          4,
+          3
         ]
       },
       "answer": {
-        "word": "reign"
+        "word": "dwell"
       },
-      "context": "The angel Gabriel came to Mary in Nazareth.",
-      "explanation": "Gabriel told Mary her Son would be great, and His kingdom would never end.",
+      "context": "An angel told King Benjamin about the Savior’s coming, and Benjamin taught it to his people.",
+      "explanation": "The angel said the Lord would come down from heaven, live among people, and heal them. A few verses later the angel gives His name: Jesus Christ.",
       "references": [
-        "daily-luke-1-30-33"
+        "daily-mosiah-3-3-5"
       ],
-      "reflection": "What does a kingdom with no end mean to you?",
+      "reflection": "Which of His miracles means the most to you?",
       "related": {
         "kind": "connect",
-        "id": "unto-us-a-child-is-born"
+        "id": "be-thou-clean"
       },
       "concepts": [
         "jesus-christ"
       ],
       "sources": [
         {
-          "id": "daily-luke-1-30-33",
+          "id": "daily-mosiah-3-3-5",
           "kind": "scripture",
-          "label": "Luke 1:30–33",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/1?lang=eng&id=p30-p33#p30",
+          "label": "Mosiah 3:3–5",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/3?lang=eng&id=p3-p5#p3",
           "verses": [
             {
-              "number": 30,
-              "text": "And the angel said unto her, Fear not, Mary: for thou hast found favour with God."
+              "number": 3,
+              "text": "And he said unto me: Awake, and hear the words which I shall tell thee; for behold, I am come to declare unto you the glad tidings of great joy."
             },
             {
-              "number": 31,
-              "text": "And, behold, thou shalt conceive in thy womb, and bring forth a son, and shalt call his name Jesus."
+              "number": 4,
+              "text": "For the Lord hath heard thy prayers, and hath judged of thy righteousness, and hath sent me to declare unto thee that thou mayest rejoice; and that thou mayest declare unto thy people, that they may also be filled with joy."
             },
             {
-              "number": 32,
-              "text": "He shall be great, and shall be called the Son of the Highest: and the Lord God shall give unto him the throne of his father David:"
-            },
-            {
-              "number": 33,
-              "text": "And he shall reign over the house of Jacob for ever; and of his kingdom there shall be no end."
+              "number": 5,
+              "text": "For behold, the time cometh, and is not far distant, that with power, the Lord Omnipotent who reigneth, who was, and is from all eternity to all eternity, shall come down from heaven among the children of men, and shall dwell in a tabernacle of clay, and shall go forth amongst men, working mighty miracles, such as healing the sick, raising the dead, causing the lame to walk, the blind to receive their sight, and the deaf to hear, and curing all manner of diseases."
             }
           ]
         }
@@ -1159,8 +964,106 @@
       "reviewStatus": "ai-draft",
       "review": {
         "notes": [
-          "Hides the word “reign” in Luke 1:33 while it’s played; the whole verse is shown after."
+          "Hides the word “dwell” in Mosiah 3:5 while it’s played; the whole verse is shown after."
         ]
+      }
+    },
+    {
+      "type": "verse-detective",
+      "id": "zacharias-asks",
+      "date": "2026-12-10",
+      "difficulty": "medium",
+      "title": "Too good to believe",
+      "content": {
+        "paraphrase": "Zacharias wanted proof before he would believe the angel.",
+        "sourceId": "daily-luke-1-18-20",
+        "phrases": [
+          {
+            "id": "whereby",
+            "verse": 18,
+            "phrase": "Whereby shall I know this?"
+          },
+          {
+            "id": "old",
+            "verse": 18,
+            "phrase": "for I am an old man",
+            "feedback": "That’s why it seemed impossible. Look for what he asked for."
+          },
+          {
+            "id": "gabriel",
+            "verse": 19,
+            "phrase": "I am Gabriel, that stand in the presence of God",
+            "feedback": "That’s the angel speaking. Look for what Zacharias asked."
+          },
+          {
+            "id": "tidings",
+            "verse": 19,
+            "phrase": "to shew thee these glad tidings",
+            "feedback": "That’s why the angel came. Look for Zacharias’s question."
+          },
+          {
+            "id": "dumb",
+            "verse": 20,
+            "phrase": "thou shalt be dumb, and not able to speak",
+            "feedback": "That’s what happened next. Look for what Zacharias asked first."
+          }
+        ]
+      },
+      "answer": {
+        "phraseId": "whereby"
+      },
+      "context": "The angel had just told Zacharias that his prayer was heard: he and Elisabeth, both old, would have a son.",
+      "explanation": "Zacharias asked for a sign. The angel, Gabriel, gave him one: he couldn’t speak until the promise came true. When his son was born and named John, he spoke again and praised God.",
+      "references": [
+        "daily-luke-1-18-20",
+        "daily-luke-1-64"
+      ],
+      "reflection": "When is it hard for you to believe a promise from God?",
+      "related": {
+        "kind": "connect",
+        "id": "good-tidings"
+      },
+      "concepts": [
+        "prayer",
+        "faith"
+      ],
+      "sources": [
+        {
+          "id": "daily-luke-1-18-20",
+          "kind": "scripture",
+          "label": "Luke 1:18–20",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/1?lang=eng&id=p18-p20#p18",
+          "verses": [
+            {
+              "number": 18,
+              "text": "And Zacharias said unto the angel, Whereby shall I know this? for I am an old man, and my wife well stricken in years."
+            },
+            {
+              "number": 19,
+              "text": "And the angel answering said unto him, I am Gabriel, that stand in the presence of God; and am sent to speak unto thee, and to shew thee these glad tidings."
+            },
+            {
+              "number": 20,
+              "text": "And, behold, thou shalt be dumb, and not able to speak, until the day that these things shall be performed, because thou believest not my words, which shall be fulfilled in their season."
+            }
+          ]
+        },
+        {
+          "id": "daily-luke-1-64",
+          "kind": "scripture",
+          "label": "Luke 1:64",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/1?lang=eng&id=p64#p64",
+          "verses": [
+            {
+              "number": 64,
+              "text": "And his mouth was opened immediately, and his tongue loosed, and he spake, and praised God."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": []
       }
     },
     {
@@ -1303,399 +1206,41 @@
     },
     {
       "type": "verse-wordle",
-      "id": "matthew-1-20",
+      "id": "luke-1-33",
       "date": "2026-12-12",
       "difficulty": "easy",
-      "title": "From Matthew",
-      "content": {
-        "sourceId": "daily-matt-1-18-20",
-        "verse": 20,
-        "reveal": [
-          19,
-          18
-        ]
-      },
-      "answer": {
-        "word": "dream"
-      },
-      "context": "Joseph was engaged to Mary when he learned she was going to have a baby.",
-      "explanation": "Joseph was a good man and wanted to be kind to Mary. An angel told him not to be afraid. When he woke up, he did what the angel said.",
-      "references": [
-        "daily-matt-1-18-20",
-        "daily-matt-1-24"
-      ],
-      "reflection": "Joseph obeyed right away. What helps you act on what God wants?",
-      "related": {
-        "kind": "connect",
-        "id": "not-my-will"
-      },
-      "concepts": [
-        "personal-revelation",
-        "faith"
-      ],
-      "sources": [
-        {
-          "id": "daily-matt-1-18-20",
-          "kind": "scripture",
-          "label": "Matthew 1:18–20",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/1?lang=eng&id=p18-p20#p18",
-          "verses": [
-            {
-              "number": 18,
-              "text": "¶ Now the birth of Jesus Christ was on this wise: When as his mother Mary was espoused to Joseph, before they came together, she was found with child of the Holy Ghost."
-            },
-            {
-              "number": 19,
-              "text": "Then Joseph her husband, being a just man, and not willing to make her a publick example, was minded to put her away privily."
-            },
-            {
-              "number": 20,
-              "text": "But while he thought on these things, behold, the angel of the Lord appeared unto him in a dream, saying, Joseph, thou son of David, fear not to take unto thee Mary thy wife: for that which is conceived in her is of the Holy Ghost."
-            }
-          ]
-        },
-        {
-          "id": "daily-matt-1-24",
-          "kind": "scripture",
-          "label": "Matthew 1:24",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/1?lang=eng&id=p24#p24",
-          "verses": [
-            {
-              "number": 24,
-              "text": "Then Joseph being raised from sleep did as the angel of the Lord had bidden him, and took unto him his wife:"
-            }
-          ]
-        }
-      ],
-      "reviewStatus": "ai-draft",
-      "review": {
-        "notes": [
-          "Hides the word “dream” in Matthew 1:20 while it’s played; the whole verse is shown after.",
-          "Matthew 1:18–19 (Joseph thinking of ending the engagement) is shown as written; the explanation keeps to what the verses say."
-        ]
-      }
-    },
-    {
-      "type": "who-am-i",
-      "id": "elisabeth",
-      "date": "2026-12-13",
-      "difficulty": "medium",
-      "title": "A New Testament person",
-      "content": {
-        "category": "person",
-        "prompt": "Who is it?",
-        "clues": [
-          {
-            "id": "clue-1",
-            "sourceId": "daily-luke-1-25",
-            "lead": "A woman says this after years of waiting:"
-          },
-          {
-            "id": "clue-2",
-            "sourceId": "daily-luke-1-43",
-            "lead": "When a relative came to visit, she said:"
-          },
-          {
-            "id": "clue-3",
-            "sourceId": "daily-luke-1-60",
-            "lead": "When it was time to name her baby:"
-          }
-        ],
-        "options": [
-          {
-            "id": "elisabeth",
-            "text": "Elisabeth"
-          },
-          {
-            "id": "mary",
-            "text": "Mary",
-            "feedback": "Mary is the relative who came to visit. Read the clues again."
-          },
-          {
-            "id": "sarah",
-            "text": "Sarah",
-            "feedback": "Sarah also waited many years for a son, but long before. Read the next clue."
-          },
-          {
-            "id": "hannah",
-            "text": "Hannah",
-            "feedback": "Hannah prayed for a son too. Her son was Samuel."
-          }
-        ]
-      },
-      "answer": {
-        "optionId": "elisabeth",
-        "names": [
-          "Elisabeth",
-          "Elizabeth"
-        ]
-      },
-      "context": "Elisabeth was Zacharias’s wife and Mary’s cousin. She was old when her son John was born.",
-      "explanation": "Elisabeth was filled with the Holy Ghost and knew Mary’s baby would be the Lord. Even before He was born, she called Him “my Lord.”",
-      "references": [
-        "daily-luke-1-41-43"
-      ],
-      "reflection": "Elisabeth was happy for Mary. Who could you be happy for this week?",
-      "related": {
-        "kind": "connect",
-        "id": "good-tidings"
-      },
-      "concepts": [
-        "holy-ghost",
-        "testimony"
-      ],
-      "sources": [
-        {
-          "id": "daily-luke-1-25",
-          "kind": "scripture",
-          "label": "Luke 1:25",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/1?lang=eng&id=p25#p25",
-          "verses": [
-            {
-              "number": 25,
-              "text": "Thus hath the Lord dealt with me in the days wherein he looked on me, to take away my reproach among men."
-            }
-          ]
-        },
-        {
-          "id": "daily-luke-1-43",
-          "kind": "scripture",
-          "label": "Luke 1:43",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/1?lang=eng&id=p43#p43",
-          "verses": [
-            {
-              "number": 43,
-              "text": "And whence is this to me, that the mother of my Lord should come to me?"
-            }
-          ]
-        },
-        {
-          "id": "daily-luke-1-60",
-          "kind": "scripture",
-          "label": "Luke 1:60",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/1?lang=eng&id=p60#p60",
-          "verses": [
-            {
-              "number": 60,
-              "text": "And his mother answered and said, Not so; but he shall be called John."
-            }
-          ]
-        },
-        {
-          "id": "daily-luke-1-41-43",
-          "kind": "scripture",
-          "label": "Luke 1:41–43",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/1?lang=eng&id=p41-p43#p41",
-          "verses": [
-            {
-              "number": 41,
-              "text": "And it came to pass, that, when Elisabeth heard the salutation of Mary, the babe leaped in her womb; and Elisabeth was filled with the Holy Ghost:"
-            },
-            {
-              "number": 42,
-              "text": "And she spake out with a loud voice, and said, Blessed art thou among women, and blessed is the fruit of thy womb."
-            },
-            {
-              "number": 43,
-              "text": "And whence is this to me, that the mother of my Lord should come to me?"
-            }
-          ]
-        }
-      ],
-      "reviewStatus": "ai-draft",
-      "review": {
-        "notes": []
-      }
-    },
-    {
-      "type": "verse-wordle",
-      "id": "luke-1-79",
-      "date": "2026-12-14",
-      "difficulty": "medium",
       "title": "From Luke",
       "content": {
-        "sourceId": "daily-luke-1-76-79",
-        "verse": 79,
+        "sourceId": "daily-luke-1-30-33",
+        "verse": 33,
         "reveal": [
-          78,
-          77,
-          76
+          32,
+          31,
+          30
         ]
       },
       "answer": {
-        "word": "guide"
+        "word": "reign"
       },
-      "context": "When his son John was born, Zacharias could speak again. Filled with the Holy Ghost, he praised God.",
-      "explanation": "Zacharias said his son would prepare the way for the Lord, who would bring light to people in darkness and lead them to peace.",
+      "context": "The angel Gabriel came to Mary in Nazareth.",
+      "explanation": "Gabriel told Mary her Son would be great, and His kingdom would never end.",
       "references": [
-        "daily-luke-1-76-79"
+        "daily-luke-1-30-33"
       ],
-      "reflection": "Where do you need the Lord to guide your feet?",
+      "reflection": "What does a kingdom with no end mean to you?",
       "related": {
         "kind": "connect",
-        "id": "look-unto-me"
+        "id": "unto-us-a-child-is-born"
       },
       "concepts": [
-        "jesus-christ",
-        "hope"
-      ],
-      "sources": [
-        {
-          "id": "daily-luke-1-76-79",
-          "kind": "scripture",
-          "label": "Luke 1:76–79",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/1?lang=eng&id=p76-p79#p76",
-          "verses": [
-            {
-              "number": 76,
-              "text": "And thou, child, shalt be called the prophet of the Highest: for thou shalt go before the face of the Lord to prepare his ways;"
-            },
-            {
-              "number": 77,
-              "text": "To give knowledge of salvation unto his people by the remission of their sins,"
-            },
-            {
-              "number": 78,
-              "text": "Through the tender mercy of our God; whereby the dayspring from on high hath visited us,"
-            },
-            {
-              "number": 79,
-              "text": "To give light to them that sit in darkness and in the shadow of death, to guide our feet into the way of peace."
-            }
-          ]
-        }
-      ],
-      "reviewStatus": "ai-draft",
-      "review": {
-        "notes": [
-          "Hides the word “guide” in Luke 1:79 while it’s played; the whole verse is shown after."
-        ]
-      }
-    },
-    {
-      "type": "who-am-i",
-      "id": "mary",
-      "date": "2026-12-15",
-      "difficulty": "easy",
-      "title": "A woman in the Christmas story",
-      "content": {
-        "category": "person",
-        "prompt": "Who is it?",
-        "clues": [
-          {
-            "id": "clue-1",
-            "sourceId": "daily-luke-1-47",
-            "lead": "A young woman says:"
-          },
-          {
-            "id": "clue-2",
-            "sourceId": "daily-luke-1-28",
-            "lead": "Earlier, an angel greeted her:"
-          },
-          {
-            "id": "clue-3",
-            "sourceId": "daily-1-nephi-11-18",
-            "lead": "Long before, an angel showed Nephi a virgin in a vision and said:"
-          },
-          {
-            "id": "clue-4",
-            "sourceId": "daily-luke-2-7",
-            "lead": "In Bethlehem:"
-          }
-        ],
-        "options": [
-          {
-            "id": "mary",
-            "text": "Mary"
-          },
-          {
-            "id": "elisabeth",
-            "text": "Elisabeth",
-            "feedback": "Elisabeth was the mother of John the Baptist. Read the clue from Bethlehem."
-          },
-          {
-            "id": "anna",
-            "text": "Anna",
-            "feedback": "Anna was a prophetess at the temple. Read the clue from Bethlehem."
-          },
-          {
-            "id": "hannah",
-            "text": "Hannah",
-            "feedback": "Hannah lived in the Old Testament, long before this. Read the clue from Bethlehem."
-          }
-        ]
-      },
-      "answer": {
-        "optionId": "mary",
-        "names": [
-          "Mary"
-        ]
-      },
-      "context": "An angel told Mary she would have a son, the Son of God, and that she would call His name Jesus.",
-      "explanation": "Mary didn’t know how it could happen, but she told the angel, be it unto me according to thy word. Nephi had seen her in a vision long before.",
-      "references": [
-        "daily-luke-1-30-38",
-        "daily-luke-2-4-7"
-      ],
-      "reflection": "Mary trusted the Lord before she understood everything. What helps you trust Him?",
-      "concepts": [
-        "faith",
         "jesus-christ"
       ],
       "sources": [
         {
-          "id": "daily-luke-1-47",
+          "id": "daily-luke-1-30-33",
           "kind": "scripture",
-          "label": "Luke 1:47",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/1?lang=eng&id=p47#p47",
-          "verses": [
-            {
-              "number": 47,
-              "text": "And my spirit hath rejoiced in God my Saviour."
-            }
-          ]
-        },
-        {
-          "id": "daily-luke-1-28",
-          "kind": "scripture",
-          "label": "Luke 1:28",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/1?lang=eng&id=p28#p28",
-          "verses": [
-            {
-              "number": 28,
-              "text": "And the angel came in unto her, and said, Hail, thou that art highly favoured, the Lord is with thee: blessed art thou among women."
-            }
-          ]
-        },
-        {
-          "id": "daily-1-nephi-11-18",
-          "kind": "scripture",
-          "label": "1 Nephi 11:18",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/1-ne/11?lang=eng&id=p18#p18",
-          "verses": [
-            {
-              "number": 18,
-              "text": "And he said unto me: Behold, the virgin whom thou seest is the mother of the Son of God, after the manner of the flesh."
-            }
-          ]
-        },
-        {
-          "id": "daily-luke-2-7",
-          "kind": "scripture",
-          "label": "Luke 2:7",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/2?lang=eng&id=p7#p7",
-          "verses": [
-            {
-              "number": 7,
-              "text": "And she brought forth her firstborn son, and wrapped him in swaddling clothes, and laid him in a manger; because there was no room for them in the inn."
-            }
-          ]
-        },
-        {
-          "id": "daily-luke-1-30-38",
-          "kind": "scripture",
-          "label": "Luke 1:30–38",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/1?lang=eng&id=p30-p38#p30",
+          "label": "Luke 1:30–33",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/1?lang=eng&id=p30-p33#p30",
           "verses": [
             {
               "number": 30,
@@ -1712,7 +1257,82 @@
             {
               "number": 33,
               "text": "And he shall reign over the house of Jacob for ever; and of his kingdom there shall be no end."
-            },
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": [
+          "Hides the word “reign” in Luke 1:33 while it’s played; the whole verse is shown after."
+        ]
+      }
+    },
+    {
+      "type": "verse-detective",
+      "id": "mary-answers",
+      "date": "2026-12-13",
+      "difficulty": "easy",
+      "title": "A visit from Gabriel",
+      "content": {
+        "paraphrase": "Mary said yes to what the angel told her.",
+        "sourceId": "daily-luke-1-34-38",
+        "phrases": [
+          {
+            "id": "how",
+            "verse": 34,
+            "phrase": "How shall this be",
+            "feedback": "That’s Mary’s question. Look for her answer."
+          },
+          {
+            "id": "holy-ghost",
+            "verse": 35,
+            "phrase": "The Holy Ghost shall come upon thee",
+            "feedback": "That’s the angel explaining. Look for what Mary said back."
+          },
+          {
+            "id": "cousin",
+            "verse": 36,
+            "phrase": "thy cousin Elisabeth",
+            "feedback": "That’s news about Elisabeth. Look for Mary’s answer."
+          },
+          {
+            "id": "impossible",
+            "verse": 37,
+            "phrase": "with God nothing shall be impossible",
+            "feedback": "That’s the angel’s promise. Look for Mary’s reply."
+          },
+          {
+            "id": "word",
+            "verse": 38,
+            "phrase": "be it unto me according to thy word"
+          }
+        ]
+      },
+      "answer": {
+        "phraseId": "word"
+      },
+      "context": "The angel Gabriel had told Mary she would have a son, the Son of God, and call His name Jesus.",
+      "explanation": "Mary didn’t know how it could happen, but she trusted God: “Behold the handmaid of the Lord; be it unto me according to thy word.”",
+      "references": [
+        "daily-luke-1-34-38"
+      ],
+      "reflection": "Mary trusted the Lord before she understood everything. What helps you trust Him?",
+      "related": {
+        "kind": "connect",
+        "id": "he-loveth-his-children"
+      },
+      "concepts": [
+        "faith",
+        "jesus-christ"
+      ],
+      "sources": [
+        {
+          "id": "daily-luke-1-34-38",
+          "kind": "scripture",
+          "label": "Luke 1:34–38",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/1?lang=eng&id=p34-p38#p34",
+          "verses": [
             {
               "number": 34,
               "text": "Then said Mary unto the angel, How shall this be, seeing I know not a man?"
@@ -1734,28 +1354,167 @@
               "text": "And Mary said, Behold the handmaid of the Lord; be it unto me according to thy word. And the angel departed from her."
             }
           ]
-        },
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": []
+      }
+    },
+    {
+      "type": "verse-wordle",
+      "id": "1-john-4-9",
+      "date": "2026-12-14",
+      "difficulty": "easy",
+      "title": "From 1 John",
+      "content": {
+        "sourceId": "daily-1-jn-4-7-11",
+        "verse": 9,
+        "reveal": [
+          10,
+          8,
+          7,
+          11
+        ]
+      },
+      "answer": {
+        "word": "world"
+      },
+      "context": "The Apostle John wrote this letter to early Christians.",
+      "explanation": "God showed His love by sending His Son into the world, so we could live through Him. Christmas is a gift from the Father.",
+      "references": [
+        "daily-1-jn-4-7-11"
+      ],
+      "reflection": "How does knowing God sent His Son help you feel His love?",
+      "related": {
+        "kind": "connect",
+        "id": "god-so-loved-the-world"
+      },
+      "concepts": [
+        "love-of-god",
+        "heavenly-father"
+      ],
+      "sources": [
         {
-          "id": "daily-luke-2-4-7",
+          "id": "daily-1-jn-4-7-11",
           "kind": "scripture",
-          "label": "Luke 2:4–7",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/2?lang=eng&id=p4-p7#p4",
+          "label": "1 John 4:7–11",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/1-jn/4?lang=eng&id=p7-p11#p7",
           "verses": [
             {
-              "number": 4,
-              "text": "And Joseph also went up from Galilee, out of the city of Nazareth, into Judæa, unto the city of David, which is called Bethlehem; (because he was of the house and lineage of David:)"
-            },
-            {
-              "number": 5,
-              "text": "To be taxed with Mary his espoused wife, being great with child."
-            },
-            {
-              "number": 6,
-              "text": "And so it was, that, while they were there, the days were accomplished that she should be delivered."
-            },
-            {
               "number": 7,
-              "text": "And she brought forth her firstborn son, and wrapped him in swaddling clothes, and laid him in a manger; because there was no room for them in the inn."
+              "text": "Beloved, let us love one another: for love is of God; and every one that loveth is born of God, and knoweth God."
+            },
+            {
+              "number": 8,
+              "text": "He that loveth not knoweth not God; for God is love."
+            },
+            {
+              "number": 9,
+              "text": "In this was manifested the love of God toward us, because that God sent his only begotten Son into the world, that we might live through him."
+            },
+            {
+              "number": 10,
+              "text": "Herein is love, not that we loved God, but that he loved us, and sent his Son to be the propitiation for our sins."
+            },
+            {
+              "number": 11,
+              "text": "Beloved, if God so loved us, we ought also to love one another."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": [
+          "Hides the word “world” in 1 John 4:9 while it’s played; the whole verse is shown after."
+        ]
+      }
+    },
+    {
+      "type": "verse-detective",
+      "id": "elisabeth-knew",
+      "date": "2026-12-15",
+      "difficulty": "medium",
+      "title": "A cousin’s visit",
+      "content": {
+        "paraphrase": "Elisabeth couldn’t believe who had come to visit her.",
+        "sourceId": "daily-luke-1-41-45",
+        "phrases": [
+          {
+            "id": "leaped",
+            "verse": 41,
+            "phrase": "the babe leaped in her womb",
+            "feedback": "That’s what her baby did. Look for what Elisabeth said about her visitor."
+          },
+          {
+            "id": "filled",
+            "verse": 41,
+            "phrase": "Elisabeth was filled with the Holy Ghost",
+            "feedback": "That’s how she knew. Look for what she said."
+          },
+          {
+            "id": "blessed",
+            "verse": 42,
+            "phrase": "Blessed art thou among women",
+            "feedback": "That’s a blessing for Mary. Look for Elisabeth’s surprise."
+          },
+          {
+            "id": "mother",
+            "verse": 43,
+            "phrase": "the mother of my Lord should come to me"
+          },
+          {
+            "id": "believed",
+            "verse": 45,
+            "phrase": "blessed is she that believed",
+            "feedback": "That’s about Mary’s faith. Look for who came to visit."
+          }
+        ]
+      },
+      "answer": {
+        "phraseId": "mother"
+      },
+      "context": "Mary went to visit her cousin Elisabeth, who was expecting a baby too.",
+      "explanation": "Elisabeth was filled with the Holy Ghost and knew Mary’s baby would be the Lord. Even before He was born, she called Him “my Lord.”",
+      "references": [
+        "daily-luke-1-41-45"
+      ],
+      "reflection": "Elisabeth was happy for Mary. Who could you be happy for this week?",
+      "related": {
+        "kind": "connect",
+        "id": "good-tidings"
+      },
+      "concepts": [
+        "holy-ghost",
+        "testimony"
+      ],
+      "sources": [
+        {
+          "id": "daily-luke-1-41-45",
+          "kind": "scripture",
+          "label": "Luke 1:41–45",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/1?lang=eng&id=p41-p45#p41",
+          "verses": [
+            {
+              "number": 41,
+              "text": "And it came to pass, that, when Elisabeth heard the salutation of Mary, the babe leaped in her womb; and Elisabeth was filled with the Holy Ghost:"
+            },
+            {
+              "number": 42,
+              "text": "And she spake out with a loud voice, and said, Blessed art thou among women, and blessed is the fruit of thy womb."
+            },
+            {
+              "number": 43,
+              "text": "And whence is this to me, that the mother of my Lord should come to me?"
+            },
+            {
+              "number": 44,
+              "text": "For, lo, as soon as the voice of thy salutation sounded in mine ears, the babe leaped in my womb for joy."
+            },
+            {
+              "number": 45,
+              "text": "And blessed is she that believed: for there shall be a performance of those things which were told her from the Lord."
             }
           ]
         }
@@ -1766,9 +1525,74 @@
       }
     },
     {
+      "type": "verse-wordle",
+      "id": "john-1-14",
+      "date": "2026-12-16",
+      "difficulty": "medium",
+      "title": "From John",
+      "content": {
+        "sourceId": "daily-john-1-11-14",
+        "verse": 14,
+        "reveal": [
+          12,
+          11,
+          13
+        ]
+      },
+      "answer": {
+        "word": "grace"
+      },
+      "context": "The Gospel of John begins before Bethlehem, with Jesus as “the Word” who was with God.",
+      "explanation": "God’s Son came to earth and lived among us, full of grace and truth. John and others saw His glory.",
+      "references": [
+        "daily-john-1-11-14"
+      ],
+      "reflection": "What does “full of grace” mean to you?",
+      "related": {
+        "kind": "connect",
+        "id": "a-high-priest-who-understands"
+      },
+      "concepts": [
+        "jesus-christ",
+        "grace"
+      ],
+      "sources": [
+        {
+          "id": "daily-john-1-11-14",
+          "kind": "scripture",
+          "label": "John 1:11–14",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/john/1?lang=eng&id=p11-p14#p11",
+          "verses": [
+            {
+              "number": 11,
+              "text": "He came unto his own, and his own received him not."
+            },
+            {
+              "number": 12,
+              "text": "But as many as received him, to them gave he power to become the sons of God, even to them that believe on his name:"
+            },
+            {
+              "number": 13,
+              "text": "Which were born, not of blood, nor of the will of the flesh, nor of the will of man, but of God."
+            },
+            {
+              "number": 14,
+              "text": "And the Word was made flesh, and dwelt among us, (and we beheld his glory, the glory as of the only begotten of the Father,) full of grace and truth."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": [
+          "Hides the word “grace” in John 1:14 while it’s played; the whole verse is shown after."
+        ]
+      }
+    },
+    {
       "type": "verse-detective",
       "id": "luke-1-46-50",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "difficulty": "medium",
       "title": "Mary’s song",
       "content": {
@@ -1856,65 +1680,6 @@
       "reviewStatus": "ai-draft",
       "review": {
         "notes": []
-      }
-    },
-    {
-      "type": "verse-wordle",
-      "id": "mosiah-3-5",
-      "date": "2026-12-17",
-      "difficulty": "medium",
-      "title": "From Mosiah",
-      "content": {
-        "sourceId": "daily-mosiah-3-3-5",
-        "verse": 5,
-        "reveal": [
-          4,
-          3
-        ]
-      },
-      "answer": {
-        "word": "dwell"
-      },
-      "context": "An angel told King Benjamin about the Savior’s coming, and Benjamin taught it to his people.",
-      "explanation": "The angel said the Lord would come down from heaven, live among people, and heal them. A few verses later the angel gives His name: Jesus Christ.",
-      "references": [
-        "daily-mosiah-3-3-5"
-      ],
-      "reflection": "Which of His miracles means the most to you?",
-      "related": {
-        "kind": "connect",
-        "id": "be-thou-clean"
-      },
-      "concepts": [
-        "jesus-christ"
-      ],
-      "sources": [
-        {
-          "id": "daily-mosiah-3-3-5",
-          "kind": "scripture",
-          "label": "Mosiah 3:3–5",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/3?lang=eng&id=p3-p5#p3",
-          "verses": [
-            {
-              "number": 3,
-              "text": "And he said unto me: Awake, and hear the words which I shall tell thee; for behold, I am come to declare unto you the glad tidings of great joy."
-            },
-            {
-              "number": 4,
-              "text": "For the Lord hath heard thy prayers, and hath judged of thy righteousness, and hath sent me to declare unto thee that thou mayest rejoice; and that thou mayest declare unto thy people, that they may also be filled with joy."
-            },
-            {
-              "number": 5,
-              "text": "For behold, the time cometh, and is not far distant, that with power, the Lord Omnipotent who reigneth, who was, and is from all eternity to all eternity, shall come down from heaven among the children of men, and shall dwell in a tabernacle of clay, and shall go forth amongst men, working mighty miracles, such as healing the sick, raising the dead, causing the lame to walk, the blind to receive their sight, and the deaf to hear, and curing all manner of diseases."
-            }
-          ]
-        }
-      ],
-      "reviewStatus": "ai-draft",
-      "review": {
-        "notes": [
-          "Hides the word “dwell” in Mosiah 3:5 while it’s played; the whole verse is shown after."
-        ]
       }
     },
     {
@@ -2074,63 +1839,66 @@
     },
     {
       "type": "verse-wordle",
-      "id": "1-john-4-9",
+      "id": "matthew-1-20",
       "date": "2026-12-19",
       "difficulty": "easy",
-      "title": "From 1 John",
+      "title": "From Matthew",
       "content": {
-        "sourceId": "daily-1-jn-4-7-11",
-        "verse": 9,
+        "sourceId": "daily-matt-1-18-20",
+        "verse": 20,
         "reveal": [
-          10,
-          8,
-          7,
-          11
+          19,
+          18
         ]
       },
       "answer": {
-        "word": "world"
+        "word": "dream"
       },
-      "context": "The Apostle John wrote this letter to early Christians.",
-      "explanation": "God showed His love by sending His Son into the world, so we could live through Him. Christmas is a gift from the Father.",
+      "context": "Joseph was engaged to Mary when he learned she was going to have a baby.",
+      "explanation": "Joseph was a good man and wanted to be kind to Mary. An angel told him not to be afraid. When he woke up, he did what the angel said.",
       "references": [
-        "daily-1-jn-4-7-11"
+        "daily-matt-1-18-20",
+        "daily-matt-1-24"
       ],
-      "reflection": "How does knowing God sent His Son help you feel His love?",
+      "reflection": "Joseph obeyed right away. What helps you act on what God wants?",
       "related": {
         "kind": "connect",
-        "id": "god-so-loved-the-world"
+        "id": "not-my-will"
       },
       "concepts": [
-        "love-of-god",
-        "heavenly-father"
+        "personal-revelation",
+        "faith"
       ],
       "sources": [
         {
-          "id": "daily-1-jn-4-7-11",
+          "id": "daily-matt-1-18-20",
           "kind": "scripture",
-          "label": "1 John 4:7–11",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/1-jn/4?lang=eng&id=p7-p11#p7",
+          "label": "Matthew 1:18–20",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/1?lang=eng&id=p18-p20#p18",
           "verses": [
             {
-              "number": 7,
-              "text": "Beloved, let us love one another: for love is of God; and every one that loveth is born of God, and knoweth God."
+              "number": 18,
+              "text": "¶ Now the birth of Jesus Christ was on this wise: When as his mother Mary was espoused to Joseph, before they came together, she was found with child of the Holy Ghost."
             },
             {
-              "number": 8,
-              "text": "He that loveth not knoweth not God; for God is love."
+              "number": 19,
+              "text": "Then Joseph her husband, being a just man, and not willing to make her a publick example, was minded to put her away privily."
             },
             {
-              "number": 9,
-              "text": "In this was manifested the love of God toward us, because that God sent his only begotten Son into the world, that we might live through him."
-            },
+              "number": 20,
+              "text": "But while he thought on these things, behold, the angel of the Lord appeared unto him in a dream, saying, Joseph, thou son of David, fear not to take unto thee Mary thy wife: for that which is conceived in her is of the Holy Ghost."
+            }
+          ]
+        },
+        {
+          "id": "daily-matt-1-24",
+          "kind": "scripture",
+          "label": "Matthew 1:24",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/1?lang=eng&id=p24#p24",
+          "verses": [
             {
-              "number": 10,
-              "text": "Herein is love, not that we loved God, but that he loved us, and sent his Son to be the propitiation for our sins."
-            },
-            {
-              "number": 11,
-              "text": "Beloved, if God so loved us, we ought also to love one another."
+              "number": 24,
+              "text": "Then Joseph being raised from sleep did as the angel of the Lord had bidden him, and took unto him his wife:"
             }
           ]
         }
@@ -2138,67 +1906,59 @@
       "reviewStatus": "ai-draft",
       "review": {
         "notes": [
-          "Hides the word “world” in 1 John 4:9 while it’s played; the whole verse is shown after."
+          "Hides the word “dream” in Matthew 1:20 while it’s played; the whole verse is shown after.",
+          "Matthew 1:18–19 (Joseph thinking of ending the engagement) is shown as written; the explanation keeps to what the verses say."
         ]
       }
     },
     {
-      "type": "who-am-i",
-      "id": "joseph",
+      "type": "verse-detective",
+      "id": "joseph-obeyed",
       "date": "2026-12-20",
       "difficulty": "easy",
-      "title": "A New Testament person",
+      "title": "After the dream",
       "content": {
-        "category": "person",
-        "prompt": "Who is it?",
-        "clues": [
+        "paraphrase": "Joseph did exactly what the angel told him to do.",
+        "sourceId": "daily-matt-1-24-25",
+        "phrases": [
           {
-            "id": "clue-1",
-            "sourceId": "daily-matt-2-14",
-            "lead": "Warned by an angel, this man:"
+            "id": "sleep",
+            "verse": 24,
+            "phrase": "being raised from sleep",
+            "feedback": "That’s when it happened. Look for what he did."
           },
           {
-            "id": "clue-2",
-            "sourceId": "daily-luke-2-48",
-            "lead": "When twelve-year-old Jesus stayed behind at the temple, His mother said:"
+            "id": "bidden",
+            "verse": 24,
+            "phrase": "did as the angel of the Lord had bidden him"
           },
           {
-            "id": "clue-3",
-            "sourceId": "daily-matt-13-55",
-            "lead": "People in His hometown asked about Jesus:"
-          }
-        ],
-        "options": [
-          {
-            "id": "joseph",
-            "text": "Joseph"
+            "id": "wife",
+            "verse": 24,
+            "phrase": "took unto him his wife",
+            "feedback": "That’s one thing he did. Look for the words that say he obeyed."
           },
           {
-            "id": "zacharias",
-            "text": "Zacharias",
-            "feedback": "Zacharias was John’s father. Read the next clue."
+            "id": "firstborn",
+            "verse": 25,
+            "phrase": "her firstborn son",
+            "feedback": "That’s about the baby. Look for what Joseph did."
           },
           {
-            "id": "simeon",
-            "text": "Simeon",
-            "feedback": "Simeon held the baby in the temple but didn’t travel with Him."
-          },
-          {
-            "id": "peter",
-            "text": "Peter",
-            "feedback": "Peter met Jesus when Jesus was grown."
+            "id": "name",
+            "verse": 25,
+            "phrase": "he called his name Jesus",
+            "feedback": "That’s the name he gave. Look for how he answered the angel."
           }
         ]
       },
       "answer": {
-        "optionId": "joseph",
-        "names": [
-          "Joseph"
-        ]
+        "phraseId": "bidden"
       },
-      "context": "Joseph, a carpenter, was engaged to Mary. Angels spoke to him in dreams.",
-      "explanation": "Joseph cared for Mary and Jesus. Each time God warned him, he got up and did what he was told, even in the night.",
+      "context": "Joseph was engaged to Mary. In a dream, an angel told him not to be afraid to take Mary as his wife, and to name her son Jesus.",
+      "explanation": "Joseph woke up and did what the angel said. Later, when an angel warned him in another dream, he got up in the night and took Mary and Jesus to safety.",
       "references": [
+        "daily-matt-1-24-25",
         "daily-matt-2-13-14"
       ],
       "reflection": "Joseph protected his family. How can you look out for yours?",
@@ -2212,38 +1972,18 @@
       ],
       "sources": [
         {
-          "id": "daily-matt-2-14",
+          "id": "daily-matt-1-24-25",
           "kind": "scripture",
-          "label": "Matthew 2:14",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/2?lang=eng&id=p14#p14",
+          "label": "Matthew 1:24–25",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/1?lang=eng&id=p24-p25#p24",
           "verses": [
             {
-              "number": 14,
-              "text": "When he arose, he took the young child and his mother by night, and departed into Egypt:"
-            }
-          ]
-        },
-        {
-          "id": "daily-luke-2-48",
-          "kind": "scripture",
-          "label": "Luke 2:48",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/2?lang=eng&id=p48#p48",
-          "verses": [
+              "number": 24,
+              "text": "Then Joseph being raised from sleep did as the angel of the Lord had bidden him, and took unto him his wife:"
+            },
             {
-              "number": 48,
-              "text": "And when they saw him, they were amazed: and his mother said unto him, Son, why hast thou thus dealt with us? behold, thy father and I have sought thee sorrowing."
-            }
-          ]
-        },
-        {
-          "id": "daily-matt-13-55",
-          "kind": "scripture",
-          "label": "Matthew 13:55",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/13?lang=eng&id=p55#p55",
-          "verses": [
-            {
-              "number": 55,
-              "text": "Is not this the carpenter’s son? is not his mother called Mary? and his brethren, James, and Joses, and Simon, and Judas?"
+              "number": 25,
+              "text": "And knew her not till she had brought forth her firstborn son: and he called his name Jesus."
             }
           ]
         },
@@ -2267,64 +2007,64 @@
       "reviewStatus": "ai-draft",
       "review": {
         "notes": [
-          "Matthew 13:55 names Jesus’ brothers; shown as written."
+          "Matthew 1:25 (“knew her not till…”) is shown as written; no marked phrase is about it."
         ]
       }
     },
     {
       "type": "verse-wordle",
-      "id": "john-1-14",
+      "id": "luke-1-79",
       "date": "2026-12-21",
       "difficulty": "medium",
-      "title": "From John",
+      "title": "From Luke",
       "content": {
-        "sourceId": "daily-john-1-11-14",
-        "verse": 14,
+        "sourceId": "daily-luke-1-76-79",
+        "verse": 79,
         "reveal": [
-          12,
-          11,
-          13
+          78,
+          77,
+          76
         ]
       },
       "answer": {
-        "word": "grace"
+        "word": "guide"
       },
-      "context": "The Gospel of John begins before Bethlehem, with Jesus as “the Word” who was with God.",
-      "explanation": "God’s Son came to earth and lived among us, full of grace and truth. John and others saw His glory.",
+      "context": "When his son John was born, Zacharias could speak again. Filled with the Holy Ghost, he praised God.",
+      "explanation": "Zacharias said his son would prepare the way for the Lord, who would bring light to people in darkness and lead them to peace.",
       "references": [
-        "daily-john-1-11-14"
+        "daily-luke-1-76-79"
       ],
-      "reflection": "What does “full of grace” mean to you?",
+      "reflection": "Where do you need the Lord to guide your feet?",
       "related": {
         "kind": "connect",
-        "id": "a-high-priest-who-understands"
+        "id": "look-unto-me"
       },
       "concepts": [
         "jesus-christ",
-        "grace"
+        "hope"
       ],
       "sources": [
         {
-          "id": "daily-john-1-11-14",
+          "id": "daily-luke-1-76-79",
           "kind": "scripture",
-          "label": "John 1:11–14",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/john/1?lang=eng&id=p11-p14#p11",
+          "label": "Luke 1:76–79",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/1?lang=eng&id=p76-p79#p76",
           "verses": [
             {
-              "number": 11,
-              "text": "He came unto his own, and his own received him not."
+              "number": 76,
+              "text": "And thou, child, shalt be called the prophet of the Highest: for thou shalt go before the face of the Lord to prepare his ways;"
             },
             {
-              "number": 12,
-              "text": "But as many as received him, to them gave he power to become the sons of God, even to them that believe on his name:"
+              "number": 77,
+              "text": "To give knowledge of salvation unto his people by the remission of their sins,"
             },
             {
-              "number": 13,
-              "text": "Which were born, not of blood, nor of the will of the flesh, nor of the will of man, but of God."
+              "number": 78,
+              "text": "Through the tender mercy of our God; whereby the dayspring from on high hath visited us,"
             },
             {
-              "number": 14,
-              "text": "And the Word was made flesh, and dwelt among us, (and we beheld his glory, the glory as of the only begotten of the Father,) full of grace and truth."
+              "number": 79,
+              "text": "To give light to them that sit in darkness and in the shadow of death, to guide our feet into the way of peace."
             }
           ]
         }
@@ -2332,137 +2072,14 @@
       "reviewStatus": "ai-draft",
       "review": {
         "notes": [
-          "Hides the word “grace” in John 1:14 while it’s played; the whole verse is shown after."
+          "Hides the word “guide” in Luke 1:79 while it’s played; the whole verse is shown after."
         ]
-      }
-    },
-    {
-      "type": "who-am-i",
-      "id": "shepherds",
-      "date": "2026-12-22",
-      "difficulty": "easy",
-      "title": "New Testament people",
-      "content": {
-        "category": "person",
-        "prompt": "Who are they?",
-        "clues": [
-          {
-            "id": "clue-1",
-            "sourceId": "daily-luke-2-17",
-            "lead": "After a night they would never forget, these people:"
-          },
-          {
-            "id": "clue-2",
-            "sourceId": "daily-luke-2-16"
-          },
-          {
-            "id": "clue-3",
-            "sourceId": "daily-luke-2-9",
-            "lead": "Earlier that night:"
-          }
-        ],
-        "options": [
-          {
-            "id": "shepherds",
-            "text": "The shepherds"
-          },
-          {
-            "id": "wise-men",
-            "text": "The wise men",
-            "feedback": "The wise men came later, to a house. Read the next clue."
-          },
-          {
-            "id": "zacharias-elisabeth",
-            "text": "Zacharias and Elisabeth",
-            "feedback": "They weren’t in Bethlehem that night. Read the next clue."
-          },
-          {
-            "id": "simeon-anna",
-            "text": "Simeon and Anna",
-            "feedback": "Simeon and Anna met Jesus later, in the temple."
-          }
-        ]
-      },
-      "answer": {
-        "optionId": "shepherds",
-        "names": [
-          "shepherd",
-          "shepherds"
-        ]
-      },
-      "context": "Shepherds were watching their sheep at night near Bethlehem.",
-      "explanation": "God sent angels first to shepherds working the night shift. They went right away, found the baby, and told everyone.",
-      "references": [
-        "daily-luke-2-20"
-      ],
-      "reflection": "The shepherds told others. Who would you tell?",
-      "related": {
-        "kind": "connect",
-        "id": "let-us-now-go"
-      },
-      "concepts": [
-        "testimony",
-        "jesus-christ"
-      ],
-      "sources": [
-        {
-          "id": "daily-luke-2-17",
-          "kind": "scripture",
-          "label": "Luke 2:17",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/2?lang=eng&id=p17#p17",
-          "verses": [
-            {
-              "number": 17,
-              "text": "And when they had seen it, they made known abroad the saying which was told them concerning this child."
-            }
-          ]
-        },
-        {
-          "id": "daily-luke-2-16",
-          "kind": "scripture",
-          "label": "Luke 2:16",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/2?lang=eng&id=p16#p16",
-          "verses": [
-            {
-              "number": 16,
-              "text": "And they came with haste, and found Mary, and Joseph, and the babe lying in a manger."
-            }
-          ]
-        },
-        {
-          "id": "daily-luke-2-9",
-          "kind": "scripture",
-          "label": "Luke 2:9",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/2?lang=eng&id=p9#p9",
-          "verses": [
-            {
-              "number": 9,
-              "text": "And, lo, the angel of the Lord came upon them, and the glory of the Lord shone round about them: and they were sore afraid."
-            }
-          ]
-        },
-        {
-          "id": "daily-luke-2-20",
-          "kind": "scripture",
-          "label": "Luke 2:20",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/2?lang=eng&id=p20#p20",
-          "verses": [
-            {
-              "number": 20,
-              "text": "And the shepherds returned, glorifying and praising God for all the things that they had heard and seen, as it was told unto them."
-            }
-          ]
-        }
-      ],
-      "reviewStatus": "ai-draft",
-      "review": {
-        "notes": []
       }
     },
     {
       "type": "verse-detective",
       "id": "luke-2-4-7",
-      "date": "2026-12-23",
+      "date": "2026-12-22",
       "difficulty": "easy",
       "title": "Into Bethlehem",
       "content": {
@@ -2557,7 +2174,7 @@
     {
       "type": "verse-wordle",
       "id": "luke-2-14",
-      "date": "2026-12-24",
+      "date": "2026-12-23",
       "difficulty": "easy",
       "title": "From Luke",
       "content": {
@@ -2638,6 +2255,104 @@
         "notes": [
           "Hides the word “peace” in Luke 2:14 while it’s played; the whole verse is shown after."
         ]
+      }
+    },
+    {
+      "type": "verse-detective",
+      "id": "shepherds-go",
+      "date": "2026-12-24",
+      "difficulty": "easy",
+      "title": "That same night",
+      "content": {
+        "paraphrase": "The shepherds decided together to go and see it for themselves.",
+        "sourceId": "daily-luke-2-15-17",
+        "phrases": [
+          {
+            "id": "go",
+            "verse": 15,
+            "phrase": "Let us now go even unto Bethlehem"
+          },
+          {
+            "id": "known",
+            "verse": 15,
+            "phrase": "which the Lord hath made known unto us",
+            "feedback": "That’s who told them. Look for what they decided."
+          },
+          {
+            "id": "haste",
+            "verse": 16,
+            "phrase": "they came with haste",
+            "feedback": "That’s how fast they went. Look for what they decided first."
+          },
+          {
+            "id": "found",
+            "verse": 16,
+            "phrase": "found Mary, and Joseph, and the babe lying in a manger",
+            "feedback": "That’s what they found. Look for what they said to each other."
+          },
+          {
+            "id": "abroad",
+            "verse": 17,
+            "phrase": "they made known abroad the saying",
+            "feedback": "That’s what they did after. Look for what they decided first."
+          }
+        ]
+      },
+      "answer": {
+        "phraseId": "go"
+      },
+      "context": "An angel had just told shepherds near Bethlehem that a Saviour was born, and a multitude of angels praised God.",
+      "explanation": "God sent angels first to shepherds working the night shift. They went right away, found the baby, and told everyone.",
+      "references": [
+        "daily-luke-2-15-17",
+        "daily-luke-2-20"
+      ],
+      "reflection": "The shepherds told others. Who would you tell?",
+      "related": {
+        "kind": "connect",
+        "id": "let-us-now-go"
+      },
+      "concepts": [
+        "testimony",
+        "jesus-christ"
+      ],
+      "sources": [
+        {
+          "id": "daily-luke-2-15-17",
+          "kind": "scripture",
+          "label": "Luke 2:15–17",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/2?lang=eng&id=p15-p17#p15",
+          "verses": [
+            {
+              "number": 15,
+              "text": "And it came to pass, as the angels were gone away from them into heaven, the shepherds said one to another, Let us now go even unto Bethlehem, and see this thing which is come to pass, which the Lord hath made known unto us."
+            },
+            {
+              "number": 16,
+              "text": "And they came with haste, and found Mary, and Joseph, and the babe lying in a manger."
+            },
+            {
+              "number": 17,
+              "text": "And when they had seen it, they made known abroad the saying which was told them concerning this child."
+            }
+          ]
+        },
+        {
+          "id": "daily-luke-2-20",
+          "kind": "scripture",
+          "label": "Luke 2:20",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/2?lang=eng&id=p20#p20",
+          "verses": [
+            {
+              "number": 20,
+              "text": "And the shepherds returned, glorifying and praising God for all the things that they had heard and seen, as it was told unto them."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": []
       }
     },
     {
@@ -2867,66 +2582,53 @@
       }
     },
     {
-      "type": "who-am-i",
-      "id": "christ-visits-the-nephites",
+      "type": "verse-detective",
+      "id": "nephites-one-by-one",
       "date": "2026-12-27",
       "difficulty": "easy",
-      "title": "A Book of Mormon event",
+      "title": "At the temple in Bountiful",
       "content": {
-        "category": "event",
-        "prompt": "What happened?",
-        "clues": [
+        "paraphrase": "Every person came to Him, one at a time, until all of them had come.",
+        "sourceId": "daily-3-ne-11-14-15",
+        "phrases": [
           {
-            "id": "clue-1",
-            "sourceId": "daily-3-ne-11-7",
-            "lead": "A voice from heaven says:"
+            "id": "arise",
+            "verse": 14,
+            "phrase": "Arise and come forth unto me",
+            "feedback": "That’s His invitation. Look for how the people came."
           },
           {
-            "id": "clue-2",
-            "sourceId": "daily-3-ne-11-3"
+            "id": "prints",
+            "verse": 14,
+            "phrase": "the prints of the nails in my hands and in my feet",
+            "feedback": "That’s what they would feel. Look for how they came."
           },
           {
-            "id": "clue-3",
-            "sourceId": "daily-3-ne-11-8"
+            "id": "god",
+            "verse": 14,
+            "phrase": "the God of Israel, and the God of the whole earth",
+            "feedback": "That says who He is. Look for what the people did."
           },
           {
-            "id": "clue-4",
-            "sourceId": "daily-3-ne-11-15"
-          }
-        ],
-        "options": [
-          {
-            "id": "visits-the-nephites",
-            "text": "Jesus Christ visits the Nephites"
+            "id": "one-by-one",
+            "verse": 15,
+            "phrase": "going forth one by one until they had all gone forth"
           },
           {
-            "id": "baptism",
-            "text": "The baptism of Jesus",
-            "feedback": "A voice spoke from heaven at His baptism too. Read where these people were and what they saw."
-          },
-          {
-            "id": "first-vision",
-            "text": "The First Vision",
-            "feedback": "Joseph Smith heard words like these too, alone in a grove. Here, a whole multitude heard them."
-          },
-          {
-            "id": "transfiguration",
-            "text": "The Transfiguration",
-            "feedback": "On that mountain, three disciples heard the voice. Here, a multitude did."
+            "id": "record",
+            "verse": 15,
+            "phrase": "did know of a surety and did bear record",
+            "feedback": "That’s what happened after. Look for how they came."
           }
         ]
       },
       "answer": {
-        "optionId": "visits-the-nephites",
-        "names": [
-          "Nephites"
-        ]
+        "phraseId": "one-by-one"
       },
       "context": "After His Resurrection, Jesus Christ visited the people gathered at the temple in the land Bountiful, after days of destruction and darkness.",
       "explanation": "The people came one by one to feel the prints in His hands and feet, until every one of them knew for themselves. He didn’t hurry; He let each one come.",
       "references": [
-        "daily-3-ne-11-10",
-        "daily-3-ne-11-15"
+        "daily-3-ne-11-14-15"
       ],
       "reflection": "If you could come to the Savior one by one, what would you want to tell Him?",
       "related": {
@@ -2940,71 +2642,25 @@
       ],
       "sources": [
         {
-          "id": "daily-3-ne-11-7",
+          "id": "daily-3-ne-11-14-15",
           "kind": "scripture",
-          "label": "3 Nephi 11:7",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/3-ne/11?lang=eng&id=p7#p7",
+          "label": "3 Nephi 11:14–15",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/3-ne/11?lang=eng&id=p14-p15#p14",
           "verses": [
             {
-              "number": 7,
-              "text": "Behold my Beloved Son, in whom I am well pleased, in whom I have glorified my name—hear ye him."
-            }
-          ]
-        },
-        {
-          "id": "daily-3-ne-11-3",
-          "kind": "scripture",
-          "label": "3 Nephi 11:3",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/3-ne/11?lang=eng&id=p3#p3",
-          "verses": [
-            {
-              "number": 3,
-              "text": "And it came to pass that while they were thus conversing one with another, they heard a voice as if it came out of heaven; and they cast their eyes round about, for they understood not the voice which they heard; and it was not a harsh voice, neither was it a loud voice; nevertheless, and notwithstanding it being a small voice it did pierce them that did hear to the center, insomuch that there was no part of their frame that it did not cause to quake; yea, it did pierce them to the very soul, and did cause their hearts to burn."
-            }
-          ]
-        },
-        {
-          "id": "daily-3-ne-11-8",
-          "kind": "scripture",
-          "label": "3 Nephi 11:8",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/3-ne/11?lang=eng&id=p8#p8",
-          "verses": [
-            {
-              "number": 8,
-              "text": "And it came to pass, as they understood they cast their eyes up again towards heaven; and behold, they saw a Man descending out of heaven; and he was clothed in a white robe; and he came down and stood in the midst of them; and the eyes of the whole multitude were turned upon him, and they durst not open their mouths, even one to another, and wist not what it meant, for they thought it was an angel that had appeared unto them."
-            }
-          ]
-        },
-        {
-          "id": "daily-3-ne-11-15",
-          "kind": "scripture",
-          "label": "3 Nephi 11:15",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/3-ne/11?lang=eng&id=p15#p15",
-          "verses": [
+              "number": 14,
+              "text": "Arise and come forth unto me, that ye may thrust your hands into my side, and also that ye may feel the prints of the nails in my hands and in my feet, that ye may know that I am the God of Israel, and the God of the whole earth, and have been slain for the sins of the world."
+            },
             {
               "number": 15,
               "text": "And it came to pass that the multitude went forth, and thrust their hands into his side, and did feel the prints of the nails in his hands and in his feet; and this they did do, going forth one by one until they had all gone forth, and did see with their eyes and did feel with their hands, and did know of a surety and did bear record, that it was he, of whom it was written by the prophets, that should come."
-            }
-          ]
-        },
-        {
-          "id": "daily-3-ne-11-10",
-          "kind": "scripture",
-          "label": "3 Nephi 11:10",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/3-ne/11?lang=eng&id=p10#p10",
-          "verses": [
-            {
-              "number": 10,
-              "text": "Behold, I am Jesus Christ, whom the prophets testified shall come into the world."
             }
           ]
         }
       ],
       "reviewStatus": "ai-draft",
       "review": {
-        "notes": [
-          "A Who am I? about the Savior’s visit. Check that the game format feels reverent enough."
-        ]
+        "notes": []
       }
     },
     {
@@ -3068,74 +2724,89 @@
       }
     },
     {
-      "type": "who-am-i",
-      "id": "zacchaeus",
+      "type": "verse-detective",
+      "id": "zacchaeus-came-down",
       "date": "2026-12-29",
       "difficulty": "easy",
-      "title": "A New Testament person",
+      "title": "In Jericho",
       "content": {
-        "category": "person",
-        "prompt": "Who is it?",
-        "clues": [
+        "paraphrase": "He was glad to have Jesus come to his house.",
+        "sourceId": "daily-luke-19-3-6",
+        "phrases": [
           {
-            "id": "clue-1",
-            "sourceId": "daily-luke-19-9",
-            "lead": "Jesus says this about a man He has just met:"
+            "id": "stature",
+            "verse": 3,
+            "phrase": "he was little of stature",
+            "feedback": "That’s why he couldn’t see. Look for how he felt."
           },
           {
-            "id": "clue-2",
-            "sourceId": "daily-luke-19-6",
-            "lead": "When Jesus called to him, the man:"
+            "id": "tree",
+            "verse": 4,
+            "phrase": "climbed up into a sycomore tree",
+            "feedback": "That’s how he saw Jesus. Look for how he felt when Jesus came."
           },
           {
-            "id": "clue-3",
-            "sourceId": "daily-luke-19-3-4"
-          }
-        ],
-        "options": [
-          {
-            "id": "zacchaeus",
-            "text": "Zacchaeus"
+            "id": "haste",
+            "verse": 5,
+            "phrase": "make haste, and come down",
+            "feedback": "That’s what Jesus said. Look for how Zacchaeus felt."
           },
           {
-            "id": "nicodemus",
-            "text": "Nicodemus",
-            "feedback": "Nicodemus came to Jesus at night. This man was out in a crowd in the daytime."
+            "id": "abide",
+            "verse": 5,
+            "phrase": "to day I must abide at thy house",
+            "feedback": "That’s what Jesus said. Look for how Zacchaeus answered."
           },
           {
-            "id": "bartimaeus",
-            "text": "Bartimaeus",
-            "feedback": "Bartimaeus was blind and called out from the roadside. Read the next clue."
-          },
-          {
-            "id": "matthew",
-            "text": "Matthew",
-            "feedback": "Matthew was called while he sat at work. Read the next clue."
+            "id": "joyfully",
+            "verse": 6,
+            "phrase": "received him joyfully"
           }
         ]
       },
       "answer": {
-        "optionId": "zacchaeus",
-        "names": [
-          "Zacchaeus"
-        ]
+        "phraseId": "joyfully"
       },
       "context": "Zacchaeus was a chief tax collector in Jericho, and rich. Many people saw tax collectors as sinners.",
       "explanation": "Jesus didn’t wait for Zacchaeus to change before calling him. He called him by name and went to his house. Zacchaeus came down with joy and promised to make things right.",
       "references": [
-        "daily-luke-19-5",
+        "daily-luke-19-3-6",
         "daily-luke-19-9"
       ],
       "reflection": "Jesus called Zacchaeus by name. What does that tell you about how He knows you?",
       "related": {
         "kind": "connect",
-        "id": "receiveth-sinners"
+        "id": "to-seek-and-to-save"
       },
       "concepts": [
         "repentance",
         "love-of-god"
       ],
       "sources": [
+        {
+          "id": "daily-luke-19-3-6",
+          "kind": "scripture",
+          "label": "Luke 19:3–6",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/19?lang=eng&id=p3-p6#p3",
+          "verses": [
+            {
+              "number": 3,
+              "text": "And he sought to see Jesus who he was; and could not for the press, because he was little of stature."
+            },
+            {
+              "number": 4,
+              "text": "And he ran before, and climbed up into a sycomore tree to see him: for he was to pass that way."
+            },
+            {
+              "number": 5,
+              "text": "And when Jesus came to the place, he looked up, and saw him, and said unto him, Zacchæus, make haste, and come down; for to day I must abide at thy house."
+            },
+            {
+              "number": 6,
+              "text": "And he made haste, and came down, and received him joyfully."
+            }
+          ]
+        },
         {
           "id": "daily-luke-19-9",
           "kind": "scripture",
@@ -3147,44 +2818,84 @@
               "text": "And Jesus said unto him, This day is salvation come to this house, forsomuch as he also is a son of Abraham."
             }
           ]
-        },
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": []
+      }
+    },
+    {
+      "type": "verse-wordle",
+      "id": "proverbs-3-5",
+      "date": "2026-12-30",
+      "difficulty": "easy",
+      "title": "From Proverbs",
+      "content": {
+        "sourceId": "daily-prov-3-1-8",
+        "verse": 5,
+        "reveal": [
+          6,
+          4,
+          7,
+          3,
+          1
+        ]
+      },
+      "answer": {
+        "word": "trust"
+      },
+      "context": "Proverbs is a book of wise sayings, many written like a parent teaching a child.",
+      "explanation": "To lean on the Lord with all your heart means relying on Him even when you can’t see how things will work out. The next verse gives the promise: He will direct your paths.",
+      "references": [
+        "daily-prov-3-1-8"
+      ],
+      "reflection": "Where is it hardest for you to rely on the Lord right now?",
+      "related": {
+        "kind": "passage",
+        "id": "weak-things-become-strong"
+      },
+      "concepts": [
+        "faith"
+      ],
+      "sources": [
         {
-          "id": "daily-luke-19-6",
+          "id": "daily-prov-3-1-8",
           "kind": "scripture",
-          "label": "Luke 19:6",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/19?lang=eng&id=p6#p6",
+          "label": "Proverbs 3:1–8",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/prov/3?lang=eng&id=p1-p8#p1",
           "verses": [
             {
-              "number": 6,
-              "text": "And he made haste, and came down, and received him joyfully."
-            }
-          ]
-        },
-        {
-          "id": "daily-luke-19-3-4",
-          "kind": "scripture",
-          "label": "Luke 19:3–4",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/19?lang=eng&id=p3-p4#p3",
-          "verses": [
+              "number": 1,
+              "text": "My son, forget not my law; but let thine heart keep my commandments:"
+            },
+            {
+              "number": 2,
+              "text": "For length of days, and long life, and peace, shall they add to thee."
+            },
             {
               "number": 3,
-              "text": "And he sought to see Jesus who he was; and could not for the press, because he was little of stature."
+              "text": "Let not mercy and truth forsake thee: bind them about thy neck; write them upon the table of thine heart:"
             },
             {
               "number": 4,
-              "text": "And he ran before, and climbed up into a sycomore tree to see him: for he was to pass that way."
-            }
-          ]
-        },
-        {
-          "id": "daily-luke-19-5",
-          "kind": "scripture",
-          "label": "Luke 19:5",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/19?lang=eng&id=p5#p5",
-          "verses": [
+              "text": "So shalt thou find favour and good understanding in the sight of God and man."
+            },
             {
               "number": 5,
-              "text": "And when Jesus came to the place, he looked up, and saw him, and said unto him, Zacchæus, make haste, and come down; for to day I must abide at thy house."
+              "text": "¶ Trust in the Lord with all thine heart; and lean not unto thine own understanding."
+            },
+            {
+              "number": 6,
+              "text": "In all thy ways acknowledge him, and he shall direct thy paths."
+            },
+            {
+              "number": 7,
+              "text": "¶ Be not wise in thine own eyes: fear the Lord, and depart from evil."
+            },
+            {
+              "number": 8,
+              "text": "It shall be health to thy navel, and marrow to thy bones."
             }
           ]
         }
@@ -3197,7 +2908,7 @@
     {
       "type": "verse-detective",
       "id": "luke-2-46-48",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "difficulty": "easy",
       "title": "Twelve years old",
       "content": {
@@ -3270,86 +2981,6 @@
             {
               "number": 48,
               "text": "And when they saw him, they were amazed: and his mother said unto him, Son, why hast thou thus dealt with us? behold, thy father and I have sought thee sorrowing."
-            }
-          ]
-        }
-      ],
-      "reviewStatus": "ai-draft",
-      "review": {
-        "notes": []
-      }
-    },
-    {
-      "type": "verse-wordle",
-      "id": "proverbs-3-5",
-      "date": "2026-12-31",
-      "difficulty": "easy",
-      "title": "From Proverbs",
-      "content": {
-        "sourceId": "daily-prov-3-1-8",
-        "verse": 5,
-        "reveal": [
-          6,
-          4,
-          7,
-          3,
-          1
-        ]
-      },
-      "answer": {
-        "word": "trust"
-      },
-      "context": "Proverbs is a book of wise sayings, many written like a parent teaching a child.",
-      "explanation": "To lean on the Lord with all your heart means relying on Him even when you can’t see how things will work out. The next verse gives the promise: He will direct your paths.",
-      "references": [
-        "daily-prov-3-1-8"
-      ],
-      "reflection": "Where is it hardest for you to rely on the Lord right now?",
-      "related": {
-        "kind": "passage",
-        "id": "weak-things-become-strong"
-      },
-      "concepts": [
-        "faith"
-      ],
-      "sources": [
-        {
-          "id": "daily-prov-3-1-8",
-          "kind": "scripture",
-          "label": "Proverbs 3:1–8",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/prov/3?lang=eng&id=p1-p8#p1",
-          "verses": [
-            {
-              "number": 1,
-              "text": "My son, forget not my law; but let thine heart keep my commandments:"
-            },
-            {
-              "number": 2,
-              "text": "For length of days, and long life, and peace, shall they add to thee."
-            },
-            {
-              "number": 3,
-              "text": "Let not mercy and truth forsake thee: bind them about thy neck; write them upon the table of thine heart:"
-            },
-            {
-              "number": 4,
-              "text": "So shalt thou find favour and good understanding in the sight of God and man."
-            },
-            {
-              "number": 5,
-              "text": "¶ Trust in the Lord with all thine heart; and lean not unto thine own understanding."
-            },
-            {
-              "number": 6,
-              "text": "In all thy ways acknowledge him, and he shall direct thy paths."
-            },
-            {
-              "number": 7,
-              "text": "¶ Be not wise in thine own eyes: fear the Lord, and depart from evil."
-            },
-            {
-              "number": 8,
-              "text": "It shall be health to thy navel, and marrow to thy bones."
             }
           ]
         }
@@ -3574,62 +3205,54 @@
       }
     },
     {
-      "type": "who-am-i",
-      "id": "liahona",
+      "type": "verse-detective",
+      "id": "liahona-pointers",
       "date": "2027-01-03",
       "difficulty": "easy",
-      "title": "A Book of Mormon object",
+      "title": "Directions in the wilderness",
       "content": {
-        "category": "object",
-        "prompt": "What is it?",
-        "clues": [
+        "paraphrase": "It worked when they believed, worked hard, and paid attention to it.",
+        "sourceId": "daily-1-ne-16-28-29",
+        "phrases": [
           {
-            "id": "clue-1",
-            "sourceId": "daily-1-ne-16-29",
-            "lead": "Nephi describes writing that appeared on it:"
+            "id": "pointers",
+            "verse": 28,
+            "phrase": "I, Nephi, beheld the pointers which were in the ball",
+            "feedback": "That’s what Nephi saw. Look for when they worked."
           },
           {
-            "id": "clue-2",
-            "sourceId": "daily-1-ne-16-28"
+            "id": "faith",
+            "verse": 28,
+            "phrase": "according to the faith and diligence and heed which we did give unto them"
           },
           {
-            "id": "clue-3",
-            "sourceId": "daily-1-ne-16-10"
-          }
-        ],
-        "options": [
-          {
-            "id": "liahona",
-            "text": "The Liahona"
+            "id": "writing",
+            "verse": 29,
+            "phrase": "a new writing, which was plain to be read",
+            "feedback": "That’s what was written on them. Look for when the pointers worked."
           },
           {
-            "id": "brass-plates",
-            "text": "The brass plates",
-            "feedback": "The brass plates held old records that didn’t change. Read the next clue."
+            "id": "changed",
+            "verse": 29,
+            "phrase": "it was written and changed from time to time",
+            "feedback": "That’s about the writing. Look for when the pointers worked."
           },
           {
-            "id": "rod-of-iron",
-            "text": "The rod of iron",
-            "feedback": "The rod of iron was in a dream. This was something the family held in their hands."
-          },
-          {
-            "id": "sword-of-laban",
-            "text": "The sword of Laban",
-            "feedback": "A sword doesn’t have pointers. Read the next clue."
+            "id": "small",
+            "verse": 29,
+            "phrase": "by small means the Lord can bring about great things",
+            "feedback": "That’s the lesson Nephi drew. Look for what made it work."
           }
         ]
       },
       "answer": {
-        "optionId": "liahona",
-        "names": [
-          "Liahona"
-        ]
+        "phraseId": "faith"
       },
       "context": "Lehi found it outside his tent one morning as his family traveled through the wilderness. Years later, Alma told his son about it.",
       "explanation": "The Liahona worked according to the family’s faith and diligence. When they forgot to use their faith, it stopped working. Small means, great things: it showed them the way, day by day.",
       "references": [
-        "daily-alma-37-38",
-        "daily-1-ne-16-28"
+        "daily-1-ne-16-28-29",
+        "daily-alma-37-38"
       ],
       "reflection": "What helps you know which way to go?",
       "related": {
@@ -3642,38 +3265,18 @@
       ],
       "sources": [
         {
-          "id": "daily-1-ne-16-29",
+          "id": "daily-1-ne-16-28-29",
           "kind": "scripture",
-          "label": "1 Nephi 16:29",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/1-ne/16?lang=eng&id=p29#p29",
-          "verses": [
-            {
-              "number": 29,
-              "text": "And there was also written upon them a new writing, which was plain to be read, which did give us understanding concerning the ways of the Lord; and it was written and changed from time to time, according to the faith and diligence which we gave unto it. And thus we see that by small means the Lord can bring about great things."
-            }
-          ]
-        },
-        {
-          "id": "daily-1-ne-16-28",
-          "kind": "scripture",
-          "label": "1 Nephi 16:28",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/1-ne/16?lang=eng&id=p28#p28",
+          "label": "1 Nephi 16:28–29",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/1-ne/16?lang=eng&id=p28-p29#p28",
           "verses": [
             {
               "number": 28,
               "text": "And it came to pass that I, Nephi, beheld the pointers which were in the ball, that they did work according to the faith and diligence and heed which we did give unto them."
-            }
-          ]
-        },
-        {
-          "id": "daily-1-ne-16-10",
-          "kind": "scripture",
-          "label": "1 Nephi 16:10",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/1-ne/16?lang=eng&id=p10#p10",
-          "verses": [
+            },
             {
-              "number": 10,
-              "text": "And it came to pass that as my father arose in the morning, and went forth to the tent door, to his great astonishment he beheld upon the ground a round ball of curious workmanship; and it was of fine brass. And within the ball were two spindles; and the one pointed the way whither we should go into the wilderness."
+              "number": 29,
+              "text": "And there was also written upon them a new writing, which was plain to be read, which did give us understanding concerning the ways of the Lord; and it was written and changed from time to time, according to the faith and diligence which we gave unto it. And thus we see that by small means the Lord can bring about great things."
             }
           ]
         },
@@ -3758,132 +3361,9 @@
       }
     },
     {
-      "type": "who-am-i",
-      "id": "wise-men",
-      "date": "2027-01-05",
-      "difficulty": "easy",
-      "title": "New Testament people",
-      "content": {
-        "category": "person",
-        "prompt": "Who are they?",
-        "clues": [
-          {
-            "id": "clue-1",
-            "sourceId": "daily-matt-2-12",
-            "lead": "After a visit, they:"
-          },
-          {
-            "id": "clue-2",
-            "sourceId": "daily-matt-2-2"
-          },
-          {
-            "id": "clue-3",
-            "sourceId": "daily-matt-2-11"
-          }
-        ],
-        "options": [
-          {
-            "id": "wise-men",
-            "text": "The wise men"
-          },
-          {
-            "id": "shepherds",
-            "text": "The shepherds",
-            "feedback": "The shepherds came the night He was born, sent by an angel. Read the next clue."
-          },
-          {
-            "id": "simeon-anna",
-            "text": "Simeon and Anna",
-            "feedback": "Simeon and Anna met Jesus at the temple. These visitors went home to their own country."
-          },
-          {
-            "id": "mary-joseph",
-            "text": "Mary and Joseph",
-            "feedback": "Joseph was warned in a dream too, but these visitors went home to their own country."
-          }
-        ]
-      },
-      "answer": {
-        "optionId": "wise-men",
-        "names": [
-          "wise men"
-        ]
-      },
-      "context": "Some time after Jesus was born, visitors came from the east to Jerusalem, asking where the new King of the Jews was.",
-      "explanation": "They traveled a long way and followed the star to find Him. When they did, they fell down and worshipped Him, and gave Him their treasures.",
-      "references": [
-        "daily-matt-2-1",
-        "daily-matt-2-11"
-      ],
-      "reflection": "What gift could you give the Savior this Christmas?",
-      "related": {
-        "kind": "connect",
-        "id": "come-unto-christ"
-      },
-      "concepts": [
-        "jesus-christ"
-      ],
-      "sources": [
-        {
-          "id": "daily-matt-2-12",
-          "kind": "scripture",
-          "label": "Matthew 2:12",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/2?lang=eng&id=p12#p12",
-          "verses": [
-            {
-              "number": 12,
-              "text": "And being warned of God in a dream that they should not return to Herod, they departed into their own country another way."
-            }
-          ]
-        },
-        {
-          "id": "daily-matt-2-2",
-          "kind": "scripture",
-          "label": "Matthew 2:2",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/2?lang=eng&id=p2#p2",
-          "verses": [
-            {
-              "number": 2,
-              "text": "Saying, Where is he that is born King of the Jews? for we have seen his star in the east, and are come to worship him."
-            }
-          ]
-        },
-        {
-          "id": "daily-matt-2-11",
-          "kind": "scripture",
-          "label": "Matthew 2:11",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/2?lang=eng&id=p11#p11",
-          "verses": [
-            {
-              "number": 11,
-              "text": "¶ And when they were come into the house, they saw the young child with Mary his mother, and fell down, and worshipped him: and when they had opened their treasures, they presented unto him gifts; gold, and frankincense, and myrrh."
-            }
-          ]
-        },
-        {
-          "id": "daily-matt-2-1",
-          "kind": "scripture",
-          "label": "Matthew 2:1",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/2?lang=eng&id=p1#p1",
-          "verses": [
-            {
-              "number": 1,
-              "text": "Now when Jesus was born in Bethlehem of Judæa in the days of Herod the king, behold, there came wise men from the east to Jerusalem,"
-            }
-          ]
-        }
-      ],
-      "reviewStatus": "ai-draft",
-      "review": {
-        "notes": [
-          "Christmas Day puzzle."
-        ]
-      }
-    },
-    {
       "type": "verse-detective",
       "id": "matthew-2-9-11",
-      "date": "2027-01-06",
+      "date": "2027-01-05",
       "difficulty": "easy",
       "title": "Following a light",
       "content": {
@@ -3968,7 +3448,7 @@
     {
       "type": "verse-wordle",
       "id": "2-nephi-31-20",
-      "date": "2027-01-07",
+      "date": "2027-01-06",
       "difficulty": "medium",
       "title": "From 2 Nephi",
       "content": {
@@ -4031,6 +3511,89 @@
       "reviewStatus": "ai-draft",
       "review": {
         "notes": []
+      }
+    },
+    {
+      "type": "verse-detective",
+      "id": "jesus-baptized",
+      "date": "2027-01-07",
+      "difficulty": "easy",
+      "title": "Out of the water",
+      "content": {
+        "paraphrase": "Heavenly Father said He loved His Son and was happy with Him.",
+        "sourceId": "daily-matt-3-16-17",
+        "phrases": [
+          {
+            "id": "straightway",
+            "verse": 16,
+            "phrase": "went up straightway out of the water",
+            "feedback": "That’s what Jesus did. Look for what the voice said."
+          },
+          {
+            "id": "opened",
+            "verse": 16,
+            "phrase": "the heavens were opened unto him",
+            "feedback": "That’s what happened first. Look for the Father’s words."
+          },
+          {
+            "id": "dove",
+            "verse": 16,
+            "phrase": "descending like a dove",
+            "feedback": "That’s the Spirit of God. Look for what the Father said."
+          },
+          {
+            "id": "voice",
+            "verse": 17,
+            "phrase": "lo a voice from heaven",
+            "feedback": "That’s who spoke. Look for what was said."
+          },
+          {
+            "id": "beloved",
+            "verse": 17,
+            "phrase": "This is my beloved Son, in whom I am well pleased"
+          }
+        ]
+      },
+      "answer": {
+        "phraseId": "beloved"
+      },
+      "context": "Jesus came from Galilee to the Jordan River to be baptized by John.",
+      "explanation": "As Jesus came up out of the water, the Spirit of God came down like a dove, and a voice from heaven called Him “my beloved Son.”",
+      "references": [
+        "daily-matt-3-16-17"
+      ],
+      "reflection": "Why might the Father have wanted everyone there to hear this?",
+      "related": {
+        "kind": "connect",
+        "id": "my-beloved-son"
+      },
+      "concepts": [
+        "jesus-christ",
+        "heavenly-father"
+      ],
+      "sources": [
+        {
+          "id": "daily-matt-3-16-17",
+          "kind": "scripture",
+          "label": "Matthew 3:16–17",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/3?lang=eng&id=p16-p17#p16",
+          "verses": [
+            {
+              "number": 16,
+              "text": "And Jesus, when he was baptized, went up straightway out of the water: and, lo, the heavens were opened unto him, and he saw the Spirit of God descending like a dove, and lighting upon him:"
+            },
+            {
+              "number": 17,
+              "text": "And lo a voice from heaven, saying, This is my beloved Son, in whom I am well pleased."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": [
+          "New theme for this date (it was a Missing word day before Who am I? was dropped)."
+        ]
       }
     },
     {
@@ -4276,61 +3839,53 @@
       }
     },
     {
-      "type": "who-am-i",
-      "id": "captain-moroni",
+      "type": "verse-detective",
+      "id": "moroni-captain",
       "date": "2027-01-10",
       "difficulty": "medium",
-      "title": "A Book of Mormon person",
+      "title": "A Nephite captain",
       "content": {
-        "category": "person",
-        "prompt": "Who is it?",
-        "clues": [
+        "paraphrase": "He was a great soldier, but he didn’t enjoy fighting.",
+        "sourceId": "daily-alma-48-11-13",
+        "phrases": [
           {
-            "id": "clue-1",
-            "sourceId": "daily-alma-48-13",
-            "lead": "Mormon describes a leader:"
+            "id": "mighty",
+            "verse": 11,
+            "phrase": "a strong and a mighty man",
+            "feedback": "That’s how strong he was. Look for how he felt about fighting."
           },
           {
-            "id": "clue-2",
-            "sourceId": "daily-alma-48-12"
+            "id": "bloodshed",
+            "verse": 11,
+            "phrase": "a man that did not delight in bloodshed"
           },
           {
-            "id": "clue-3",
-            "sourceId": "daily-alma-46-12"
-          }
-        ],
-        "options": [
-          {
-            "id": "captain-moroni",
-            "text": "Captain Moroni"
+            "id": "thanksgiving",
+            "verse": 12,
+            "phrase": "a man whose heart did swell with thanksgiving to his God",
+            "feedback": "That’s about his gratitude. Look for how he felt about fighting."
           },
           {
-            "id": "helaman",
-            "text": "Helaman",
-            "feedback": "Helaman led the 2,000 young warriors. Read the next clue."
+            "id": "labor",
+            "verse": 12,
+            "phrase": "did labor exceedingly for the welfare and safety of his people",
+            "feedback": "That’s how hard he worked. Look for how he felt about war."
           },
           {
-            "id": "teancum",
-            "text": "Teancum",
-            "feedback": "Teancum was a bold soldier. These clues describe the leader of the whole army."
-          },
-          {
-            "id": "pahoran",
-            "text": "Pahoran",
-            "feedback": "Pahoran was the chief judge, at home in Zarahemla. Read the next clue."
+            "id": "firm",
+            "verse": 13,
+            "phrase": "a man who was firm in the faith of Christ",
+            "feedback": "That’s about his faith. Look for how he felt about fighting."
           }
         ]
       },
       "answer": {
-        "optionId": "captain-moroni",
-        "names": [
-          "Moroni"
-        ]
+        "phraseId": "bloodshed"
       },
       "context": "Captain Moroni led the Nephite armies in a time of war, decades before Christ was born. He wrote the title of liberty to rally his people.",
       "explanation": "Moroni was strong, but he didn’t love fighting. He defended his people’s faith, families, and freedom. Mormon wrote that if everyone were like him, the devil would never have power over people’s hearts.",
       "references": [
-        "daily-alma-48-11",
+        "daily-alma-48-11-13",
         "daily-alma-48-17"
       ],
       "reflection": "What would you stand up for, the way Moroni did?",
@@ -4343,50 +3898,22 @@
       ],
       "sources": [
         {
-          "id": "daily-alma-48-13",
+          "id": "daily-alma-48-11-13",
           "kind": "scripture",
-          "label": "Alma 48:13",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/48?lang=eng&id=p13#p13",
-          "verses": [
-            {
-              "number": 13,
-              "text": "Yea, and he was a man who was firm in the faith of Christ, and he had sworn with an oath to defend his people, his rights, and his country, and his religion, even to the loss of his blood."
-            }
-          ]
-        },
-        {
-          "id": "daily-alma-48-12",
-          "kind": "scripture",
-          "label": "Alma 48:12",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/48?lang=eng&id=p12#p12",
-          "verses": [
-            {
-              "number": 12,
-              "text": "Yea, a man whose heart did swell with thanksgiving to his God, for the many privileges and blessings which he bestowed upon his people; a man who did labor exceedingly for the welfare and safety of his people."
-            }
-          ]
-        },
-        {
-          "id": "daily-alma-46-12",
-          "kind": "scripture",
-          "label": "Alma 46:12",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/46?lang=eng&id=p12#p12",
-          "verses": [
-            {
-              "number": 12,
-              "text": "And it came to pass that he rent his coat; and he took a piece thereof, and wrote upon it—In memory of our God, our religion, and freedom, and our peace, our wives, and our children—and he fastened it upon the end of a pole."
-            }
-          ]
-        },
-        {
-          "id": "daily-alma-48-11",
-          "kind": "scripture",
-          "label": "Alma 48:11",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/48?lang=eng&id=p11#p11",
+          "label": "Alma 48:11–13",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/48?lang=eng&id=p11-p13#p11",
           "verses": [
             {
               "number": 11,
               "text": "And Moroni was a strong and a mighty man; he was a man of a perfect understanding; yea, a man that did not delight in bloodshed; a man whose soul did joy in the liberty and the freedom of his country, and his brethren from bondage and slavery;"
+            },
+            {
+              "number": 12,
+              "text": "Yea, a man whose heart did swell with thanksgiving to his God, for the many privileges and blessings which he bestowed upon his people; a man who did labor exceedingly for the welfare and safety of his people."
+            },
+            {
+              "number": 13,
+              "text": "Yea, and he was a man who was firm in the faith of Christ, and he had sworn with an oath to defend his people, his rights, and his country, and his religion, even to the loss of his blood."
             }
           ]
         },
@@ -4406,7 +3933,7 @@
       "reviewStatus": "ai-draft",
       "review": {
         "notes": [
-          "A war setting: clues avoid battle detail. The explanation paraphrases Alma 48:17."
+          "A war setting: marked phrases avoid battle detail; Alma 48:13 (“even to the loss of his blood”) is shown as written. The explanation paraphrases Alma 48:17."
         ]
       }
     },
@@ -4504,64 +4031,54 @@
       }
     },
     {
-      "type": "who-am-i",
-      "id": "joseph-of-egypt",
+      "type": "verse-detective",
+      "id": "joseph-forgave",
       "date": "2027-01-12",
       "difficulty": "easy",
-      "title": "An Old Testament person",
+      "title": "Brothers in Egypt",
       "content": {
-        "category": "person",
-        "prompt": "Who is it?",
-        "clues": [
+        "paraphrase": "Joseph said God turned what they did to hurt him into something good.",
+        "sourceId": "daily-gen-50-19-21",
+        "phrases": [
           {
-            "id": "clue-1",
-            "sourceId": "daily-gen-50-20",
-            "lead": "He tells his brothers:"
+            "id": "fear",
+            "verse": 19,
+            "phrase": "Fear not: for am I in the place of God?",
+            "feedback": "That’s Joseph comforting them. Look for what God did."
           },
           {
-            "id": "clue-2",
-            "sourceId": "daily-gen-45-5",
-            "lead": "Years before that, he told them:"
+            "id": "evil",
+            "verse": 20,
+            "phrase": "ye thought evil against me",
+            "feedback": "That’s what the brothers meant. Look for what God meant."
           },
           {
-            "id": "clue-3",
-            "sourceId": "daily-gen-37-19",
-            "lead": "Long before, his brothers saw him coming and said:"
-          }
-        ],
-        "options": [
-          {
-            "id": "joseph",
-            "text": "Joseph"
+            "id": "good",
+            "verse": 20,
+            "phrase": "God meant it unto good"
           },
           {
-            "id": "daniel",
-            "text": "Daniel",
-            "feedback": "Daniel served kings far from home, but his brothers didn’t send him there. Read the next clue."
+            "id": "alive",
+            "verse": 20,
+            "phrase": "to save much people alive",
+            "feedback": "That’s what came of it. Look for what God did with it."
           },
           {
-            "id": "moses",
-            "text": "Moses",
-            "feedback": "Moses grew up in Egypt, but these clues are about what his brothers did to this man."
-          },
-          {
-            "id": "david",
-            "text": "David",
-            "feedback": "David was the youngest of his brothers, but he was never sent away. Read the next clue."
+            "id": "kindly",
+            "verse": 21,
+            "phrase": "he comforted them, and spake kindly unto them",
+            "feedback": "That’s how Joseph treated them. Look for what God did."
           }
         ]
       },
       "answer": {
-        "optionId": "joseph",
-        "names": [
-          "Joseph"
-        ]
+        "phraseId": "good"
       },
       "context": "Joseph’s brothers were jealous of him and sold him into Egypt. Years later he ruled there, and they came to him for food during a famine.",
       "explanation": "Joseph could have paid his brothers back. Instead he forgave them, and he saw that God had turned the worst thing they did into a way to save many lives.",
       "references": [
-        "daily-gen-45-4",
-        "daily-gen-50-20"
+        "daily-gen-50-19-21",
+        "daily-gen-45-4"
       ],
       "reflection": "Is there someone you could forgive, even a little?",
       "related": {
@@ -4573,38 +4090,22 @@
       ],
       "sources": [
         {
-          "id": "daily-gen-50-20",
+          "id": "daily-gen-50-19-21",
           "kind": "scripture",
-          "label": "Genesis 50:20",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/gen/50?lang=eng&id=p20#p20",
-          "verses": [
-            {
-              "number": 20,
-              "text": "But as for you, ye thought evil against me; but God meant it unto good, to bring to pass, as it is this day, to save much people alive."
-            }
-          ]
-        },
-        {
-          "id": "daily-gen-45-5",
-          "kind": "scripture",
-          "label": "Genesis 45:5",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/gen/45?lang=eng&id=p5#p5",
-          "verses": [
-            {
-              "number": 5,
-              "text": "Now therefore be not grieved, nor angry with yourselves, that ye sold me hither: for God did send me before you to preserve life."
-            }
-          ]
-        },
-        {
-          "id": "daily-gen-37-19",
-          "kind": "scripture",
-          "label": "Genesis 37:19",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/gen/37?lang=eng&id=p19#p19",
+          "label": "Genesis 50:19–21",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/gen/50?lang=eng&id=p19-p21#p19",
           "verses": [
             {
               "number": 19,
-              "text": "And they said one to another, Behold, this dreamer cometh."
+              "text": "And Joseph said unto them, Fear not: for am I in the place of God?"
+            },
+            {
+              "number": 20,
+              "text": "But as for you, ye thought evil against me; but God meant it unto good, to bring to pass, as it is this day, to save much people alive."
+            },
+            {
+              "number": 21,
+              "text": "Now therefore fear ye not: I will nourish you, and your little ones. And he comforted them, and spake kindly unto them."
             }
           ]
         },
@@ -4629,9 +4130,64 @@
       }
     },
     {
+      "type": "verse-wordle",
+      "id": "mosiah-2-41",
+      "date": "2027-01-13",
+      "difficulty": "easy",
+      "title": "From Mosiah",
+      "content": {
+        "sourceId": "daily-mosiah-2-40-41",
+        "verse": 41,
+        "reveal": [
+          40
+        ]
+      },
+      "answer": {
+        "word": "happy"
+      },
+      "context": "King Benjamin taught his people at the temple.",
+      "explanation": "Keeping the commandments isn’t just rules. King Benjamin said it leads to a blessed and happy life, now and forever.",
+      "references": [
+        "daily-mosiah-2-40-41"
+      ],
+      "reflection": "When has keeping a commandment made you happier?",
+      "related": {
+        "kind": "connect",
+        "id": "what-will-ye"
+      },
+      "concepts": [
+        "covenants",
+        "plan-of-salvation"
+      ],
+      "sources": [
+        {
+          "id": "daily-mosiah-2-40-41",
+          "kind": "scripture",
+          "label": "Mosiah 2:40–41",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/2?lang=eng&id=p40-p41#p40",
+          "verses": [
+            {
+              "number": 40,
+              "text": "O, all ye old men, and also ye young men, and you little children who can understand my words, for I have spoken plainly unto you that ye might understand, I pray that ye should awake to a remembrance of the awful situation of those that have fallen into transgression."
+            },
+            {
+              "number": 41,
+              "text": "And moreover, I would desire that ye should consider on the blessed and happy state of those that keep the commandments of God. For behold, they are blessed in all things, both temporal and spiritual; and if they hold out faithful to the end they are received into heaven, that thereby they may dwell with God in a state of never-ending happiness. O remember, remember that these things are true; for the Lord God hath spoken it."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": [
+          "Hides the word “happy” in Mosiah 2:41 while it’s played; the whole verse is shown after."
+        ]
+      }
+    },
+    {
       "type": "verse-detective",
       "id": "alma-32-27-28",
-      "date": "2027-01-13",
+      "date": "2027-01-14",
       "difficulty": "medium",
       "title": "An experiment",
       "content": {
@@ -4707,61 +4263,6 @@
       "reviewStatus": "ai-draft",
       "review": {
         "notes": []
-      }
-    },
-    {
-      "type": "verse-wordle",
-      "id": "mosiah-2-41",
-      "date": "2027-01-14",
-      "difficulty": "easy",
-      "title": "From Mosiah",
-      "content": {
-        "sourceId": "daily-mosiah-2-40-41",
-        "verse": 41,
-        "reveal": [
-          40
-        ]
-      },
-      "answer": {
-        "word": "happy"
-      },
-      "context": "King Benjamin taught his people at the temple.",
-      "explanation": "Keeping the commandments isn’t just rules. King Benjamin said it leads to a blessed and happy life, now and forever.",
-      "references": [
-        "daily-mosiah-2-40-41"
-      ],
-      "reflection": "When has keeping a commandment made you happier?",
-      "related": {
-        "kind": "connect",
-        "id": "what-will-ye"
-      },
-      "concepts": [
-        "covenants",
-        "plan-of-salvation"
-      ],
-      "sources": [
-        {
-          "id": "daily-mosiah-2-40-41",
-          "kind": "scripture",
-          "label": "Mosiah 2:40–41",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/2?lang=eng&id=p40-p41#p40",
-          "verses": [
-            {
-              "number": 40,
-              "text": "O, all ye old men, and also ye young men, and you little children who can understand my words, for I have spoken plainly unto you that ye might understand, I pray that ye should awake to a remembrance of the awful situation of those that have fallen into transgression."
-            },
-            {
-              "number": 41,
-              "text": "And moreover, I would desire that ye should consider on the blessed and happy state of those that keep the commandments of God. For behold, they are blessed in all things, both temporal and spiritual; and if they hold out faithful to the end they are received into heaven, that thereby they may dwell with God in a state of never-ending happiness. O remember, remember that these things are true; for the Lord God hath spoken it."
-            }
-          ]
-        }
-      ],
-      "reviewStatus": "ai-draft",
-      "review": {
-        "notes": [
-          "Hides the word “happy” in Mosiah 2:41 while it’s played; the whole verse is shown after."
-        ]
       }
     },
     {
@@ -4976,56 +4477,48 @@
       }
     },
     {
-      "type": "who-am-i",
-      "id": "enos",
+      "type": "verse-detective",
+      "id": "enos-forgiven",
       "date": "2027-01-17",
       "difficulty": "medium",
-      "title": "A Book of Mormon person",
+      "title": "A long prayer",
       "content": {
-        "category": "person",
-        "prompt": "Who is it?",
-        "clues": [
+        "paraphrase": "The Lord told Enos why he had been forgiven.",
+        "sourceId": "daily-enos-1-5-8",
+        "phrases": [
           {
-            "id": "clue-1",
-            "sourceId": "daily-enos-1-2",
-            "lead": "He begins his story:"
+            "id": "forgiven",
+            "verse": 5,
+            "phrase": "Enos, thy sins are forgiven thee",
+            "feedback": "That’s the good news. Look for why."
           },
           {
-            "id": "clue-2",
-            "sourceId": "daily-enos-1-3"
+            "id": "lie",
+            "verse": 6,
+            "phrase": "God could not lie",
+            "feedback": "That’s why Enos believed it. Look for the Lord’s reason."
           },
           {
-            "id": "clue-3",
-            "sourceId": "daily-enos-1-4"
-          }
-        ],
-        "options": [
-          {
-            "id": "enos",
-            "text": "Enos"
+            "id": "swept",
+            "verse": 6,
+            "phrase": "my guilt was swept away",
+            "feedback": "That’s how he felt. Look for why it happened."
           },
           {
-            "id": "jacob",
-            "text": "Jacob",
-            "feedback": "Jacob taught his people at the temple. This man went out alone to hunt."
+            "id": "how",
+            "verse": 7,
+            "phrase": "Lord, how is it done?",
+            "feedback": "That’s Enos’s question. Look for the answer."
           },
           {
-            "id": "alma",
-            "text": "Alma the Younger",
-            "feedback": "Alma was stopped by an angel. Read where this man was when he started to pray."
-          },
-          {
-            "id": "nephi",
-            "text": "Nephi",
-            "feedback": "Nephi prayed often too. Read whose words this man remembered."
+            "id": "faith",
+            "verse": 8,
+            "phrase": "Because of thy faith in Christ"
           }
         ]
       },
       "answer": {
-        "optionId": "enos",
-        "names": [
-          "Enos"
-        ]
+        "phraseId": "faith"
       },
       "context": "Enos was the son of the prophet Jacob and the nephew of Nephi. He went hunting alone and started thinking about what his father had taught.",
       "explanation": "Enos prayed all day and into the night, and the Lord told him his sins were forgiven. When he asked how, the answer was his faith in Christ, whom he had never seen.",
@@ -5043,42 +4536,6 @@
         "faith"
       ],
       "sources": [
-        {
-          "id": "daily-enos-1-2",
-          "kind": "scripture",
-          "label": "Enos 1:2",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/enos/1?lang=eng&id=p2#p2",
-          "verses": [
-            {
-              "number": 2,
-              "text": "And I will tell you of the wrestle which I had before God, before I received a remission of my sins."
-            }
-          ]
-        },
-        {
-          "id": "daily-enos-1-3",
-          "kind": "scripture",
-          "label": "Enos 1:3",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/enos/1?lang=eng&id=p3#p3",
-          "verses": [
-            {
-              "number": 3,
-              "text": "Behold, I went to hunt beasts in the forests; and the words which I had often heard my father speak concerning eternal life, and the joy of the saints, sunk deep into my heart."
-            }
-          ]
-        },
-        {
-          "id": "daily-enos-1-4",
-          "kind": "scripture",
-          "label": "Enos 1:4",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/enos/1?lang=eng&id=p4#p4",
-          "verses": [
-            {
-              "number": 4,
-              "text": "And my soul hungered; and I kneeled down before my Maker, and I cried unto him in mighty prayer and supplication for mine own soul; and all the day long did I cry unto him; yea, and when the night came I did still raise my voice high that it reached the heavens."
-            }
-          ]
-        },
         {
           "id": "daily-enos-1-5-8",
           "kind": "scripture",
@@ -5185,61 +4642,53 @@
       }
     },
     {
-      "type": "who-am-i",
-      "id": "jericho",
+      "type": "verse-detective",
+      "id": "jericho-given",
       "date": "2027-01-19",
       "difficulty": "medium",
-      "title": "An Old Testament place",
+      "title": "The first city",
       "content": {
-        "category": "place",
-        "prompt": "What place is it?",
-        "clues": [
+        "paraphrase": "Before Israel did anything, the Lord said the city was already theirs.",
+        "sourceId": "daily-josh-6-2-5",
+        "phrases": [
           {
-            "id": "clue-1",
-            "sourceId": "daily-josh-6-3",
-            "lead": "The Lord tells Joshua’s army:"
+            "id": "given",
+            "verse": 2,
+            "phrase": "See, I have given into thine hand Jericho"
           },
           {
-            "id": "clue-2",
-            "sourceId": "daily-josh-6-4"
+            "id": "compass",
+            "verse": 3,
+            "phrase": "go round about the city once",
+            "feedback": "That’s what they had to do. Look for what the Lord promised first."
           },
           {
-            "id": "clue-3",
-            "sourceId": "daily-josh-6-20"
-          }
-        ],
-        "options": [
-          {
-            "id": "jericho",
-            "text": "Jericho"
+            "id": "trumpets",
+            "verse": 4,
+            "phrase": "seven trumpets of rams’ horns",
+            "feedback": "That’s what the priests carried. Look for the Lord’s promise."
           },
           {
-            "id": "jerusalem",
-            "text": "Jerusalem",
-            "feedback": "Jerusalem comes later in Israel’s story. Read what happened to this city’s walls."
+            "id": "shout",
+            "verse": 5,
+            "phrase": "all the people shall shout with a great shout",
+            "feedback": "That’s their part. Look for what the Lord said was already done."
           },
           {
-            "id": "babylon",
-            "text": "Babylon",
-            "feedback": "Israel was carried away to Babylon as captives. Here, Israel is the army outside the walls."
-          },
-          {
-            "id": "nineveh",
-            "text": "Nineveh",
-            "feedback": "Nineveh is where Jonah preached. This city’s story is about marching, not preaching."
+            "id": "wall",
+            "verse": 5,
+            "phrase": "the wall of the city shall fall down flat",
+            "feedback": "That’s what would happen. Look for what the Lord said before they started."
           }
         ]
       },
       "answer": {
-        "optionId": "jericho",
-        "names": [
-          "Jericho"
-        ]
+        "phraseId": "given"
       },
       "context": "After forty years in the wilderness, Israel crossed the Jordan River into the promised land. The first city in their way had high walls.",
       "explanation": "Marching around a city doesn’t knock down walls. Israel did what the Lord asked even though it made no sense as a battle plan, and the walls fell. Hebrews names it as an act of faith.",
       "references": [
-        "daily-josh-6-2",
+        "daily-josh-6-2-5",
         "daily-heb-11-30"
       ],
       "reflection": "Has the Lord ever asked you to do something that only made sense later?",
@@ -5252,50 +4701,26 @@
       ],
       "sources": [
         {
-          "id": "daily-josh-6-3",
+          "id": "daily-josh-6-2-5",
           "kind": "scripture",
-          "label": "Joshua 6:3",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/josh/6?lang=eng&id=p3#p3",
-          "verses": [
-            {
-              "number": 3,
-              "text": "And ye shall compass the city, all ye men of war, and go round about the city once. Thus shalt thou do six days."
-            }
-          ]
-        },
-        {
-          "id": "daily-josh-6-4",
-          "kind": "scripture",
-          "label": "Joshua 6:4",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/josh/6?lang=eng&id=p4#p4",
-          "verses": [
-            {
-              "number": 4,
-              "text": "And seven priests shall bear before the ark seven trumpets of rams’ horns: and the seventh day ye shall compass the city seven times, and the priests shall blow with the trumpets."
-            }
-          ]
-        },
-        {
-          "id": "daily-josh-6-20",
-          "kind": "scripture",
-          "label": "Joshua 6:20",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/josh/6?lang=eng&id=p20#p20",
-          "verses": [
-            {
-              "number": 20,
-              "text": "So the people shouted when the priests blew with the trumpets: and it came to pass, when the people heard the sound of the trumpet, and the people shouted with a great shout, that the wall fell down flat, so that the people went up into the city, every man straight before him, and they took the city."
-            }
-          ]
-        },
-        {
-          "id": "daily-josh-6-2",
-          "kind": "scripture",
-          "label": "Joshua 6:2",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/josh/6?lang=eng&id=p2#p2",
+          "label": "Joshua 6:2–5",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/josh/6?lang=eng&id=p2-p5#p2",
           "verses": [
             {
               "number": 2,
               "text": "And the Lord said unto Joshua, See, I have given into thine hand Jericho, and the king thereof, and the mighty men of valour."
+            },
+            {
+              "number": 3,
+              "text": "And ye shall compass the city, all ye men of war, and go round about the city once. Thus shalt thou do six days."
+            },
+            {
+              "number": 4,
+              "text": "And seven priests shall bear before the ark seven trumpets of rams’ horns: and the seventh day ye shall compass the city seven times, and the priests shall blow with the trumpets."
+            },
+            {
+              "number": 5,
+              "text": "And it shall come to pass, that when they make a long blast with the ram’s horn, and when ye hear the sound of the trumpet, all the people shall shout with a great shout; and the wall of the city shall fall down flat, and the people shall ascend up every man straight before him."
             }
           ]
         },
@@ -5318,9 +4743,69 @@
       }
     },
     {
+      "type": "verse-wordle",
+      "id": "2-timothy-1-7",
+      "date": "2027-01-20",
+      "difficulty": "medium",
+      "title": "From 2 Timothy",
+      "content": {
+        "sourceId": "daily-2-tim-1-6-8",
+        "verse": 7,
+        "reveal": [
+          6,
+          8
+        ]
+      },
+      "answer": {
+        "word": "sound"
+      },
+      "context": "Paul wrote this from prison to his friend Timothy.",
+      "explanation": "Fear doesn’t come from God. He gives power, love, and a clear, steady mind.",
+      "references": [
+        "daily-2-tim-1-6-8"
+      ],
+      "reflection": "What would you do if you weren’t afraid?",
+      "related": {
+        "kind": "connect",
+        "id": "lord-save-me"
+      },
+      "concepts": [
+        "adversity",
+        "faith"
+      ],
+      "sources": [
+        {
+          "id": "daily-2-tim-1-6-8",
+          "kind": "scripture",
+          "label": "2 Timothy 1:6–8",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/2-tim/1?lang=eng&id=p6-p8#p6",
+          "verses": [
+            {
+              "number": 6,
+              "text": "Wherefore I put thee in remembrance that thou stir up the gift of God, which is in thee by the putting on of my hands."
+            },
+            {
+              "number": 7,
+              "text": "For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind."
+            },
+            {
+              "number": 8,
+              "text": "Be not thou therefore ashamed of the testimony of our Lord, nor of me his prisoner: but be thou partaker of the afflictions of the gospel according to the power of God;"
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": [
+          "Hides the word “sound” in 2 Timothy 1:7 while it’s played; the whole verse is shown after."
+        ]
+      }
+    },
+    {
       "type": "verse-detective",
       "id": "1-nephi-3-5-7",
-      "date": "2027-01-20",
+      "date": "2027-01-21",
       "difficulty": "medium",
       "title": "A hard thing",
       "content": {
@@ -5400,66 +4885,6 @@
       "reviewStatus": "ai-draft",
       "review": {
         "notes": []
-      }
-    },
-    {
-      "type": "verse-wordle",
-      "id": "2-timothy-1-7",
-      "date": "2027-01-21",
-      "difficulty": "medium",
-      "title": "From 2 Timothy",
-      "content": {
-        "sourceId": "daily-2-tim-1-6-8",
-        "verse": 7,
-        "reveal": [
-          6,
-          8
-        ]
-      },
-      "answer": {
-        "word": "sound"
-      },
-      "context": "Paul wrote this from prison to his friend Timothy.",
-      "explanation": "Fear doesn’t come from God. He gives power, love, and a clear, steady mind.",
-      "references": [
-        "daily-2-tim-1-6-8"
-      ],
-      "reflection": "What would you do if you weren’t afraid?",
-      "related": {
-        "kind": "connect",
-        "id": "lord-save-me"
-      },
-      "concepts": [
-        "adversity",
-        "faith"
-      ],
-      "sources": [
-        {
-          "id": "daily-2-tim-1-6-8",
-          "kind": "scripture",
-          "label": "2 Timothy 1:6–8",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/2-tim/1?lang=eng&id=p6-p8#p6",
-          "verses": [
-            {
-              "number": 6,
-              "text": "Wherefore I put thee in remembrance that thou stir up the gift of God, which is in thee by the putting on of my hands."
-            },
-            {
-              "number": 7,
-              "text": "For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind."
-            },
-            {
-              "number": 8,
-              "text": "Be not thou therefore ashamed of the testimony of our Lord, nor of me his prisoner: but be thou partaker of the afflictions of the gospel according to the power of God;"
-            }
-          ]
-        }
-      ],
-      "reviewStatus": "ai-draft",
-      "review": {
-        "notes": [
-          "Hides the word “sound” in 2 Timothy 1:7 while it’s played; the whole verse is shown after."
-        ]
       }
     },
     {
@@ -5695,63 +5120,54 @@
       }
     },
     {
-      "type": "who-am-i",
-      "id": "brass-plates",
+      "type": "verse-detective",
+      "id": "brass-plates-worth",
       "date": "2027-01-24",
       "difficulty": "medium",
-      "title": "A Book of Mormon object",
+      "title": "Records from Jerusalem",
       "content": {
-        "category": "object",
-        "prompt": "What is it?",
-        "clues": [
+        "paraphrase": "The records mattered because they helped the family teach God’s laws to their kids.",
+        "sourceId": "daily-1-ne-5-21-22",
+        "phrases": [
           {
-            "id": "clue-1",
-            "sourceId": "daily-1-ne-5-21",
-            "lead": "Nephi writes about a record his family got:"
+            "id": "obtained",
+            "verse": 21,
+            "phrase": "we had obtained the records which the Lord had commanded us",
+            "feedback": "That’s what they got. Look for why it mattered."
           },
           {
-            "id": "clue-2",
-            "sourceId": "daily-1-ne-5-12-13"
+            "id": "searched",
+            "verse": 21,
+            "phrase": "searched them and found that they were desirable",
+            "feedback": "That’s what they found. Look for why they were worth so much."
           },
           {
-            "id": "clue-3",
-            "sourceId": "daily-1-ne-5-11"
-          }
-        ],
-        "options": [
-          {
-            "id": "brass-plates",
-            "text": "The brass plates"
+            "id": "children",
+            "verse": 21,
+            "phrase": "we could preserve the commandments of the Lord unto our children"
           },
           {
-            "id": "gold-plates",
-            "text": "The gold plates",
-            "feedback": "The gold plates were written later, by Book of Mormon prophets. Read the next clue."
+            "id": "wisdom",
+            "verse": 22,
+            "phrase": "it was wisdom in the Lord that we should carry them with us",
+            "feedback": "That’s why they took them. Look for what the records let them do."
           },
           {
-            "id": "liahona",
-            "text": "The Liahona",
-            "feedback": "The Liahona pointed the way. This was a record people read."
-          },
-          {
-            "id": "sword-of-laban",
-            "text": "The sword of Laban",
-            "feedback": "Nephi did bring back Laban’s sword, but you can’t read a sword."
+            "id": "journeyed",
+            "verse": 22,
+            "phrase": "as we journeyed in the wilderness towards the land of promise",
+            "feedback": "That’s where they were going. Look for why the records mattered."
           }
         ]
       },
       "answer": {
-        "optionId": "brass-plates",
-        "names": [
-          "brass plates",
-          "plates of brass"
-        ]
+        "phraseId": "children"
       },
       "context": "Lehi sent his sons back to Jerusalem to get a record kept by a man named Laban. It took them three tries.",
       "explanation": "The brass plates held the scriptures of their day, including the five books of Moses and the words of the prophets. With them, Lehi’s family could keep the commandments and teach them to their children.",
       "references": [
-        "daily-1-ne-5-10",
-        "daily-1-ne-5-21"
+        "daily-1-ne-5-21-22",
+        "daily-1-ne-5-11"
       ],
       "reflection": "What would you miss most if you didn’t have the scriptures?",
       "related": {
@@ -5763,30 +5179,18 @@
       ],
       "sources": [
         {
-          "id": "daily-1-ne-5-21",
+          "id": "daily-1-ne-5-21-22",
           "kind": "scripture",
-          "label": "1 Nephi 5:21",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/1-ne/5?lang=eng&id=p21#p21",
+          "label": "1 Nephi 5:21–22",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/1-ne/5?lang=eng&id=p21-p22#p21",
           "verses": [
             {
               "number": 21,
               "text": "And we had obtained the records which the Lord had commanded us, and searched them and found that they were desirable; yea, even of great worth unto us, insomuch that we could preserve the commandments of the Lord unto our children."
-            }
-          ]
-        },
-        {
-          "id": "daily-1-ne-5-12-13",
-          "kind": "scripture",
-          "label": "1 Nephi 5:12–13",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/1-ne/5?lang=eng&id=p12-p13#p12",
-          "verses": [
-            {
-              "number": 12,
-              "text": "And also a record of the Jews from the beginning, even down to the commencement of the reign of Zedekiah, king of Judah;"
             },
             {
-              "number": 13,
-              "text": "And also the prophecies of the holy prophets, from the beginning, even down to the commencement of the reign of Zedekiah; and also many prophecies which have been spoken by the mouth of Jeremiah."
+              "number": 22,
+              "text": "Wherefore, it was wisdom in the Lord that we should carry them with us, as we journeyed in the wilderness towards the land of promise."
             }
           ]
         },
@@ -5799,18 +5203,6 @@
             {
               "number": 11,
               "text": "And he beheld that they did contain the five books of Moses, which gave an account of the creation of the world, and also of Adam and Eve, who were our first parents;"
-            }
-          ]
-        },
-        {
-          "id": "daily-1-ne-5-10",
-          "kind": "scripture",
-          "label": "1 Nephi 5:10",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/1-ne/5?lang=eng&id=p10#p10",
-          "verses": [
-            {
-              "number": 10,
-              "text": "And after they had given thanks unto the God of Israel, my father, Lehi, took the records which were engraven upon the plates of brass, and he did search them from the beginning."
             }
           ]
         }
@@ -5881,61 +5273,53 @@
       }
     },
     {
-      "type": "who-am-i",
-      "id": "alma-the-younger",
+      "type": "verse-detective",
+      "id": "alma-cried-out",
       "date": "2027-01-26",
       "difficulty": "medium",
-      "title": "A Book of Mormon person",
+      "title": "A son tells his son",
       "content": {
-        "category": "person",
-        "prompt": "Who is it?",
-        "clues": [
+        "paraphrase": "In his worst moment, Alma called out to Jesus for help.",
+        "sourceId": "daily-alma-36-18-20",
+        "phrases": [
           {
-            "id": "clue-1",
-            "sourceId": "daily-alma-36-20",
-            "lead": "He remembers:"
+            "id": "jesus",
+            "verse": 18,
+            "phrase": "O Jesus, thou Son of God, have mercy on me"
           },
           {
-            "id": "clue-2",
-            "sourceId": "daily-alma-36-18"
+            "id": "gall",
+            "verse": 18,
+            "phrase": "who am in the gall of bitterness",
+            "feedback": "That’s how bad it was. Look for what he cried."
           },
           {
-            "id": "clue-3",
-            "sourceId": "daily-alma-36-6"
-          }
-        ],
-        "options": [
-          {
-            "id": "alma",
-            "text": "Alma the Younger"
+            "id": "chains",
+            "verse": 18,
+            "phrase": "encircled about by the everlasting chains of death",
+            "feedback": "That’s how trapped he felt. Look for who he called to."
           },
           {
-            "id": "paul",
-            "text": "Paul",
-            "feedback": "Paul was stopped on his way to fight the Church too. Read who this man was with."
+            "id": "harrowed",
+            "verse": 19,
+            "phrase": "I was harrowed up by the memory of my sins no more",
+            "feedback": "That’s what happened after. Look for what he cried out."
           },
           {
-            "id": "enos",
-            "text": "Enos",
-            "feedback": "Enos prayed all day for forgiveness, but he wasn’t stopped by an angel."
-          },
-          {
-            "id": "ammon",
-            "text": "Ammon",
-            "feedback": "Ammon was with this man that day. Read the next clue."
+            "id": "light",
+            "verse": 20,
+            "phrase": "what marvelous light I did behold",
+            "feedback": "That’s what came next. Look for his cry for help."
           }
         ]
       },
       "answer": {
-        "optionId": "alma",
-        "names": [
-          "Alma"
-        ]
+        "phraseId": "jesus"
       },
       "context": "Alma, the son of the prophet Alma, and the sons of King Mosiah were trying to destroy the Church when an angel stopped them. Years later he told his son what happened.",
       "explanation": "For three days Alma felt the weight of everything he had done. Then he remembered his father teaching about Jesus Christ and cried out to Him. His pain turned to joy, and he spent his life helping others find it.",
       "references": [
-        "daily-mosiah-27-8",
+        "daily-alma-36-18-20",
         "daily-alma-36-24"
       ],
       "reflection": "Who do you know whose life changed when they turned to the Savior?",
@@ -5950,50 +5334,22 @@
       ],
       "sources": [
         {
-          "id": "daily-alma-36-20",
+          "id": "daily-alma-36-18-20",
           "kind": "scripture",
-          "label": "Alma 36:20",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/36?lang=eng&id=p20#p20",
-          "verses": [
-            {
-              "number": 20,
-              "text": "And oh, what joy, and what marvelous light I did behold; yea, my soul was filled with joy as exceeding as was my pain!"
-            }
-          ]
-        },
-        {
-          "id": "daily-alma-36-18",
-          "kind": "scripture",
-          "label": "Alma 36:18",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/36?lang=eng&id=p18#p18",
+          "label": "Alma 36:18–20",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/36?lang=eng&id=p18-p20#p18",
           "verses": [
             {
               "number": 18,
               "text": "Now, as my mind caught hold upon this thought, I cried within my heart: O Jesus, thou Son of God, have mercy on me, who am in the gall of bitterness, and am encircled about by the everlasting chains of death."
-            }
-          ]
-        },
-        {
-          "id": "daily-alma-36-6",
-          "kind": "scripture",
-          "label": "Alma 36:6",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/36?lang=eng&id=p6#p6",
-          "verses": [
+            },
             {
-              "number": 6,
-              "text": "For I went about with the sons of Mosiah, seeking to destroy the church of God; but behold, God sent his holy angel to stop us by the way."
-            }
-          ]
-        },
-        {
-          "id": "daily-mosiah-27-8",
-          "kind": "scripture",
-          "label": "Mosiah 27:8",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/27?lang=eng&id=p8#p8",
-          "verses": [
+              "number": 19,
+              "text": "And now, behold, when I thought this, I could remember my pains no more; yea, I was harrowed up by the memory of my sins no more."
+            },
             {
-              "number": 8,
-              "text": "Now the sons of Mosiah were numbered among the unbelievers; and also one of the sons of Alma was numbered among them, he being called Alma, after his father; nevertheless, he became a very wicked and an idolatrous man. And he was a man of many words, and did speak much flattery to the people; therefore he led many of the people to do after the manner of his iniquities."
+              "number": 20,
+              "text": "And oh, what joy, and what marvelous light I did behold; yea, my soul was filled with joy as exceeding as was my pain!"
             }
           ]
         },
@@ -6016,9 +5372,78 @@
       }
     },
     {
+      "type": "verse-wordle",
+      "id": "mosiah-18-9",
+      "date": "2027-01-27",
+      "difficulty": "medium",
+      "title": "From Mosiah",
+      "content": {
+        "sourceId": "daily-mosiah-18-7-11",
+        "verse": 9,
+        "reveal": [
+          8,
+          10,
+          11,
+          7
+        ]
+      },
+      "answer": {
+        "word": "mourn"
+      },
+      "context": "Alma taught in secret at the waters of Mormon. People who believed came to learn what baptism would mean.",
+      "explanation": "Alma describes the baptism covenant in everyday terms: help carry each other’s burdens, be with people when they’re sad, and comfort them. It’s what people who follow Christ do for each other.",
+      "references": [
+        "daily-mosiah-18-7-11"
+      ],
+      "reflection": "Who could use some comfort from you this week?",
+      "related": {
+        "kind": "connect",
+        "id": "jesus-wept"
+      },
+      "concepts": [
+        "covenants",
+        "ordinances",
+        "discipleship"
+      ],
+      "sources": [
+        {
+          "id": "daily-mosiah-18-7-11",
+          "kind": "scripture",
+          "label": "Mosiah 18:7–11",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/18?lang=eng&id=p7-p11#p7",
+          "verses": [
+            {
+              "number": 7,
+              "text": "And it came to pass after many days there were a goodly number gathered together at the place of Mormon, to hear the words of Alma. Yea, all were gathered together that believed on his word, to hear him. And he did teach them, and did preach unto them repentance, and redemption, and faith on the Lord."
+            },
+            {
+              "number": 8,
+              "text": "And it came to pass that he said unto them: Behold, here are the waters of Mormon (for thus were they called) and now, as ye are desirous to come into the fold of God, and to be called his people, and are willing to bear one another’s burdens, that they may be light;"
+            },
+            {
+              "number": 9,
+              "text": "Yea, and are willing to mourn with those that mourn; yea, and comfort those that stand in need of comfort, and to stand as witnesses of God at all times and in all things, and in all places that ye may be in, even until death, that ye may be redeemed of God, and be numbered with those of the first resurrection, that ye may have eternal life—"
+            },
+            {
+              "number": 10,
+              "text": "Now I say unto you, if this be the desire of your hearts, what have you against being baptized in the name of the Lord, as a witness before him that ye have entered into a covenant with him, that ye will serve him and keep his commandments, that he may pour out his Spirit more abundantly upon you?"
+            },
+            {
+              "number": 11,
+              "text": "And now when the people had heard these words, they clapped their hands for joy, and exclaimed: This is the desire of our hearts."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": []
+      }
+    },
+    {
       "type": "verse-detective",
       "id": "romans-8-37-39",
-      "date": "2027-01-27",
+      "date": "2027-01-28",
       "difficulty": "medium",
       "title": "From Romans",
       "content": {
@@ -6091,75 +5516,6 @@
             {
               "number": 39,
               "text": "Nor height, nor depth, nor any other creature, shall be able to separate us from the love of God, which is in Christ Jesus our Lord."
-            }
-          ]
-        }
-      ],
-      "reviewStatus": "ai-draft",
-      "review": {
-        "notes": []
-      }
-    },
-    {
-      "type": "verse-wordle",
-      "id": "mosiah-18-9",
-      "date": "2027-01-28",
-      "difficulty": "medium",
-      "title": "From Mosiah",
-      "content": {
-        "sourceId": "daily-mosiah-18-7-11",
-        "verse": 9,
-        "reveal": [
-          8,
-          10,
-          11,
-          7
-        ]
-      },
-      "answer": {
-        "word": "mourn"
-      },
-      "context": "Alma taught in secret at the waters of Mormon. People who believed came to learn what baptism would mean.",
-      "explanation": "Alma describes the baptism covenant in everyday terms: help carry each other’s burdens, be with people when they’re sad, and comfort them. It’s what people who follow Christ do for each other.",
-      "references": [
-        "daily-mosiah-18-7-11"
-      ],
-      "reflection": "Who could use some comfort from you this week?",
-      "related": {
-        "kind": "connect",
-        "id": "jesus-wept"
-      },
-      "concepts": [
-        "covenants",
-        "ordinances",
-        "discipleship"
-      ],
-      "sources": [
-        {
-          "id": "daily-mosiah-18-7-11",
-          "kind": "scripture",
-          "label": "Mosiah 18:7–11",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/18?lang=eng&id=p7-p11#p7",
-          "verses": [
-            {
-              "number": 7,
-              "text": "And it came to pass after many days there were a goodly number gathered together at the place of Mormon, to hear the words of Alma. Yea, all were gathered together that believed on his word, to hear him. And he did teach them, and did preach unto them repentance, and redemption, and faith on the Lord."
-            },
-            {
-              "number": 8,
-              "text": "And it came to pass that he said unto them: Behold, here are the waters of Mormon (for thus were they called) and now, as ye are desirous to come into the fold of God, and to be called his people, and are willing to bear one another’s burdens, that they may be light;"
-            },
-            {
-              "number": 9,
-              "text": "Yea, and are willing to mourn with those that mourn; yea, and comfort those that stand in need of comfort, and to stand as witnesses of God at all times and in all things, and in all places that ye may be in, even until death, that ye may be redeemed of God, and be numbered with those of the first resurrection, that ye may have eternal life—"
-            },
-            {
-              "number": 10,
-              "text": "Now I say unto you, if this be the desire of your hearts, what have you against being baptized in the name of the Lord, as a witness before him that ye have entered into a covenant with him, that ye will serve him and keep his commandments, that he may pour out his Spirit more abundantly upon you?"
-            },
-            {
-              "number": 11,
-              "text": "And now when the people had heard these words, they clapped their hands for joy, and exclaimed: This is the desire of our hearts."
             }
           ]
         }
@@ -6377,63 +5733,56 @@
       }
     },
     {
-      "type": "who-am-i",
-      "id": "mormon",
+      "type": "verse-detective",
+      "id": "mormon-at-fifteen",
       "date": "2027-01-31",
-      "difficulty": "hard",
-      "title": "A Nephite leader",
+      "difficulty": "medium",
+      "title": "A Nephite teenager",
       "content": {
-        "category": "person",
-        "prompt": "Who is it?",
-        "clues": [
+        "paraphrase": "As a teenager, he came to know for himself how good Jesus is.",
+        "sourceId": "daily-morm-1-15-16",
+        "phrases": [
           {
-            "id": "clue-1",
-            "sourceId": "daily-morm-1-15"
+            "id": "fifteen",
+            "verse": 15,
+            "phrase": "being fifteen years of age",
+            "feedback": "That’s how old he was. Look for what he came to know."
           },
           {
-            "id": "clue-2",
-            "sourceId": "daily-morm-1-2"
+            "id": "sober",
+            "verse": 15,
+            "phrase": "being somewhat of a sober mind",
+            "feedback": "That’s what he was like. Look for what he came to know."
           },
           {
-            "id": "clue-3",
-            "sourceId": "daily-morm-2-1-2"
-          }
-        ],
-        "options": [
-          {
-            "id": "mormon",
-            "text": "Mormon"
+            "id": "goodness",
+            "verse": 15,
+            "phrase": "tasted and knew of the goodness of Jesus"
           },
           {
-            "id": "moroni",
-            "text": "Moroni",
-            "feedback": "Moroni finished the record after this man. Read the next clue."
+            "id": "preach",
+            "verse": 16,
+            "phrase": "I did endeavor to preach unto this people",
+            "feedback": "That’s what he tried next. Look for what he came to know."
           },
           {
-            "id": "joseph-smith",
-            "text": "Joseph Smith",
-            "feedback": "Joseph Smith was 14 at the First Vision. Read who this boy’s teacher was."
-          },
-          {
-            "id": "samuel",
-            "text": "Samuel the Lamanite",
-            "feedback": "Samuel preached from a wall. This young man led armies."
+            "id": "shut",
+            "verse": 16,
+            "phrase": "my mouth was shut",
+            "feedback": "That’s what happened when he tried to preach. Look for what he knew."
           }
         ]
       },
       "answer": {
-        "optionId": "mormon",
-        "names": [
-          "Mormon"
-        ]
+        "phraseId": "goodness"
       },
       "context": "Mormon lived more than three hundred years after Christ visited the Nephites, when the people were turning away from God.",
-      "explanation": "Mormon was a serious, observant kid. Later he made the record that bears his name from many older records, and he stayed true to the Savior even when his people didn’t.",
+      "explanation": "At fifteen, Mormon was “visited of the Lord” and knew Jesus’ goodness for himself. Later he made the record that bears his name, and he stayed true to the Savior even when his people didn’t.",
       "references": [
-        "daily-morm-1-1",
-        "daily-morm-1-15"
+        "daily-morm-1-15-16",
+        "daily-morm-1-1"
       ],
-      "reflection": "What do you notice that others might miss?",
+      "reflection": "What has helped you see the Savior’s goodness?",
       "related": {
         "kind": "connect",
         "id": "we-talk-of-christ"
@@ -6444,42 +5793,18 @@
       ],
       "sources": [
         {
-          "id": "daily-morm-1-15",
+          "id": "daily-morm-1-15-16",
           "kind": "scripture",
-          "label": "Mormon 1:15",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/morm/1?lang=eng&id=p15#p15",
+          "label": "Mormon 1:15–16",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/morm/1?lang=eng&id=p15-p16#p15",
           "verses": [
             {
               "number": 15,
               "text": "And I, being fifteen years of age and being somewhat of a sober mind, therefore I was visited of the Lord, and tasted and knew of the goodness of Jesus."
-            }
-          ]
-        },
-        {
-          "id": "daily-morm-1-2",
-          "kind": "scripture",
-          "label": "Mormon 1:2",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/morm/1?lang=eng&id=p2#p2",
-          "verses": [
-            {
-              "number": 2,
-              "text": "And about the time that Ammaron hid up the records unto the Lord, he came unto me, (I being about ten years of age, and I began to be learned somewhat after the manner of the learning of my people) and Ammaron said unto me: I perceive that thou art a sober child, and art quick to observe;"
-            }
-          ]
-        },
-        {
-          "id": "daily-morm-2-1-2",
-          "kind": "scripture",
-          "label": "Mormon 2:1–2",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/morm/2?lang=eng&id=p1-p2#p1",
-          "verses": [
-            {
-              "number": 1,
-              "text": "And it came to pass in that same year there began to be a war again between the Nephites and the Lamanites. And notwithstanding I being young, was large in stature; therefore the people of Nephi appointed me that I should be their leader, or the leader of their armies."
             },
             {
-              "number": 2,
-              "text": "Therefore it came to pass that in my sixteenth year I did go forth at the head of an army of the Nephites, against the Lamanites; therefore three hundred and twenty and six years had passed away."
+              "number": 16,
+              "text": "And I did endeavor to preach unto this people, but my mouth was shut, and I was forbidden that I should preach unto them; for behold they had wilfully rebelled against their God; and the beloved disciples were taken away out of the land, because of their iniquity."
             }
           ]
         },
@@ -6499,7 +5824,7 @@
       "reviewStatus": "ai-draft",
       "review": {
         "notes": [
-          "Says Mormon made the record from many older records (Words of Mormon). Check the wording."
+          "Says Mormon made the record that bears his name (Mormon 1:1). Mormon 1:16 (his people “wilfully rebelled”) is shown as written."
         ]
       }
     }

@@ -308,27 +308,27 @@ describe("daily puzzles", () => {
   const FILE = "src/content/daily/puzzles.json";
 
   it("save a text edit to one puzzle, leaving the other puzzles and the verses alone", async () => {
-    const item = (await getItem(root, "daily", "zacchaeus"))!;
+    const item = (await getItem(root, "daily", "zacchaeus-came-down"))!;
     expect(item.reviewStatus).toBe("ai-draft");
     expect(item.fields.find((field) => field.path.join(".") === "answer.optionId")).toBeUndefined();
     const before = await read(FILE);
-    const result = await saveItem(root, { type: "daily", id: "zacchaeus", hash: item.hash, changes: [{ path: ["reflection"], value: "What does it mean to you that Jesus knew his name?" }] }, offlineVerifier());
+    const result = await saveItem(root, { type: "daily", id: "zacchaeus-came-down", hash: item.hash, changes: [{ path: ["reflection"], value: "What does it mean to you that Jesus knew his name?" }] }, offlineVerifier());
     expect(result).toMatchObject({ ok: true, written: true });
     expect(changedLines(before, await read(FILE))).toEqual([{ before: expect.stringContaining('"reflection":'), after: '      "reflection": "What does it mean to you that Jesus knew his name?",' }]);
   });
 
-  it("refuse an edit that breaks the puzzle's own rules (a clue that names the answer)", async () => {
-    const item = (await getItem(root, "daily", "zacchaeus"))!;
-    const lead = item.fields.find((field) => field.path.join(".") === "content.clues.0.lead")!;
-    const result = await saveItem(root, { type: "daily", id: "zacchaeus", hash: item.hash, changes: [{ path: lead.path, value: "Jesus says this about Zacchaeus:" }] }, offlineVerifier());
-    expect(result).toMatchObject({ ok: false, errors: [expect.stringContaining("gives the answer away")] });
+  it("refuse an edit that breaks the puzzle's own rules (a paraphrase that quotes the answer)", async () => {
+    const item = (await getItem(root, "daily", "zacchaeus-came-down"))!;
+    const paraphrase = item.fields.find((field) => field.path.join(".") === "content.paraphrase")!;
+    const result = await saveItem(root, { type: "daily", id: "zacchaeus-came-down", hash: item.hash, changes: [{ path: paraphrase.path, value: "Zacchaeus received him joyfully." }] }, offlineVerifier());
+    expect(result).toMatchObject({ ok: false, errors: [expect.stringContaining("quotes the answer")] });
   });
 
   it("run the word-for-word verifier when a puzzle's verse changes", async () => {
-    const item = (await getItem(root, "daily", "zacchaeus"))!;
+    const item = (await getItem(root, "daily", "zacchaeus-came-down"))!;
     const verse = item.fields.find((field) => field.kind === "scripture" && field.path.at(-1) === "text")!;
     const before = await read(FILE);
-    const request = { type: "daily", id: "zacchaeus", hash: item.hash, changes: [{ path: verse.path, value: `${verse.value} More.` }], unlockScripture: true };
+    const request = { type: "daily", id: "zacchaeus-came-down", hash: item.hash, changes: [{ path: verse.path, value: `${verse.value} More.` }], unlockScripture: true };
 
     const failing = offlineVerifier("verse 9 differs from the original");
     expect(await saveItem(root, request, failing)).toMatchObject({ ok: false, errors: [expect.stringContaining("verse 9 differs from the original")] });
@@ -371,11 +371,11 @@ describe("puzzle packs (4.4)", () => {
     expect(data.puzzles.every((p: { reviewStatus: string }) => p.reviewStatus === "ceo-reviewed")).toBe(true);
   });
 
-  it("refuse an edit that makes a clue name the answer", async () => {
+  it("refuse an edit that makes a paraphrase quote the answer", async () => {
     const item = (await getItem(root, "puzzle-packs", "miracles-of-jesus"))!;
-    const lead = item.fields.find((field) => field.path.join(".") === "puzzles.1.content.clues.0.lead")!;
-    const result = await saveItem(root, { type: "puzzle-packs", id: "miracles-of-jesus", hash: item.hash, changes: [{ path: lead.path, value: "Martha and Mary send word about Lazarus:" }] }, offlineVerifier());
-    expect(result).toMatchObject({ ok: false, errors: [expect.stringContaining("gives the answer away")] });
+    const paraphrase = item.fields.find((field) => field.path.join(".") === "puzzles.1.content.paraphrase")!;
+    const result = await saveItem(root, { type: "puzzle-packs", id: "miracles-of-jesus", hash: item.hash, changes: [{ path: paraphrase.path, value: "Jesus said, Lazarus, come forth." }] }, offlineVerifier());
+    expect(result).toMatchObject({ ok: false, errors: [expect.stringContaining("quotes the answer")] });
   });
 });
 
