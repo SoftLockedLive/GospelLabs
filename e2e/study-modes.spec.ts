@@ -46,7 +46,7 @@ test("a pack puzzle plays like the daily one, is marked solved, and never touche
 
   await list.getByRole("link", { name: new RegExp(lazarus.title) }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Verse detective" })).toBeVisible();
-  await expect(main(page)).toContainText(`Miracles of Jesus · 2 of ${miracles.puzzles.length}`);
+  await expect(main(page)).toContainText(`Puzzle 2 of ${miracles.puzzles.length} · Miracles of Jesus`);
   await phraseButton(page, lazarusDecoy.phrase).click();
   await expect(main(page).getByText(/^Not this one\./)).toBeVisible();
   await phraseButton(page, lazarusAnswer.phrase).click();
@@ -69,15 +69,73 @@ test("a pack puzzle plays like the daily one, is marked solved, and never touche
   await expect(main(page)).toContainText("Saved as a Discovery Card.");
   await expectStored<{ origin: { kind: string; contentId: string } }>(page, "discoveries", (cards) => cards.some((card) => card.origin.kind === "pack-puzzle" && card.origin.contentId === "lazarus-come-forth"));
 
-  // On to the next one, and back in the pack it shows as solved.
+  // On to the next one, and back in the pack it shows as solved, with the first puzzle next.
   await main(page).getByRole("link", { name: "Next puzzle" }).click();
   await expect(page).toHaveURL(/puzzle=mark-10-52/);
   await page.goto("/study/puzzles?pack=miracles-of-jesus");
-  await expect(main(page).getByRole("list", { name: "Puzzles in this pack" }).getByRole("link", { name: /Solved$/ })).toHaveCount(1);
-  // A solved row shows its answer (here the verse reference) in place of the title.
-  await expect(main(page).getByRole("list", { name: "Puzzles in this pack" }).getByRole("listitem").nth(1)).toContainText("Solved");
+  const rows = main(page).getByRole("list", { name: "Puzzles in this pack" });
+  await expect(rows.getByRole("link", { name: /Solved/ })).toHaveCount(1);
+  await expect(rows.getByRole("listitem").nth(1)).toContainText("Solved");
+  await expect(rows.locator('[aria-current="step"]')).toHaveAttribute("href", `/study/puzzles?pack=miracles-of-jesus&puzzle=${miracles.puzzles[0].id}`);
+  await expect(main(page).getByRole("link", { name: `Continue · puzzle 1 of ${miracles.puzzles.length}` })).toBeVisible();
   await page.goto("/study/puzzles");
-  await expect(main(page).getByRole("link", { name: /^Miracles of Jesus/ })).toContainText("1 solved");
+  await expect(main(page).getByRole("link", { name: /^Miracles of Jesus/ })).toContainText(`1 of ${miracles.puzzles.length} done`);
+});
+
+test("a pack says what's in it, then one button plays it in order to a finish screen", async ({ page }) => {
+  const total = miracles.puzzles.length;
+  await page.goto("/study/puzzles");
+  const row = main(page).getByRole("link", { name: /^Miracles of Jesus/ });
+  await expect(row).toContainText(`${total} puzzles · About 23 min · Verse detective, Missing word`);
+  await row.click();
+
+  // How many, how long, and each game in a few words, then one button.
+  const summary = main(page).getByRole("region", { name: "What’s in this pack" });
+  await expect(summary).toContainText(`${total} puzzles · About 23 min`);
+  const games = summary.getByRole("list", { name: "The games" }).getByRole("listitem");
+  await expect(games).toHaveCount(2);
+  await expect(games.first()).toContainText("Verse detectiveFind the phrase that matches the clue.");
+  await expect(games.nth(1)).toContainText("Missing wordGuess the word hidden in a verse.");
+  await summary.getByRole("link", { name: "Start" }).click();
+
+  // Puzzle 1, played in the pack.
+  const first = miracles.puzzles[0] as VerseDetectivePuzzle;
+  await expect(page).toHaveURL(`/study/puzzles?pack=miracles-of-jesus&puzzle=${first.id}`);
+  await expect(main(page)).toContainText(`Puzzle 1 of ${total} · Miracles of Jesus`);
+  await phraseButton(page, first.content.phrases.find((phrase) => phrase.id === first.answer.phraseId)!.phrase).click();
+  await expect(main(page)).toContainText("You found it");
+  await expect(main(page).getByRole("link", { name: "Back to Miracles of Jesus" })).toBeVisible();
+  await main(page).getByRole("link", { name: "Next puzzle" }).click();
+  await expect(main(page)).toContainText(`Puzzle 2 of ${total} · Miracles of Jesus`);
+
+  // Back on the pack: a tick on puzzle 1, puzzle 2 next, and the button carries on there.
+  await main(page).getByRole("link", { name: "Miracles of Jesus" }).first().click();
+  await expect(page).toHaveURL("/study/puzzles?pack=miracles-of-jesus");
+  const rows = main(page).getByRole("list", { name: "Puzzles in this pack" });
+  await expect(rows.getByRole("listitem").first()).toContainText("Solved");
+  await expect(rows.locator('[aria-current="step"]')).toContainText("Next");
+  await main(page).getByRole("link", { name: `Continue · puzzle 2 of ${total}` }).click();
+  await expect(page).toHaveURL(`/study/puzzles?pack=miracles-of-jesus&puzzle=${miracles.puzzles[1].id}`);
+
+  // The last puzzle: its answer shown counts as done, and Finish ends the pack without a score or the streak.
+  const last = miracles.puzzles[total - 1];
+  await page.goto(`/study/puzzles?pack=miracles-of-jesus&puzzle=${last.id}`);
+  await expect(main(page)).toContainText(`Puzzle ${total} of ${total} · Miracles of Jesus`);
+  // In a pack the answer shows at once, without asking.
+  await main(page).getByRole("button", { name: "Show me the answer" }).click();
+  await expectStored<{ id: string; shownPuzzles?: string[] }>(page, "explorations", (records) =>
+    records.some((record) => record.id === "puzzle-pack:miracles-of-jesus" && (record.shownPuzzles ?? []).includes(last.id)),
+  );
+  await main(page).getByRole("link", { name: "Finish" }).click();
+  await expect(page).toHaveURL("/study/puzzles?pack=miracles-of-jesus&finished=1");
+  await expect(page.getByRole("heading", { level: 1, name: "Miracles of Jesus" })).toBeFocused();
+  await expect(main(page)).toContainText("End of the pack");
+  await expect(main(page)).toContainText(`2 of ${total} done.`);
+  await expect(main(page).getByRole("link", { name: `Continue · puzzle 2 of ${total}` })).toBeVisible();
+  await expectNoScoring(page);
+  expect(await readStore(page, "dailyResults")).toEqual([]);
+  await page.goto("/study/puzzles?pack=miracles-of-jesus");
+  await expect(main(page).getByRole("list", { name: "Puzzles in this pack" }).getByRole("listitem").last()).toContainText("Answer shown");
 });
 
 test("a missing-word pack puzzle is solved by typing the word from the verse", async ({ page }) => {
