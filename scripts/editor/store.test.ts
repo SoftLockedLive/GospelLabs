@@ -405,6 +405,21 @@ describe("fields", () => {
     expect(classifyField(["tags", 0], "faith")).toBe("fixed");
   });
 
+  it("shows Verse detective and Groups of three wording, keeps their phrases as scripture and their ids fixed (4.5)", async () => {
+    const { puzzles } = JSON.parse(await readFile(path.join(repo, "src/domain/daily/fixtures/puzzle-types.json"), "utf8")) as { puzzles: unknown[] };
+    const kinds = (item: unknown) => Object.fromEntries(listFields(item).map((field) => [field.label, field.kind]));
+    const detective = kinds(puzzles[0]);
+    expect(detective["content › paraphrase"]).toBe("text");
+    expect(detective["content › phrases › tidings › phrase"]).toBe("scripture");
+    expect(detective["content › phrases › field › feedback"]).toBe("text");
+    expect(classifyField(["answer", "phraseId"], "tidings")).toBe("fixed");
+    const groups = kinds(puzzles[2]);
+    expect(groups["content › tiles › gold › text"]).toBe("text");
+    expect(groups["answer › groups › gifts › label"]).toBe("text");
+    expect(Object.keys(groups).some((label) => label.includes("tileIds") || label.includes("sourceId"))).toBe(false);
+    for (const puzzle of puzzles) expect(contentType("daily")!.schema.safeParse(puzzle).success).toBe(true);
+  });
+
   it("labels fields by id where an element has one", () => {
     const fields = listFields({ id: "x", steps: [{ id: "first-step", insight: "…" }], sources: [{ id: "alma-7-11", verses: [{ number: 11, text: "And he shall go forth" }] }], ponder: ["?"] });
     expect(fields.map((field) => field.label)).toEqual(["steps › first-step › insight", "sources › alma-7-11 › verses › verse 11 › text", "ponder › 1"]);

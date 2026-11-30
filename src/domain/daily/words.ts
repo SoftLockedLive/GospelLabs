@@ -56,3 +56,14 @@ export function mentions(text: string, name: string): boolean {
   }
   return false;
 }
+
+/** True if the words of `name` appear in `text` as whole words, in order ("Sam" is not in "the same"). */
+export function mentionsWhole(text: string, name: string): boolean {
+  const words = verseTokens(text)
+    .map((token) => token.letters)
+    .filter(Boolean);
+  const target = name.split(/\s+/).map(plainLetters).filter(Boolean);
+  if (target.length === 0) return false;
+  for (let i = 0; i + target.length <= words.length; i++) if (target.every((part, j) => words[i + j] === part)) return true;
+  return false;
+}

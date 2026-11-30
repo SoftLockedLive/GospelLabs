@@ -4,7 +4,7 @@
  * Who am I?: clues open one at a time, hardest first, each one a verse.
  * Guess whenever you think you know; a wrong guess opens the next clue.
  */
-import { ArrowDown, X } from "lucide-react";
+import { ArrowDown, ChevronDown, X } from "lucide-react";
 import { useRef, useState } from "react";
 import { VerseText } from "@/components/study/shared/source-card";
 import { Button } from "@/components/ui/button";
@@ -29,6 +29,13 @@ export function WhoAmIGame({ puzzle, onFinish, confirmReveal = false, onMove }: 
   const [state, setState] = useState<WhoAmIState>(() => startWhoAmI(puzzle));
   const [feedback, setFeedback] = useState<Record<string, string>>({});
   const [message, setMessage] = useState("");
+  const [expanded, setExpanded] = useState<ReadonlySet<string>>(new Set());
+  const toggle = (id: string) =>
+    setExpanded((current) => {
+      const next = new Set(current);
+      if (!next.delete(id)) next.add(id);
+      return next;
+    });
   const finished = useRef(false);
   const { clues } = puzzle.content;
   const sources = new Map(puzzle.sources.map((source) => [source.id, source]));
@@ -68,14 +75,40 @@ export function WhoAmIGame({ puzzle, onFinish, confirmReveal = false, onMove }: 
           {clues.slice(0, opened).map((clue, index) => {
             const source = sources.get(clue.sourceId);
             if (!source) return null;
+            // Earlier clues fold to one line when a new one opens, so the answers don't move far down the page.
+            const latest = index === opened - 1;
+            const open = latest || expanded.has(clue.id) || !!state.outcome;
             return (
-              <li key={clue.id} className={cn("flex flex-col gap-2 py-4", index > 0 && "motion-reveal")} aria-label={`Clue ${index + 1}`}>
-                <p className="scripture-caps text-muted">
-                  <span className="sr-only">Clue {index + 1}, </span>
-                  {source.label}
-                </p>
-                {clue.lead && <p className="headnote text-muted italic">{clue.lead}</p>}
-                <VerseText source={source} size="lg" />
+              <li key={clue.id} className={cn("flex flex-col gap-2", open ? "py-4" : "py-2", latest && index > 0 && "motion-reveal")} aria-label={`Clue ${index + 1}`}>
+                {open ? (
+                  <>
+                    <p className="flex items-center justify-between gap-3 scripture-caps text-muted">
+                      <span>
+                        <span className="sr-only">Clue {index + 1}, </span>
+                        {source.label}
+                      </span>
+                      {!latest && !state.outcome && (
+                        <button type="button" aria-expanded className="min-h-11 px-2 font-sans text-sm font-semibold tracking-normal normal-case text-accent hover:text-accent-strong" onClick={() => toggle(clue.id)}>
+                          Hide
+                        </button>
+                      )}
+                    </p>
+                    {clue.lead && <p className="headnote text-muted italic">{clue.lead}</p>}
+                    <VerseText source={source} size="lg" />
+                  </>
+                ) : (
+                  <button type="button" aria-expanded={false} onClick={() => toggle(clue.id)} className="flex min-h-11 w-full items-center gap-3 text-left hover:bg-surface-raised">
+                    <span className="shrink-0 scripture-caps text-muted">
+                      <span className="sr-only">Clue {index + 1}, </span>
+                      {source.label}
+                    </span>
+                    <span aria-hidden className="min-w-0 flex-1 truncate font-serif text-muted">
+                      {clue.lead ?? ""} {(source.verses ?? []).map((verse) => verse.text).join(" ")}
+                    </span>
+                    <ChevronDown aria-hidden className="size-4 shrink-0 text-muted" />
+                    <span className="sr-only">Show this clue again</span>
+                  </button>
+                )}
               </li>
             );
           })}

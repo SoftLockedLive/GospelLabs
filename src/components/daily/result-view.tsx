@@ -1,8 +1,9 @@
 "use client";
 
 /**
- * After a puzzle: what you did (clue dots or the guess grid), the answer, the
- * verses in the app with the Church link, one short paragraph on why it
+ * After a puzzle: what you did (clue or tap dots, the guess grid, or the
+ * mistake marks), the answer, the verses in the app with the Church link (for
+ * Groups of three, each group with its verse), one short paragraph on why it
  * matters, an optional question to think about, "Save as a Discovery Card",
  * and one short step to keep going.
  */
@@ -13,22 +14,25 @@ import { ProvenanceLabel } from "@/components/study/shared/provenance";
 import { SourceCard } from "@/components/study/shared/source-card";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { findDailyCard, puzzleAnswerLabel, referenceSources, type PuzzleCardOrigin } from "@/domain/daily/card";
-import type { DateKey } from "@/domain/daily/date";
+import { addDays, type DateKey } from "@/domain/daily/date";
 import type { StepSummary } from "@/domain/daily/keep-going";
-import type { DailyResult } from "@/domain/daily/results";
+import { MAX_MISTAKES } from "@/domain/daily/connections";
+import type { DailyResult, ResultDetail } from "@/domain/daily/results";
 import type { Puzzle } from "@/domain/daily/schema";
 import { shareText } from "@/domain/daily/share";
-import type { Milestone } from "@/domain/daily/streak";
+import { currentStreak, dates, type Milestone } from "@/domain/daily/streak";
+import { answerPhrase } from "@/domain/daily/verse-detective";
 import { decodeMarks } from "@/domain/daily/verse-wordle";
-import { connectHref, dailyHistoryHref, explorerHref, notebookHref } from "@/lib/routes";
+import { cn } from "@/lib/cn";
+import { connectHref, dailyHistoryHref, explorerHref, notebookHref, puzzlesHref } from "@/lib/routes";
 import { useDiscoveryCards } from "@/persistence/study-hooks";
 import { toStorageError } from "@/persistence/storage-errors";
 import { saveDailyCard } from "./daily-storage";
-import { ClueDots, GuessGrid } from "./marks";
+import { ClueDots, GuessGrid, MistakeMarks } from "./marks";
 import { InstallHint, MilestoneNote, StreakLine } from "./streak";
 
-/** What the result screen shows of how it went: the stored result, or a practice run's. */
-export type ResultDetail = Pick<DailyResult, "outcome" | "cluesUsed" | "clueCount" | "guesses" | "marks">;
+/** What the result screen shows of how it went: the stored result, or a practice run's (domain/daily/results.ts). */
+export type { ResultDetail };
 
 interface ResultViewProps {
   puzzle: Puzzle;
@@ -52,24 +56,41 @@ interface ResultViewProps {
 export function ResultView({ puzzle, detail, number, mode, today, results, showStreak, milestone, next, onPlayAgain, packLinks }: ResultViewProps) {
   const solved = detail.outcome === "solved";
   const answer = puzzleAnswerLabel(puzzle);
+  const primary = packLinks?.find((link) => link.primary);
+  const otherLinks = packLinks?.filter((link) => !link.primary);
   return (
     <div className="flex flex-col gap-8">
       <section aria-labelledby="result-heading" className="flex flex-col gap-4">
         <p className="kicker text-muted">{mode === "practice" ? "Practice" : solved ? "You found it" : "Here’s the answer"}</p>
-        <h2 id="result-heading" className="motion-success font-serif text-[1.75rem] leading-tight font-medium text-fg sm:text-3xl">
-          {puzzle.type === "verse-wordle" ? <span className="uppercase tracking-wide">{puzzle.answer.word}</span> : answer}
+        <h2 id="result-heading" className="motion-success font-serif text-[2.25rem] leading-[2.625rem] font-medium tracking-[-0.01em] text-balance text-fg">
+          {puzzle.type === "verse-wordle" ? (
+            <span className="uppercase tracking-wide">{puzzle.answer.word}</span>
+          ) : puzzle.type === "verse-detective" ? (
+            `“${answerPhrase(puzzle).phrase}”`
+          ) : puzzle.type === "connections" ? (
+            "The three groups"
+          ) : (
+            answer
+          )}
         </h2>
-        {puzzle.type === "verse-wordle" && <p className="scripture-caps text-muted">{answer}</p>}
+        {(puzzle.type === "verse-wordle" || puzzle.type === "verse-detective") && <p className="scripture-caps text-muted">{answer}</p>}
         <ResultMarks puzzle={puzzle} detail={detail} />
-        {mode === "today" && showStreak && <StreakLine results={results} today={today} />}
+        {mode === "today" && showStreak && <StreakHero results={results} today={today} />}
         {mode === "today" && showStreak && milestone && <MilestoneNote milestone={milestone} />}
       </section>
 
-      <section aria-label="The verses" className="flex flex-col gap-3">
-        {referenceSources(puzzle).map((source) => (
-          <SourceCard key={source.id} source={source} highlight={puzzle.type === "verse-wordle" && source.id === puzzle.content.sourceId ? [puzzle.content.verse] : undefined} />
-        ))}
-      </section>
+      {/* The next step first: what to do now, then the verses and why they matter. */}
+      <div className="flex flex-wrap items-center gap-3">
+        {primary ? (
+          <ButtonLink href={primary.href}>{primary.label}</ButtonLink>
+        ) : mode === "today" ? (
+          <ButtonLink href={puzzlesHref()}>More puzzles</ButtonLink>
+        ) : null}
+        {mode === "today" && <ShareResult puzzle={puzzle} detail={detail} number={number} date={today} />}
+        <SaveCard puzzle={puzzle} origin={mode === "pack" ? "pack-puzzle" : "daily"} />
+      </div>
+
+      {puzzle.type === "connections" ? <GroupsAnswer puzzle={puzzle} /> : <AnswerVerses puzzle={puzzle} />}
 
       <section aria-labelledby="why-heading" className="flex flex-col gap-2">
         <h2 id="why-heading" className="text-heading text-fg">
@@ -89,16 +110,6 @@ export function ResultView({ puzzle, detail, number, mode, today, results, showS
           <p className="font-serif text-lg leading-relaxed text-fg">{puzzle.reflection}</p>
         </section>
       )}
-
-      <div className="flex flex-wrap items-center gap-3">
-        <SaveCard puzzle={puzzle} origin={mode === "pack" ? "pack-puzzle" : "daily"} />
-        {mode === "today" && <ShareResult puzzle={puzzle} detail={detail} number={number} date={today} />}
-        {onPlayAgain && (
-          <Button variant="ghost" onClick={onPlayAgain}>
-            Play it again
-          </Button>
-        )}
-      </div>
 
       {next && (
         <section aria-labelledby="next-heading" className="flex flex-col gap-3">
@@ -123,35 +134,142 @@ export function ResultView({ puzzle, detail, number, mode, today, results, showS
 
       {mode === "today" && showStreak && <InstallHint />}
 
-      {packLinks ? (
-        <div className="flex flex-wrap items-center gap-3">
-          {packLinks.map((link) => (
-            <ButtonLink key={link.href} href={link.href} variant={link.primary ? "primary" : "link"} className={link.primary ? undefined : "px-0"}>
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+        {onPlayAgain && (
+          <Button variant="ghost" className="px-0" onClick={onPlayAgain}>
+            Play it again
+          </Button>
+        )}
+        {otherLinks ? (
+          otherLinks.map((link) => (
+            <Link key={link.href} href={link.href} className="inline-flex min-h-11 w-fit items-center text-[0.9375rem] font-semibold text-accent hover:text-accent-strong">
               {link.label}
-            </ButtonLink>
-          ))}
-        </div>
-      ) : (
-        <Link href={dailyHistoryHref()} className="inline-flex min-h-11 w-fit items-center text-[0.9375rem] font-semibold text-accent hover:text-accent-strong">
-          Past puzzles
-        </Link>
-      )}
+            </Link>
+          ))
+        ) : (
+          <Link href={dailyHistoryHref()} className="inline-flex min-h-11 w-fit items-center text-[0.9375rem] font-semibold text-accent hover:text-accent-strong">
+            Past puzzles
+          </Link>
+        )}
+      </div>
     </div>
   );
 }
 
+/** "John 3:14–18" and 16 → "John 3:16". */
+const oneVerseLabel = (label: string, verse: number) => (/:\d+(?:–\d+)?$/.test(label) ? label.replace(/:\d+(?:–\d+)?$/, `:${verse}`) : label);
+
+/** The verse the answer is in, by itself, or the first reference; then "Show all verses" for the rest of the passage. */
+function AnswerVerses({ puzzle }: { puzzle: Puzzle }) {
+  const [all, setAll] = useState(false);
+  const sources = referenceSources(puzzle);
+  const verse = puzzle.type === "verse-wordle" ? puzzle.content.verse : puzzle.type === "verse-detective" ? answerPhrase(puzzle).verse : undefined;
+  const key = puzzle.type === "verse-wordle" || puzzle.type === "verse-detective" ? puzzle.content.sourceId : sources[0]?.id;
+  const main = sources.find((source) => source.id === key) ?? sources[0];
+  if (!main) return null;
+  const alone =
+    verse !== undefined && (main.verses?.length ?? 0) > 1
+      ? { ...main, label: oneVerseLabel(main.label, verse), verses: main.verses!.filter((item) => item.number === verse) }
+      : main;
+  const more = alone !== main || sources.length > 1;
+  return (
+    <section aria-label="The verses" className="flex flex-col gap-3">
+      {all ? (
+        sources.map((source) => <SourceCard key={source.id} source={source} highlight={highlightFor(puzzle, source.id)} />)
+      ) : (
+        <SourceCard source={alone} highlight={verse !== undefined ? [verse] : undefined} />
+      )}
+      {more && (
+        <Button variant="link" className="self-start px-0" aria-expanded={all} onClick={() => setAll((current) => !current)}>
+          {all ? "Show fewer verses" : "Show all verses"}
+        </Button>
+      )}
+    </section>
+  );
+}
+
+/** The streak as the result's second hero: the number, big, and the last seven days as pips (played filled). */
+function StreakHero({ results, today }: { results: readonly DailyResult[]; today: DateKey }) {
+  const { days } = currentStreak(dates(results), today);
+  if (days === 0) return <StreakLine results={results} today={today} />;
+  const played = new Set(dates(results));
+  const week = Array.from({ length: 7 }, (_, i) => addDays(today, i - 6));
+  const count = week.filter((day) => played.has(day)).length;
+  return (
+    <div data-daily-streak className="flex flex-wrap items-center gap-x-5 gap-y-2">
+      <p className="flex items-baseline gap-2 text-fg">
+        <span className="font-serif text-[2.5rem] leading-none font-medium tabular-nums">{days}</span>{" "}
+        <span className="text-base font-semibold">day streak</span>
+      </p>
+      <span role="img" aria-label={`Played ${count} of the last 7 days`} className="inline-flex items-center gap-1.5">
+        {week.map((day, index) => (
+          <span
+            key={day}
+            aria-hidden
+            style={{ "--motion-index": index } as React.CSSProperties}
+            className={cn("motion-reveal size-3 rounded-full border-2", played.has(day) ? "border-fg bg-fg" : "border-line-strong", day === today && "size-3.5")}
+          />
+        ))}
+      </span>
+    </div>
+  );
+}
+
+/** The verse the answer is in, marked like a highlighter. */
+function highlightFor(puzzle: Puzzle, sourceId: string): number[] | undefined {
+  if (puzzle.type === "verse-wordle" && sourceId === puzzle.content.sourceId) return [puzzle.content.verse];
+  if (puzzle.type === "verse-detective" && sourceId === puzzle.content.sourceId) return [answerPhrase(puzzle).verse];
+  return undefined;
+}
+
+/** Groups of three: each group, its tiles, and its verse; then any other reference. */
+function GroupsAnswer({ puzzle }: { puzzle: Extract<Puzzle, { type: "connections" }> }) {
+  const groupSources = new Set(puzzle.answer.groups.map((group) => group.sourceId));
+  const sources = new Map(puzzle.sources.map((source) => [source.id, source]));
+  const others = referenceSources(puzzle).filter((source) => !groupSources.has(source.id));
+  return (
+    <section aria-label="The groups and their verses" className="flex flex-col gap-5">
+      {puzzle.answer.groups.map((group) => {
+        const source = sources.get(group.sourceId);
+        const words = group.tileIds.map((id) => puzzle.content.tiles.find((tile) => tile.id === id)?.text ?? "");
+        return (
+          <div key={group.id} className="flex flex-col gap-2">
+            <h3 className="font-semibold text-fg">
+              {group.label}
+              <span className="block font-normal text-muted">{words.join(" · ")}</span>
+            </h3>
+            {source && <SourceCard source={source} />}
+          </div>
+        );
+      })}
+      {others.map((source) => (
+        <SourceCard key={source.id} source={source} />
+      ))}
+    </section>
+  );
+}
+
 function ResultMarks({ puzzle, detail }: { puzzle: Puzzle; detail: ResultDetail }) {
+  if (puzzle.type === "verse-detective" && detail.tapsUsed !== undefined && detail.phraseCount) {
+    const taps = `${detail.tapsUsed} of ${detail.phraseCount} taps`;
+    const label = detail.outcome === "solved" ? `Found with ${taps}` : `Answer shown after ${taps}`;
+    return <ClueDots size="lg" used={detail.tapsUsed} total={detail.phraseCount} label={label} />;
+  }
+  if (puzzle.type === "connections" && detail.mistakes !== undefined) {
+    const made = detail.mistakes === 0 ? "no mistakes" : detail.mistakes === 1 ? "1 mistake" : `${detail.mistakes} mistakes`;
+    const label = detail.outcome === "solved" ? `Found all three groups with ${made}` : `Answer shown after ${made}`;
+    return <MistakeMarks size="lg" used={detail.mistakes} total={MAX_MISTAKES} label={label} />;
+  }
   if (puzzle.type === "who-am-i" && detail.cluesUsed && detail.clueCount) {
     const label =
       detail.outcome === "solved"
         ? `Found with ${detail.cluesUsed} of ${detail.clueCount} clues`
         : `Answer shown after ${detail.cluesUsed} of ${detail.clueCount} clues`;
-    return <ClueDots used={detail.cluesUsed} total={detail.clueCount} label={label} />;
+    return <ClueDots size="lg" used={detail.cluesUsed} total={detail.clueCount} label={label} />;
   }
   if (puzzle.type === "verse-wordle" && detail.guesses?.length) {
     return (
       <GuessGrid
-        size="sm"
         rows={detail.guesses.length}
         label="Your guesses"
         guesses={detail.guesses.map((guess, i) => ({ guess, marks: decodeMarks(detail.marks?.[i] ?? "aaaaa") }))}
@@ -212,6 +330,9 @@ function ShareResult({ puzzle, detail, number, date }: { puzzle: Puzzle; detail:
       cluesUsed: detail.cluesUsed,
       clueCount: detail.clueCount,
       marks: detail.marks,
+      tapsUsed: detail.tapsUsed,
+      phraseCount: detail.phraseCount,
+      tries: detail.tries,
       url: `${window.location.origin}/daily`,
     });
     try {

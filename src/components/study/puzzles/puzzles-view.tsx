@@ -12,10 +12,9 @@ import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { DailyHomeCard, type DailyHomeContent } from "@/components/daily/daily-home-card";
 import { PuzzleList } from "@/components/daily/history-view";
-import { ResultView, type ResultDetail } from "@/components/daily/result-view";
+import { PuzzleGame } from "@/components/daily/puzzle-game";
+import { ResultView } from "@/components/daily/result-view";
 import { useToday } from "@/components/daily/use-today";
-import { VerseWordleGame } from "@/components/daily/verse-wordle-game";
-import { WhoAmIGame } from "@/components/daily/who-am-i-game";
 import { BackLink } from "@/components/ui/back-link";
 import { PageHeader } from "@/components/ui/page-header";
 import { Skeleton, SkeletonText } from "@/components/ui/skeleton";
@@ -24,8 +23,8 @@ import { localDateKey } from "@/domain/daily/date";
 import { keepGoing, type StepSummary } from "@/domain/daily/keep-going";
 import { findPackPuzzle, packExplorationId, solvedInPack, withSolvedPuzzle, type PuzzlePack } from "@/domain/daily/packs";
 import { pastPuzzles } from "@/domain/daily/rotation";
+import type { ResultDetail } from "@/domain/daily/results";
 import { DAILY_TYPE_LABELS, type Puzzle } from "@/domain/daily/schema";
-import { markGuess, encodeMarks } from "@/domain/daily/verse-wordle";
 import { usePreferences } from "@/lib/preferences";
 import { dailyHistoryHref, puzzlesHref } from "@/lib/routes";
 import { useDailyResults, useExplorations } from "@/persistence/study-hooks";
@@ -222,21 +221,7 @@ function PackPuzzle({ pack, puzzle, steps }: { pack: PuzzlePack; puzzle: Puzzle;
           What you’ve solved couldn’t be loaded, so this one may not be marked solved. {record.loadError}
         </p>
       )}
-      {puzzle.type === "who-am-i" ? (
-        <WhoAmIGame
-          key={round}
-          puzzle={puzzle}
-          onFinish={(state, outcome) => finish({ outcome, cluesUsed: Math.max(1, state.examined.length), clueCount: puzzle.content.clues.length })}
-        />
-      ) : (
-        <VerseWordleGame
-          key={round}
-          puzzle={puzzle}
-          onFinish={(state, outcome) =>
-            finish({ outcome, guesses: state.guesses, marks: state.guesses.map((guess) => encodeMarks(markGuess(guess, puzzle.answer.word))) })
-          }
-        />
-      )}
+      <PuzzleGame key={round} puzzle={puzzle} onFinish={finish} />
     </div>
   );
 }

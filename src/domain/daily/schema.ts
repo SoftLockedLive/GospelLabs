@@ -4,7 +4,9 @@
  * context, references, reflection, related study, review status, and the
  * sources it shows) plus a `content` and an `answer` whose shape depends on
  * its type. Adding a type means adding a schema entry here, a checker in
- * this folder, and a component in src/components/daily/.
+ * this folder, and a component in src/components/daily/ (wired up in
+ * puzzle-game.tsx), plus its result, share line and best (results.ts,
+ * share.ts, streak.ts).
  *
  * Accuracy rules, as in all Gospel Labs content (see content-schema.ts):
  * every verse is copied word for word from the linked edition and checked by
@@ -15,21 +17,28 @@ import { z } from "zod";
 import { reviewStatusSchema } from "../review-status";
 import { contentIdSchema, sourceSchema, type Source } from "../study/content-schema";
 import { isDateKey } from "./date";
-import { containsLonger, countWord, mentions } from "./words";
+import { containsLonger, countWord, mentions, mentionsWhole, plainLetters } from "./words";
 
-export const DAILY_TYPES = ["who-am-i", "verse-wordle"] as const;
+export const DAILY_TYPES = ["who-am-i", "verse-wordle", "verse-detective", "connections"] as const;
 export type DailyType = (typeof DAILY_TYPES)[number];
 
-/** What learners see. "Verse Wordle" is only the type's id: the puzzle has its own name and look. */
+/**
+ * What learners see. "Verse Wordle" and "connections" are only the types' ids: each puzzle has its own name
+ * and look (never another game's name or colours).
+ */
 export const DAILY_TYPE_LABELS: Record<DailyType, string> = {
   "who-am-i": "Who am I?",
   "verse-wordle": "Missing word",
+  "verse-detective": "Verse detective",
+  connections: "Groups of three",
 };
 
 /** About how long each type takes, for the Home card. */
 export const DAILY_TYPE_MINUTES: Record<DailyType, number> = {
   "who-am-i": 3,
   "verse-wordle": 4,
+  "verse-detective": 3,
+  connections: 4,
 };
 
 export const DAILY_DIFFICULTIES = ["easy", "medium", "hard"] as const;
@@ -121,18 +130,94 @@ export const verseWordlePuzzleSchema = z.strictObject({
   }),
 });
 
+/** How many verses a Verse detective passage has: enough to search, short enough for a phone. */
+export const DETECTIVE_VERSES = { min: 2, max: 6 } as const;
+
+/**
+ * Verse detective (4.5): a paraphrase in plain words, then the real passage with a few phrases marked; tap the
+ * one the paraphrase says. A wrong tap rules that phrase out. The reward is needing fewer taps, shown as dots.
+ * Every marked phrase is in its verse exactly once, as written, and none overlap (the same rule as the details
+ * marked in a See Christ moment).
+ */
+export const verseDetectivePuzzleSchema = z.strictObject({
+  type: z.literal("verse-detective"),
+  ...frame,
+  content: z.strictObject({
+    /** The paraphrase: what one phrase says, in plain words for a 14-year-old. Never quotes the phrase. */
+    paraphrase: text(200),
+    /** A scripture source with 2–6 verses: the passage to search. */
+    sourceId: contentIdSchema,
+    /** The phrases marked in the passage, 3–6 of them, one of them the answer. */
+    phrases: z
+      .array(
+        z.strictObject({
+          id: contentIdSchema,
+          verse: z.number().int().positive(),
+          /** Exactly as written in that verse. */
+          phrase: text(160),
+          /** Shown when this phrase is tapped and isn't the one: points back to the paraphrase, never gives the answer. */
+          feedback: text(200).optional(),
+        }),
+      )
+      .min(3)
+      .max(6),
+  }),
+  answer: z.strictObject({
+    /** The phrase the paraphrase says. */
+    phraseId: contentIdSchema,
+  }),
+});
+
+/** Groups of three (type id "connections", 4.5): nine tiles, three groups, each group's verse. */
+export const CONNECTIONS_SHAPE = { groups: 3, size: 3 } as const;
+
+/**
+ * Groups of three: nine tiles (words, names or short phrases) to sort into three groups of three. Each group
+ * cites the verse it comes from, shown when the group is found. To keep it fair, every tile belongs to exactly
+ * one group, and no tile is named in another group's verse.
+ */
+export const connectionsPuzzleSchema = z.strictObject({
+  type: z.literal("connections"),
+  ...frame,
+  content: z.strictObject({
+    /** The nine tiles. Their order on screen is shuffled (the same for everyone), so it can be any order here. */
+    tiles: z
+      .array(z.strictObject({ id: contentIdSchema, text: text(32) }))
+      .length(CONNECTIONS_SHAPE.groups * CONNECTIONS_SHAPE.size),
+  }),
+  answer: z.strictObject({
+    groups: z
+      .array(
+        z.strictObject({
+          id: contentIdSchema,
+          /** What the three have in common, shown when it's found: "Gifts the wise men brought". */
+          label: text(60),
+          /** The group's three tiles, by id. */
+          tileIds: z.array(contentIdSchema).length(CONNECTIONS_SHAPE.size),
+          /** A scripture source with verses: where the group comes from. */
+          sourceId: contentIdSchema,
+        }),
+      )
+      .length(CONNECTIONS_SHAPE.groups),
+  }),
+});
+
 /** A daily puzzle is a puzzle on a date: the local calendar date it is today's puzzle on. */
 const dated = { date: dateKeySchema };
 export const whoAmISchema = whoAmIPuzzleSchema.extend(dated);
 export const verseWordleSchema = verseWordlePuzzleSchema.extend(dated);
+export const verseDetectiveSchema = verseDetectivePuzzleSchema.extend(dated);
+export const connectionsSchema = connectionsPuzzleSchema.extend(dated);
 
-const puzzleUnion = z.discriminatedUnion("type", [whoAmISchema, verseWordleSchema]);
-const undatedPuzzleUnion = z.discriminatedUnion("type", [whoAmIPuzzleSchema, verseWordlePuzzleSchema]);
+const puzzleUnion = z.discriminatedUnion("type", [whoAmISchema, verseWordleSchema, verseDetectiveSchema, connectionsSchema]);
+const undatedPuzzleUnion = z.discriminatedUnion("type", [whoAmIPuzzleSchema, verseWordlePuzzleSchema, verseDetectivePuzzleSchema, connectionsPuzzleSchema]);
 
-/** A puzzle of either type, without a date: what the games, the result screen and puzzle packs need. */
+/** A puzzle of any type, without a date: what the games, the result screen and puzzle packs need. */
 export type WhoAmIPuzzle = z.infer<typeof whoAmIPuzzleSchema>;
 export type VerseWordlePuzzle = z.infer<typeof verseWordlePuzzleSchema>;
-export type Puzzle = WhoAmIPuzzle | VerseWordlePuzzle;
+export type VerseDetectivePuzzle = z.infer<typeof verseDetectivePuzzleSchema>;
+export type ConnectionsPuzzle = z.infer<typeof connectionsPuzzleSchema>;
+export type Puzzle = WhoAmIPuzzle | VerseWordlePuzzle | VerseDetectivePuzzle | ConnectionsPuzzle;
 /** A daily puzzle: a puzzle with its date. */
 export type DailyPuzzle = z.infer<typeof puzzleUnion>;
 
@@ -190,6 +275,120 @@ function wordleIssues(puzzle: VerseWordlePuzzle, sources: Map<string, Source>): 
   return issues;
 }
 
+function detectiveIssues(puzzle: VerseDetectivePuzzle, sources: Map<string, Source>): Issue[] {
+  const issues: Issue[] = [];
+  const { sourceId, phrases, paraphrase } = puzzle.content;
+  const ids = phrases.map((phrase) => phrase.id);
+  if (new Set(ids).size !== ids.length) issues.push({ path: ["content", "phrases"], message: "Phrase ids must be unique" });
+  const answer = phrases.find((phrase) => phrase.id === puzzle.answer.phraseId);
+  if (!answer) issues.push({ path: ["answer", "phraseId"], message: `"${puzzle.answer.phraseId}" isn't a marked phrase` });
+  const source = sources.get(sourceId);
+  if (!source) return issues;
+  const verses = versesOf(source);
+  if (source.kind !== "scripture" || verses.length < DETECTIVE_VERSES.min || verses.length > DETECTIVE_VERSES.max) {
+    issues.push({ path: ["content", "sourceId"], message: `The passage must be a scripture source with ${DETECTIVE_VERSES.min}–${DETECTIVE_VERSES.max} verses` });
+  }
+  const spans: { verse: number; start: number; end: number; index: number }[] = [];
+  phrases.forEach((item, index) => {
+    const text = verses.find((verse) => verse.number === item.verse)?.text;
+    if (text === undefined) {
+      issues.push({ path: ["content", "phrases", index, "verse"], message: `Verse ${item.verse} isn't in ${sourceId}` });
+      return;
+    }
+    const start = text.indexOf(item.phrase);
+    if (start < 0) issues.push({ path: ["content", "phrases", index, "phrase"], message: `"${item.phrase}" isn't in verse ${item.verse} exactly as written` });
+    else if (text.indexOf(item.phrase, start + 1) >= 0) issues.push({ path: ["content", "phrases", index, "phrase"], message: `"${item.phrase}" is in verse ${item.verse} more than once` });
+    else spans.push({ verse: item.verse, start, end: start + item.phrase.length, index });
+  });
+  for (const a of spans) {
+    for (const b of spans) {
+      if (a.index < b.index && a.verse === b.verse && a.start < b.end && b.start < a.end) {
+        issues.push({ path: ["content", "phrases", b.index, "phrase"], message: `"${phrases[b.index].phrase}" overlaps another marked phrase in verse ${b.verse}` });
+      }
+    }
+  }
+  if (answer) {
+    if (mentions(paraphrase, answer.phrase)) issues.push({ path: ["content", "paraphrase"], message: "The paraphrase quotes the answer: put it in other words" });
+    if (mentions(puzzle.title, answer.phrase)) issues.push({ path: ["title"], message: "The title gives the answer away" });
+  }
+  return issues;
+}
+
+function connectionsIssues(puzzle: ConnectionsPuzzle, sources: Map<string, Source>): Issue[] {
+  const issues: Issue[] = [];
+  const { tiles } = puzzle.content;
+  const { groups } = puzzle.answer;
+  const tileIds = tiles.map((tile) => tile.id);
+  if (new Set(tileIds).size !== tileIds.length) issues.push({ path: ["content", "tiles"], message: "Tile ids must be unique" });
+  const texts = tiles.map((tile) => plainLetters(tile.text));
+  texts.forEach((text, index) => {
+    if (texts.indexOf(text) !== index) issues.push({ path: ["content", "tiles", index, "text"], message: `Two tiles say "${tiles[index].text}"` });
+  });
+  const groupIds = groups.map((group) => group.id);
+  if (new Set(groupIds).size !== groupIds.length) issues.push({ path: ["answer", "groups"], message: "Group ids must be unique" });
+  // Every tile in exactly one group.
+  const owner = new Map<string, number[]>();
+  groups.forEach((group, groupIndex) =>
+    group.tileIds.forEach((id, index) => {
+      if (!tileIds.includes(id)) issues.push({ path: ["answer", "groups", groupIndex, "tileIds", index], message: `"${id}" isn't a tile` });
+      owner.set(id, [...(owner.get(id) ?? []), groupIndex]);
+    }),
+  );
+  tiles.forEach((tile, index) => {
+    const count = owner.get(tile.id)?.length ?? 0;
+    if (count === 0) issues.push({ path: ["content", "tiles", index], message: `"${tile.text}" isn't in any group` });
+    if (count > 1) issues.push({ path: ["content", "tiles", index], message: `"${tile.text}" is in more than one group` });
+  });
+  // Each group cites a verse, and no tile is named in another group's verse (it could belong there too).
+  const tileText = new Map(tiles.map((tile) => [tile.id, tile.text]));
+  groups.forEach((group, groupIndex) => {
+    const source = sources.get(group.sourceId);
+    if (!source) return;
+    if (source.kind !== "scripture" || !source.verses?.length) {
+      issues.push({ path: ["answer", "groups", groupIndex, "sourceId"], message: "A group must cite a scripture source with verses" });
+      return;
+    }
+    const shown = versesOf(source).map((verse) => verse.text).join(" ");
+    groups.forEach((other, otherIndex) => {
+      if (otherIndex === groupIndex) return;
+      for (const id of other.tileIds) {
+        const text = tileText.get(id);
+        if (text && mentionsWhole(shown, text)) {
+          issues.push({ path: ["answer", "groups", otherIndex, "tileIds"], message: `"${text}" could belong to "${group.label}" too: its verse says it` });
+        }
+      }
+    });
+    if (mentions(puzzle.title, group.label)) issues.push({ path: ["title"], message: `The title gives a group away: it says "${group.label}"` });
+  });
+  return issues;
+}
+
+/** Every source id a puzzle uses while it's played, with where. */
+function sourcesUsed(puzzle: Puzzle): { id: string; path: (string | number)[] }[] {
+  switch (puzzle.type) {
+    case "who-am-i":
+      return puzzle.content.clues.map((clue, index) => ({ id: clue.sourceId, path: ["content", "clues", index, "sourceId"] }));
+    case "verse-wordle":
+    case "verse-detective":
+      return [{ id: puzzle.content.sourceId, path: ["content", "sourceId"] }];
+    case "connections":
+      return puzzle.answer.groups.map((group, index) => ({ id: group.sourceId, path: ["answer", "groups", index, "sourceId"] }));
+  }
+}
+
+function typeIssues(puzzle: Puzzle, sources: Map<string, Source>): Issue[] {
+  switch (puzzle.type) {
+    case "who-am-i":
+      return whoAmIIssues(puzzle, sources);
+    case "verse-wordle":
+      return wordleIssues(puzzle, sources);
+    case "verse-detective":
+      return detectiveIssues(puzzle, sources);
+    case "connections":
+      return connectionsIssues(puzzle, sources);
+  }
+}
+
 /** The checks across a puzzle's fields, shared by daily puzzles and puzzle packs; `prefix` starts every source id. */
 const puzzleChecks = (prefix: string) => (puzzle: Puzzle, ctx: z.RefinementCtx) => {
   const sources = new Map(puzzle.sources.map((source) => [source.id, source]));
@@ -197,16 +396,11 @@ const puzzleChecks = (prefix: string) => (puzzle: Puzzle, ctx: z.RefinementCtx) 
   puzzle.sources.forEach((source, index) => {
     if (!source.id.startsWith(prefix)) ctx.addIssue({ code: "custom", path: ["sources", index, "id"], message: `Source ids here start with "${prefix}"` });
   });
-  const used = [
-    ...puzzle.references.map((id, index) => ({ id, path: ["references", index] })),
-    ...(puzzle.type === "who-am-i"
-      ? puzzle.content.clues.map((clue, index) => ({ id: clue.sourceId, path: ["content", "clues", index, "sourceId"] }))
-      : [{ id: puzzle.content.sourceId, path: ["content", "sourceId"] }]),
-  ];
+  const used = [...puzzle.references.map((id, index) => ({ id, path: ["references", index] })), ...sourcesUsed(puzzle)];
   for (const { id, path } of used) {
     if (!sources.has(id)) ctx.addIssue({ code: "custom", path, message: `Unknown source "${id}"` });
   }
-  const issues = puzzle.type === "who-am-i" ? whoAmIIssues(puzzle, sources) : wordleIssues(puzzle, sources);
+  const issues = typeIssues(puzzle, sources);
   for (const issue of issues) ctx.addIssue({ code: "custom", ...issue });
 };
 

@@ -43,6 +43,12 @@ export const dailyResultSchema = z
     /** Missing word: the guesses in order, and each one's marks ("cpaaa"), kept so history shows what was seen. */
     guesses: z.array(z.string().regex(/^[a-z]{5}$/)).max(6).optional(),
     marks: z.array(z.string().regex(/^[cpa]{5}$/)).max(6).optional(),
+    /** Verse detective (4.5): phrases tapped, out of how many were marked. */
+    tapsUsed: z.number().int().min(0).optional(),
+    phraseCount: z.number().int().positive().optional(),
+    /** Groups of three (4.5): each check in order, "g" a group found and "m" a miss ("mgg"), and the misses. */
+    tries: z.string().regex(/^[gm]{0,8}$/).optional(),
+    mistakes: z.number().int().min(0).optional(),
   })
   .loose()
   .refine((result) => result.id === result.date, { error: "A daily result's id is its date" });
@@ -90,6 +96,25 @@ export function wordleResult({ puzzle, date, startedAt, completedAt }: ResultInp
     outcome,
     guesses: [...state.guesses],
     marks: state.guesses.map((guess) => encodeMarks(markGuess(guess, answer))),
+  };
+}
+
+/** What a result screen shows of how a puzzle went: a stored result's details, or a practice or pack round's. */
+export type ResultDetail = Pick<DailyResult, "outcome" | "cluesUsed" | "clueCount" | "guesses" | "marks" | "tapsUsed" | "phraseCount" | "tries" | "mistakes">;
+
+/** The record for any finished puzzle, from what its game reported (see puzzle-game.tsx). Undefined details are left out. */
+export function puzzleResult({ puzzle, date, startedAt, completedAt }: ResultInput, detail: ResultDetail): DailyResult {
+  const at = completedAt.toISOString();
+  const details = Object.fromEntries(Object.entries(detail).filter(([, value]) => value !== undefined)) as ResultDetail;
+  return {
+    id: date,
+    date,
+    puzzleId: puzzle.id,
+    type: puzzle.type,
+    startedAt: startedAt.toISOString(),
+    completedAt: at,
+    updatedAt: at,
+    ...details,
   };
 }
 

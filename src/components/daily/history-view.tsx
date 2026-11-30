@@ -12,7 +12,7 @@ import type { PuzzleSummary } from "@/domain/daily/card";
 import { daysBetween, formatShortDateKey, localDateKey } from "@/domain/daily/date";
 import type { DailyResult } from "@/domain/daily/results";
 import { DAILY_TYPE_LABELS } from "@/domain/daily/schema";
-import { personalBests } from "@/domain/daily/streak";
+import { currentStreak, dates, personalBests } from "@/domain/daily/streak";
 import { usePreferences } from "@/lib/preferences";
 import { dailyHref } from "@/lib/routes";
 import { useDailyResults } from "@/persistence/study-hooks";
@@ -48,13 +48,16 @@ export function HistoryView({ puzzles }: { puzzles: PuzzleSummary[] }) {
       {!hideStreak && records.length > 0 && (
         <section aria-label="Your streak" className="flex flex-col gap-1.5">
           <StreakLine results={records} today={today} className="text-base" />
-          <p data-daily-streak className="text-sm leading-relaxed text-muted">
-            Missed a day? Your streak keeps going: one missed day a week is fine.
-          </p>
+          {/* Only once a missed day has been covered: before that it would explain something that hasn't happened. */}
+          {currentStreak(dates(records), today).graceDays > 0 && (
+            <p data-daily-streak className="text-sm leading-relaxed text-muted">
+              You missed a day, and your streak kept going: one missed day a week is fine.
+            </p>
+          )}
         </section>
       )}
 
-      {(bests.whoAmI || bests.wordle) && (
+      {(bests.whoAmI || bests.wordle || bests.detective || bests.groups) && (
         <section aria-labelledby="bests-heading" className="flex flex-col gap-3">
           <h2 id="bests-heading" className="text-heading text-fg">
             Your bests
@@ -74,6 +77,27 @@ export function HistoryView({ puzzles }: { puzzles: PuzzleSummary[] }) {
                 <dt className="text-fg">{DAILY_TYPE_LABELS["verse-wordle"]}</dt>
                 <dd className="text-sm text-muted">
                   Found in {bests.wordle.guesses} {bests.wordle.guesses === 1 ? "guess" : "guesses"} · {formatShortDateKey(bests.wordle.date)}
+                </dd>
+              </div>
+            )}
+            {bests.detective && (
+              <div className="flex items-center justify-between gap-4 py-3">
+                <dt className="text-fg">{DAILY_TYPE_LABELS["verse-detective"]}</dt>
+                <dd className="flex items-center gap-3 text-sm text-muted">
+                  <ClueDots
+                    used={bests.detective.tapsUsed}
+                    total={bests.detective.phraseCount}
+                    label={`Fewest taps: ${bests.detective.tapsUsed} of ${bests.detective.phraseCount}`}
+                  />
+                  {formatShortDateKey(bests.detective.date)}
+                </dd>
+              </div>
+            )}
+            {bests.groups && (
+              <div className="flex items-center justify-between gap-4 py-3">
+                <dt className="text-fg">{DAILY_TYPE_LABELS.connections}</dt>
+                <dd className="text-sm text-muted">
+                  {bests.groups.mistakes === 0 ? "No mistakes" : `${bests.groups.mistakes} ${bests.groups.mistakes === 1 ? "mistake" : "mistakes"}`} · {formatShortDateKey(bests.groups.date)}
                 </dd>
               </div>
             )}
@@ -128,6 +152,20 @@ export function PuzzleList({ puzzles, results, today }: { puzzles: readonly Puzz
 function ResultSummary({ result }: { result: DailyResult }) {
   if (result.cluesUsed && result.clueCount) {
     return <ClueDots size="sm" used={result.cluesUsed} total={result.clueCount} label={result.outcome === "solved" ? `Found with ${result.cluesUsed} of ${result.clueCount} clues` : "Answer shown"} />;
+  }
+  if (result.tapsUsed !== undefined && result.phraseCount) {
+    return (
+      <ClueDots
+        size="sm"
+        used={result.tapsUsed}
+        total={result.phraseCount}
+        label={result.outcome === "solved" ? `Found with ${result.tapsUsed} of ${result.phraseCount} taps` : "Answer shown"}
+      />
+    );
+  }
+  if (result.mistakes !== undefined) {
+    const made = result.mistakes === 0 ? "No mistakes" : `${result.mistakes} ${result.mistakes === 1 ? "mistake" : "mistakes"}`;
+    return <span className="text-sm text-muted">{result.outcome === "solved" ? made : "Answer shown"}</span>;
   }
   if (result.guesses) {
     return <span className="text-sm text-muted">{result.outcome === "solved" ? `${result.guesses.length} ${result.guesses.length === 1 ? "guess" : "guesses"}` : "Answer shown"}</span>;

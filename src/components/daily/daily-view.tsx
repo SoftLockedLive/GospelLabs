@@ -15,11 +15,10 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { Skeleton, SkeletonText } from "@/components/ui/skeleton";
 import { daysBetween, formatLongDateKey, isDateKey, localDateKey, type DateKey } from "@/domain/daily/date";
 import { keepGoing, type StepSummary } from "@/domain/daily/keep-going";
-import { whoAmIResult, wordleResult, type DailyResult } from "@/domain/daily/results";
+import { puzzleResult, type DailyResult, type ResultDetail } from "@/domain/daily/results";
 import { pastPuzzles, puzzleForDate, puzzleNumber } from "@/domain/daily/rotation";
 import { DAILY_TYPE_LABELS, type DailyPuzzle, type DailySchedule } from "@/domain/daily/schema";
 import { milestoneToday } from "@/domain/daily/streak";
-import { markGuess, encodeMarks } from "@/domain/daily/verse-wordle";
 import { usePreferences } from "@/lib/preferences";
 import { connectHref, dailyHistoryHref } from "@/lib/routes";
 import { useDailyResults } from "@/persistence/study-hooks";
@@ -27,9 +26,8 @@ import { toStorageError } from "@/persistence/storage-errors";
 import { saveDailyResult } from "./daily-storage";
 import { useToday } from "./use-today";
 import { PuzzleList } from "./history-view";
-import { ResultView, type ResultDetail } from "./result-view";
-import { VerseWordleGame } from "./verse-wordle-game";
-import { WhoAmIGame } from "./who-am-i-game";
+import { PuzzleGame } from "./puzzle-game";
+import { ResultView } from "./result-view";
 
 export interface DailyViewProps {
   puzzles: DailyPuzzle[];
@@ -168,29 +166,13 @@ function DailyFor({ date, today, puzzles, schedule, steps, results, showStreak, 
           Your past results couldn’t be loaded, so today’s may not be saved. {storageError}
         </p>
       )}
-      {puzzle.type === "who-am-i" ? (
-        <WhoAmIGame
-          key={practice.round}
-          puzzle={puzzle}
-          confirmReveal={isToday}
-          onMove={() => onBusy(true)}
-          onFinish={(state, outcome) => {
-            const record = whoAmIResult({ ...input, completedAt: new Date() }, state, outcome);
-            finish({ outcome, cluesUsed: record.cluesUsed, clueCount: record.clueCount }, record);
-          }}
-        />
-      ) : (
-        <VerseWordleGame
-          key={practice.round}
-          puzzle={puzzle}
-          confirmReveal={isToday}
-          onMove={() => onBusy(true)}
-          onFinish={(state, outcome) => {
-            const record = wordleResult({ ...input, completedAt: new Date() }, state, outcome);
-            finish({ outcome, guesses: state.guesses, marks: state.guesses.map((guess) => encodeMarks(markGuess(guess, puzzle.answer.word))) }, record);
-          }}
-        />
-      )}
+      <PuzzleGame
+        key={practice.round}
+        puzzle={puzzle}
+        confirmReveal={isToday}
+        onMove={() => onBusy(true)}
+        onFinish={(detail) => finish(detail, puzzleResult({ ...input, completedAt: new Date() }, detail))}
+      />
     </div>
   );
 }

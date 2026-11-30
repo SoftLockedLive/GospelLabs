@@ -82,6 +82,10 @@ export interface PersonalBests {
   whoAmI?: { cluesUsed: number; clueCount: number; date: DateKey };
   /** Fewest guesses needed to find a missing word. */
   wordle?: { guesses: number; date: DateKey };
+  /** Fewest taps needed to find a Verse detective phrase, out of that puzzle's phrases. */
+  detective?: { tapsUsed: number; phraseCount: number; date: DateKey };
+  /** Fewest mistakes in a solved Groups of three. */
+  groups?: { mistakes: number; date: DateKey };
 }
 
 /** Personal bests per type, from solved puzzles only. Shown only inside history. */
@@ -96,6 +100,14 @@ export function personalBests(results: readonly DailyResult[]): PersonalBests {
     }
     if (result.type === "verse-wordle" && result.guesses?.length) {
       if (!bests.wordle || result.guesses.length < bests.wordle.guesses) bests.wordle = { guesses: result.guesses.length, date: result.date };
+    }
+    if (result.type === "verse-detective" && result.tapsUsed && result.phraseCount) {
+      if (!bests.detective || result.tapsUsed < bests.detective.tapsUsed) {
+        bests.detective = { tapsUsed: result.tapsUsed, phraseCount: result.phraseCount, date: result.date };
+      }
+    }
+    if (result.type === "connections" && result.mistakes !== undefined) {
+      if (!bests.groups || result.mistakes < bests.groups.mistakes) bests.groups = { mistakes: result.mistakes, date: result.date };
     }
   }
   return bests;

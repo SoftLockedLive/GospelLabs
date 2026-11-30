@@ -13,7 +13,7 @@ export default function DailyHistoryPage() {
   return (
     <ReadingContainer className="flex flex-col gap-6">
       <BackLink href={dailyHref()}>Today’s puzzle</BackLink>
-      <PageHeader title="Past puzzles" description="Play any of them again for practice." />
+      <PageHeader title="Past puzzles" />
       <HistoryView puzzles={DAILY_CONTENT.puzzles.map(puzzleSummary)} />
     </ReadingContainer>
   );

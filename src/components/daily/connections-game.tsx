@@ -1,0 +1,176 @@
+"use client";
+
+/**
+ * Groups of three (type id "connections", 4.5): nine tiles in a 3×3 grid. Pick three that belong together and
+ * check them; a group found opens with its verse. Up to three mistakes. Its own look: the page's ink and paper,
+ * a picked tile outlined in the accent with a check, a found group as a plain row with its verse. No game
+ * colours: every state has a shape or an icon and words for screen readers too.
+ */
+import { Check } from "lucide-react";
+import { useRef, useState } from "react";
+import { VerseText } from "@/components/study/shared/source-card";
+import { Button } from "@/components/ui/button";
+import { checkGroup, groupById, MAX_MISTAKES, mistakes, revealConnections, startConnections, tilesLeft, type ConnectionsState } from "@/domain/daily/connections";
+import { CONNECTIONS_SHAPE, type ConnectionsPuzzle } from "@/domain/daily/schema";
+import type { PuzzleOutcome } from "@/domain/daily/who-am-i";
+import { cn } from "@/lib/cn";
+import { MistakeMarks } from "./marks";
+import { RevealButton } from "./reveal-button";
+
+interface ConnectionsGameProps {
+  puzzle: ConnectionsPuzzle;
+  onFinish: (state: ConnectionsState, outcome: PuzzleOutcome) => void;
+  /** Today's puzzle: "Show me the answer" asks once more, since it ends the day's puzzle. */
+  confirmReveal?: boolean;
+  /** Called on every move, so the page can keep this puzzle's date. */
+  onMove?: () => void;
+}
+
+export function ConnectionsGame({ puzzle, onFinish, confirmReveal = false, onMove }: ConnectionsGameProps) {
+  const [state, setState] = useState<ConnectionsState>(startConnections);
+  const [picked, setPicked] = useState<string[]>([]);
+  const [message, setMessage] = useState("");
+  const finished = useRef(false);
+  const sources = new Map(puzzle.sources.map((source) => [source.id, source]));
+  const tiles = tilesLeft(puzzle, state);
+  const made = mistakes(state);
+  const full = picked.length === CONNECTIONS_SHAPE.size;
+
+  function finish(next: ConnectionsState) {
+    if (finished.current || !next.outcome) return;
+    finished.current = true;
+    onFinish(next, next.outcome);
+  }
+
+  function toggle(tileId: string) {
+    if (state.outcome) return;
+    onMove?.();
+    setMessage("");
+    if (!picked.includes(tileId) && full) {
+      setMessage("Three are picked. Check them, or tap one to unpick it.");
+      return;
+    }
+    setPicked((current) => (current.includes(tileId) ? current.filter((id) => id !== tileId) : [...current, tileId]));
+  }
+
+  function check() {
+    const result = checkGroup(puzzle, state, picked);
+    if (!result.ok) {
+      setMessage(result.reason === "repeated" ? "You’ve tried those three." : result.reason === "size" ? "Pick three." : "");
+      return;
+    }
+    onMove?.();
+    setState(result.state);
+    setPicked([]);
+    const label = (id?: string) => (id ? groupById(puzzle, id)?.label : undefined);
+    if (result.group) {
+      const last = label(result.last);
+      setMessage(last ? `Found: ${label(result.group)}. The last three are ${last}.` : `Found: ${label(result.group)}.`);
+    } else if (result.state.outcome) {
+      setMessage("Not a group. That was the last mistake, so here are the groups.");
+    } else {
+      const left = MAX_MISTAKES - mistakes(result.state);
+      setMessage(`${result.near ? "Not a group, but two of them go together." : "Not a group."} ${left === 1 ? "One mistake left." : `${left} mistakes left.`}`);
+    }
+    finish(result.state);
+  }
+
+  return (
+    <div className="flex flex-col gap-6">
+      {tiles.length > 0 && (
+        <section aria-labelledby="tiles-heading" className="flex flex-col gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+            <h2 id="tiles-heading" className="text-heading text-fg">
+              Find three groups of three
+            </h2>
+            <MistakeMarks used={made} total={MAX_MISTAKES} label={`${made} of ${MAX_MISTAKES} mistakes`} />
+          </div>
+          <ul aria-label="Tiles" className="grid grid-cols-3 gap-2">
+            {tiles.map((tile) => {
+              const on = picked.includes(tile.id);
+              return (
+                <li key={tile.id} className="flex">
+                  <button
+                    type="button"
+                    aria-pressed={on}
+                    disabled={!!state.outcome}
+                    onClick={() => toggle(tile.id)}
+                    className={cn(
+                      "motion-press relative flex min-h-16 w-full items-center justify-center rounded-lg px-1.5 py-2 text-center text-[0.9375rem] leading-tight font-semibold [overflow-wrap:anywhere] sm:min-h-20 sm:text-base",
+                      on ? "border-2 border-accent bg-accent-soft text-fg" : "border border-line-strong bg-surface text-fg hover:border-fg/60 hover:bg-surface-raised",
+                    )}
+                  >
+                    {tile.text}
+                    {on && <Check aria-hidden className="absolute top-1 right-1 size-3.5 text-accent" strokeWidth={3} />}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="text-sm text-muted">
+            {picked.length === 0 ? "Pick three that belong together." : `${picked.length} of 3 picked`}
+          </p>
+        </section>
+      )}
+
+      <p aria-live="polite" className="min-h-6 text-[0.9375rem] font-medium text-fg">
+        {message}
+      </p>
+
+      {!state.outcome && (
+        <div className="flex flex-wrap items-center gap-3">
+          <Button onClick={check} disabled={!full}>
+            Check
+          </Button>
+          <Button variant="ghost" onClick={() => setPicked([])} disabled={picked.length === 0}>
+            Clear
+          </Button>
+          <RevealButton
+            confirm={confirmReveal}
+            className="ml-auto"
+            onReveal={() => {
+              const next = revealConnections(puzzle, state);
+              setState(next);
+              setPicked([]);
+              finish(next);
+            }}
+          />
+        </div>
+      )}
+      {/* Found groups go under the tiles, so the tiles never move down the screen as groups are found. */}
+      {state.found.length > 0 && (
+        <section aria-labelledby="found-heading" className="flex flex-col gap-3">
+          <h2 id="found-heading" className="kicker text-muted">
+            Groups found
+          </h2>
+          <ol className="flex flex-col divide-y divide-line border-y border-line">
+            {state.found.map((id) => {
+              const group = groupById(puzzle, id);
+              const source = group && sources.get(group.sourceId);
+              if (!group) return null;
+              const words = group.tileIds.map((tileId) => puzzle.content.tiles.find((tile) => tile.id === tileId)?.text ?? "");
+              return (
+                <li key={id} className="motion-reveal flex flex-col gap-2 py-4">
+                  <p className="flex items-start gap-2 font-semibold text-fg">
+                    <Check aria-hidden className="mt-0.5 size-5 shrink-0" />
+                    <span>
+                      {group.label}
+                      <span className="block font-normal text-muted">{words.join(" · ")}</span>
+                    </span>
+                  </p>
+                  {source && (
+                    <div className="flex flex-col gap-1 pl-7">
+                      <p className="scripture-caps text-muted">{source.label}</p>
+                      <VerseText source={source} />
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+      )}
+
+    </div>
+  );
+}

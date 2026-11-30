@@ -21,7 +21,7 @@ interface LetterKeyboardProps {
 }
 
 const keyBase =
-  "motion-press flex h-12 min-w-0 flex-1 items-center justify-center rounded-lg text-base font-semibold uppercase select-none disabled:opacity-45 sm:h-13";
+  "motion-press flex h-11 min-w-0 flex-1 items-center justify-center rounded-lg text-base font-semibold uppercase select-none disabled:opacity-45 sm:h-13";
 
 export function LetterKeyboard({ marks, onLetter, onEnter, onBackspace, disabled }: LetterKeyboardProps) {
   return (

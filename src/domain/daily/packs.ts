@@ -13,6 +13,7 @@ import { CONTENT_STATUSES, contentIdSchema } from "../study/content-schema";
 import { explorationId, type Exploration } from "../study/user-data";
 import type { DailyCheckContext } from "./content-checks";
 import { packPuzzleSchema, type DailyPuzzle, type Puzzle } from "./schema";
+import { answerPhrase } from "./verse-detective";
 import { answerOption } from "./who-am-i";
 import { plainLetters } from "./words";
 
@@ -30,11 +31,26 @@ export const puzzlePackSchema = z.strictObject({
 });
 export type PuzzlePack = z.infer<typeof puzzlePackSchema>;
 
-/** Words that name a puzzle's answer, normalized: the option's id and text and its `names` (Who am I?), or the word. */
+/**
+ * Words that name a puzzle's answer, normalized: the option's id and text and its `names` (Who am I?), the word
+ * (Missing word), the phrase (Verse detective), or each group's three tiles (Groups of three: the same three tiles
+ * in a pack would spoil that group).
+ */
 export function answerKeys(puzzle: Puzzle): string[] {
-  if (puzzle.type === "verse-wordle") return [puzzle.answer.word];
-  const option = answerOption(puzzle);
-  return [puzzle.answer.optionId, option?.text ?? "", ...puzzle.answer.names].map(plainLetters).filter(Boolean);
+  switch (puzzle.type) {
+    case "verse-wordle":
+      return [puzzle.answer.word];
+    case "verse-detective":
+      return [plainLetters(answerPhrase(puzzle)?.phrase ?? "")].filter(Boolean);
+    case "connections": {
+      const text = new Map(puzzle.content.tiles.map((tile) => [tile.id, plainLetters(tile.text)]));
+      return puzzle.answer.groups.map((group) => `group:${group.tileIds.map((id) => text.get(id) ?? id).sort().join("+")}`);
+    }
+    case "who-am-i": {
+      const option = answerOption(puzzle);
+      return [puzzle.answer.optionId, option?.text ?? "", ...puzzle.answer.names].map(plainLetters).filter(Boolean);
+    }
+  }
 }
 
 /**

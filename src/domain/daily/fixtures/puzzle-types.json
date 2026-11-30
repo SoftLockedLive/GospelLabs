@@ -1,0 +1,201 @@
+{
+  "note": "Test fixtures only (4.5): two Verse detective and two Groups of three puzzles, written exactly like entries in src/content/daily/puzzles.json, dated on Wednesdays and Fridays after the written calendar. Verses copied with node scripts/scripture.mjs verses. Never imported by the app; the real puzzles come with the content.",
+  "puzzles": [
+    {
+      "type": "verse-detective",
+      "id": "fixture-good-tidings",
+      "date": "2026-12-30",
+      "difficulty": "easy",
+      "title": "The night Jesus was born",
+      "content": {
+        "paraphrase": "This happy news isn’t only for a few people. It’s for everyone.",
+        "sourceId": "daily-fixture-luke-2-8-11",
+        "phrases": [
+          { "id": "field", "verse": 8, "phrase": "abiding in the field", "feedback": "That says where the shepherds were. Who is the news for?" },
+          { "id": "afraid", "verse": 9, "phrase": "they were sore afraid", "feedback": "That’s how the shepherds felt at first." },
+          { "id": "tidings", "verse": 10, "phrase": "good tidings of great joy, which shall be to all people" },
+          { "id": "saviour", "verse": 11, "phrase": "a Saviour, which is Christ the Lord", "feedback": "That’s who was born. Look for who the news is for." }
+        ]
+      },
+      "answer": { "phraseId": "tidings" },
+      "context": "An angel came to shepherds watching their sheep near Bethlehem on the night Jesus was born.",
+      "explanation": "The angel said the good news of the Savior’s birth is for all people. That includes you.",
+      "references": ["daily-fixture-luke-2-8-11"],
+      "reflection": "Who could you share this good news with?",
+      "concepts": [],
+      "sources": [
+        {
+          "id": "daily-fixture-luke-2-8-11",
+          "kind": "scripture",
+          "label": "Luke 2:8–11",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/2?lang=eng&id=p8-p11#p8",
+          "verses": [
+            { "number": 8, "text": "And there were in the same country shepherds abiding in the field, keeping watch over their flock by night." },
+            { "number": 9, "text": "And, lo, the angel of the Lord came upon them, and the glory of the Lord shone round about them: and they were sore afraid." },
+            { "number": 10, "text": "And the angel said unto them, Fear not: for, behold, I bring you good tidings of great joy, which shall be to all people." },
+            { "number": 11, "text": "For unto you is born this day in the city of David a Saviour, which is Christ the Lord." }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": { "notes": [] }
+    },
+    {
+      "type": "verse-detective",
+      "id": "fixture-service-of-god",
+      "date": "2027-01-06",
+      "difficulty": "medium",
+      "title": "From King Benjamin’s sermon",
+      "content": {
+        "paraphrase": "Helping the people around you is a way of serving God.",
+        "sourceId": "daily-fixture-mosiah-2-16-17",
+        "phrases": [
+          { "id": "boast", "verse": 16, "phrase": "I do not desire to boast", "feedback": "That’s King Benjamin talking about himself." },
+          { "id": "wisdom", "verse": 17, "phrase": "that ye may learn wisdom", "feedback": "Close: that’s why he’s telling them. What does he want them to learn?" },
+          { "id": "fellow-beings", "verse": 17, "phrase": "when ye are in the service of your fellow beings ye are only in the service of your God" }
+        ]
+      },
+      "answer": { "phraseId": "fellow-beings" },
+      "context": "King Benjamin spoke to his people from a tower near the temple, near the end of his life.",
+      "explanation": "He had served his people all his life, and he wanted them to know that serving others is serving God.",
+      "references": ["daily-fixture-mosiah-2-16-17"],
+      "concepts": [],
+      "sources": [
+        {
+          "id": "daily-fixture-mosiah-2-16-17",
+          "kind": "scripture",
+          "label": "Mosiah 2:16–17",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/2?lang=eng&id=p16-p17#p16",
+          "verses": [
+            { "number": 16, "text": "Behold, I say unto you that because I said unto you that I had spent my days in your service, I do not desire to boast, for I have only been in the service of God." },
+            { "number": 17, "text": "And behold, I tell you these things that ye may learn wisdom; that ye may learn that when ye are in the service of your fellow beings ye are only in the service of your God." }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": { "notes": [] }
+    },
+    {
+      "type": "connections",
+      "id": "fixture-gifts-fruit-armor",
+      "date": "2027-01-01",
+      "difficulty": "easy",
+      "title": "From the New Testament",
+      "content": {
+        "tiles": [
+          { "id": "gold", "text": "Gold" },
+          { "id": "frankincense", "text": "Frankincense" },
+          { "id": "myrrh", "text": "Myrrh" },
+          { "id": "love", "text": "Love" },
+          { "id": "joy", "text": "Joy" },
+          { "id": "peace", "text": "Peace" },
+          { "id": "shield", "text": "Shield" },
+          { "id": "helmet", "text": "Helmet" },
+          { "id": "sword", "text": "Sword" }
+        ]
+      },
+      "answer": {
+        "groups": [
+          { "id": "gifts", "label": "Gifts the wise men brought", "tileIds": ["gold", "frankincense", "myrrh"], "sourceId": "daily-fixture-matt-2-11" },
+          { "id": "fruit", "label": "The fruit of the Spirit", "tileIds": ["love", "joy", "peace"], "sourceId": "daily-fixture-gal-5-22" },
+          { "id": "armor", "label": "The armor of God", "tileIds": ["shield", "helmet", "sword"], "sourceId": "daily-fixture-eph-6-16-17" }
+        ]
+      },
+      "context": "Matthew tells of the wise men who came to worship the young child Jesus; Paul wrote to the Galatians and the Ephesians about living as His disciples.",
+      "explanation": "The wise men gave Jesus their treasures. Paul shows what the Spirit grows in us, and how God protects those who follow His Son.",
+      "references": ["daily-fixture-matt-2-11"],
+      "concepts": [],
+      "sources": [
+        {
+          "id": "daily-fixture-matt-2-11",
+          "kind": "scripture",
+          "label": "Matthew 2:11",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/2?lang=eng&id=p11#p11",
+          "verses": [
+            { "number": 11, "text": "¶ And when they were come into the house, they saw the young child with Mary his mother, and fell down, and worshipped him: and when they had opened their treasures, they presented unto him gifts; gold, and frankincense, and myrrh." }
+          ]
+        },
+        {
+          "id": "daily-fixture-gal-5-22",
+          "kind": "scripture",
+          "label": "Galatians 5:22",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/gal/5?lang=eng&id=p22#p22",
+          "verses": [{ "number": 22, "text": "But the fruit of the Spirit is love, joy, peace, longsuffering, gentleness, goodness, faith," }]
+        },
+        {
+          "id": "daily-fixture-eph-6-16-17",
+          "kind": "scripture",
+          "label": "Ephesians 6:16–17",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/eph/6?lang=eng&id=p16-p17#p16",
+          "verses": [
+            { "number": 16, "text": "Above all, taking the shield of faith, wherewith ye shall be able to quench all the fiery darts of the wicked." },
+            { "number": 17, "text": "And take the helmet of salvation, and the sword of the Spirit, which is the word of God:" }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": { "notes": [] }
+    },
+    {
+      "type": "connections",
+      "id": "fixture-book-of-mormon-threes",
+      "date": "2027-01-08",
+      "difficulty": "medium",
+      "title": "From the Book of Mormon",
+      "content": {
+        "tiles": [
+          { "id": "laman", "text": "Laman" },
+          { "id": "lemuel", "text": "Lemuel" },
+          { "id": "sam", "text": "Sam" },
+          { "id": "faith", "text": "Faith" },
+          { "id": "hope", "text": "Hope" },
+          { "id": "charity", "text": "Charity" },
+          { "id": "mourn", "text": "Mourn" },
+          { "id": "comfort", "text": "Comfort" },
+          { "id": "witnesses", "text": "Witnesses" }
+        ]
+      },
+      "answer": {
+        "groups": [
+          { "id": "brothers", "label": "Nephi’s older brothers", "tileIds": ["laman", "lemuel", "sam"], "sourceId": "daily-fixture-1-ne-2-5" },
+          { "id": "must-be", "label": "What Moroni says there must be", "tileIds": ["faith", "hope", "charity"], "sourceId": "daily-fixture-moro-10-20" },
+          { "id": "covenant", "label": "What Alma’s people were willing to do", "tileIds": ["mourn", "comfort", "witnesses"], "sourceId": "daily-fixture-mosiah-18-9" }
+        ]
+      },
+      "context": "Nephi names his family as they leave Jerusalem; Alma teaches at the waters of Mormon; Moroni writes his last words.",
+      "explanation": "Each group comes from one verse. Read together, they show a family, a covenant to care for each other, and the gifts that last.",
+      "references": ["daily-fixture-mosiah-18-9"],
+      "concepts": [],
+      "sources": [
+        {
+          "id": "daily-fixture-1-ne-2-5",
+          "kind": "scripture",
+          "label": "1 Nephi 2:5",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/1-ne/2?lang=eng&id=p5#p5",
+          "verses": [
+            { "number": 5, "text": "And he came down by the borders near the shore of the Red Sea; and he traveled in the wilderness in the borders which are nearer the Red Sea; and he did travel in the wilderness with his family, which consisted of my mother, Sariah, and my elder brothers, who were Laman, Lemuel, and Sam." }
+          ]
+        },
+        {
+          "id": "daily-fixture-moro-10-20",
+          "kind": "scripture",
+          "label": "Moroni 10:20",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/moro/10?lang=eng&id=p20#p20",
+          "verses": [{ "number": 20, "text": "Wherefore, there must be faith; and if there must be faith there must also be hope; and if there must be hope there must also be charity." }]
+        },
+        {
+          "id": "daily-fixture-mosiah-18-9",
+          "kind": "scripture",
+          "label": "Mosiah 18:9",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/18?lang=eng&id=p9#p9",
+          "verses": [
+            { "number": 9, "text": "Yea, and are willing to mourn with those that mourn; yea, and comfort those that stand in need of comfort, and to stand as witnesses of God at all times and in all things, and in all places that ye may be in, even until death, that ye may be redeemed of God, and be numbered with those of the first resurrection, that ye may have eternal life—"
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": { "notes": [] }
+    }
+  ]
+}

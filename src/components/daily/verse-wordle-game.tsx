@@ -46,6 +46,8 @@ export function VerseWordleGame({ puzzle, onFinish, confirmReveal = false, onMov
   const [state, setState] = useState<WordleState>(startWordle);
   const [typed, setTyped] = useState("");
   const [message, setMessage] = useState("");
+  // The marks of the last guess in words, for screen readers only: the tiles and keys show them on screen.
+  const [said, setSaid] = useState("");
   const finished = useRef(false);
   const word = puzzle.answer.word;
   const source = puzzle.sources.find((item) => item.id === puzzle.content.sourceId);
@@ -65,6 +67,7 @@ export function VerseWordleGame({ puzzle, onFinish, confirmReveal = false, onMov
   const enter = useCallback(() => {
     const result = submitGuess(puzzle, state, typed);
     if (!result.ok) {
+      setSaid("");
       setMessage(REASONS[result.reason]);
       return;
     }
@@ -72,16 +75,17 @@ export function VerseWordleGame({ puzzle, onFinish, confirmReveal = false, onMov
     setState(result.state);
     setTyped("");
     // Screen readers hear the marks too, briefly: "T right, R no, U elsewhere…".
-    const said = describeMarks(result.state.guesses[result.state.guesses.length - 1], result.marks);
+    setSaid(`${describeMarks(result.state.guesses[result.state.guesses.length - 1], result.marks)}.`);
     if (result.correct) setMessage("You found it.");
-    else if (result.state.outcome) setMessage(`${said}. That was the last guess.`);
-    else setMessage(left - 1 === 1 ? `${said}. Not yet. One more verse is open, and one guess is left.` : `${said}. Not yet. One more verse is open.`);
+    else if (result.state.outcome) setMessage("That was the last guess.");
+    else setMessage(left - 1 === 1 ? "Not yet. Another verse is open, and one guess is left." : "Not yet. Another verse is open.");
     if (result.state.outcome) finish(result.state);
   }, [finish, left, onMove, puzzle, state, typed]);
 
   const type = useCallback((letter: string) => {
     onMove?.();
     setMessage("");
+    setSaid("");
     setTyped((current) => normalizeGuess(current + letter));
   }, [onMove]);
   const backspace = useCallback(() => setTyped((current) => current.slice(0, -1)), []);
@@ -122,10 +126,17 @@ export function VerseWordleGame({ puzzle, onFinish, confirmReveal = false, onMov
       </section>
 
       <div className="flex flex-col items-center gap-3">
-        <GuessGrid guesses={state.guesses.map((guess) => ({ guess, marks: markGuess(guess, word) }))} current={typed} rows={MAX_GUESSES} label="Your guesses" />
+        {/* Only the rows used so far and the one being typed: empty future rows would push the keyboard off a phone's screen. */}
+        <GuessGrid
+          guesses={state.guesses.map((guess) => ({ guess, marks: markGuess(guess, word) }))}
+          current={typed}
+          rows={state.outcome ? state.guesses.length : Math.min(MAX_GUESSES, state.guesses.length + 1)}
+          label="Your guesses"
+        />
         <p className="text-sm text-muted">{left === 1 ? "1 guess left" : `${left} guesses left`}</p>
         <p aria-live="polite" className="min-h-6 text-center text-[0.9375rem] font-medium text-fg">
-          {message}
+          {said && <span className="sr-only">{said} </span>}
+          <span>{message}</span>
         </p>
       </div>
 

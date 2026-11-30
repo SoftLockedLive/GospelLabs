@@ -46,9 +46,12 @@ const FIXED_KEYS = new Set([
   "branchIds",
   "tags",
   "references",
-  // Daily puzzles: the answer's option id and hidden word (the word must stay in its verse: edit it in the file).
+  // Daily puzzles: the answer's option id and hidden word (the word must stay in its verse: edit it in the file),
+  // Verse detective's answer phrase (4.5), and a Groups of three group's tiles, by id.
   "optionId",
   "word",
+  "phraseId",
+  "tileIds",
 ]);
 
 const ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;

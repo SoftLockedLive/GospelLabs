@@ -8,21 +8,40 @@ import { snapshotSource } from "../study/cards/common";
 import type { Source } from "../study/content-schema";
 import { discoveryDataVersion, type DiscoveryCard } from "../study/user-data";
 import type { Puzzle } from "./schema";
+import { answerPhrase } from "./verse-detective";
 import { answerOption } from "./who-am-i";
 
 const CHAPTER = /^(.+ \d+):/;
 
-/** What the puzzle was about, for the card and history: the person or thing, or the verse. */
-export function puzzleAnswerLabel(puzzle: Puzzle): string {
-  if (puzzle.type === "who-am-i") return answerOption(puzzle).text;
-  const source = puzzle.sources.find((item) => item.id === puzzle.content.sourceId);
+/** "John 3:14–18" and 16 → "John 3:16"; the title when the label isn't a chapter reference. */
+function verseLabel(puzzle: Puzzle, sourceId: string, verse: number): string {
+  const source = puzzle.sources.find((item) => item.id === sourceId);
   const chapter = source ? CHAPTER.exec(source.label)?.[1] : undefined;
-  return chapter ? `${chapter}:${puzzle.content.verse}` : puzzle.title;
+  return chapter ? `${chapter}:${verse}` : puzzle.title;
 }
 
-/** The verses shown with the answer, in order. */
-export const referenceSources = (puzzle: Puzzle): Source[] =>
-  puzzle.references.map((id) => puzzle.sources.find((source) => source.id === id)).filter((source): source is Source => !!source);
+/**
+ * What the puzzle was about, for the card and history: the person or thing (Who am I?), the verse (Missing word,
+ * and the phrase's verse in Verse detective), or the three groups (Groups of three).
+ */
+export function puzzleAnswerLabel(puzzle: Puzzle): string {
+  switch (puzzle.type) {
+    case "who-am-i":
+      return answerOption(puzzle).text;
+    case "verse-wordle":
+      return verseLabel(puzzle, puzzle.content.sourceId, puzzle.content.verse);
+    case "verse-detective":
+      return verseLabel(puzzle, puzzle.content.sourceId, answerPhrase(puzzle).verse);
+    case "connections":
+      return puzzle.answer.groups.map((group) => group.label).join(" · ");
+  }
+}
+
+/** The verses shown with the answer, in order: the references, and for Groups of three each group's verse first. */
+export function referenceSources(puzzle: Puzzle): Source[] {
+  const ids = [...(puzzle.type === "connections" ? puzzle.answer.groups.map((group) => group.sourceId) : []), ...puzzle.references];
+  return [...new Set(ids)].map((id) => puzzle.sources.find((source) => source.id === id)).filter((source): source is Source => !!source);
+}
 
 /** Where a puzzle's card came from: the daily puzzle, or a puzzle pack (4.4). */
 export type PuzzleCardOrigin = "daily" | "pack-puzzle";

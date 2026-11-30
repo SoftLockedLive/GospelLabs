@@ -39,6 +39,11 @@ async function playWhoAmI(page: Page, puzzle: WhoAmIPuzzle, { wrongFirst = true 
   if (wrongFirst) {
     await options(page).getByRole("button", { name: wrong.text, exact: true }).click();
     await expect(main(page).getByRole("listitem", { name: "Clue 2" })).toBeVisible();
+    // The earlier clue folds to one line, so the answers stay near; it opens again with a tap.
+    const first = main(page).getByRole("listitem", { name: "Clue 1" });
+    await expect(first.getByRole("button", { expanded: false })).toBeVisible();
+    await first.getByRole("button", { expanded: false }).click();
+    await expect(first.getByRole("button", { name: "Hide" })).toBeVisible();
     await expect(options(page).getByRole("button", { name: new RegExp(`^${wrong.text}`) })).toBeDisabled();
   }
   await options(page).getByRole("button", { name: answer.text, exact: true }).click();
@@ -72,8 +77,14 @@ test("Who am I?: clues open one at a time, a wrong guess opens the next, and the
   await expect(main(page)).toContainText("Suggested by Gospel Labs");
   await expect(main(page)).toContainText(puzzle.reflection!);
   await expect(main(page).getByRole("link", { name: /This Man Receiveth Sinners/ })).toHaveAttribute("href", "/connect?session=receiveth-sinners");
-  await expect(main(page).locator("[data-daily-streak]").first()).toHaveText("1-day streak");
+  // The win: the streak as a big number with the week's days as pips.
+  await expect(main(page).locator("[data-daily-streak]").first()).toHaveText("1 day streak");
+  await expect(main(page).getByRole("img", { name: "Played 1 of the last 7 days" })).toBeVisible();
   await expectNoScoring(page);
+  // The next step comes right under the answer, before the verses.
+  const order = await main(page).locator("a, button, h2").evaluateAll((elements) => elements.map((element) => element.textContent?.trim() ?? ""));
+  expect(order.indexOf("More puzzles")).toBeLessThan(order.findIndex((text) => text.startsWith("Read on ChurchofJesusChrist")));
+  expect(order.indexOf("Share")).toBeLessThan(order.indexOf("Why it matters"));
 
   // The result is saved once, for the date.
   await expectStored<DailyResult>(page, "dailyResults", (records) => records.length === 1 && records[0].id === "2026-12-01" && records[0].cluesUsed === 2);
@@ -113,9 +124,11 @@ test("Missing word: marks every letter with a shape and words, opens a verse per
   await page.keyboard.press("Backspace");
   await page.keyboard.type("stair");
   await page.keyboard.press("Enter");
-  await expect(main(page)).toContainText("Not yet. One more verse is open.");
-  // The live message says the marks too, in a few words.
-  await expect(main(page)).toContainText("S elsewhere, T elsewhere, A no, I no, R elsewhere. Not yet.");
+  // On screen, a short line; screen readers also hear the marks, in a few words (the tiles show them on screen).
+  await expect(main(page).getByText("Not yet. Another verse is open.", { exact: true })).toBeVisible();
+  await expect(main(page).getByText("S elsewhere, T elsewhere, A no, I no, R elsewhere.")).toHaveClass(/sr-only/);
+  // Only the rows used and the one being typed are drawn, so the keyboard stays on a phone's screen.
+  await expect(main(page).getByRole("list", { name: "Your guesses" }).getByRole("listitem")).toHaveCount(2);
   await expect(passage.locator("[data-verse]")).toHaveCount(2);
   await expect(passage.locator(`[data-verse="${puzzle.content.reveal[0]}"]`)).toBeVisible();
   // Each tile says what it means; nothing rests on colour.

@@ -119,6 +119,60 @@ after changing steps.
 Saved progress on it picks up there, and a note written on it keeps that title in the
 Journal. Move any `branchIds` it offered to a step that stays. Leave its `review` notes.
 
+## Daily puzzle types: Verse detective and Groups of three (4.5)
+
+Every daily puzzle (`src/content/daily/puzzles.json`, and pack puzzles without the `date`) has the shared frame:
+`type`, `id`, `date`, `difficulty`, `title` (never gives the answer away), `context`, `explanation`, `references` (1–2
+source ids shown with the answer), optional `reflection` and `related`, `concepts`, `sources` (ids start with
+`daily-`, or `pack-` in a pack), `reviewStatus` (`ai-draft`) and `review.notes`. The type adds `content` (what's shown
+while it's played) and `answer`. Two worked examples of each new type are in
+`src/domain/daily/fixtures/puzzle-types.json`. Which type each weekday gets is `src/content/daily/schedule.json`
+(`"wednesday": "verse-detective"`, `"friday": "connections"`, or a date under `overrides`).
+
+**Verse detective** (`"type": "verse-detective"`): a paraphrase, then the real passage; tap the phrase it says.
+
+```json
+"content": {
+  "paraphrase": "This happy news isn’t only for a few people. It’s for everyone.",
+  "sourceId": "daily-luke-2-8-11",
+  "phrases": [
+    { "id": "field", "verse": 8, "phrase": "abiding in the field", "feedback": "That says where the shepherds were." },
+    { "id": "tidings", "verse": 10, "phrase": "good tidings of great joy, which shall be to all people" }
+  ]
+},
+"answer": { "phraseId": "tidings" }
+```
+
+- `sourceId`: a scripture source with 2–6 verses. `phrases`: 3–6 marked phrases (decoys and the answer), each copied
+  exactly from its `verse`, found there only once, none overlapping. Decoys should be real, tempting phrases from the
+  same passage; their optional `feedback` (≤ 200 characters) points back to the paraphrase and never names the answer.
+- `paraphrase` (≤ 200): plain words for a 14-year-old; the build refuses one that quotes the answer phrase.
+- The result shows the phrase's verse highlighted; history and the Discovery Card call it by that verse ("Luke 2:10").
+
+**Groups of three** (`"type": "connections"`; learners see "Groups of three", never another game's name or colours):
+nine tiles, three groups of three, each group with its verse.
+
+```json
+"content": {
+  "tiles": [{ "id": "gold", "text": "Gold" }, { "id": "frankincense", "text": "Frankincense" }, "… nine in all"]
+},
+"answer": {
+  "groups": [
+    { "id": "gifts", "label": "Gifts the wise men brought", "tileIds": ["gold", "frankincense", "myrrh"], "sourceId": "daily-matt-2-11" },
+    "… three in all"
+  ]
+}
+```
+
+- Exactly 9 `tiles` (text ≤ 32 characters, all different) and 3 `groups` of 3 `tileIds`; every tile is in exactly one
+  group. Tile order on screen is shuffled the same way for everyone, so write them in any order.
+- Each group's `sourceId` is a scripture source with verses, shown when the group is found. `label` (≤ 60) says what
+  the three share. To keep it fair, the build refuses a tile named (as a whole word) in another group's verse, and a
+  title that names a group. Read the nine aloud and check nothing else fits two groups: the build can't catch every
+  overlap of meaning.
+- `references` is still required (1–2 ids, usually one of the groups' sources); the result shows every group's verse.
+- A pack puzzle may not reuse a daily puzzle's phrase (Verse detective) or the same three tiles as one of its groups.
+
 ## Puzzle packs (4.4)
 
 `src/content/puzzle-packs/<id>.json`: `id`, `status`, `reviewStatus`, `title`, a one-line `description`, and 3–12
