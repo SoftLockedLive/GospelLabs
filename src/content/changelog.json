@@ -2,6 +2,17 @@
   "note": "What changed in each release, newest first, in plain words for learners. Drives the What's new card, the update notice, and Settings › About. Version numbers are MAJOR.MINOR.CONTENT.PATCH (docs/VERSIONING.md; three parts before 2.2.0.1); patches are listed only in Settings › About. The newest entry must match package.json (checked by tests).",
   "releases": [
     {
+      "version": "4.7.0.0",
+      "date": "2026-11-30",
+      "kind": "minor",
+      "title": "Pick up where you left off",
+      "highlights": [
+        "Leave a puzzle halfway and it’s waiting for you, with Continue on Home.",
+        "A shared result opens that day’s puzzle. Days with no puzzle never break your streak.",
+        "Less text everywhere, and paintings stay saved between updates."
+      ]
+    },
+    {
       "version": "4.6.0.0",
       "date": "2026-11-29",
       "kind": "minor",
