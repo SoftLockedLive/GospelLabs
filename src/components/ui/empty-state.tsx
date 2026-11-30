@@ -23,7 +23,7 @@ export function EmptyState({ icon: Icon, title, headingLevel, description, actio
     >
       <Icon aria-hidden className="mb-3 size-7 text-muted" strokeWidth={1.5} />
       <Title className="font-serif text-xl font-medium text-fg">{title}</Title>
-      {description && <p className="mt-2 max-w-sm text-[0.9375rem] leading-relaxed text-muted">{description}</p>}
+      {description && <p className="mt-2 max-w-sm text-base leading-relaxed text-muted">{description}</p>}
       {action && <div className="mt-5">{action}</div>}
     </div>
   );

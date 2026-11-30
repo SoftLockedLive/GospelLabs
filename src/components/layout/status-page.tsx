@@ -27,7 +27,7 @@ export function StatusPage({ icon: Icon, title, description, actions, children, 
         <Icon className="size-6" />
       </span>
       <h1 className="mt-6 font-serif text-[1.75rem] leading-tight font-medium tracking-tight text-balance text-fg sm:text-3xl">{title}</h1>
-      <div className="mt-3 text-[15px] leading-relaxed text-muted">{description}</div>
+      <div className="mt-3 text-base leading-relaxed text-muted">{description}</div>
       {actions && <div className="mt-8 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">{actions}</div>}
       {children}
     </div>

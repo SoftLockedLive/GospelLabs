@@ -42,7 +42,7 @@ export function WriteInJournal({ link, initialKind, label = "Write in your journ
         <div className="flex flex-col gap-4 px-2 pb-2">
           <JournalComposer key={String(open)} link={link} initialKind={initialKind} autoFocus onSaved={() => setSaved(true)} />
           {saved && (
-            <Link href={journalHref()} className="text-[0.9375rem] font-semibold text-accent hover:underline">
+            <Link href={journalHref()} className="text-base font-semibold text-accent hover:underline">
               Open your journal
             </Link>
           )}

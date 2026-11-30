@@ -94,7 +94,7 @@ export function JournalView({ places }: { places: JournalPlacesData }) {
               </p>
             )}
             {items.length === 0 ? (
-              <p className="rounded-xl bg-surface-sunken px-5 py-6 text-[0.9375rem] leading-relaxed text-muted">
+              <p className="rounded-xl bg-surface-sunken px-5 py-6 text-base leading-relaxed text-muted">
                 Nothing yet. Notes you write while studying show up here too.
               </p>
             ) : (
@@ -111,7 +111,7 @@ export function JournalView({ places }: { places: JournalPlacesData }) {
                   )}
                 </div>
                 {results.length === 0 ? (
-                  <p className="rounded-xl bg-surface-sunken px-5 py-6 text-[0.9375rem] text-muted">Nothing matches.</p>
+                  <p className="rounded-xl bg-surface-sunken px-5 py-6 text-base text-muted">Nothing matches.</p>
                 ) : (
                   <div className="flex flex-col gap-8">
                     {groups.map((group) => (
@@ -167,9 +167,9 @@ function JournalFiltersBar({ filters, onChange }: { filters: JournalFilters; onC
       <SegmentedControl<GroupChoice>
         label="Show"
         options={[
-          { value: "all", label: "Everything" },
-          { value: "entries", label: "Written here" },
-          { value: "study", label: "From studying" },
+          { value: "all", label: "All" },
+          { value: "entries", label: "Mine" },
+          { value: "study", label: "Studies" },
         ]}
         value={group}
         onChange={(value) => onChange({ ...filters, group: value === "all" ? null : value, entryKind: value === "study" ? null : filters.entryKind })}
@@ -196,7 +196,7 @@ function JournalItemView({ item }: { item: JournalItem }) {
           {formatDate(item.date)}
         </time>
       </p>
-      {item.title && <p className="font-serif text-[0.9375rem] leading-relaxed text-muted italic">{item.title}</p>}
+      {item.title && <p className="font-serif text-base leading-relaxed text-muted italic">{item.title}</p>}
       {item.source === "entry" && editing ? (
         <EntryEditor item={item} onDone={() => setEditing(false)} />
       ) : (

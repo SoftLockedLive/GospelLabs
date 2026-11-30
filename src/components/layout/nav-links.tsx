@@ -53,7 +53,7 @@ function SidebarLink({ item, active }: { item: NavItem; active: boolean }) {
       href={item.href}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "group relative flex min-h-10 items-center gap-3 rounded-lg px-3 text-[0.9375rem] transition-colors",
+        "group relative flex min-h-10 items-center gap-3 rounded-lg px-3 text-base transition-colors",
         active ? "bg-accent-soft font-semibold text-accent" : "text-fg hover:bg-surface-raised",
       )}
     >

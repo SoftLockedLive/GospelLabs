@@ -31,7 +31,7 @@ export function SettingsGroup({ title, description, children }: { title: string;
         <h2 id={headingId} className="text-heading text-fg">
           {title}
         </h2>
-        {description && <p className="mt-1 text-[0.9375rem] leading-relaxed text-muted">{description}</p>}
+        {description && <p className="mt-1 text-base leading-relaxed text-muted">{description}</p>}
       </div>
       <div className="min-w-0">{children}</div>
     </section>

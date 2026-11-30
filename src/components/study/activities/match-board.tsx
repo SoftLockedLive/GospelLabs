@@ -54,7 +54,7 @@ function NumberBadge({ n, active }: { n: number; active?: boolean }) {
     <span
       aria-hidden
       className={cn(
-        "flex size-6 shrink-0 items-center justify-center rounded-full border font-semibold tabular-nums text-[11px]",
+        "flex size-6 shrink-0 items-center justify-center rounded-full border font-semibold tabular-nums text-xs",
         active ? "border-accent bg-accent text-accent-fg" : "border-accent/50 text-accent",
       )}
     >

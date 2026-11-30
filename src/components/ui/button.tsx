@@ -24,7 +24,7 @@ const variants: Record<Variant, string> = {
 /** md grows to 44px on touch screens; lg is always at least 48px. */
 const sizes: Record<Size, string> = {
   sm: "h-8 px-3 text-sm",
-  md: "h-10 px-4 text-[0.9375rem] pointer-coarse:h-11",
+  md: "h-10 px-4 text-base pointer-coarse:h-11",
   lg: "h-12 px-5 text-base",
 };
 

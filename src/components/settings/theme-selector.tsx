@@ -58,7 +58,7 @@ export function LookChoice() {
   const looks = QUICK_LOOKS.includes(current) ? QUICK_LOOKS : [...QUICK_LOOKS, current];
   return (
     <fieldset>
-      <legend className="text-[0.9375rem] font-semibold text-fg">Choose your look</legend>
+      <legend className="text-base font-semibold text-fg">Choose your look</legend>
       <div className={looks.length > 3 ? "mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4" : "mt-2 grid grid-cols-3 gap-2"}>
         {looks.map((value) => (
           <ChoiceCard
