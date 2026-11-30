@@ -3,9 +3,8 @@
 import { Sunrise } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
-import { formatForDay } from "@/domain/study/connect";
-import { lastOpenedBySession, sessionForToday } from "@/domain/study/connect-helpers";
-import { CONNECT_FORMAT_LABELS, type ConnectSession } from "@/domain/study/content-schema";
+import { connectLaneLabel, laneForDay, lastOpenedBySession, sessionForToday } from "@/domain/study/connect-helpers";
+import type { ConnectSession } from "@/domain/study/content-schema";
 import { cn } from "@/lib/cn";
 import { connectHref } from "@/lib/routes";
 import { useExplorations } from "@/persistence/study-hooks";
@@ -27,7 +26,8 @@ export function ConnectTodayPreview({ sessions, className }: ConnectTodayPreview
   const loaded = explorations.status !== "loading";
   const lastOpened = explorations.status === "ready" ? lastOpenedBySession(explorations.value) : undefined;
   const session = loaded ? sessionForToday(sessions, { date, lastOpened }) : undefined;
-  const format = loaded ? formatForDay(date) : undefined;
+  const lane = loaded ? laneForDay(date, sessions) : undefined;
+  const label = lane && connectLaneLabel(lane);
 
   return (
     <Link
@@ -42,7 +42,7 @@ export function ConnectTodayPreview({ sessions, className }: ConnectTodayPreview
         <span className="scripture-caps text-sacred-accent">Connect with Christ</span>
         <span className="font-serif text-lg leading-snug text-balance">{session?.title ?? "Time with the Savior"}</span>
         <span className="text-sm text-sacred-muted">
-          {format ? `Today: ${CONNECT_FORMAT_LABELS[format]} · ` : ""}A few quiet minutes
+          {label ? `Today: ${label} · ` : ""}A few quiet minutes
         </span>
       </span>
     </Link>

@@ -9,6 +9,7 @@ import rawConnect from "@/content/connect/sessions.json";
 import { STUDY_CONTENT } from "@/lib/study-content";
 import { ART_USES, artFor } from "@/lib/art";
 import { buildContentRegistry, normalizeVerseText } from "./content-registry";
+import { CHRISTMAS_SERIES } from "./connect-series";
 import { CONNECT_FORMATS, noticesAt, noticesListed } from "./content-schema";
 import { SAMPLE_CONTENT } from "./test-fixtures";
 import { estimateConnectMoment } from "./time-estimates";
@@ -35,18 +36,33 @@ const NEW_SESSIONS = [
   "that-he-lives",
 ];
 
+/** The Christmas series' new moments, written with AI in 4.5 (good-tidings, from 3.2, is in the series too). */
+const CHRISTMAS_SESSIONS = ["unto-us-a-child-is-born", "he-loveth-his-children", "a-sign-at-his-coming", "on-the-morrow-come-i", "let-us-now-go", "worshipped-him"];
+const AI_DRAFTS = [...NEW_SESSIONS, ...CHRISTMAS_SESSIONS];
+
 describe("Connect sessions", () => {
   const all = rawConnect.sessions;
 
-  it("offers 30 sessions, 10 in each format", () => {
-    expect(all).toHaveLength(30);
-    for (const format of CONNECT_FORMATS) expect(all.filter((session) => session.format === format)).toHaveLength(10);
+  it("offers 36 sessions: 10 in each format, and the Christmas moments in theirs", () => {
+    expect(all).toHaveLength(36);
+    const yearRound = all.filter((session) => !CHRISTMAS_SESSIONS.includes(session.id));
+    for (const format of CONNECT_FORMATS) expect(yearRound.filter((session) => session.format === format)).toHaveLength(10);
   });
 
-  it("shows every session, with the 15 written with AI marked ai-draft until the owner reviews them", () => {
+  it("shows every session, with the 21 written with AI marked ai-draft until the owner reviews them", () => {
+    expect(AI_DRAFTS).toHaveLength(21);
     for (const session of all) {
       expect(session.status, session.id).toBe("ready");
-      expect(session.reviewStatus, session.id).toBe(NEW_SESSIONS.includes(session.id) ? "ai-draft" : "ceo-reviewed");
+      expect(session.reviewStatus, session.id).toBe(AI_DRAFTS.includes(session.id) ? "ai-draft" : "ceo-reviewed");
+    }
+  });
+
+  it("has every Christmas moment in the series, each with its painting", () => {
+    expect([...CHRISTMAS_SERIES.sessionIds].sort()).toEqual([...CHRISTMAS_SESSIONS, "good-tidings"].sort());
+    const ids = new Set(sessions.map((session) => session.id));
+    for (const id of CHRISTMAS_SERIES.sessionIds) {
+      expect(ids.has(id), id).toBe(true);
+      expect(artFor(`connect:${id}`), id).toBeDefined();
     }
   });
 
@@ -91,8 +107,13 @@ describe("Connect sessions", () => {
   it("draws from across the scriptures, not a few accounts", () => {
     const books = new Set(sessions.map((session) => sources.get(session.sourceId)?.label.replace(/ \d+:.*$/, "")));
     expect(books.size).toBeGreaterThanOrEqual(12);
+    // Each chapter once, except that the Christmas series, which tells one story, may come back to Luke 2.
     const chapters = sessions.map((session) => sources.get(session.sourceId)?.label.replace(/:.*$/, ""));
-    expect(new Set(chapters).size).toBe(chapters.length);
+    const outside = sessions.filter((session) => !CHRISTMAS_SERIES.sessionIds.includes(session.id)).map((session) => sources.get(session.sourceId)?.label.replace(/:.*$/, ""));
+    const inSeries = sessions.filter((session) => CHRISTMAS_SERIES.sessionIds.includes(session.id)).map((session) => sources.get(session.sourceId)?.label.replace(/:.*$/, ""));
+    expect(new Set(outside).size).toBe(outside.length);
+    for (const chapter of inSeries) expect(outside, `${chapter} is also a year-round session's chapter`).not.toContain(chapter);
+    expect(chapters.length - new Set(chapters).size).toBe(1);
   });
 });
 

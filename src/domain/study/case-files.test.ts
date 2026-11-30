@@ -13,8 +13,8 @@ const issuesWith = (changed: Record<string, unknown>) =>
   buildContentRegistry({ ...RAW_STUDY_CONTENT, caseFiles: { ...CASE_FILES, [caseFile.id]: changed } }).issues.map((issue) => issue.message).join("\n");
 
 describe("shipped case files", () => {
-  it("are three, each an AI draft with three to five passages, ending on a conclusion", () => {
-    expect(STUDY_CONTENT.caseFiles).toHaveLength(3);
+  it("are four, each an AI draft with three to five passages, ending on a conclusion", () => {
+    expect(STUDY_CONTENT.caseFiles).toHaveLength(4);
     for (const item of STUDY_CONTENT.caseFiles) {
       expect(item.reviewStatus).toBe("ai-draft");
       expect(item.evidence.length).toBeGreaterThanOrEqual(3);

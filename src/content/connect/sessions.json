@@ -3103,6 +3103,604 @@
           ]
         }
       ]
+    },
+    {
+      "id": "unto-us-a-child-is-born",
+      "status": "ready",
+      "reviewStatus": "ai-draft",
+      "format": "reflect",
+      "title": "Unto Us a Child Is Born",
+      "sourceId": "isaiah-9-6-7",
+      "intro": "Long before Jesus was born, the prophet Isaiah wrote about a child who would come. Nephi wrote the same words in the Book of Mormon (2 Nephi 19:6–7).",
+      "phrases": [
+        {
+          "verse": 6,
+          "phrase": "his name shall be called Wonderful, Counsellor, The mighty God, The everlasting Father, The Prince of Peace",
+          "prompt": "Read the names slowly. Which one would you like to know Him by this Christmas?"
+        },
+        {
+          "verse": 6,
+          "phrase": "For unto us a child is born, unto us a son is given",
+          "prompt": "Isaiah says the son is “given.” What does it mean to you that He was a gift?"
+        },
+        {
+          "verse": 7,
+          "phrase": "Of the increase of his government and peace there shall be no end",
+          "prompt": "His peace will have no end. Where would you like more of His peace?"
+        }
+      ],
+      "witness": {
+        "sourceId": "mosiah-3-8",
+        "note": "An angel taught King Benjamin about the same child (Mosiah 3:2), and even told him His name: “he shall be called Jesus Christ, the Son of God.” He named His mother too: Mary."
+      },
+      "ponder": [
+        "Which of these names fits what you need from Him right now?",
+        "Isaiah wrote this long before the child was born. Why might God tell people about His Son so early?"
+      ],
+      "prayer": "If you’d like, thank Heavenly Father for the gift of His Son, and tell Him which of these names means the most to you today.",
+      "sources": [
+        {
+          "id": "isaiah-9-6-7",
+          "kind": "scripture",
+          "label": "Isaiah 9:6–7",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/isa/9?lang=eng&id=p6-p7#p6",
+          "verses": [
+            {
+              "number": 6,
+              "text": "For unto us a child is born, unto us a son is given: and the government shall be upon his shoulder: and his name shall be called Wonderful, Counsellor, The mighty God, The everlasting Father, The Prince of Peace."
+            },
+            {
+              "number": 7,
+              "text": "Of the increase of his government and peace there shall be no end, upon the throne of David, and upon his kingdom, to order it, and to establish it with judgment and with justice from henceforth even for ever. The zeal of the Lord of hosts will perform this."
+            }
+          ]
+        },
+        {
+          "id": "mosiah-3-8",
+          "kind": "scripture",
+          "label": "Mosiah 3:8",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/3?lang=eng&id=p8#p8",
+          "verses": [
+            {
+              "number": 8,
+              "text": "And he shall be called Jesus Christ, the Son of God, the Father of heaven and earth, the Creator of all things from the beginning; and his mother shall be called Mary."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "he-loveth-his-children",
+      "status": "ready",
+      "reviewStatus": "ai-draft",
+      "format": "understand",
+      "title": "He Loveth His Children",
+      "sourceId": "1-nephi-11-16-22",
+      "intro": "Nephi wanted to see what his father Lehi had seen in a dream. As he sat pondering, he was shown a vision (1 Nephi 11:1). An angel showed him the city of Nazareth, and a virgin who lived there (1 Nephi 11:13–15). Then the angel asked him a question.",
+      "question": "What did Nephi learn about God’s love when he saw the child?",
+      "insights": [
+        {
+          "text": "Nephi didn’t know “the meaning of all things,” but he knew one thing: God “loveth his children.” The angel answered by showing him the child.",
+          "sourceIds": [
+            "1-nephi-11-16-22"
+          ]
+        },
+        {
+          "text": "Right after he saw the child, Nephi could say what the tree in his father’s dream meant: “the love of God.”",
+          "sourceIds": [
+            "1-nephi-11-16-22"
+          ]
+        }
+      ],
+      "phrases": [
+        {
+          "verse": 17,
+          "phrase": "I know that he loveth his children; nevertheless, I do not know the meaning of all things.",
+          "prompt": "Nephi didn’t know everything, but he knew God loves His children. What is something you know, even while you still have questions?"
+        },
+        {
+          "verse": 21,
+          "phrase": "Behold the Lamb of God, yea, even the Son of the Eternal Father!",
+          "prompt": "The angel points to a baby and calls Him the Lamb of God. What does that name tell you about why He came?"
+        },
+        {
+          "verse": 22,
+          "phrase": "it is the love of God, which sheddeth itself abroad in the hearts of the children of men",
+          "prompt": "Nephi understood the tree right after seeing the child. How does Jesus’ birth show God’s love?"
+        }
+      ],
+      "witness": {
+        "sourceId": "luke-1-30-32",
+        "note": "Luke records what the angel told Mary herself: “thou shalt conceive in thy womb, and bring forth a son, and shalt call his name Jesus.” Nephi saw her in vision centuries before."
+      },
+      "ponder": [
+        "Nephi saw a mother holding her baby, and it helped him understand God’s love. Why do you think that was the answer?",
+        "Nephi said he didn’t know the meaning of all things. What helps you trust God when you don’t understand everything?"
+      ],
+      "prayer": "If you’d like, tell Heavenly Father something you know about His love, and ask Him about something you don’t understand yet.",
+      "sources": [
+        {
+          "id": "1-nephi-11-16-22",
+          "kind": "scripture",
+          "label": "1 Nephi 11:16–22",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/1-ne/11?lang=eng&id=p16-p22#p16",
+          "verses": [
+            {
+              "number": 16,
+              "text": "And he said unto me: Knowest thou the condescension of God?"
+            },
+            {
+              "number": 17,
+              "text": "And I said unto him: I know that he loveth his children; nevertheless, I do not know the meaning of all things."
+            },
+            {
+              "number": 18,
+              "text": "And he said unto me: Behold, the virgin whom thou seest is the mother of the Son of God, after the manner of the flesh."
+            },
+            {
+              "number": 19,
+              "text": "And it came to pass that I beheld that she was carried away in the Spirit; and after she had been carried away in the Spirit for the space of a time the angel spake unto me, saying: Look!"
+            },
+            {
+              "number": 20,
+              "text": "And I looked and beheld the virgin again, bearing a child in her arms."
+            },
+            {
+              "number": 21,
+              "text": "And the angel said unto me: Behold the Lamb of God, yea, even the Son of the Eternal Father! Knowest thou the meaning of the tree which thy father saw?"
+            },
+            {
+              "number": 22,
+              "text": "And I answered him, saying: Yea, it is the love of God, which sheddeth itself abroad in the hearts of the children of men; wherefore, it is the most desirable above all things."
+            }
+          ]
+        },
+        {
+          "id": "luke-1-30-32",
+          "kind": "scripture",
+          "label": "Luke 1:30–32",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/1?lang=eng&id=p30-p32#p30",
+          "verses": [
+            {
+              "number": 30,
+              "text": "And the angel said unto her, Fear not, Mary: for thou hast found favour with God."
+            },
+            {
+              "number": 31,
+              "text": "And, behold, thou shalt conceive in thy womb, and bring forth a son, and shalt call his name Jesus."
+            },
+            {
+              "number": 32,
+              "text": "He shall be great, and shall be called the Son of the Highest: and the Lord God shall give unto him the throne of his father David:"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a-sign-at-his-coming",
+      "status": "ready",
+      "reviewStatus": "ai-draft",
+      "format": "understand",
+      "title": "A Sign at His Coming",
+      "sourceId": "helaman-14-2-5",
+      "intro": "Samuel, a Lamanite prophet, climbed onto the wall of the city of Zarahemla to preach to the Nephites (Helaman 13:2–4). Five years before Jesus was born, he told them what to watch for.",
+      "question": "Why did the Lord give signs of His Son’s birth?",
+      "insights": [
+        {
+          "text": "Samuel says why he came: “that ye might know of the signs of his coming, to the intent that ye might believe on his name.”",
+          "sourceIds": [
+            "helaman-14-12"
+          ]
+        },
+        {
+          "text": "Samuel’s people lived far from Bethlehem. The signs he gave them were in the sky: a night with no darkness, and a new star.",
+          "sourceIds": [
+            "helaman-14-2-5"
+          ]
+        }
+      ],
+      "phrases": [
+        {
+          "verse": 2,
+          "phrase": "then cometh the Son of God to redeem all those who shall believe on his name",
+          "prompt": "Samuel tells them why He is coming: to redeem. What does that word mean to you?"
+        },
+        {
+          "verse": 3,
+          "phrase": "in the night before he cometh there shall be no darkness",
+          "prompt": "A night without darkness. What might it mean that His birth would be announced with light?"
+        },
+        {
+          "verse": 5,
+          "phrase": "there shall a new star arise, such an one as ye never have beheld",
+          "prompt": "A new star, never seen before. What does it tell you about how much this birth mattered?"
+        }
+      ],
+      "witness": {
+        "sourceId": "isaiah-7-14",
+        "note": "Isaiah also wrote of a sign the Lord would give: “Behold, a virgin shall conceive, and bear a son, and shall call his name Immanuel.” Matthew says it was fulfilled when Jesus was born (Matthew 1:22–23)."
+      },
+      "ponder": [
+        "Samuel told people what to watch for. What helps you watch for the Savior in your life now?",
+        "Why do you think the Lord gave signs, not just words?"
+      ],
+      "prayer": "If you’d like, ask Heavenly Father to help you notice the ways He shows you His Son.",
+      "sources": [
+        {
+          "id": "helaman-14-2-5",
+          "kind": "scripture",
+          "label": "Helaman 14:2–5",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/hel/14?lang=eng&id=p2-p5#p2",
+          "verses": [
+            {
+              "number": 2,
+              "text": "And behold, he said unto them: Behold, I give unto you a sign; for five years more cometh, and behold, then cometh the Son of God to redeem all those who shall believe on his name."
+            },
+            {
+              "number": 3,
+              "text": "And behold, this will I give unto you for a sign at the time of his coming; for behold, there shall be great lights in heaven, insomuch that in the night before he cometh there shall be no darkness, insomuch that it shall appear unto man as if it was day."
+            },
+            {
+              "number": 4,
+              "text": "Therefore, there shall be one day and a night and a day, as if it were one day and there were no night; and this shall be unto you for a sign; for ye shall know of the rising of the sun and also of its setting; therefore they shall know of a surety that there shall be two days and a night; nevertheless the night shall not be darkened; and it shall be the night before he is born."
+            },
+            {
+              "number": 5,
+              "text": "And behold, there shall a new star arise, such an one as ye never have beheld; and this also shall be a sign unto you."
+            }
+          ]
+        },
+        {
+          "id": "isaiah-7-14",
+          "kind": "scripture",
+          "label": "Isaiah 7:14",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/isa/7?lang=eng&id=p14#p14",
+          "verses": [
+            {
+              "number": 14,
+              "text": "Therefore the Lord himself shall give you a sign; Behold, a virgin shall conceive, and bear a son, and shall call his name Immanuel."
+            }
+          ]
+        },
+        {
+          "id": "helaman-14-12",
+          "kind": "scripture",
+          "label": "Helaman 14:12",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/hel/14?lang=eng&id=p12#p12",
+          "verses": [
+            {
+              "number": 12,
+              "text": "And also that ye might know of the coming of Jesus Christ, the Son of God, the Father of heaven and of earth, the Creator of all things from the beginning; and that ye might know of the signs of his coming, to the intent that ye might believe on his name."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-the-morrow-come-i",
+      "status": "ready",
+      "reviewStatus": "ai-draft",
+      "format": "see",
+      "title": "On the Morrow Come I into the World",
+      "sourceId": "3-nephi-1-12-15",
+      "intro": "As the time Samuel spoke of came near, some people said it had passed. They set a day to put to death everyone who believed, unless the sign came first (3 Nephi 1:5–9). Nephi, the prophet, went out and prayed for his people.",
+      "notice": [
+        {
+          "text": "Nephi “cried mightily unto the Lord all that day,” for people whose lives were in danger.",
+          "verse": 12,
+          "phrase": "he cried mightily unto the Lord all that day"
+        },
+        {
+          "text": "The Lord’s answer begins gently: “Lift up your head and be of good cheer.”",
+          "verse": 13,
+          "phrase": "Lift up your head and be of good cheer"
+        },
+        {
+          "text": "The Lord speaks of His own birth: “on the morrow come I into the world.”",
+          "verse": 13,
+          "phrase": "on the morrow come I into the world"
+        },
+        {
+          "text": "He says He comes to fulfil what He had made known: “Behold, I come unto my own.”",
+          "verse": 14,
+          "phrase": "Behold, I come unto my own"
+        },
+        {
+          "text": "That evening the sign came, as He said: “at the going down of the sun there was no darkness.”",
+          "verse": 15,
+          "phrase": "at the going down of the sun there was no darkness"
+        }
+      ],
+      "phrases": [
+        {
+          "verse": 13,
+          "phrase": "Lift up your head and be of good cheer",
+          "prompt": "Nephi had prayed all day for people in danger. What do these words show about how the Lord answers?"
+        },
+        {
+          "verse": 13,
+          "phrase": "on the morrow come I into the world",
+          "prompt": "He was about to be born as a baby. What does it mean to you that He came “into the world”?"
+        },
+        {
+          "verse": 15,
+          "phrase": "there was no darkness",
+          "prompt": "Night came, and it was not dark. Where would you like His light to come?"
+        }
+      ],
+      "witness": {
+        "sourceId": "john-1-11-14",
+        "note": "John wrote of the same coming: “He came unto his own,” and “the Word was made flesh, and dwelt among us.” In 3 Nephi the Lord says, “I come unto my own.”"
+      },
+      "ponder": [
+        "Nephi’s people were in danger, and the answer came that same day. What can you learn from how the Lord answered him?",
+        "The Lord said He would “fulfil all” that His prophets had spoken. Which of His promises would you like to trust more?"
+      ],
+      "prayer": "If you’d like, pray for someone who needs to be of good cheer, as Nephi prayed for his people.",
+      "sources": [
+        {
+          "id": "3-nephi-1-12-15",
+          "kind": "scripture",
+          "label": "3 Nephi 1:12–15",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/3-ne/1?lang=eng&id=p12-p15#p12",
+          "verses": [
+            {
+              "number": 12,
+              "text": "And it came to pass that he cried mightily unto the Lord all that day; and behold, the voice of the Lord came unto him, saying:"
+            },
+            {
+              "number": 13,
+              "text": "Lift up your head and be of good cheer; for behold, the time is at hand, and on this night shall the sign be given, and on the morrow come I into the world, to show unto the world that I will fulfil all that which I have caused to be spoken by the mouth of my holy prophets."
+            },
+            {
+              "number": 14,
+              "text": "Behold, I come unto my own, to fulfil all things which I have made known unto the children of men from the foundation of the world, and to do the will, both of the Father and of the Son—of the Father because of me, and of the Son because of my flesh. And behold, the time is at hand, and this night shall the sign be given."
+            },
+            {
+              "number": 15,
+              "text": "And it came to pass that the words which came unto Nephi were fulfilled, according as they had been spoken; for behold, at the going down of the sun there was no darkness; and the people began to be astonished because there was no darkness when the night came."
+            }
+          ]
+        },
+        {
+          "id": "john-1-11-14",
+          "kind": "scripture",
+          "label": "John 1:11–14",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/john/1?lang=eng&id=p11-p14#p11",
+          "verses": [
+            {
+              "number": 11,
+              "text": "He came unto his own, and his own received him not."
+            },
+            {
+              "number": 12,
+              "text": "But as many as received him, to them gave he power to become the sons of God, even to them that believe on his name:"
+            },
+            {
+              "number": 13,
+              "text": "Which were born, not of blood, nor of the will of the flesh, nor of the will of man, but of God."
+            },
+            {
+              "number": 14,
+              "text": "And the Word was made flesh, and dwelt among us, (and we beheld his glory, the glory as of the only begotten of the Father,) full of grace and truth."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "let-us-now-go",
+      "status": "ready",
+      "reviewStatus": "ai-draft",
+      "format": "see",
+      "title": "Let Us Now Go Even unto Bethlehem",
+      "sourceId": "luke-2-15-20",
+      "intro": "That night an angel told shepherds near Bethlehem that a Saviour was born, and a multitude of angels praised God (Luke 2:8–14). Then the angels went back into heaven.",
+      "notice": [
+        {
+          "text": "They decided together: “Let us now go even unto Bethlehem, and see this thing which is come to pass.”",
+          "verse": 15,
+          "phrase": "Let us now go even unto Bethlehem, and see this thing which is come to pass"
+        },
+        {
+          "text": "They didn’t wait: “they came with haste.”",
+          "verse": 16,
+          "phrase": "they came with haste"
+        },
+        {
+          "text": "They found Him just as the angel had said (Luke 2:12): “the babe lying in a manger.”",
+          "verse": 16,
+          "phrase": "the babe lying in a manger"
+        },
+        {
+          "text": "Then “they made known abroad the saying which was told them concerning this child.”",
+          "verse": 17,
+          "phrase": "they made known abroad the saying which was told them concerning this child"
+        },
+        {
+          "text": "Mary did something quieter. She “kept all these things, and pondered them in her heart.”",
+          "verse": 19,
+          "phrase": "But Mary kept all these things, and pondered them in her heart."
+        },
+        {
+          "text": "The shepherds returned “glorifying and praising God for all the things that they had heard and seen.”",
+          "verse": 20,
+          "phrase": "glorifying and praising God for all the things that they had heard and seen"
+        }
+      ],
+      "phrases": [
+        {
+          "verse": 19,
+          "phrase": "Mary kept all these things, and pondered them in her heart",
+          "prompt": "Mary held on to what happened and thought about it. What about Jesus would you like to keep and ponder this season?"
+        },
+        {
+          "verse": 15,
+          "phrase": "Let us now go even unto Bethlehem",
+          "prompt": "The shepherds went to see for themselves. What is one way you could come and see Him for yourself?"
+        },
+        {
+          "verse": 20,
+          "phrase": "glorifying and praising God",
+          "prompt": "They went back to the same fields, but they had found Him. What changes when someone finds Him?"
+        }
+      ],
+      "witness": {
+        "sourceId": "isaiah-40-9",
+        "note": "Isaiah wrote of people who carry good news: “lift up thy voice with strength; lift it up, be not afraid; say unto the cities of Judah, Behold your God!” The shepherds told everyone what they had seen."
+      },
+      "ponder": [
+        "The shepherds told others, and Mary pondered quietly. Which is more like you, and why might both matter?",
+        "The shepherds hurried to find Him. What helps you make time to come to Him?"
+      ],
+      "prayer": "If you’d like, thank Heavenly Father for something you have heard and seen of His Son, as the shepherds did.",
+      "sources": [
+        {
+          "id": "luke-2-15-20",
+          "kind": "scripture",
+          "label": "Luke 2:15–20",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/2?lang=eng&id=p15-p20#p15",
+          "verses": [
+            {
+              "number": 15,
+              "text": "And it came to pass, as the angels were gone away from them into heaven, the shepherds said one to another, Let us now go even unto Bethlehem, and see this thing which is come to pass, which the Lord hath made known unto us."
+            },
+            {
+              "number": 16,
+              "text": "And they came with haste, and found Mary, and Joseph, and the babe lying in a manger."
+            },
+            {
+              "number": 17,
+              "text": "And when they had seen it, they made known abroad the saying which was told them concerning this child."
+            },
+            {
+              "number": 18,
+              "text": "And all they that heard it wondered at those things which were told them by the shepherds."
+            },
+            {
+              "number": 19,
+              "text": "But Mary kept all these things, and pondered them in her heart."
+            },
+            {
+              "number": 20,
+              "text": "And the shepherds returned, glorifying and praising God for all the things that they had heard and seen, as it was told unto them."
+            }
+          ]
+        },
+        {
+          "id": "isaiah-40-9",
+          "kind": "scripture",
+          "label": "Isaiah 40:9",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/isa/40?lang=eng&id=p9#p9",
+          "verses": [
+            {
+              "number": 9,
+              "text": "¶ O Zion, that bringest good tidings, get thee up into the high mountain; O Jerusalem, that bringest good tidings, lift up thy voice with strength; lift it up, be not afraid; say unto the cities of Judah, Behold your God!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "worshipped-him",
+      "status": "ready",
+      "reviewStatus": "ai-draft",
+      "format": "see",
+      "title": "They Fell Down and Worshipped Him",
+      "sourceId": "matthew-2-9-11",
+      "intro": "Wise men from the east came to Jerusalem, asking where the new King of the Jews was born. They had seen His star and come to worship Him. The chief priests and scribes found the answer in the prophets: Bethlehem (Matthew 2:1–8).",
+      "notice": [
+        {
+          "text": "The star they had seen in the east “went before them.”",
+          "verse": 9,
+          "phrase": "the star, which they saw in the east, went before them"
+        },
+        {
+          "text": "It “stood over where the young child was.”",
+          "verse": 9,
+          "phrase": "stood over where the young child was"
+        },
+        {
+          "text": "Matthew piles up words for their joy: “they rejoiced with exceeding great joy.”",
+          "verse": 10,
+          "phrase": "they rejoiced with exceeding great joy"
+        },
+        {
+          "text": "Men who had traveled so far “fell down, and worshipped him.”",
+          "verse": 11,
+          "phrase": "fell down, and worshipped him"
+        },
+        {
+          "text": "They opened their treasures and gave Him gifts: “gold, and frankincense, and myrrh.”",
+          "verse": 11,
+          "phrase": "gold, and frankincense, and myrrh"
+        }
+      ],
+      "phrases": [
+        {
+          "verse": 11,
+          "phrase": "fell down, and worshipped him",
+          "prompt": "They traveled far to kneel before a child. What does it mean to you to worship Him?"
+        },
+        {
+          "verse": 10,
+          "phrase": "they rejoiced with exceeding great joy",
+          "prompt": "Their joy came when they found where He was. Where do you find joy in coming closer to Him?"
+        },
+        {
+          "verse": 11,
+          "phrase": "they presented unto him gifts",
+          "prompt": "They brought Him their treasures. What could you give Him this Christmas?"
+        }
+      ],
+      "witness": {
+        "sourceId": "philippians-2-10-11",
+        "note": "Paul wrote that one day “every knee should bow” and “every tongue should confess that Jesus Christ is Lord.” The wise men bowed before Him while He was still a child."
+      },
+      "ponder": [
+        "The wise men followed the light they were given until it brought them to Him. What light has God given you to follow?",
+        "The wise men came from far away. What does it show you that He was found by people from other lands too?"
+      ],
+      "prayer": "If you’d like, tell Heavenly Father what you would like to give His Son, and ask for help to do it.",
+      "sources": [
+        {
+          "id": "matthew-2-9-11",
+          "kind": "scripture",
+          "label": "Matthew 2:9–11",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/2?lang=eng&id=p9-p11#p9",
+          "verses": [
+            {
+              "number": 9,
+              "text": "When they had heard the king, they departed; and, lo, the star, which they saw in the east, went before them, till it came and stood over where the young child was."
+            },
+            {
+              "number": 10,
+              "text": "When they saw the star, they rejoiced with exceeding great joy."
+            },
+            {
+              "number": 11,
+              "text": "¶ And when they were come into the house, they saw the young child with Mary his mother, and fell down, and worshipped him: and when they had opened their treasures, they presented unto him gifts; gold, and frankincense, and myrrh."
+            }
+          ]
+        },
+        {
+          "id": "philippians-2-10-11",
+          "kind": "scripture",
+          "label": "Philippians 2:10–11",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/philip/2?lang=eng&id=p10-p11#p10",
+          "verses": [
+            {
+              "number": 10,
+              "text": "That at the name of Jesus every knee should bow, of things in heaven, and things in earth, and things under the earth;"
+            },
+            {
+              "number": 11,
+              "text": "And that every tongue should confess that Jesus Christ is Lord, to the glory of God the Father."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

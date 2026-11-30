@@ -179,6 +179,111 @@
         "standard": "50% 41%"
       },
       "height1200": 1368
+    },
+    {
+      "slug": "michelangelo-isaiah",
+      "title": "The Prophet Isaiah",
+      "artist": "Michelangelo",
+      "year": "1508–12",
+      "institution": "Sistine Chapel, Vatican City",
+      "source": "https://commons.wikimedia.org/wiki/File:Jesaja_%28Michelangelo%29.jpg",
+      "license": "Public domain",
+      "alt": "Michelangelo’s painting of the prophet Isaiah, seated with a closed book, turning toward a child behind him.",
+      "focus": {
+        "wide": "50% 8%",
+        "standard": "50% 10%"
+      },
+      "height1200": 1746
+    },
+    {
+      "slug": "raphael-sistine-madonna",
+      "title": "The Sistine Madonna",
+      "artist": "Raphael",
+      "year": "c. 1512–13",
+      "institution": "Gemäldegalerie Alte Meister, Dresden",
+      "source": "https://commons.wikimedia.org/wiki/File:Raphael_-_The_Sistine_Madonna_-_Google_Arts_%26_Culture.jpg",
+      "license": "Public domain",
+      "alt": "Raphael’s painting of Mary carrying the infant Jesus in her arms, standing on clouds between parted curtains.",
+      "focus": {
+        "wide": "50% 20%",
+        "standard": "50% 18%"
+      },
+      "height1200": 1630
+    },
+    {
+      "slug": "burne-jones-star-of-bethlehem",
+      "title": "The Star of Bethlehem",
+      "artist": "Edward Burne-Jones",
+      "year": "1885–90",
+      "institution": "Birmingham Museum and Art Gallery",
+      "source": "https://commons.wikimedia.org/wiki/File:Edward_Burne-Jones_-_The_Star_of_Bethlehem_-_Google_Art_Project.jpg",
+      "license": "Public domain",
+      "alt": "Edward Burne-Jones’s painting of an angel holding a shining star above Mary and the infant Jesus, as three wise men come with gifts.",
+      "focus": {
+        "wide": "50% 50%",
+        "standard": "40% 50%"
+      },
+      "height1200": 786
+    },
+    {
+      "slug": "correggio-holy-night",
+      "title": "The Holy Night",
+      "artist": "Correggio",
+      "year": "c. 1528–30",
+      "institution": "Gemäldegalerie Alte Meister, Dresden",
+      "source": "https://commons.wikimedia.org/wiki/File:Correggio_-_The_Holy_Night_-_Google_Art_Project.jpg",
+      "license": "Public domain",
+      "alt": "Correggio’s painting of the newborn Jesus giving off light in the night, lighting up Mary and the shepherds around Him.",
+      "focus": {
+        "wide": "50% 55%",
+        "standard": "50% 55%"
+      },
+      "height1200": 1635
+    },
+    {
+      "slug": "flinck-angels-shepherds",
+      "title": "Angels Announcing the Birth of Christ to the Shepherds",
+      "artist": "Govert Flinck",
+      "year": "1639",
+      "institution": "Louvre",
+      "source": "https://commons.wikimedia.org/wiki/File:Govert_Flinck_-_Angels_Announcing_the_Birth_of_Christ_to_the_Shepherds_-_WGA07928.jpg",
+      "license": "Public domain",
+      "alt": "Govert Flinck’s painting of angels in a burst of light over shepherds and their flocks at night.",
+      "focus": {
+        "wide": "50% 35%",
+        "standard": "50% 50%"
+      },
+      "height1200": 929
+    },
+    {
+      "slug": "honthorst-adoration-shepherds",
+      "title": "Adoration of the Shepherds",
+      "artist": "Gerard van Honthorst",
+      "year": "1622",
+      "institution": "Wallraf–Richartz Museum, Cologne",
+      "source": "https://commons.wikimedia.org/wiki/File:Gerard_van_Honthorst_-_Adoration_of_the_Shepherds_%281622%29.jpg",
+      "license": "Public domain",
+      "alt": "Gerard van Honthorst’s painting of shepherds gathered around Mary as she shows them the infant Jesus lying in the manger.",
+      "focus": {
+        "wide": "50% 60%",
+        "standard": "50% 55%"
+      },
+      "height1200": 986
+    },
+    {
+      "slug": "david-adoration-kings",
+      "title": "The Adoration of the Kings",
+      "artist": "Gerard David",
+      "year": "c. 1515",
+      "institution": "National Gallery, London",
+      "source": "https://commons.wikimedia.org/wiki/File:Gerard_David_-_Adoration_of_the_Kings_-_Google_Art_Project.jpg",
+      "license": "Public domain",
+      "alt": "Gerard David’s painting of a wise man kneeling before Mary and the infant Jesus, as two more wait with gifts.",
+      "focus": {
+        "wide": "50% 65%",
+        "standard": "50% 62%"
+      },
+      "height1200": 1214
     }
   ],
   "uses": {
@@ -201,6 +306,13 @@
     "connect:consider-the-lilies": "bloch-sermon-on-the-mount",
     "connect:dost-thou-wash-my-feet": "brown-washing-feet",
     "connect:why-weepest-thou": "holbein-noli-me-tangere",
-    "connect:that-he-lives": "rembrandt-emmaus"
+    "connect:that-he-lives": "rembrandt-emmaus",
+    "connect:unto-us-a-child-is-born": "michelangelo-isaiah",
+    "connect:he-loveth-his-children": "raphael-sistine-madonna",
+    "connect:a-sign-at-his-coming": "burne-jones-star-of-bethlehem",
+    "connect:on-the-morrow-come-i": "correggio-holy-night",
+    "connect:good-tidings": "flinck-angels-shepherds",
+    "connect:let-us-now-go": "honthorst-adoration-shepherds",
+    "connect:worshipped-him": "david-adoration-kings"
   }
 }

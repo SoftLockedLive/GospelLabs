@@ -9,6 +9,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { noticesAt } from "@/domain/study/content-schema";
 import type { DiscoveryCard, Exploration } from "@/domain/study/user-data";
 import { connectMoment } from "@/domain/study/connect-moment";
+import { CHRISTMAS_SERIES } from "@/domain/study/connect-series";
 import { artFor, connectArtUse } from "@/lib/art";
 import { getSource, listConnectSessions } from "@/lib/study-content";
 import { expectNoScoring, expectStored, pick, readStore } from "./study-helpers";
@@ -259,4 +260,51 @@ test("Home's Connect card shows the moment /connect opens, and follows Next", as
   await page.goto("/");
   await expect(card).toContainText(next);
   await expectNothingCounted(page);
+});
+
+test("Dec 1–Jan 6, Connect offers the Christmas moments first, in order; outside those dates it doesn't", async ({ page }) => {
+  // The tests run in UTC (playwright.config.ts), so these are the learner's local dates.
+  const series = CHRISTMAS_SERIES.sessionIds.map((id) => sessions.find((s) => s.id === id)!);
+  const christmas = formats(page).getByRole("radio", { name: /^Christmas/ });
+
+  await page.clock.setFixedTime(new Date("2026-11-30T23:30:00Z"));
+  await page.goto("/connect");
+  await expect(session(page)).toBeVisible();
+  await expect(christmas).toHaveCount(0);
+
+  await page.clock.setFixedTime(new Date("2026-12-01T00:30:00Z"));
+  await page.goto("/connect");
+  await expect(christmas).toBeChecked();
+  await expect(christmas).toHaveAccessibleName(/Today’s pick/);
+  await expect(session(page).getByRole("heading", { level: 2 })).toHaveText(series[0].title);
+  await expect(session(page).getByRole("figure")).toContainText(artFor(connectArtUse(series[0].id))!.artist);
+
+  // Next walks the series in its order, whatever format each moment is.
+  await moments(page).getByRole("button", { name: "Next moment" }).click();
+  await expect(session(page).getByRole("heading", { level: 2 })).toHaveText(series[1].title);
+  await expect(christmas).toBeChecked();
+  await moments(page).getByRole("button", { name: "Previous moment" }).click();
+  await moments(page).getByRole("button", { name: "Previous moment" }).click();
+  await expect(session(page).getByRole("heading", { level: 2 })).toHaveText(series[series.length - 1].title);
+
+  // The formats are still there.
+  await pick(formats(page).getByRole("radio", { name: /^Understand Christ/ }));
+  expect(sessions.filter((s) => s.format === "understand").map((s) => s.title)).toContain(await titleOf(page));
+  await expectNothingCounted(page);
+
+  // Home's card offers the same moment, and the next day the series goes on from the first moment not yet opened.
+  await page.clock.setFixedTime(new Date("2026-12-02T12:00:00Z"));
+  await page.goto("/connect");
+  await expect(christmas).toBeChecked();
+  await expect(session(page).getByRole("heading", { level: 2 })).toHaveText(series[2].title);
+  await page.goto("/");
+  await expect(page.getByRole("article").filter({ has: page.getByRole("link", { name: "Connect with Christ" }) })).toContainText(series[2].title);
+
+  await page.clock.setFixedTime(new Date("2027-01-06T23:30:00Z"));
+  await page.goto("/connect");
+  await expect(christmas).toBeVisible();
+  await page.clock.setFixedTime(new Date("2027-01-07T00:30:00Z"));
+  await page.goto("/connect");
+  await expect(session(page)).toBeVisible();
+  await expect(christmas).toHaveCount(0);
 });

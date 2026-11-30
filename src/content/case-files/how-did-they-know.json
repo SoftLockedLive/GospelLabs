@@ -1,0 +1,459 @@
+{
+  "id": "how-did-they-know",
+  "status": "ready",
+  "reviewStatus": "ai-draft",
+  "contentVersion": 1,
+  "title": "How did they know?",
+  "question": "How did people know He was coming?",
+  "hook": "Long before Bethlehem, people were watching for Him. Some even knew the night.",
+  "briefing": "Read each passage and mark what it says. Then put the evidence together and write the answer the verses support.",
+  "evidence": [
+    {
+      "id": "written-by-the-prophet",
+      "sourceId": "matthew-2-1-6",
+      "title": "Written by the prophet",
+      "activity": {
+        "type": "compare",
+        "id": "know-written",
+        "prompt": "Read Matthew 2:1–6. Mark each statement.",
+        "sourceIds": [
+          "matthew-2-1-6"
+        ],
+        "hints": [
+          "Verse 4 says who Herod asked.",
+          "Verse 5 says where the answer came from: “thus it is written by the prophet.”",
+          "Nothing in these verses says the priests went to Bethlehem."
+        ],
+        "explanation": "The wise men had seen His star (verse 2). Herod didn’t know where Christ would be born, so he asked the chief priests and scribes (verse 4), and they found it written by a prophet (verses 5–6). The verses don’t say the priests went to see Him.",
+        "perspectives": [
+          {
+            "id": "herod-knew",
+            "text": "King Herod already knew where Christ would be born.",
+            "verdict": "contradicted",
+            "rationale": "Verse 4: Herod “demanded of them where Christ should be born.”"
+          },
+          {
+            "id": "written",
+            "text": "The chief priests and scribes found the answer in the words of a prophet.",
+            "verdict": "supported",
+            "rationale": "Verse 5: “for thus it is written by the prophet.”"
+          },
+          {
+            "id": "priests-went",
+            "text": "The chief priests and scribes went to Bethlehem to worship Him.",
+            "verdict": "beyond",
+            "rationale": "They told Herod where Christ would be born, but these verses don’t say they went."
+          }
+        ]
+      }
+    },
+    {
+      "id": "a-sign-to-watch-for",
+      "sourceId": "helaman-14-2-5",
+      "title": "A sign to watch for",
+      "activity": {
+        "type": "compare",
+        "id": "know-sign",
+        "prompt": "Read Helaman 14:2–5. Mark each statement.",
+        "sourceIds": [
+          "helaman-14-2-5"
+        ],
+        "hints": [
+          "Verse 2 tells you how long they would wait.",
+          "Verse 3 says what the night before His birth would be like.",
+          "Verse 5 tells you about the star, but not where it would go."
+        ],
+        "explanation": "Samuel gave a time (“five years more,” verse 2) and signs to watch for: a night with no darkness (verses 3–4) and a new star (verse 5). He doesn’t say the star would lead anyone to Jesus.",
+        "perspectives": [
+          {
+            "id": "five-years",
+            "text": "Samuel told the people how many years were left before the Son of God would come.",
+            "verdict": "supported",
+            "rationale": "Verse 2: “five years more cometh, and behold, then cometh the Son of God.”"
+          },
+          {
+            "id": "darkness",
+            "text": "Samuel said the sign would be a night of deep darkness.",
+            "verdict": "contradicted",
+            "rationale": "Verse 3: “in the night before he cometh there shall be no darkness.”"
+          },
+          {
+            "id": "star-leads",
+            "text": "Samuel said the star would lead people to where Jesus was.",
+            "verdict": "beyond",
+            "rationale": "Verse 5 says a new star would arise, but not that it would lead anyone anywhere."
+          }
+        ]
+      }
+    },
+    {
+      "id": "the-night-with-no-darkness",
+      "sourceId": "3-nephi-1-15-17",
+      "title": "The night with no darkness",
+      "activity": {
+        "type": "compare",
+        "id": "know-fulfilled",
+        "prompt": "Read 3 Nephi 1:15–17. Mark each statement.",
+        "sourceIds": [
+          "3-nephi-1-15-17"
+        ],
+        "hints": [
+          "Verse 15 says what happened at sunset.",
+          "Verses 16–17 tell you who fell to the earth: even people who hadn’t believed.",
+          "Verse 17 says what the people began to know."
+        ],
+        "explanation": "At sunset there was no darkness (verse 15), and even people who hadn’t believed fell to the earth (verse 16). They “began to know that the Son of God must shortly appear” (verse 17). The verses don’t say anyone there saw Him.",
+        "perspectives": [
+          {
+            "id": "only-believers",
+            "text": "Only the people who believed noticed the sign.",
+            "verdict": "contradicted",
+            "rationale": "Verse 16: “many, who had not believed the words of the prophets,” fell to the earth."
+          },
+          {
+            "id": "knew-soon",
+            "text": "Because of the sign, people began to know the Son of God would come soon.",
+            "verdict": "supported",
+            "rationale": "Verse 17: “they began to know that the Son of God must shortly appear.”"
+          },
+          {
+            "id": "saw-him",
+            "text": "The people in the land saw the baby Jesus that night.",
+            "verdict": "beyond",
+            "rationale": "They knew He would come soon (verse 17), but the verses don’t say anyone there saw Him."
+          }
+        ]
+      }
+    },
+    {
+      "id": "revealed-by-the-holy-ghost",
+      "sourceId": "luke-2-25-30",
+      "title": "Revealed by the Holy Ghost",
+      "activity": {
+        "type": "compare",
+        "id": "know-revealed",
+        "prompt": "Read Luke 2:25–30. Mark each statement.",
+        "sourceIds": [
+          "luke-2-25-30"
+        ],
+        "hints": [
+          "Verse 26 says how Simeon knew.",
+          "Verse 27 says how he came into the temple.",
+          "Look for a star in these verses. Is there one?"
+        ],
+        "explanation": "The Holy Ghost revealed to Simeon that he would see the Lord’s Christ (verse 26), and he came “by the Spirit” into the temple (verse 27). The verses don’t mention a star.",
+        "perspectives": [
+          {
+            "id": "revealed",
+            "text": "The Holy Ghost let Simeon know he would see the Lord’s Christ before he died.",
+            "verdict": "supported",
+            "rationale": "Verse 26: “it was revealed unto him by the Holy Ghost, that he should not see death, before he had seen the Lord’s Christ.”"
+          },
+          {
+            "id": "by-chance",
+            "text": "Simeon just happened to be at the temple that day.",
+            "verdict": "contradicted",
+            "rationale": "Verse 27: “he came by the Spirit into the temple.”"
+          },
+          {
+            "id": "star",
+            "text": "Simeon knew who the child was because he had seen the star.",
+            "verdict": "beyond",
+            "rationale": "These verses say the Holy Ghost revealed it to him. They don’t mention a star."
+          }
+        ]
+      }
+    }
+  ],
+  "connect": {
+    "type": "evidence-connect",
+    "id": "know-connect",
+    "prompt": "Put it together: match each finding with the passage it comes from.",
+    "sourceIds": [
+      "matthew-2-1-6",
+      "helaman-14-2-5",
+      "3-nephi-1-15-17",
+      "luke-2-25-30"
+    ],
+    "hints": [
+      "Each finding comes from a different passage.",
+      "The prophet’s words about Bethlehem are in Matthew 2. Simeon is in Luke 2."
+    ],
+    "explanation": "Each passage shows another way people knew: what prophets had written, a sign foretold, the sign fulfilled, and the Holy Ghost.",
+    "left": {
+      "label": "Finding",
+      "items": [
+        {
+          "id": "written",
+          "text": "A prophet had written where He would be born."
+        },
+        {
+          "id": "foretold",
+          "text": "A prophet told people what sign to watch for."
+        },
+        {
+          "id": "fulfilled",
+          "text": "The sign came, and people knew He would come soon."
+        },
+        {
+          "id": "spirit",
+          "text": "The Holy Ghost revealed it to a man who was waiting."
+        }
+      ]
+    },
+    "right": {
+      "label": "Passage",
+      "items": [
+        {
+          "id": "mt",
+          "text": "Matthew 2:1–6",
+          "sourceId": "matthew-2-1-6"
+        },
+        {
+          "id": "hel",
+          "text": "Helaman 14:2–5",
+          "sourceId": "helaman-14-2-5"
+        },
+        {
+          "id": "ne",
+          "text": "3 Nephi 1:15–17",
+          "sourceId": "3-nephi-1-15-17"
+        },
+        {
+          "id": "lk",
+          "text": "Luke 2:25–30",
+          "sourceId": "luke-2-25-30"
+        }
+      ]
+    },
+    "pairs": [
+      {
+        "left": "written",
+        "right": "mt",
+        "because": "Matthew 2:5: “for thus it is written by the prophet.”",
+        "clue": "Where do the chief priests and scribes answer Herod?"
+      },
+      {
+        "left": "foretold",
+        "right": "hel",
+        "because": "Helaman 14:3: “this will I give unto you for a sign at the time of his coming.”",
+        "clue": "Which passage is Samuel speaking before it happens?"
+      },
+      {
+        "left": "fulfilled",
+        "right": "ne",
+        "because": "3 Nephi 1:17: “they began to know that the Son of God must shortly appear.”",
+        "clue": "Where does the night come with no darkness?"
+      },
+      {
+        "left": "spirit",
+        "right": "lk",
+        "because": "Luke 2:26: “it was revealed unto him by the Holy Ghost.”",
+        "clue": "Who was waiting in the temple?"
+      }
+    ]
+  },
+  "conclusion": {
+    "type": "build-principle",
+    "id": "know-conclusion",
+    "prompt": "Your conclusion: build the answer these passages support. Some pieces say more than the verses do.",
+    "sourceIds": [
+      "matthew-2-1-6",
+      "helaman-14-2-5",
+      "3-nephi-1-15-17",
+      "luke-2-25-30"
+    ],
+    "hints": [
+      "Start with what the prophets had written and said (Matthew 2:5; Helaman 14:3).",
+      "Then add the sign that came (3 Nephi 1:15–17) and what the Holy Ghost revealed (Luke 2:26).",
+      "Leave out pieces saying only priests could know, that no one could know, or that everyone believed."
+    ],
+    "explanation": "Matthew 2:5 and Helaman 14:3 show prophets telling of His coming, 3 Nephi 1:15–17 shows the sign coming to pass, and Luke 2:26 shows the Holy Ghost revealing it to Simeon. The passages don’t say only priests could know, and many who saw the sign had not believed (3 Nephi 1:16).",
+    "fragments": [
+      {
+        "id": "knew",
+        "text": "People knew He was coming"
+      },
+      {
+        "id": "prophets",
+        "text": "because prophets wrote and spoke of Him beforehand,"
+      },
+      {
+        "id": "signs",
+        "text": "the Lord gave signs that came to pass,"
+      },
+      {
+        "id": "spirit",
+        "text": "and the Holy Ghost revealed it to people who were waiting for Him."
+      },
+      {
+        "id": "only-priests",
+        "text": "because only priests could read the prophets,"
+      },
+      {
+        "id": "no-one",
+        "text": "but no one could be sure until they saw Him,"
+      },
+      {
+        "id": "everyone",
+        "text": "and everyone who saw the signs believed in Him."
+      }
+    ],
+    "solution": [
+      "knew",
+      "prophets",
+      "signs",
+      "spirit"
+    ],
+    "statement": "People knew He was coming because prophets wrote and spoke of Him beforehand, the Lord gave signs that came to pass, and the Holy Ghost revealed it to people who were waiting for Him."
+  },
+  "concepts": [
+    "jesus-christ",
+    "revelation",
+    "holy-ghost",
+    "scriptures"
+  ],
+  "discovery": {
+    "summary": "These passages suggest that people knew He was coming in more than one way. A prophet had written where He would be born, and the chief priests and scribes found it (Matthew 2:4–6). Samuel the Lamanite gave signs to watch for (Helaman 14:2–5), and when it came, people “began to know that the Son of God must shortly appear” (3 Nephi 1:17). Simeon knew because “it was revealed unto him by the Holy Ghost” (Luke 2:26).",
+    "keyIdeas": [
+      "Prophets wrote and spoke about His birth before it happened.",
+      "The Lord gave signs, and they came to pass as Samuel said.",
+      "The Holy Ghost revealed to Simeon that he would see the Lord’s Christ."
+    ],
+    "christConnection": "In these passages the Lord tells people about His Son’s birth in many ways: through prophets, through signs in the sky, and through the Holy Ghost. Simeon, who had waited for Him, held the child in his arms and said, “mine eyes have seen thy salvation.”",
+    "openQuestions": [
+      "The scribes quoted a prophet in Matthew 2:6. One of its footnotes points to Micah 5:2. What does Micah add?",
+      "How might the Holy Ghost help you know Him today?"
+    ]
+  },
+  "sources": [
+    {
+      "id": "matthew-2-1-6",
+      "kind": "scripture",
+      "label": "Matthew 2:1–6",
+      "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/2?lang=eng&id=p1-p6#p1",
+      "verses": [
+        {
+          "number": 1,
+          "text": "Now when Jesus was born in Bethlehem of Judæa in the days of Herod the king, behold, there came wise men from the east to Jerusalem,"
+        },
+        {
+          "number": 2,
+          "text": "Saying, Where is he that is born King of the Jews? for we have seen his star in the east, and are come to worship him."
+        },
+        {
+          "number": 3,
+          "text": "When Herod the king had heard these things, he was troubled, and all Jerusalem with him."
+        },
+        {
+          "number": 4,
+          "text": "And when he had gathered all the chief priests and scribes of the people together, he demanded of them where Christ should be born."
+        },
+        {
+          "number": 5,
+          "text": "And they said unto him, In Bethlehem of Judæa: for thus it is written by the prophet,"
+        },
+        {
+          "number": 6,
+          "text": "And thou Bethlehem, in the land of Juda, art not the least among the princes of Juda: for out of thee shall come a Governor, that shall rule my people Israel."
+        }
+      ]
+    },
+    {
+      "id": "helaman-14-2-5",
+      "kind": "scripture",
+      "label": "Helaman 14:2–5",
+      "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/hel/14?lang=eng&id=p2-p5#p2",
+      "verses": [
+        {
+          "number": 2,
+          "text": "And behold, he said unto them: Behold, I give unto you a sign; for five years more cometh, and behold, then cometh the Son of God to redeem all those who shall believe on his name."
+        },
+        {
+          "number": 3,
+          "text": "And behold, this will I give unto you for a sign at the time of his coming; for behold, there shall be great lights in heaven, insomuch that in the night before he cometh there shall be no darkness, insomuch that it shall appear unto man as if it was day."
+        },
+        {
+          "number": 4,
+          "text": "Therefore, there shall be one day and a night and a day, as if it were one day and there were no night; and this shall be unto you for a sign; for ye shall know of the rising of the sun and also of its setting; therefore they shall know of a surety that there shall be two days and a night; nevertheless the night shall not be darkened; and it shall be the night before he is born."
+        },
+        {
+          "number": 5,
+          "text": "And behold, there shall a new star arise, such an one as ye never have beheld; and this also shall be a sign unto you."
+        }
+      ]
+    },
+    {
+      "id": "3-nephi-1-15-17",
+      "kind": "scripture",
+      "label": "3 Nephi 1:15–17",
+      "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/3-ne/1?lang=eng&id=p15-p17#p15",
+      "verses": [
+        {
+          "number": 15,
+          "text": "And it came to pass that the words which came unto Nephi were fulfilled, according as they had been spoken; for behold, at the going down of the sun there was no darkness; and the people began to be astonished because there was no darkness when the night came."
+        },
+        {
+          "number": 16,
+          "text": "And there were many, who had not believed the words of the prophets, who fell to the earth and became as if they were dead, for they knew that the great plan of destruction which they had laid for those who believed in the words of the prophets had been frustrated; for the sign which had been given was already at hand."
+        },
+        {
+          "number": 17,
+          "text": "And they began to know that the Son of God must shortly appear; yea, in fine, all the people upon the face of the whole earth from the west to the east, both in the land north and in the land south, were so exceedingly astonished that they fell to the earth."
+        }
+      ]
+    },
+    {
+      "id": "luke-2-25-30",
+      "kind": "scripture",
+      "label": "Luke 2:25–30",
+      "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/2?lang=eng&id=p25-p30#p25",
+      "verses": [
+        {
+          "number": 25,
+          "text": "And, behold, there was a man in Jerusalem, whose name was Simeon; and the same man was just and devout, waiting for the consolation of Israel: and the Holy Ghost was upon him."
+        },
+        {
+          "number": 26,
+          "text": "And it was revealed unto him by the Holy Ghost, that he should not see death, before he had seen the Lord’s Christ."
+        },
+        {
+          "number": 27,
+          "text": "And he came by the Spirit into the temple: and when the parents brought in the child Jesus, to do for him after the custom of the law,"
+        },
+        {
+          "number": 28,
+          "text": "Then took he him up in his arms, and blessed God, and said,"
+        },
+        {
+          "number": 29,
+          "text": "Lord, now lettest thou thy servant depart in peace, according to thy word:"
+        },
+        {
+          "number": 30,
+          "text": "For mine eyes have seen thy salvation,"
+        }
+      ]
+    }
+  ],
+  "review": {
+    "status": "verified",
+    "notes": [
+      {
+        "where": "openQuestions",
+        "note": "Matthew 2:6’s footnotes in the Church’s edition of the Bible list Micah 5:2 (with 1 Chronicles 5:2 and John 7:42); the case doesn’t quote Micah. Matthew 2:4 also has a footnote to JST Matthew 3:4–6, which words Herod’s question differently; the statements don’t depend on it.",
+        "resolution": "Left as an open question."
+      },
+      {
+        "where": "evidence",
+        "note": "Isaiah 7:14 and 9:6 (prophecies often read at Christmas) are left out of the evidence: they say what was foretold, not how people came to know it. They appear in the Christmas Connect moments instead.",
+        "resolution": "The owner may add one as a fifth passage."
+      },
+      {
+        "where": "the-night-with-no-darkness",
+        "note": "The statement that people in the land saw the baby Jesus is marked as going beyond the sources: the verses don’t say anyone there saw Him.",
+        "resolution": "Worded to what 3 Nephi 1:15–17 says."
+      }
+    ]
+  }
+}

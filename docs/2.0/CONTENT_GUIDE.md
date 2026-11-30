@@ -98,6 +98,10 @@ A session is shown as a **moment** of about five minutes: its painting (`connect
 untied details, more phrases, the witness, more questions) is folded under "Go deeper", so put
 the strongest phrase and question first. Run `npm run times` to see each moment's estimate.
 
+**Seasonal series** (4.5): a few moments read in order, offered first during their season. They're listed by id in
+`src/domain/study/connect-series.ts` (the Christmas series, Dec 1–Jan 6 by local date); their sessions are ordinary
+sessions in `sessions.json` and stay in their own format's rotation all year. A series' moments may share a chapter.
+
 **Review status:** every item has `reviewStatus`: `ai-draft` (written with AI, not yet read by
 the owner), `ceo-reviewed`, or `leader-reviewed`. It is never shown to learners. Anything
 written or rewritten with AI goes in as `ai-draft`. The owner reviews drafts in the local content editor

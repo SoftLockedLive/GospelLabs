@@ -5,9 +5,17 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { findConnectCard } from "@/domain/study/cards/connect";
-import { formatForDay } from "@/domain/study/connect";
-import { adjacentSession, hasAnotherSession, lastOpenedBySession, sessionForToday } from "@/domain/study/connect-helpers";
-import { CONNECT_FORMATS, type ConnectFormat, type ConnectSession, type Source } from "@/domain/study/content-schema";
+import {
+  adjacentInLane,
+  laneForDay,
+  lastOpenedBySession,
+  sessionForLane,
+  sessionForToday,
+  sessionsInLane,
+  type ConnectLane,
+} from "@/domain/study/connect-helpers";
+import { seriesInSeason } from "@/domain/study/connect-series";
+import { CONNECT_FORMATS, type ConnectSession, type Source } from "@/domain/study/content-schema";
 import { connectHref } from "@/lib/routes";
 import { useDiscoveryCards, useExplorations } from "@/persistence/study-hooks";
 import { ConnectFrame, ConnectHeader, ConnectLoading } from "./connect-layout";
@@ -24,7 +32,9 @@ interface ConnectViewProps {
 /**
  * Connect with Christ. Opens on today's format and the moment opened least
  * recently in it (or ?session=<id>); the learner can choose any format and
- * step to the previous or next moment in it. The only thing recorded is that
+ * step to the previous or next moment in it. In a series' season (Christmas,
+ * Dec 1–Jan 6) the series is offered first, as one more choice beside the
+ * formats, and its moments are read in order. The only thing recorded is that
  * a moment was opened, so the rotation can offer something fresh.
  */
 export function ConnectView({ sessions, sources }: ConnectViewProps) {
@@ -33,7 +43,7 @@ export function ConnectView({ sessions, sources }: ConnectViewProps) {
   const cards = useDiscoveryCards();
   // Fixed when the page opens, so the session never changes under someone reading past midnight.
   const [date] = useState(() => new Date());
-  const [chosen, setChosen] = useState<{ id: string; focus: boolean } | null>(null);
+  const [chosen, setChosen] = useState<{ id: string; lane: ConnectLane; focus: boolean } | null>(null);
   // The session the rotation first offered stays until the learner chooses another, even if what was opened
   // before only becomes known later (after a failed read is retried).
   const [shownId, setShownId] = useState<string | null>(null);
@@ -42,6 +52,10 @@ export function ConnectView({ sessions, sources }: ConnectViewProps) {
   const loaded = explorations.status !== "loading";
   const records = explorations.status === "ready" ? explorations.value : undefined;
   const lastOpened = useMemo(() => lastOpenedBySession(records ?? []), [records]);
+
+  // The series in season, if any: offered first, beside the formats.
+  const series = seriesInSeason(date, sessions);
+  const today = laneForDay(date, sessions);
 
   let session: ConnectSession | undefined;
   let offered = false;
@@ -54,6 +68,9 @@ export function ConnectView({ sessions, sources }: ConnectViewProps) {
       : (requested ?? shown ?? sessionForToday(sessions, { date, lastOpened }) ?? sessions[0]);
   }
   if (session && offered) setShownId(session.id);
+  // Which choice the moment is shown under: the one picked, else the series in season if the moment is in it.
+  const inSeries = !!session && !!series && series.sessionIds.includes(session.id);
+  const lane: ConnectLane | undefined = session && (chosen?.lane ?? (inSeries ? series!.id : session.format));
 
   const sessionId = session?.id;
   useEffect(() => {
@@ -65,25 +82,25 @@ export function ConnectView({ sessions, sources }: ConnectViewProps) {
 
   const available = CONNECT_FORMATS.filter((format) => sessions.some((s) => s.format === format));
 
-  function choose(next: ConnectSession | undefined, focus: boolean) {
+  function choose(next: ConnectSession | undefined, nextLane: ConnectLane, focus: boolean) {
     if (!next) return;
-    setChosen({ id: next.id, focus });
+    setChosen({ id: next.id, lane: nextLane, focus });
     // A ?session= link has done its job; don't reopen it on reload.
     if (requestedId) window.history.replaceState(null, "", connectHref());
   }
 
-  function chooseFormat(format: ConnectFormat) {
-    if (format === session?.format) return;
-    choose(sessionForToday(sessions, { date, format, lastOpened }), false);
+  function chooseLane(next: ConnectLane) {
+    if (next === lane) return;
+    choose(sessionForLane(sessions, next, { date, lastOpened }), next, false);
   }
 
   function step(direction: 1 | -1) {
-    if (session) choose(adjacentSession(sessions, session, direction), true);
+    if (session && lane) choose(adjacentInLane(sessions, lane, session, direction), lane, true);
   }
 
   const note = (session && records?.find((record) => record.contentId === session.id)?.note) ?? "";
   const savedCard = session && cards.status === "ready" ? findConnectCard(cards.value.records, session.id) : undefined;
-  const another = !!session && hasAnotherSession(sessions, session);
+  const another = !!lane && !!session && sessionsInLane(sessions, lane).some((s) => s.id !== session.id);
 
   return (
     <ConnectFrame>
@@ -94,7 +111,7 @@ export function ConnectView({ sessions, sources }: ConnectViewProps) {
         <p className="mt-12 text-center font-serif text-lg text-sacred-muted">Sessions are being prepared. Please check back soon.</p>
       ) : (
         <>
-          <FormatPicker value={session.format} today={formatForDay(date)} onChange={chooseFormat} available={available} />
+          <FormatPicker value={lane ?? session.format} today={today} onChange={chooseLane} available={available} series={series} />
           {another && (
             <nav aria-label="Moments" className="mt-3 flex justify-center gap-2">
               <Button variant="ghost" onClick={() => step(-1)}>
