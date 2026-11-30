@@ -12,12 +12,21 @@
  * resources are only available when the device is online.
  *
  * The version comes from the registration URL (/sw.js?v=<build>), so every
- * deployment installs a fresh worker and discards the previous caches.
+ * deployment installs a fresh worker and discards the previous caches, except
+ * the paintings: they are in their own cache, kept across deployments,
+ * so a deployment never downloads them all again. That cache stays bounded:
+ * any file the current build's list (/art-files.json) doesn't name is removed.
  */
 const VERSION = new URL(self.location.href).searchParams.get("v") || "unversioned";
 const PREFIX = "gospel-labs-";
 const PAGES_CACHE = `${PREFIX}pages-${VERSION}`;
 const ASSETS_CACHE = `${PREFIX}assets-${VERSION}`;
+/** Paintings: not versioned (see above). */
+const ART_CACHE = `${PREFIX}art`;
+/** This build's painting files: `ahead` (each painting's 600 file) and `all` (both sizes). */
+const ART_LIST = "/art-files.json";
+/** How many files install downloads at once, so a first visit's own requests aren't stuck behind them. */
+const INSTALL_CONCURRENCY = 6;
 
 /**
  * Pages that make up the app shell. Pages for personal records (research
@@ -72,19 +81,39 @@ const NETWORK_TIMEOUT_MS = 4000;
 const pageKey = (url) => new URL(url, self.location.origin).pathname;
 
 /**
- * Static asset URLs in a page's HTML: build files, and the paintings a page
- * shows (/art/…; only the first file of a srcset follows a quote, so the
- * smaller one is cached ahead and the larger the first time it's used).
- * /connect also lists both files of every Connect moment's painting in a
- * JSON script (#connect-moment-art), because which moment shows is decided
- * in the browser; each quoted URL there is found and cached the same way.
- * Pages also embed URLs in escaped JSON (\"/_next/static/…\"), so a
- * backslash ends a URL too; otherwise it's kept and the request 404s.
+ * Build files in a page's HTML (/_next/static/…). Paintings aren't read from
+ * pages: every painting's 600 file is downloaded from the build's list
+ * (/art-files.json), whichever page shows it. Pages also embed URLs in
+ * escaped JSON (\"/_next/static/…\"), so a backslash ends a URL too;
+ * otherwise it's kept and the request 404s.
  */
 function staticAssetsIn(html) {
   const urls = new Set();
-  for (const match of html.matchAll(/["'(](\/(?:_next\/static|art)\/[^"')\s\\]+)/g)) urls.add(match[1].replace(/&amp;/g, "&"));
+  for (const match of html.matchAll(/["'(](\/_next\/static\/[^"')\s\\]+)/g)) urls.add(match[1].replace(/&amp;/g, "&"));
   return [...urls];
+}
+
+/** Runs `task` on each item, at most `limit` at a time; never rejects. */
+async function inBatches(items, limit, task) {
+  const results = new Array(items.length);
+  let next = 0;
+  async function worker() {
+    while (next < items.length) {
+      const index = next++;
+      try {
+        results[index] = { status: "fulfilled", value: await task(items[index]) };
+      } catch (reason) {
+        results[index] = { status: "rejected", reason };
+      }
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
+  return results;
+}
+
+/** Adds a file to a cache unless it's already there (build files are shared by most pages). */
+async function addMissing(cache, url) {
+  if (!(await cache.match(url))) await cache.add(url);
 }
 
 /** Links in a list page's HTML to its detail pages, e.g. href="/explore/the-prodigal-son". */
@@ -100,8 +129,31 @@ async function cachePage(path, pages, assets) {
   if (!response.ok) return "";
   const html = await response.clone().text();
   await pages.put(pageKey(path), response);
-  await Promise.allSettled(staticAssetsIn(html).map((asset) => assets.add(asset)));
+  await Promise.allSettled(staticAssetsIn(html).map((asset) => addMissing(assets, asset)));
   return html;
+}
+
+/**
+ * Downloads the paintings' 600 files that aren't kept yet. The list is also kept in this version's page cache,
+ * so activation can remove the files a deployment dropped.
+ */
+async function cacheArt(pages) {
+  const response = await fetch(ART_LIST, { cache: "reload" });
+  if (!response.ok) return;
+  const list = await response.clone().json();
+  await pages.put(ART_LIST, response);
+  const art = await caches.open(ART_CACHE);
+  await inBatches(list.ahead || [], INSTALL_CONCURRENCY, (file) => addMissing(art, file));
+}
+
+/** Removes kept paintings the current build no longer lists. */
+async function pruneArt() {
+  const listed = await (await caches.open(PAGES_CACHE)).match(ART_LIST);
+  if (!listed) return;
+  const keep = new Set((await listed.json()).all || []);
+  const art = await caches.open(ART_CACHE);
+  const stale = (await art.keys()).filter((request) => !keep.has(new URL(request.url).pathname));
+  await Promise.all(stale.map((request) => art.delete(request)));
 }
 
 self.addEventListener("install", (event) => {
@@ -109,13 +161,14 @@ self.addEventListener("install", (event) => {
     (async () => {
       const [pages, assets] = await Promise.all([caches.open(PAGES_CACHE), caches.open(ASSETS_CACHE)]);
       // Best effort: anything missed here is cached the first time it's used.
-      const results = await Promise.allSettled(SHELL_PAGES.map((path) => cachePage(path, pages, assets)));
+      const results = await inBatches(SHELL_PAGES, INSTALL_CONCURRENCY, (path) => cachePage(path, pages, assets));
       const details = DETAIL_PAGES.flatMap(({ list, prefix }) => {
         const listHtml = results[SHELL_PAGES.indexOf(list)];
         return listHtml && listHtml.status === "fulfilled" ? detailPagesIn(listHtml.value, prefix) : [];
       });
-      await Promise.allSettled([...new Set(details)].map((path) => cachePage(path, pages, assets)));
+      await inBatches([...new Set(details)], INSTALL_CONCURRENCY, (path) => cachePage(path, pages, assets));
       await Promise.allSettled(SHELL_FILES.map((file) => assets.add(file)));
+      await cacheArt(pages).catch(() => undefined);
       await self.skipWaiting();
     })(),
   );
@@ -127,9 +180,10 @@ self.addEventListener("activate", (event) => {
       const names = await caches.keys();
       await Promise.all(
         names
-          .filter((name) => name.startsWith(PREFIX) && name !== PAGES_CACHE && name !== ASSETS_CACHE)
+          .filter((name) => name.startsWith(PREFIX) && name !== PAGES_CACHE && name !== ASSETS_CACHE && name !== ART_CACHE)
           .map((name) => caches.delete(name)),
       );
+      await pruneArt().catch(() => undefined);
       await self.clients.claim();
     })(),
   );
@@ -168,7 +222,34 @@ async function handleImmutableAsset(request) {
   return response;
 }
 
-/** Icons, paintings, and the manifest: serve from cache, refresh in the background. */
+/**
+ * Paintings: from the kept copy, refreshed in the background; otherwise from the network, and kept. Offline,
+ * a 1200 file that was never shown falls back to the same painting's 600 file, which install downloaded.
+ */
+async function handleArt(request) {
+  const art = await caches.open(ART_CACHE);
+  const path = new URL(request.url).pathname;
+  const cached = await art.match(path);
+  const refresh = fetch(request).then(async (response) => {
+    if (response.ok && response.type === "basic") await art.put(path, response.clone());
+    return response;
+  });
+  if (cached) {
+    refresh.catch(() => undefined);
+    return cached;
+  }
+  try {
+    const response = await refresh;
+    if (response.ok) return response;
+    throw new Error(`${response.status}`);
+  } catch (error) {
+    const smaller = path.endsWith("-1200.webp") ? await art.match(path.replace(/-1200\.webp$/, "-600.webp")) : undefined;
+    if (smaller) return smaller;
+    throw error;
+  }
+}
+
+/** Icons and the manifest: serve from cache, refresh in the background. */
 async function handleStaticFile(request) {
   const assets = await caches.open(ASSETS_CACHE);
   const cached = await assets.match(request);
@@ -198,7 +279,9 @@ self.addEventListener("fetch", (event) => {
     // Client-side navigation data: network only. When offline, Next.js falls
     // back to a full page load, which is served from the page cache above.
     return;
-  } else if (SHELL_FILES.includes(url.pathname) || url.pathname.startsWith("/icons/") || url.pathname.startsWith("/art/")) {
+  } else if (url.pathname.startsWith("/art/")) {
+    event.respondWith(handleArt(request));
+  } else if (SHELL_FILES.includes(url.pathname) || url.pathname.startsWith("/icons/")) {
     event.respondWith(handleStaticFile(request));
   }
 });

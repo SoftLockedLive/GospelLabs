@@ -8,7 +8,7 @@
 import { expect, test, type Request } from "@playwright/test";
 import { completeInvestigation, investigation, pathSteps, readStore, solveStep, startInvestigation, stepArticle } from "./study-helpers";
 import type { StudyProgress } from "@/domain/study/user-data";
-import { artFor, connectArtUse, connectMomentArtFiles } from "@/lib/art";
+import { artFiles, artFor, connectArtUse } from "@/lib/art";
 import { listConnectSessions } from "@/lib/study-content";
 
 test("after the first visit, the study pages open offline and an investigation can be studied", async ({ page, context, browserName }) => {
@@ -68,22 +68,57 @@ test("a Connect moment opened offline shows its painting", async ({ page, contex
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready;
   });
-  // Both sizes of every moment's painting are cached ahead, whichever the browser would choose.
-  const files = connectMomentArtFiles();
-  expect(files.length).toBeGreaterThan(0);
-  const cached = await page.evaluate(async (urls) => {
-    const found = await Promise.all(urls.map(async (url) => !!(await caches.match(url))));
+  // Every painting's 600 file is downloaded ahead, in the painting cache that's kept across deployments.
+  const { ahead } = artFiles();
+  expect(ahead.length).toBeGreaterThan(0);
+  const missing = await page.evaluate(async (urls) => {
+    const art = await caches.open("gospel-labs-art");
+    const found = await Promise.all(urls.map(async (url) => !!(await art.match(url))));
     return urls.filter((_, index) => !found[index]);
-  }, files);
-  expect(cached, "moment paintings not cached").toEqual([]);
+  }, ahead);
+  expect(missing, "paintings not cached ahead").toEqual([]);
+  // The 1200 files wait until one is shown.
+  expect(await page.evaluate(async () => (await (await caches.open("gospel-labs-art")).keys()).filter((r) => r.url.endsWith("-1200.webp")).length)).toBe(0);
 
   await context.setOffline(true);
   const paired = listConnectSessions().find((s) => artFor(connectArtUse(s.id)))!;
   await page.goto(`/connect?session=${paired.id}`);
   const image = page.getByRole("main").getByRole("article").getByRole("figure").getByRole("img");
   await expect(image).toBeVisible();
+  // Whichever size the browser asks for: a 1200 file never shown online falls back to the 600 one.
   await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
   await context.setOffline(false);
+});
+
+test("paintings are kept across a deployment, and ones it dropped are removed", async ({ page, browserName }) => {
+  test.skip(browserName === "firefox", "Playwright can't inspect service-worker caches reliably in Firefox");
+  await page.goto("/");
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.ready;
+  });
+  const { ahead } = artFiles();
+  // A painting from an older build, then a new worker installs and activates as a deployment would.
+  const result = await page.evaluate(async (first) => {
+    const art = await caches.open("gospel-labs-art");
+    await art.put("/art/retired-painting-600.webp", new Response("old", { headers: { "Content-Type": "image/webp" } }));
+    // Marks the kept copy of a current painting, to tell whether the next worker downloads it again.
+    const before = await art.match(first);
+    if (before) await art.put(first, new Response(await before.blob(), { headers: { "Content-Type": "image/webp", "X-Kept": "yes" } }));
+    const registration = await navigator.serviceWorker.register("/sw.js?v=e2e-next-deploy", { scope: "/" });
+    const worker = registration.installing || registration.waiting || registration.active;
+    await new Promise<void>((resolve) => {
+      if (!worker || worker.state === "activated") return resolve();
+      worker.addEventListener("statechange", () => worker.state === "activated" && resolve());
+    });
+    const names = await caches.keys();
+    const kept = await art.match(first);
+    return { names, kept: kept ? kept.headers.get("X-Kept") : null, retired: !!(await art.match("/art/retired-painting-600.webp")) };
+  }, ahead[0]);
+  expect(result.names).toContain("gospel-labs-art");
+  expect(result.names.filter((name) => name.startsWith("gospel-labs-pages-"))).toEqual(["gospel-labs-pages-e2e-next-deploy"]);
+  // Not downloaded again: the same response is still there.
+  expect(result.kept).toBe("yes");
+  expect(result.retired).toBe(false);
 });
 
 test("a full study session makes no requests to any other site, and nothing is labeled AI-generated", async ({ page, context, baseURL }) => {

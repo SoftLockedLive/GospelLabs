@@ -1,3 +1,6 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
 import { artCredit, artFor, artSrc, type ArtUse } from "@/lib/art";
 import { cn } from "@/lib/cn";
 
@@ -18,17 +21,52 @@ interface ArtImageProps {
 
 const RATIOS = { wide: "aspect-video", banner: "aspect-[21/9]", standard: "aspect-[4/3]", square: "aspect-square" } as const;
 
+/** How long to wait before asking for a painting again after it failed to load. */
+const RETRY_MS = 2500;
+
 /**
- * A painting of the Savior, cropped to the ratio asked for with its subject kept in view. Without a painting for
- * `use` (or before one is added), a quiet panel keeps the layout. A plain <img>: the site is a static export, so
- * there is no image optimizer, and the two WebP sizes are made ahead of time.
+ * A painting of the Savior, cropped to the ratio asked for with its subject kept in view. A plain <img>: the site
+ * is a static export, so there is no image optimizer, and the two WebP sizes are made ahead of time.
+ *
+ * Never an empty box (4.5.1 showed grey squares on Home): without a painting for `use` it renders nothing, and a
+ * painting that fails to load (a busy first visit, a dropped connection) is asked for once more, then left out.
+ * A decorative image has no alt text, so a failed one would otherwise show only its background.
  */
 export function ArtImage({ use, ratio = "wide", sizes = "100vw", priority = false, decorative = false, className = "w-full" }: ArtImageProps) {
   const artwork = artFor(use);
-  if (!artwork) return <div aria-hidden className={cn(RATIOS[ratio], "bg-surface-sunken", className)} />;
+  // 0: the first try; 1: the retry; 2: gave up.
+  const [attempt, setAttempt] = useState(0);
+  const [waiting, setWaiting] = useState(false);
+
+  const failed = useCallback(() => {
+    if (attempt >= 1) setAttempt(2);
+    else setWaiting(true);
+  }, [attempt]);
+
+  useEffect(() => {
+    if (!waiting) return;
+    const timer = setTimeout(() => {
+      setWaiting(false);
+      setAttempt(1);
+    }, RETRY_MS);
+    return () => clearTimeout(timer);
+  }, [waiting]);
+
+  // A painting in the static page can fail before React is listening: check once it is.
+  const check = useCallback(
+    (img: HTMLImageElement | null) => {
+      if (img && img.complete && img.naturalWidth === 0 && img.currentSrc) failed();
+    },
+    [failed],
+  );
+
+  if (!artwork || attempt === 2) return null;
   return (
     // eslint-disable-next-line @next/next/no-img-element -- static export: no image optimizer
     <img
+      key={attempt}
+      ref={check}
+      onError={failed}
       src={artSrc(artwork, 600)}
       srcSet={`${artSrc(artwork, 600)} 600w, ${artSrc(artwork, 1200)} 1200w`}
       sizes={sizes}

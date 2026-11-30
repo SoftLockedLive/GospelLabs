@@ -18,9 +18,17 @@ export function ServiceWorkerRegistration() {
       return;
     }
     // Registration failing (e.g. blocked by the browser) only disables offline support.
-    navigator.serviceWorker
-      .register(`/sw.js?v=${encodeURIComponent(APP_VERSION)}`, { scope: "/" })
-      .catch(() => undefined);
+    const register = () => {
+      navigator.serviceWorker.register(`/sw.js?v=${encodeURIComponent(APP_VERSION)}`, { scope: "/" }).catch(() => undefined);
+    };
+    // After the page has loaded: installing downloads the whole app, and on a first visit that shouldn't compete
+    // with the page's own files.
+    if (document.readyState === "complete") {
+      register();
+      return;
+    }
+    window.addEventListener("load", register, { once: true });
+    return () => window.removeEventListener("load", register);
   }, []);
 
   return null;

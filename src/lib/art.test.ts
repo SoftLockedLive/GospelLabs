@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { ARTWORKS, ART_USES, artSrc, connectMomentArtFiles } from "./art";
+import { ARTWORKS, ART_USES, artSrc, artFiles } from "./art";
 
 const publicFile = (url: string) => join(process.cwd(), "public", url);
 
@@ -43,12 +43,13 @@ describe("paintings", () => {
     for (const [use, slug] of Object.entries(ART_USES)) expect(slugs.has(slug), use).toBe(true);
   });
 
-  it("paired with Connect moments are all listed for offline caching", () => {
-    const files = new Set(connectMomentArtFiles());
-    const paired = new Set(Object.entries(ART_USES).filter(([use]) => use.startsWith("connect:")).map(([, slug]) => slug));
-    for (const artwork of ARTWORKS.filter((a) => paired.has(a.slug))) {
-      expect(files.has(artSrc(artwork, 600)), artwork.slug).toBe(true);
-      expect(files.has(artSrc(artwork, 1200)), artwork.slug).toBe(true);
+  it("are all listed for the service worker: the 600 files ahead, both sizes kept", () => {
+    const { ahead, all } = artFiles();
+    for (const artwork of ARTWORKS) {
+      expect(ahead, artwork.slug).toContain(artSrc(artwork, 600));
+      expect(ahead, artwork.slug).not.toContain(artSrc(artwork, 1200));
+      expect(all, artwork.slug).toContain(artSrc(artwork, 600));
+      expect(all, artwork.slug).toContain(artSrc(artwork, 1200));
     }
   });
 });

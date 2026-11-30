@@ -3,7 +3,6 @@ import { Suspense } from "react";
 import { ConnectFrame, ConnectHeader, ConnectLoading } from "@/components/study/connect/connect-layout";
 import { ConnectView } from "@/components/study/connect/connect-view";
 import type { Source } from "@/domain/study/content-schema";
-import { connectMomentArtFiles } from "@/lib/art";
 import { getSources, listConnectSessions } from "@/lib/study-content";
 
 export const metadata: Metadata = {
@@ -29,8 +28,6 @@ export default function ConnectPage() {
 
   return (
     <>
-      {/* Every moment's painting, both sizes, for the service worker to cache ahead (public/sw.js reads /art/ URLs in a page). */}
-      <script type="application/json" id="connect-moment-art" dangerouslySetInnerHTML={{ __html: JSON.stringify(connectMomentArtFiles()) }} />
       {/* ?session= is read in the browser, so the static page renders this frame first. */}
       <Suspense
         fallback={

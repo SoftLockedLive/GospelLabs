@@ -55,16 +55,14 @@ export const connectArtUse = (sessionId: string): ArtUse => `connect:${sessionId
 export const ART_USES: Readonly<Record<ArtUse, string>> = data.uses;
 
 /**
- * Both files of every painting paired with a Connect moment. Which moment shows is decided in the browser,
- * so /connect lists these for the service worker to cache ahead (public/sw.js), and a moment opened
- * offline still shows its painting.
+ * The painting files the service worker keeps (public/sw.js reads them from /art-files.json): `ahead` is every
+ * painting's 600 file, downloaded when the app is installed, so a painting shows offline wherever it's used;
+ * `all` is both sizes, and anything in the worker's painting cache that isn't listed is removed. A 1200 file is
+ * cached the first time it's shown, and offline the 600 file stands in for it.
  */
-export function connectMomentArtFiles(): string[] {
-  const slugs = new Set(Object.entries(data.uses).filter(([use]) => use.startsWith("connect:")).map(([, slug]) => slug));
-  return [...slugs].flatMap((slug) => {
-    const artwork = BY_SLUG.get(slug);
-    return artwork ? [artSrc(artwork, 600), artSrc(artwork, 1200)] : [];
-  });
+export function artFiles(): { ahead: string[]; all: string[] } {
+  const ahead = ARTWORKS.map((artwork) => artSrc(artwork, 600));
+  return { ahead, all: [...ahead, ...ARTWORKS.map((artwork) => artSrc(artwork, 1200))] };
 }
 
 export const artSrc = (artwork: Artwork, width: 600 | 1200) => `/art/${artwork.slug}-${width}.webp`;
