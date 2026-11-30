@@ -219,7 +219,7 @@ test("Home: today's puzzle is the top card, then done with the streak; the strea
 });
 
 test("when there's no puzzle for today, the practice archive shows instead of a blank page", async ({ page }) => {
-  await openOn(page, "2027-02-01");
+  await openOn(page, "2027-03-01");
   await expect(page.getByRole("heading", { level: 1, name: "No new puzzle today" })).toBeVisible();
   await expect(main(page).getByRole("listitem")).toHaveCount(DAILY_CONTENT.puzzles.length);
 });
@@ -389,10 +389,10 @@ test("a shared link opens the sharer's puzzle, and one dated after the reader's 
 });
 
 test("after the last written puzzle, days with no puzzle never end the streak", async ({ page }) => {
-  // Open the app's database first (the puzzle page reads it), then store three played days, Jan 29–31.
-  await openOn(page, "2027-01-31");
+  // Open the app's database first (the puzzle page reads it), then store three played days, Feb 26–28.
+  await openOn(page, "2027-02-28");
   await expect(main(page).getByRole("button", { name: "Show me the answer" })).toBeVisible();
-  for (const date of ["2027-01-29", "2027-01-30", "2027-01-31"]) {
+  for (const date of ["2027-02-26", "2027-02-27", "2027-02-28"]) {
     const puzzle = puzzleOn(date);
     await putStoredRecord(page, "dailyResults", {
       id: date,
@@ -406,9 +406,9 @@ test("after the last written puzzle, days with no puzzle never end the streak", 
       outcome: "revealed",
     });
   }
-  await openOn(page, "2027-02-03", "/daily/history");
+  await openOn(page, "2027-03-03", "/daily/history");
   await expect(main(page).locator("[data-daily-streak]").first()).toHaveText("3-day streak");
   await expect(main(page)).not.toContainText("You missed a day");
-  await openOn(page, "2027-02-03", "/daily");
+  await openOn(page, "2027-03-03", "/daily");
   await expect(page.getByRole("heading", { level: 1, name: "No new puzzle today" })).toBeVisible();
 });

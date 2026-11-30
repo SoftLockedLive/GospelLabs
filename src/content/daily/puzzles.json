@@ -5827,6 +5827,2435 @@
           "Says Mormon made the record that bears his name (Mormon 1:1). Mormon 1:16 (his people “wilfully rebelled”) is shown as written."
         ]
       }
+    },
+    {
+      "type": "verse-wordle",
+      "id": "1-john-4-19",
+      "date": "2027-02-01",
+      "difficulty": "easy",
+      "title": "From 1 John",
+      "content": {
+        "sourceId": "daily-1-jn-4-16-21",
+        "verse": 19,
+        "reveal": [
+          18,
+          20,
+          16,
+          21,
+          17
+        ]
+      },
+      "answer": {
+        "word": "first"
+      },
+      "context": "The Apostle John wrote this letter to early Christians about what God’s love is like.",
+      "explanation": "We aren’t the ones who start the loving. God loved us before we ever loved Him, and our love for Him and for others grows out of His.",
+      "references": [
+        "daily-1-jn-4-16-21"
+      ],
+      "reflection": "How does knowing God loved you first change the way you treat people?",
+      "related": {
+        "kind": "connect",
+        "id": "god-so-loved-the-world"
+      },
+      "concepts": [
+        "love-of-god"
+      ],
+      "sources": [
+        {
+          "id": "daily-1-jn-4-16-21",
+          "kind": "scripture",
+          "label": "1 John 4:16–21",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/1-jn/4?lang=eng&id=p16-p21#p16",
+          "verses": [
+            {
+              "number": 16,
+              "text": "And we have known and believed the love that God hath to us. God is love; and he that dwelleth in love dwelleth in God, and God in him."
+            },
+            {
+              "number": 17,
+              "text": "Herein is our love made perfect, that we may have boldness in the day of judgment: because as he is, so are we in this world."
+            },
+            {
+              "number": 18,
+              "text": "There is no fear in love; but perfect love casteth out fear: because fear hath torment. He that feareth is not made perfect in love."
+            },
+            {
+              "number": 19,
+              "text": "We love him, because he first loved us."
+            },
+            {
+              "number": 20,
+              "text": "If a man say, I love God, and hateth his brother, he is a liar: for he that loveth not his brother whom he hath seen, how can he love God whom he hath not seen?"
+            },
+            {
+              "number": 21,
+              "text": "And this commandment have we from him, That he who loveth God love his brother also."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": [
+          "Hides the word “first” in 1 John 4:19 while it’s played; the whole verse is shown after."
+        ]
+      }
+    },
+    {
+      "type": "verse-detective",
+      "id": "jonathan-gave-his-robe",
+      "date": "2027-02-02",
+      "difficulty": "easy",
+      "title": "A king’s son",
+      "content": {
+        "paraphrase": "He took off the coat he was wearing and gave it to his friend.",
+        "sourceId": "daily-1-sam-18-1-4",
+        "phrases": [
+          {
+            "id": "knit",
+            "verse": 1,
+            "phrase": "the soul of Jonathan was knit with the soul of David",
+            "feedback": "That’s how close they became. Look for what he gave."
+          },
+          {
+            "id": "no-more-home",
+            "verse": 2,
+            "phrase": "would let him go no more home to his father’s house",
+            "feedback": "That’s what Saul did. Look for what Jonathan gave."
+          },
+          {
+            "id": "covenant",
+            "verse": 3,
+            "phrase": "Jonathan and David made a covenant",
+            "feedback": "That’s a promise they made. Look for something he took off."
+          },
+          {
+            "id": "robe",
+            "verse": 4,
+            "phrase": "stripped himself of the robe that was upon him"
+          },
+          {
+            "id": "sword",
+            "verse": 4,
+            "phrase": "even to his sword",
+            "feedback": "He gave that too. Look for what he was wearing."
+          }
+        ]
+      },
+      "answer": {
+        "phraseId": "robe"
+      },
+      "context": "After David beat Goliath, he met Jonathan, the son of King Saul. Jonathan was a prince; David had been a shepherd.",
+      "explanation": "Jonathan gave David his own robe and weapons to show how much he loved him. They made a covenant of friendship, and Jonathan stayed loyal to David even when his father turned against him.",
+      "references": [
+        "daily-1-sam-18-1-4"
+      ],
+      "reflection": "What could you do this week to show a friend you care?",
+      "related": {
+        "kind": "passage",
+        "id": "ye-are-my-friends"
+      },
+      "concepts": [
+        "covenants"
+      ],
+      "sources": [
+        {
+          "id": "daily-1-sam-18-1-4",
+          "kind": "scripture",
+          "label": "1 Samuel 18:1–4",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/1-sam/18?lang=eng&id=p1-p4#p1",
+          "verses": [
+            {
+              "number": 1,
+              "text": "And it came to pass, when he had made an end of speaking unto Saul, that the soul of Jonathan was knit with the soul of David, and Jonathan loved him as his own soul."
+            },
+            {
+              "number": 2,
+              "text": "And Saul took him that day, and would let him go no more home to his father’s house."
+            },
+            {
+              "number": 3,
+              "text": "Then Jonathan and David made a covenant, because he loved him as his own soul."
+            },
+            {
+              "number": 4,
+              "text": "And Jonathan stripped himself of the robe that was upon him, and gave it to David, and his garments, even to his sword, and to his bow, and to his girdle."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": [
+          "Says Jonathan stayed loyal when Saul turned against David (1 Samuel 19–20, not shown). That David had been a shepherd is from 1 Samuel 16–17."
+        ]
+      }
+    },
+    {
+      "type": "verse-wordle",
+      "id": "micah-6-8",
+      "date": "2027-02-03",
+      "difficulty": "easy",
+      "title": "From Micah",
+      "content": {
+        "sourceId": "daily-micah-6-6-8",
+        "verse": 8,
+        "reveal": [
+          7,
+          6
+        ]
+      },
+      "answer": {
+        "word": "mercy"
+      },
+      "context": "The prophet Micah asked what the Lord really wants from His people: more and bigger offerings, or something else?",
+      "explanation": "God isn’t asking for impressive sacrifices. He asks us to be fair, to love showing mercy, and to walk humbly with Him.",
+      "references": [
+        "daily-micah-6-6-8"
+      ],
+      "reflection": "Which of the three is hardest for you right now?",
+      "related": {
+        "kind": "connect",
+        "id": "receiveth-sinners"
+      },
+      "concepts": [
+        "discipleship"
+      ],
+      "sources": [
+        {
+          "id": "daily-micah-6-6-8",
+          "kind": "scripture",
+          "label": "Micah 6:6–8",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/micah/6?lang=eng&id=p6-p8#p6",
+          "verses": [
+            {
+              "number": 6,
+              "text": "¶ Wherewith shall I come before the Lord, and bow myself before the high God? shall I come before him with burnt offerings, with calves of a year old?"
+            },
+            {
+              "number": 7,
+              "text": "Will the Lord be pleased with thousands of rams, or with ten thousands of rivers of oil? shall I give my firstborn for my transgression, the fruit of my body for the sin of my soul?"
+            },
+            {
+              "number": 8,
+              "text": "He hath shewed thee, O man, what is good; and what doth the Lord require of thee, but to do justly, and to love mercy, and to walk humbly with thy God?"
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": [
+          "Hides the word “mercy” in Micah 6:8 while it’s played; the whole verse is shown after.",
+          "Micah 6:7 (offering one’s firstborn) is shown as written; it is a question the prophet answers with verse 8, not a practice the puzzle describes."
+        ]
+      }
+    },
+    {
+      "type": "verse-detective",
+      "id": "ammon-will-be-thy-servant",
+      "date": "2027-02-04",
+      "difficulty": "easy",
+      "title": "In King Lamoni’s land",
+      "content": {
+        "paraphrase": "Offered a royal marriage, he asked to work for the king instead.",
+        "sourceId": "daily-alma-17-22-25",
+        "phrases": [
+          {
+            "id": "dwell",
+            "verse": 23,
+            "phrase": "I desire to dwell among this people for a time",
+            "feedback": "That’s how long he wanted to stay. Look for what he offered to do."
+          },
+          {
+            "id": "loosed",
+            "verse": 24,
+            "phrase": "caused that his bands should be loosed",
+            "feedback": "That’s what the king did for him. Look for Ammon’s answer."
+          },
+          {
+            "id": "daughters",
+            "verse": 24,
+            "phrase": "he would that Ammon should take one of his daughters to wife",
+            "feedback": "That’s the king’s offer. Look for what Ammon said back."
+          },
+          {
+            "id": "servant",
+            "verse": 25,
+            "phrase": "Nay, but I will be thy servant"
+          },
+          {
+            "id": "flocks",
+            "verse": 25,
+            "phrase": "to watch the flocks of Lamoni",
+            "feedback": "That’s the job he was given after. Look for what he offered."
+          }
+        ]
+      },
+      "answer": {
+        "phraseId": "servant"
+      },
+      "context": "Ammon, a son of the Nephite king Mosiah, went to teach the Lamanites. He was tied up and brought before King Lamoni.",
+      "explanation": "Ammon could have married into the king’s family. He chose to serve instead, and his service opened the way to teach the king about God.",
+      "references": [
+        "daily-alma-17-22-25"
+      ],
+      "reflection": "Who could you serve quietly this week?",
+      "related": {
+        "kind": "connect",
+        "id": "dost-thou-wash-my-feet"
+      },
+      "concepts": [
+        "discipleship"
+      ],
+      "sources": [
+        {
+          "id": "daily-alma-17-22-25",
+          "kind": "scripture",
+          "label": "Alma 17:22–25",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/17?lang=eng&id=p22-p25#p22",
+          "verses": [
+            {
+              "number": 22,
+              "text": "And the king inquired of Ammon if it were his desire to dwell in the land among the Lamanites, or among his people."
+            },
+            {
+              "number": 23,
+              "text": "And Ammon said unto him: Yea, I desire to dwell among this people for a time; yea, and perhaps until the day I die."
+            },
+            {
+              "number": 24,
+              "text": "And it came to pass that king Lamoni was much pleased with Ammon, and caused that his bands should be loosed; and he would that Ammon should take one of his daughters to wife."
+            },
+            {
+              "number": 25,
+              "text": "But Ammon said unto him: Nay, but I will be thy servant. Therefore Ammon became a servant to king Lamoni. And it came to pass that he was set among other servants to watch the flocks of Lamoni, according to the custom of the Lamanites."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": [
+          "Says Ammon’s service opened the way to teach Lamoni (Alma 18, not shown)."
+        ]
+      }
+    },
+    {
+      "type": "connections",
+      "id": "side-by-side",
+      "date": "2027-02-05",
+      "difficulty": "hard",
+      "title": "Side by side",
+      "content": {
+        "tiles": [
+          {
+            "id": "eliphaz",
+            "text": "Eliphaz"
+          },
+          {
+            "id": "bildad",
+            "text": "Bildad"
+          },
+          {
+            "id": "zophar",
+            "text": "Zophar"
+          },
+          {
+            "id": "ammon",
+            "text": "Ammon"
+          },
+          {
+            "id": "aaron",
+            "text": "Aaron"
+          },
+          {
+            "id": "omner",
+            "text": "Omner"
+          },
+          {
+            "id": "paul",
+            "text": "Paul"
+          },
+          {
+            "id": "silvanus",
+            "text": "Silvanus"
+          },
+          {
+            "id": "timotheus",
+            "text": "Timotheus"
+          }
+        ]
+      },
+      "answer": {
+        "groups": [
+          {
+            "id": "job",
+            "label": "Job’s friends who came to comfort him",
+            "tileIds": [
+              "eliphaz",
+              "bildad",
+              "zophar"
+            ],
+            "sourceId": "daily-job-2-11"
+          },
+          {
+            "id": "zoramites",
+            "label": "Went with Alma to teach the Zoramites",
+            "tileIds": [
+              "ammon",
+              "aaron",
+              "omner"
+            ],
+            "sourceId": "daily-alma-31-6"
+          },
+          {
+            "id": "thessalonians",
+            "label": "Wrote to the Thessalonians together",
+            "tileIds": [
+              "paul",
+              "silvanus",
+              "timotheus"
+            ],
+            "sourceId": "daily-1-thes-1-1"
+          }
+        ]
+      },
+      "context": "Three friends came to sit with Job in his suffering. Alma took companions to teach the Zoramites. Paul wrote to the Saints in Thessalonica with two companions (Timotheus is Timothy).",
+      "explanation": "None of them faced hard things alone. Friends who show up, mourn with us, and serve beside us are one of God’s gifts.",
+      "references": [
+        "daily-job-2-11",
+        "daily-alma-31-6"
+      ],
+      "reflection": "Who is someone you could show up for?",
+      "related": {
+        "kind": "passage",
+        "id": "ye-are-my-friends"
+      },
+      "concepts": [
+        "discipleship"
+      ],
+      "sources": [
+        {
+          "id": "daily-job-2-11",
+          "kind": "scripture",
+          "label": "Job 2:11",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/job/2?lang=eng&id=p11#p11",
+          "verses": [
+            {
+              "number": 11,
+              "text": "¶ Now when Job’s three friends heard of all this evil that was come upon him, they came every one from his own place; Eliphaz the Temanite, and Bildad the Shuhite, and Zophar the Naamathite: for they had made an appointment together to come to mourn with him and to comfort him."
+            }
+          ]
+        },
+        {
+          "id": "daily-alma-31-6",
+          "kind": "scripture",
+          "label": "Alma 31:6",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/31?lang=eng&id=p6#p6",
+          "verses": [
+            {
+              "number": 6,
+              "text": "Therefore he took Ammon, and Aaron, and Omner; and Himni he did leave in the church in Zarahemla; but the former three he took with him, and also Amulek and Zeezrom, who were at Melek; and he also took two of his sons."
+            }
+          ]
+        },
+        {
+          "id": "daily-1-thes-1-1",
+          "kind": "scripture",
+          "label": "1 Thessalonians 1:1",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/1-thes/1?lang=eng&id=p1#p1",
+          "verses": [
+            {
+              "number": 1,
+              "text": "Paul, and Silvanus, and Timotheus, unto the church of the Thessalonians which is in God the Father and in the Lord Jesus Christ: Grace be unto you, and peace, from God our Father, and the Lord Jesus Christ."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": [
+          "Job’s friends later spoke harshly to him (Job 4 onward); the puzzle only uses their coming to mourn with him and comfort him (Job 2:11).",
+          "This Aaron is a son of Mosiah, not Moses’ brother (who is a tile on 2027-02-26)."
+        ]
+      }
+    },
+    {
+      "type": "verse-wordle",
+      "id": "ether-12-6",
+      "date": "2027-02-06",
+      "difficulty": "medium",
+      "title": "From Ether",
+      "content": {
+        "sourceId": "daily-ether-12-4-9",
+        "verse": 6,
+        "reveal": [
+          7,
+          9,
+          8,
+          4,
+          5
+        ]
+      },
+      "answer": {
+        "word": "trial"
+      },
+      "context": "Moroni, the last Nephite prophet, paused his history of the Jaredites to explain what faith is.",
+      "explanation": "Faith is hoping for things we can’t see yet. Moroni says the witness comes after our faith is tested, so keep trusting God through the waiting.",
+      "references": [
+        "daily-ether-12-4-9"
+      ],
+      "reflection": "When has an answer come after you kept going?",
+      "related": {
+        "kind": "passage",
+        "id": "weak-things-become-strong"
+      },
+      "concepts": [
+        "faith",
+        "testimony"
+      ],
+      "sources": [
+        {
+          "id": "daily-ether-12-4-9",
+          "kind": "scripture",
+          "label": "Ether 12:4–9",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/ether/12?lang=eng&id=p4-p9#p4",
+          "verses": [
+            {
+              "number": 4,
+              "text": "Wherefore, whoso believeth in God might with surety hope for a better world, yea, even a place at the right hand of God, which hope cometh of faith, maketh an anchor to the souls of men, which would make them sure and steadfast, always abounding in good works, being led to glorify God."
+            },
+            {
+              "number": 5,
+              "text": "And it came to pass that Ether did prophesy great and marvelous things unto the people, which they did not believe, because they saw them not."
+            },
+            {
+              "number": 6,
+              "text": "And now, I, Moroni, would speak somewhat concerning these things; I would show unto the world that faith is things which are hoped for and not seen; wherefore, dispute not because ye see not, for ye receive no witness until after the trial of your faith."
+            },
+            {
+              "number": 7,
+              "text": "For it was by faith that Christ showed himself unto our fathers, after he had risen from the dead; and he showed not himself unto them until after they had faith in him; wherefore, it must needs be that some had faith in him, for he showed himself not unto the world."
+            },
+            {
+              "number": 8,
+              "text": "But because of the faith of men he has shown himself unto the world, and glorified the name of the Father, and prepared a way that thereby others might be partakers of the heavenly gift, that they might hope for those things which they have not seen."
+            },
+            {
+              "number": 9,
+              "text": "Wherefore, ye may also have hope, and be partakers of the gift, if ye will but have faith."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": [
+          "Hides the word “trial” in Ether 12:6 while it’s played; the whole verse is shown after."
+        ]
+      }
+    },
+    {
+      "type": "verse-detective",
+      "id": "help-thou-mine-unbelief",
+      "date": "2027-02-07",
+      "difficulty": "easy",
+      "title": "A worried father",
+      "content": {
+        "paraphrase": "He told Jesus he did believe, and asked for help to believe more.",
+        "sourceId": "daily-mark-9-21-24",
+        "phrases": [
+          {
+            "id": "how-long",
+            "verse": 21,
+            "phrase": "How long is it ago since this came unto him?",
+            "feedback": "That’s Jesus’ question. Look for the father’s request."
+          },
+          {
+            "id": "compassion",
+            "verse": 22,
+            "phrase": "have compassion on us, and help us",
+            "feedback": "He asks for help here too, but for his son. Look for help with believing."
+          },
+          {
+            "id": "possible",
+            "verse": 23,
+            "phrase": "all things are possible to him that believeth",
+            "feedback": "That’s what Jesus told him. Look for the father’s answer."
+          },
+          {
+            "id": "tears",
+            "verse": 24,
+            "phrase": "cried out, and said with tears",
+            "feedback": "That’s how he answered. Look for what he asked."
+          },
+          {
+            "id": "unbelief",
+            "verse": 24,
+            "phrase": "help thou mine unbelief"
+          }
+        ]
+      },
+      "answer": {
+        "phraseId": "unbelief"
+      },
+      "context": "A father brought his son, who had suffered since he was a child, to Jesus’ disciples, but they couldn’t heal him. Then he came to Jesus.",
+      "explanation": "The father’s faith wasn’t perfect, and he said so. Jesus didn’t send him away; He healed his son. We can bring the faith we have and ask for more.",
+      "references": [
+        "daily-mark-9-21-24"
+      ],
+      "reflection": "What would you like Jesus to help you believe?",
+      "related": {
+        "kind": "connect",
+        "id": "lord-save-me"
+      },
+      "concepts": [
+        "faith",
+        "prayer"
+      ],
+      "sources": [
+        {
+          "id": "daily-mark-9-21-24",
+          "kind": "scripture",
+          "label": "Mark 9:21–24",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/mark/9?lang=eng&id=p21-p24#p21",
+          "verses": [
+            {
+              "number": 21,
+              "text": "And he asked his father, How long is it ago since this came unto him? And he said, Of a child."
+            },
+            {
+              "number": 22,
+              "text": "And ofttimes it hath cast him into the fire, and into the waters, to destroy him: but if thou canst do any thing, have compassion on us, and help us."
+            },
+            {
+              "number": 23,
+              "text": "Jesus said unto him, If thou canst believe, all things are possible to him that believeth."
+            },
+            {
+              "number": 24,
+              "text": "And straightway the father of the child cried out, and said with tears, Lord, I believe; help thou mine unbelief."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": [
+          "Context and explanation use Mark 9:17–18 (the disciples couldn’t heal him) and 9:25–27 (Jesus healed him); those verses aren’t shown. Verse 22 (the boy cast into fire and water) is shown as written."
+        ]
+      }
+    },
+    {
+      "type": "verse-wordle",
+      "id": "dc-4-3",
+      "date": "2027-02-08",
+      "difficulty": "easy",
+      "title": "From the Doctrine and Covenants",
+      "content": {
+        "sourceId": "daily-dc-4-3-4",
+        "verse": 3,
+        "reveal": [
+          4
+        ]
+      },
+      "answer": {
+        "word": "serve"
+      },
+      "context": "In February 1829 the Lord gave this revelation to Joseph Smith’s father, Joseph Smith Sr., who wanted to help with the Lord’s work.",
+      "explanation": "You don’t need a calling or a title to start. If you want to help with God’s work, the Lord says the wanting itself is a call.",
+      "references": [
+        "daily-dc-4-3-4"
+      ],
+      "reflection": "What’s one way you’d like to help with God’s work?",
+      "related": {
+        "kind": "connect",
+        "id": "dost-thou-wash-my-feet"
+      },
+      "concepts": [
+        "discipleship"
+      ],
+      "sources": [
+        {
+          "id": "daily-dc-4-3-4",
+          "kind": "scripture",
+          "label": "Doctrine and Covenants 4:3–4",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/dc-testament/dc/4?lang=eng&id=p3-p4#p3",
+          "verses": [
+            {
+              "number": 3,
+              "text": "Therefore, if ye have desires to serve God ye are called to the work;"
+            },
+            {
+              "number": 4,
+              "text": "For behold the field is white already to harvest; and lo, he that thrusteth in his sickle with his might, the same layeth up in store that he perisheth not, but bringeth salvation to his soul;"
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": [
+          "Hides the word “serve” in Doctrine and Covenants 4:3 while it’s played; the whole verse is shown after.",
+          "‘The wanting itself is a call’ is Gospel Labs’ plain-words reading of D&C 4:3 (“if ye have desires to serve God ye are called to the work”); it doesn’t speak of priesthood or Church callings."
+        ]
+      }
+    },
+    {
+      "type": "verse-detective",
+      "id": "esteem-his-brother",
+      "date": "2027-02-09",
+      "difficulty": "medium",
+      "title": "A father of twelve sons",
+      "content": {
+        "paraphrase": "If we aren’t united, we don’t truly belong to the Lord.",
+        "sourceId": "daily-dc-38-24-27",
+        "phrases": [
+          {
+            "id": "virtue",
+            "verse": 24,
+            "phrase": "practice virtue and holiness before me",
+            "feedback": "That’s about living well. Look for what happens if we aren’t united."
+          },
+          {
+            "id": "esteem",
+            "verse": 25,
+            "phrase": "let every man esteem his brother as himself",
+            "feedback": "That’s about how to treat others. Look for what happens if we aren’t united."
+          },
+          {
+            "id": "rags",
+            "verse": 26,
+            "phrase": "Be thou clothed in rags and sit thou there",
+            "feedback": "That’s how the father in the parable treats one son. Look for the warning."
+          },
+          {
+            "id": "parable",
+            "verse": 27,
+            "phrase": "this I have given unto you as a parable",
+            "feedback": "That says it’s a parable. Look for the warning."
+          },
+          {
+            "id": "not-mine",
+            "verse": 27,
+            "phrase": "if ye are not one ye are not mine"
+          }
+        ]
+      },
+      "answer": {
+        "phraseId": "not-mine"
+      },
+      "context": "In January 1831 the Lord gave this revelation to the Saints in New York as they prepared to gather in Ohio.",
+      "explanation": "The Lord asks us to see everyone as equal in worth, never favoring some and pushing others aside. Being one with each other is part of being His.",
+      "references": [
+        "daily-dc-38-24-27"
+      ],
+      "reflection": "Who might feel left out around you?",
+      "related": {
+        "kind": "connect",
+        "id": "go-and-do-thou-likewise"
+      },
+      "concepts": [
+        "discipleship"
+      ],
+      "sources": [
+        {
+          "id": "daily-dc-38-24-27",
+          "kind": "scripture",
+          "label": "Doctrine and Covenants 38:24–27",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/dc-testament/dc/38?lang=eng&id=p24-p27#p24",
+          "verses": [
+            {
+              "number": 24,
+              "text": "And let every man esteem his brother as himself, and practice virtue and holiness before me."
+            },
+            {
+              "number": 25,
+              "text": "And again I say unto you, let every man esteem his brother as himself."
+            },
+            {
+              "number": 26,
+              "text": "For what man among you having twelve sons, and is no respecter of them, and they serve him obediently, and he saith unto the one: Be thou clothed in robes and sit thou here; and to the other: Be thou clothed in rags and sit thou there—and looketh upon his sons and saith I am just?"
+            },
+            {
+              "number": 27,
+              "text": "Behold, this I have given unto you as a parable, and it is even as I am. I say unto you, be one; and if ye are not one ye are not mine."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": []
+      }
+    },
+    {
+      "type": "verse-wordle",
+      "id": "matthew-25-40",
+      "date": "2027-02-10",
+      "difficulty": "easy",
+      "title": "From Matthew",
+      "content": {
+        "sourceId": "daily-matt-25-35-40",
+        "verse": 40,
+        "reveal": [
+          39,
+          38,
+          37,
+          36,
+          35
+        ]
+      },
+      "answer": {
+        "word": "least"
+      },
+      "context": "Jesus taught His disciples about the day He will come again in glory as King.",
+      "explanation": "Every kindness to someone who is hungry, lonely, sick, or forgotten is kindness to Jesus Himself.",
+      "references": [
+        "daily-matt-25-35-40"
+      ],
+      "reflection": "Who is easy to overlook around you?",
+      "related": {
+        "kind": "connect",
+        "id": "go-and-do-thou-likewise"
+      },
+      "concepts": [
+        "discipleship",
+        "jesus-christ"
+      ],
+      "sources": [
+        {
+          "id": "daily-matt-25-35-40",
+          "kind": "scripture",
+          "label": "Matthew 25:35–40",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/25?lang=eng&id=p35-p40#p35",
+          "verses": [
+            {
+              "number": 35,
+              "text": "For I was an hungred, and ye gave me meat: I was thirsty, and ye gave me drink: I was a stranger, and ye took me in:"
+            },
+            {
+              "number": 36,
+              "text": "Naked, and ye clothed me: I was sick, and ye visited me: I was in prison, and ye came unto me."
+            },
+            {
+              "number": 37,
+              "text": "Then shall the righteous answer him, saying, Lord, when saw we thee an hungred, and fed thee? or thirsty, and gave thee drink?"
+            },
+            {
+              "number": 38,
+              "text": "When saw we thee a stranger, and took thee in? or naked, and clothed thee?"
+            },
+            {
+              "number": 39,
+              "text": "Or when saw we thee sick, or in prison, and came unto thee?"
+            },
+            {
+              "number": 40,
+              "text": "And the King shall answer and say unto them, Verily I say unto you, Inasmuch as ye have done it unto one of the least of these my brethren, ye have done it unto me."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": [
+          "Hides the word “least” in Matthew 25:40 while it’s played; the whole verse is shown after."
+        ]
+      }
+    },
+    {
+      "type": "verse-detective",
+      "id": "aaron-and-hur",
+      "date": "2027-02-11",
+      "difficulty": "easy",
+      "title": "On top of the hill",
+      "content": {
+        "paraphrase": "Two men held up his tired arms, one on each side.",
+        "sourceId": "daily-ex-17-10-12",
+        "phrases": [
+          {
+            "id": "fought",
+            "verse": 10,
+            "phrase": "fought with Amalek",
+            "feedback": "That’s Joshua, down in the battle. Look for who helped Moses."
+          },
+          {
+            "id": "held-up",
+            "verse": 11,
+            "phrase": "when Moses held up his hand",
+            "feedback": "That’s Moses himself. Look for the two who helped him."
+          },
+          {
+            "id": "heavy",
+            "verse": 12,
+            "phrase": "Moses’ hands were heavy",
+            "feedback": "That’s why he needed help. Look for the help."
+          },
+          {
+            "id": "stone",
+            "verse": 12,
+            "phrase": "they took a stone, and put it under him",
+            "feedback": "That gave him a seat. Look for help with his arms."
+          },
+          {
+            "id": "stayed-up",
+            "verse": 12,
+            "phrase": "Aaron and Hur stayed up his hands"
+          }
+        ]
+      },
+      "answer": {
+        "phraseId": "stayed-up"
+      },
+      "context": "Israel was fighting the Amalekites in the wilderness. Joshua led the battle while Moses stood on a hill above it.",
+      "explanation": "Moses couldn’t keep his arms up alone, and he didn’t have to. Aaron and Hur held them up until sunset. Sometimes the best help is staying beside someone.",
+      "references": [
+        "daily-ex-17-10-12"
+      ],
+      "reflection": "Whose hands could you help hold up?",
+      "related": {
+        "kind": "connect",
+        "id": "abide-in-me"
+      },
+      "concepts": [
+        "adversity"
+      ],
+      "sources": [
+        {
+          "id": "daily-ex-17-10-12",
+          "kind": "scripture",
+          "label": "Exodus 17:10–12",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/ex/17?lang=eng&id=p10-p12#p10",
+          "verses": [
+            {
+              "number": 10,
+              "text": "So Joshua did as Moses had said to him, and fought with Amalek: and Moses, Aaron, and Hur went up to the top of the hill."
+            },
+            {
+              "number": 11,
+              "text": "And it came to pass, when Moses held up his hand, that Israel prevailed: and when he let down his hand, Amalek prevailed."
+            },
+            {
+              "number": 12,
+              "text": "But Moses’ hands were heavy; and they took a stone, and put it under him, and he sat thereon; and Aaron and Hur stayed up his hands, the one on the one side, and the other on the other side; and his hands were steady until the going down of the sun."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": []
+      }
+    },
+    {
+      "type": "connections",
+      "id": "before-valentines-day",
+      "date": "2027-02-12",
+      "difficulty": "easy",
+      "title": "Before Valentine’s Day",
+      "content": {
+        "tiles": [
+          {
+            "id": "heart",
+            "text": "Heart"
+          },
+          {
+            "id": "soul",
+            "text": "Soul"
+          },
+          {
+            "id": "mind",
+            "text": "Mind"
+          },
+          {
+            "id": "faith",
+            "text": "Faith"
+          },
+          {
+            "id": "hope",
+            "text": "Hope"
+          },
+          {
+            "id": "charity",
+            "text": "Charity"
+          },
+          {
+            "id": "martha",
+            "text": "Martha"
+          },
+          {
+            "id": "mary",
+            "text": "Mary"
+          },
+          {
+            "id": "lazarus",
+            "text": "Lazarus"
+          }
+        ]
+      },
+      "answer": {
+        "groups": [
+          {
+            "id": "great-commandment",
+            "label": "Love the Lord with all thy…",
+            "tileIds": [
+              "heart",
+              "soul",
+              "mind"
+            ],
+            "sourceId": "daily-matt-22-37"
+          },
+          {
+            "id": "abide",
+            "label": "The three that abide",
+            "tileIds": [
+              "faith",
+              "hope",
+              "charity"
+            ],
+            "sourceId": "daily-1-cor-13-13"
+          },
+          {
+            "id": "bethany",
+            "label": "A family Jesus loved",
+            "tileIds": [
+              "martha",
+              "mary",
+              "lazarus"
+            ],
+            "sourceId": "daily-john-11-1-5"
+          }
+        ]
+      },
+      "context": "Jesus named the great commandment. Paul wrote to the Corinthians about what lasts. John tells of a family in Bethany who were Jesus’ friends.",
+      "explanation": "Love runs through all three: loving God with everything we are, charity that outlasts everything else, and Jesus’ love for His friends.",
+      "references": [
+        "daily-matt-22-37",
+        "daily-john-11-1-5"
+      ],
+      "reflection": "How can you show love to a friend or someone in your family this week?",
+      "related": {
+        "kind": "connect",
+        "id": "jesus-wept"
+      },
+      "concepts": [
+        "love-of-god",
+        "hope"
+      ],
+      "sources": [
+        {
+          "id": "daily-matt-22-37",
+          "kind": "scripture",
+          "label": "Matthew 22:37",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/22?lang=eng&id=p37#p37",
+          "verses": [
+            {
+              "number": 37,
+              "text": "Jesus said unto him, Thou shalt love the Lord thy God with all thy heart, and with all thy soul, and with all thy mind."
+            }
+          ]
+        },
+        {
+          "id": "daily-1-cor-13-13",
+          "kind": "scripture",
+          "label": "1 Corinthians 13:13",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/1-cor/13?lang=eng&id=p13#p13",
+          "verses": [
+            {
+              "number": 13,
+              "text": "And now abideth faith, hope, charity, these three; but the greatest of these is charity."
+            }
+          ]
+        },
+        {
+          "id": "daily-john-11-1-5",
+          "kind": "scripture",
+          "label": "John 11:1–5",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/john/11?lang=eng&id=p1-p5#p1",
+          "verses": [
+            {
+              "number": 1,
+              "text": "Now a certain man was sick, named Lazarus, of Bethany, the town of Mary and her sister Martha."
+            },
+            {
+              "number": 2,
+              "text": "(It was that Mary which anointed the Lord with ointment, and wiped his feet with her hair, whose brother Lazarus was sick.)"
+            },
+            {
+              "number": 3,
+              "text": "Therefore his sisters sent unto him, saying, Lord, behold, he whom thou lovest is sick."
+            },
+            {
+              "number": 4,
+              "text": "When Jesus heard that, he said, This sickness is not unto death, but for the glory of God, that the Son of God might be glorified thereby."
+            },
+            {
+              "number": 5,
+              "text": "Now Jesus loved Martha, and her sister, and Lazarus."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": []
+      }
+    },
+    {
+      "type": "verse-wordle",
+      "id": "proverbs-15-1",
+      "date": "2027-02-13",
+      "difficulty": "easy",
+      "title": "From Proverbs",
+      "content": {
+        "sourceId": "daily-prov-15-1-4",
+        "verse": 1,
+        "reveal": [
+          2,
+          4,
+          3
+        ]
+      },
+      "answer": {
+        "word": "anger"
+      },
+      "context": "Proverbs is a book of short sayings of wisdom, many of them credited to King Solomon.",
+      "explanation": "Gentle words calm people down; harsh words make things worse. How we answer can protect a friendship.",
+      "references": [
+        "daily-prov-15-1-4"
+      ],
+      "reflection": "When could a softer answer help you this week?",
+      "related": {
+        "kind": "connect",
+        "id": "my-peace-i-give"
+      },
+      "concepts": [],
+      "sources": [
+        {
+          "id": "daily-prov-15-1-4",
+          "kind": "scripture",
+          "label": "Proverbs 15:1–4",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/prov/15?lang=eng&id=p1-p4#p1",
+          "verses": [
+            {
+              "number": 1,
+              "text": "A soft answer turneth away wrath: but grievous words stir up anger."
+            },
+            {
+              "number": 2,
+              "text": "The tongue of the wise useth knowledge aright: but the mouth of fools poureth out foolishness."
+            },
+            {
+              "number": 3,
+              "text": "The eyes of the Lord are in every place, beholding the evil and the good."
+            },
+            {
+              "number": 4,
+              "text": "A wholesome tongue is a tree of life: but perverseness therein is a breach in the spirit."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": [
+          "Hides the word “anger” in Proverbs 15:1 while it’s played; the whole verse is shown after."
+        ]
+      }
+    },
+    {
+      "type": "verse-detective",
+      "id": "by-this-shall-all-men-know",
+      "date": "2027-02-14",
+      "difficulty": "easy",
+      "title": "At the Last Supper",
+      "content": {
+        "paraphrase": "The way you love each other will show everyone that you follow Jesus.",
+        "sourceId": "daily-john-13-33-35",
+        "phrases": [
+          {
+            "id": "little-while",
+            "verse": 33,
+            "phrase": "yet a little while I am with you",
+            "feedback": "That’s Jesus saying He will leave soon. Look for what people will see."
+          },
+          {
+            "id": "new-commandment",
+            "verse": 34,
+            "phrase": "A new commandment I give unto you",
+            "feedback": "That’s the start of the commandment. Look for what love shows others."
+          },
+          {
+            "id": "as-i-have",
+            "verse": 34,
+            "phrase": "as I have loved you",
+            "feedback": "That’s how to love. Look for what it shows everyone."
+          },
+          {
+            "id": "know",
+            "verse": 35,
+            "phrase": "By this shall all men know that ye are my disciples"
+          }
+        ]
+      },
+      "answer": {
+        "phraseId": "know"
+      },
+      "context": "On the night before He died, Jesus spoke to His Apostles, calling them “little children.”",
+      "explanation": "Jesus didn’t say people would know His disciples by what they wear or what they say. They’d know by how we love each other, the way He loves us.",
+      "references": [
+        "daily-john-13-33-35"
+      ],
+      "reflection": "Who could use some of that love from you today?",
+      "related": {
+        "kind": "passage",
+        "id": "ye-are-my-friends"
+      },
+      "concepts": [
+        "love-of-god",
+        "discipleship"
+      ],
+      "sources": [
+        {
+          "id": "daily-john-13-33-35",
+          "kind": "scripture",
+          "label": "John 13:33–35",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/john/13?lang=eng&id=p33-p35#p33",
+          "verses": [
+            {
+              "number": 33,
+              "text": "Little children, yet a little while I am with you. Ye shall seek me: and as I said unto the Jews, Whither I go, ye cannot come; so now I say to you."
+            },
+            {
+              "number": 34,
+              "text": "A new commandment I give unto you, That ye love one another; as I have loved you, that ye also love one another."
+            },
+            {
+              "number": 35,
+              "text": "By this shall all men know that ye are my disciples, if ye have love one to another."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": []
+      }
+    },
+    {
+      "type": "verse-wordle",
+      "id": "3-nephi-12-44",
+      "date": "2027-02-15",
+      "difficulty": "medium",
+      "title": "From 3 Nephi",
+      "content": {
+        "sourceId": "daily-3-ne-12-42-46",
+        "verse": 44,
+        "reveal": [
+          43,
+          45,
+          42,
+          46
+        ]
+      },
+      "answer": {
+        "word": "bless"
+      },
+      "context": "When the risen Jesus visited the people at the temple in Bountiful, He taught them much of what He had taught in the Sermon on the Mount.",
+      "explanation": "Jesus asks for more than being kind to friends. He asks us to wish well and pray even for people who treat us badly, the way our Father in Heaven is good to everyone.",
+      "references": [
+        "daily-3-ne-12-42-46"
+      ],
+      "reflection": "Who is hard for you to love right now?",
+      "related": {
+        "kind": "connect",
+        "id": "receiveth-sinners"
+      },
+      "concepts": [
+        "love-of-god"
+      ],
+      "sources": [
+        {
+          "id": "daily-3-ne-12-42-46",
+          "kind": "scripture",
+          "label": "3 Nephi 12:42–46",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/3-ne/12?lang=eng&id=p42-p46#p42",
+          "verses": [
+            {
+              "number": 42,
+              "text": "Give to him that asketh thee, and from him that would borrow of thee turn thou not away."
+            },
+            {
+              "number": 43,
+              "text": "And behold it is written also, that thou shalt love thy neighbor and hate thine enemy;"
+            },
+            {
+              "number": 44,
+              "text": "But behold I say unto you, love your enemies, bless them that curse you, do good to them that hate you, and pray for them who despitefully use you and persecute you;"
+            },
+            {
+              "number": 45,
+              "text": "That ye may be the children of your Father who is in heaven; for he maketh his sun to rise on the evil and on the good."
+            },
+            {
+              "number": 46,
+              "text": "Therefore those things which were of old time, which were under the law, in me are all fulfilled."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": [
+          "Hides the word “bless” in 3 Nephi 12:44 while it’s played; the whole verse is shown after.",
+          "Loving and praying for those who mistreat us is applied generally; the puzzle doesn’t say anyone should stay in a harmful situation. Worth a look for teens dealing with bullying."
+        ]
+      }
+    },
+    {
+      "type": "verse-detective",
+      "id": "such-as-i-have",
+      "date": "2027-02-16",
+      "difficulty": "medium",
+      "title": "At the temple gate",
+      "content": {
+        "paraphrase": "I don’t have money to give you, but you can have what I do have.",
+        "sourceId": "daily-acts-3-2-6",
+        "phrases": [
+          {
+            "id": "laid-daily",
+            "verse": 2,
+            "phrase": "whom they laid daily at the gate of the temple",
+            "feedback": "That’s where he sat each day. Look for what Peter offered."
+          },
+          {
+            "id": "asked",
+            "verse": 3,
+            "phrase": "asked an alms",
+            "feedback": "That’s what the man asked for. Look for Peter’s answer."
+          },
+          {
+            "id": "look",
+            "verse": 4,
+            "phrase": "Look on us",
+            "feedback": "That’s how Peter got his attention. Look for what he offered."
+          },
+          {
+            "id": "expecting",
+            "verse": 5,
+            "phrase": "expecting to receive something of them",
+            "feedback": "That’s what the man hoped for. Look for what Peter said."
+          },
+          {
+            "id": "silver",
+            "verse": 6,
+            "phrase": "Silver and gold have I none; but such as I have give I thee"
+          }
+        ]
+      },
+      "answer": {
+        "phraseId": "silver"
+      },
+      "context": "After Jesus rose and returned to heaven, Peter and John went up to the temple in Jerusalem at the hour of prayer.",
+      "explanation": "Peter had no money to give, but in the name of Jesus Christ he told the man to walk, and he did. Like Peter, we can give what we do have.",
+      "references": [
+        "daily-acts-3-2-6"
+      ],
+      "reflection": "What do you have to give that isn’t money?",
+      "related": {
+        "kind": "connect",
+        "id": "be-thou-clean"
+      },
+      "concepts": [
+        "faith",
+        "discipleship"
+      ],
+      "sources": [
+        {
+          "id": "daily-acts-3-2-6",
+          "kind": "scripture",
+          "label": "Acts 3:2–6",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/acts/3?lang=eng&id=p2-p6#p2",
+          "verses": [
+            {
+              "number": 2,
+              "text": "And a certain man lame from his mother’s womb was carried, whom they laid daily at the gate of the temple which is called Beautiful, to ask alms of them that entered into the temple;"
+            },
+            {
+              "number": 3,
+              "text": "Who seeing Peter and John about to go into the temple asked an alms."
+            },
+            {
+              "number": 4,
+              "text": "And Peter, fastening his eyes upon him with John, said, Look on us."
+            },
+            {
+              "number": 5,
+              "text": "And he gave heed unto them, expecting to receive something of them."
+            },
+            {
+              "number": 6,
+              "text": "Then Peter said, Silver and gold have I none; but such as I have give I thee: In the name of Jesus Christ of Nazareth rise up and walk."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": [
+          "Says the man walked (Acts 3:7–8, not shown)."
+        ]
+      }
+    },
+    {
+      "type": "verse-wordle",
+      "id": "john-21-15",
+      "date": "2027-02-17",
+      "difficulty": "easy",
+      "title": "From John",
+      "content": {
+        "sourceId": "daily-john-21-15-17",
+        "verse": 15,
+        "reveal": [
+          16,
+          17
+        ]
+      },
+      "answer": {
+        "word": "lambs"
+      },
+      "context": "After He rose from the dead, Jesus ate breakfast with His disciples by the Sea of Galilee. Then He spoke with Peter.",
+      "explanation": "Three times Jesus asked Peter if he loved Him, and each time He gave him work to do: care for His people. Loving Jesus shows in how we care for others.",
+      "references": [
+        "daily-john-21-15-17"
+      ],
+      "reflection": "How could you show Jesus you love Him this week?",
+      "related": {
+        "kind": "connect",
+        "id": "lovest-thou-me"
+      },
+      "concepts": [
+        "discipleship",
+        "love-of-god"
+      ],
+      "sources": [
+        {
+          "id": "daily-john-21-15-17",
+          "kind": "scripture",
+          "label": "John 21:15–17",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/john/21?lang=eng&id=p15-p17#p15",
+          "verses": [
+            {
+              "number": 15,
+              "text": "¶ So when they had dined, Jesus saith to Simon Peter, Simon, son of Jonas, lovest thou me more than these? He saith unto him, Yea, Lord; thou knowest that I love thee. He saith unto him, Feed my lambs."
+            },
+            {
+              "number": 16,
+              "text": "He saith to him again the second time, Simon, son of Jonas, lovest thou me? He saith unto him, Yea, Lord; thou knowest that I love thee. He saith unto him, Feed my sheep."
+            },
+            {
+              "number": 17,
+              "text": "He saith unto him the third time, Simon, son of Jonas, lovest thou me? Peter was grieved because he said unto him the third time, Lovest thou me? And he said unto him, Lord, thou knowest all things; thou knowest that I love thee. Jesus saith unto him, Feed my sheep."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": [
+          "Hides the word “lambs” in John 21:15 while it’s played; the whole verse is shown after."
+        ]
+      }
+    },
+    {
+      "type": "verse-detective",
+      "id": "thy-friends-stand-by-thee",
+      "date": "2027-02-18",
+      "difficulty": "medium",
+      "title": "A cold jail in Missouri",
+      "content": {
+        "paraphrase": "The people who love you haven’t left you; they’re with you right now.",
+        "sourceId": "daily-dc-121-7-10",
+        "phrases": [
+          {
+            "id": "small-moment",
+            "verse": 7,
+            "phrase": "thine adversity and thine afflictions shall be but a small moment",
+            "feedback": "That’s about how long it will last. Look for who is with him."
+          },
+          {
+            "id": "triumph",
+            "verse": 8,
+            "phrase": "thou shalt triumph over all thy foes",
+            "feedback": "That’s about his enemies. Look for his friends."
+          },
+          {
+            "id": "stand",
+            "verse": 9,
+            "phrase": "Thy friends do stand by thee"
+          },
+          {
+            "id": "warm",
+            "verse": 9,
+            "phrase": "warm hearts and friendly hands",
+            "feedback": "That’s how they’ll greet him later. Look for what they’re doing now."
+          },
+          {
+            "id": "job",
+            "verse": 10,
+            "phrase": "Thou art not yet as Job",
+            "feedback": "That compares him to Job. Look for what his friends are doing."
+          }
+        ]
+      },
+      "answer": {
+        "phraseId": "stand"
+      },
+      "context": "In the winter of 1839, Joseph Smith was held for months in Liberty Jail in Missouri. He pleaded with the Lord, and this was the answer.",
+      "explanation": "Joseph felt forgotten in a cold jail. The Lord reminded him that his trial would end and that his friends were still with him.",
+      "references": [
+        "daily-dc-121-7-10"
+      ],
+      "reflection": "Who has stood by you when things were hard?",
+      "related": {
+        "kind": "connect",
+        "id": "my-peace-i-give"
+      },
+      "concepts": [
+        "adversity"
+      ],
+      "sources": [
+        {
+          "id": "daily-dc-121-7-10",
+          "kind": "scripture",
+          "label": "Doctrine and Covenants 121:7–10",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/dc-testament/dc/121?lang=eng&id=p7-p10#p7",
+          "verses": [
+            {
+              "number": 7,
+              "text": "My son, peace be unto thy soul; thine adversity and thine afflictions shall be but a small moment;"
+            },
+            {
+              "number": 8,
+              "text": "And then, if thou endure it well, God shall exalt thee on high; thou shalt triumph over all thy foes."
+            },
+            {
+              "number": 9,
+              "text": "Thy friends do stand by thee, and they shall hail thee again with warm hearts and friendly hands."
+            },
+            {
+              "number": 10,
+              "text": "Thou art not yet as Job; thy friends do not contend against thee, neither charge thee with transgression, as they did Job."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": []
+      }
+    },
+    {
+      "type": "connections",
+      "id": "quiet-service",
+      "date": "2027-02-19",
+      "difficulty": "medium",
+      "title": "Quiet service",
+      "content": {
+        "tiles": [
+          {
+            "id": "towel",
+            "text": "Towel"
+          },
+          {
+            "id": "water",
+            "text": "Water"
+          },
+          {
+            "id": "basin",
+            "text": "Basin"
+          },
+          {
+            "id": "meal",
+            "text": "Meal"
+          },
+          {
+            "id": "oil",
+            "text": "Oil"
+          },
+          {
+            "id": "sticks",
+            "text": "Sticks"
+          },
+          {
+            "id": "weak",
+            "text": "Succor the weak"
+          },
+          {
+            "id": "hands",
+            "text": "Lift up the hands"
+          },
+          {
+            "id": "knees",
+            "text": "Strengthen feeble knees"
+          }
+        ]
+      },
+      "answer": {
+        "groups": [
+          {
+            "id": "feet",
+            "label": "What Jesus used to wash feet",
+            "tileIds": [
+              "towel",
+              "water",
+              "basin"
+            ],
+            "sourceId": "daily-john-13-4-5"
+          },
+          {
+            "id": "widow",
+            "label": "What the widow had left",
+            "tileIds": [
+              "meal",
+              "oil",
+              "sticks"
+            ],
+            "sourceId": "daily-1-kgs-17-12"
+          },
+          {
+            "id": "succor",
+            "label": "What the Lord asks us to do for others",
+            "tileIds": [
+              "weak",
+              "hands",
+              "knees"
+            ],
+            "sourceId": "daily-dc-81-5"
+          }
+        ]
+      },
+      "context": "Jesus washed His disciples’ feet at the Last Supper. A widow in Zarephath shared her last meal with the prophet Elijah. In 1832 the Lord told a counselor in the First Presidency how to help others.",
+      "explanation": "Service is often small and quiet: a towel, a little oil, a hand to lift someone up. The Savior showed the way by serving first.",
+      "references": [
+        "daily-john-13-4-5",
+        "daily-dc-81-5"
+      ],
+      "reflection": "What small, quiet thing could you do for someone this week?",
+      "related": {
+        "kind": "connect",
+        "id": "dost-thou-wash-my-feet"
+      },
+      "concepts": [
+        "discipleship"
+      ],
+      "sources": [
+        {
+          "id": "daily-john-13-4-5",
+          "kind": "scripture",
+          "label": "John 13:4–5",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/john/13?lang=eng&id=p4-p5#p4",
+          "verses": [
+            {
+              "number": 4,
+              "text": "He riseth from supper, and laid aside his garments; and took a towel, and girded himself."
+            },
+            {
+              "number": 5,
+              "text": "After that he poureth water into a basin, and began to wash the disciples’ feet, and to wipe them with the towel wherewith he was girded."
+            }
+          ]
+        },
+        {
+          "id": "daily-1-kgs-17-12",
+          "kind": "scripture",
+          "label": "1 Kings 17:12",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/1-kgs/17?lang=eng&id=p12#p12",
+          "verses": [
+            {
+              "number": 12,
+              "text": "And she said, As the Lord thy God liveth, I have not a cake, but an handful of meal in a barrel, and a little oil in a cruse: and, behold, I am gathering two sticks, that I may go in and dress it for me and my son, that we may eat it, and die."
+            }
+          ]
+        },
+        {
+          "id": "daily-dc-81-5",
+          "kind": "scripture",
+          "label": "Doctrine and Covenants 81:5",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/dc-testament/dc/81?lang=eng&id=p5#p5",
+          "verses": [
+            {
+              "number": 5,
+              "text": "Wherefore, be faithful; stand in the office which I have appointed unto you; succor the weak, lift up the hands which hang down, and strengthen the feeble knees."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": [
+          "Context says the widow shared her meal with Elijah (1 Kings 17:13–15, not shown). D&C 81 was given to Frederick G. Williams (named in the section heading), called as a counselor to Joseph Smith; the context doesn’t name him."
+        ]
+      }
+    },
+    {
+      "type": "verse-wordle",
+      "id": "dc-52-40",
+      "date": "2027-02-20",
+      "difficulty": "medium",
+      "title": "From the Doctrine and Covenants",
+      "content": {
+        "sourceId": "daily-dc-52-39-40",
+        "verse": 40,
+        "reveal": [
+          39
+        ]
+      },
+      "answer": {
+        "word": "needy"
+      },
+      "context": "In June 1831 the Lord sent pairs of elders from Kirtland, Ohio, to preach as they traveled to Missouri.",
+      "explanation": "Caring for the poor, the sick, and the struggling isn’t extra credit. The Lord says it’s part of what it means to be His disciple.",
+      "references": [
+        "daily-dc-52-39-40"
+      ],
+      "reflection": "Who do you know who could use some help?",
+      "related": {
+        "kind": "connect",
+        "id": "go-and-do-thou-likewise"
+      },
+      "concepts": [
+        "discipleship"
+      ],
+      "sources": [
+        {
+          "id": "daily-dc-52-39-40",
+          "kind": "scripture",
+          "label": "Doctrine and Covenants 52:39–40",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/dc-testament/dc/52?lang=eng&id=p39-p40#p39",
+          "verses": [
+            {
+              "number": 39,
+              "text": "Let the residue of the elders watch over the churches, and declare the word in the regions round about them; and let them labor with their own hands that there be no idolatry nor wickedness practiced."
+            },
+            {
+              "number": 40,
+              "text": "And remember in all things the poor and the needy, the sick and the afflicted, for he that doeth not these things, the same is not my disciple."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": [
+          "Hides the word “needy” in Doctrine and Covenants 52:40 while it’s played; the whole verse is shown after."
+        ]
+      }
+    },
+    {
+      "type": "verse-detective",
+      "id": "pray-for-charity",
+      "date": "2027-02-21",
+      "difficulty": "medium",
+      "title": "Mormon’s sermon",
+      "content": {
+        "paraphrase": "Put your whole heart into praying to Heavenly Father for it.",
+        "sourceId": "daily-moro-7-46-48",
+        "phrases": [
+          {
+            "id": "never-faileth",
+            "verse": 46,
+            "phrase": "charity never faileth",
+            "feedback": "That’s how long charity lasts. Look for how to receive it."
+          },
+          {
+            "id": "cleave",
+            "verse": 46,
+            "phrase": "cleave unto charity",
+            "feedback": "That says to hold on to it. Look for how to ask for it."
+          },
+          {
+            "id": "pure-love",
+            "verse": 47,
+            "phrase": "charity is the pure love of Christ",
+            "feedback": "That says what charity is. Look for how to receive it."
+          },
+          {
+            "id": "energy",
+            "verse": 48,
+            "phrase": "pray unto the Father with all the energy of heart"
+          },
+          {
+            "id": "see-him",
+            "verse": 48,
+            "phrase": "we shall see him as he is",
+            "feedback": "That’s a promise about the future. Look for what to do now."
+          }
+        ]
+      },
+      "answer": {
+        "phraseId": "energy"
+      },
+      "context": "Moroni copied a sermon his father, Mormon, gave in a synagogue to people who followed Christ.",
+      "explanation": "Charity is the pure love of Christ. Mormon teaches that it’s a gift: we pray for it with all our heart, and the Father gives it to true followers of His Son.",
+      "references": [
+        "daily-moro-7-46-48"
+      ],
+      "reflection": "Who would you like to love more the way Jesus does?",
+      "related": {
+        "kind": "passage",
+        "id": "charity-never-faileth"
+      },
+      "concepts": [
+        "love-of-god",
+        "prayer"
+      ],
+      "sources": [
+        {
+          "id": "daily-moro-7-46-48",
+          "kind": "scripture",
+          "label": "Moroni 7:46–48",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/moro/7?lang=eng&id=p46-p48#p46",
+          "verses": [
+            {
+              "number": 46,
+              "text": "Wherefore, my beloved brethren, if ye have not charity, ye are nothing, for charity never faileth. Wherefore, cleave unto charity, which is the greatest of all, for all things must fail—"
+            },
+            {
+              "number": 47,
+              "text": "But charity is the pure love of Christ, and it endureth forever; and whoso is found possessed of it at the last day, it shall be well with him."
+            },
+            {
+              "number": 48,
+              "text": "Wherefore, my beloved brethren, pray unto the Father with all the energy of heart, that ye may be filled with this love, which he hath bestowed upon all who are true followers of his Son, Jesus Christ; that ye may become the sons of God; that when he shall appear we shall be like him, for we shall see him as he is; that we may have this hope; that we may be purified even as he is pure. Amen."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": []
+      }
+    },
+    {
+      "type": "verse-wordle",
+      "id": "mosiah-18-21",
+      "date": "2027-02-22",
+      "difficulty": "medium",
+      "title": "From Mosiah",
+      "content": {
+        "sourceId": "daily-mosiah-18-18-22",
+        "verse": 21,
+        "reveal": [
+          20,
+          22,
+          19,
+          18
+        ]
+      },
+      "answer": {
+        "word": "unity"
+      },
+      "context": "At the Waters of Mormon, Alma baptized those who believed and organized them into a church.",
+      "explanation": "Alma asked the members not to quarrel but to be united, with their hearts knit together in love. That’s what makes a group of believers feel like family.",
+      "references": [
+        "daily-mosiah-18-18-22"
+      ],
+      "reflection": "What helps your family, class, or quorum feel united?",
+      "related": {
+        "kind": "passage",
+        "id": "ye-are-my-friends"
+      },
+      "concepts": [
+        "covenants",
+        "discipleship"
+      ],
+      "sources": [
+        {
+          "id": "daily-mosiah-18-18-22",
+          "kind": "scripture",
+          "label": "Mosiah 18:18–22",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/18?lang=eng&id=p18-p22#p18",
+          "verses": [
+            {
+              "number": 18,
+              "text": "And it came to pass that Alma, having authority from God, ordained priests; even one priest to every fifty of their number did he ordain to preach unto them, and to teach them concerning the things pertaining to the kingdom of God."
+            },
+            {
+              "number": 19,
+              "text": "And he commanded them that they should teach nothing save it were the things which he had taught, and which had been spoken by the mouth of the holy prophets."
+            },
+            {
+              "number": 20,
+              "text": "Yea, even he commanded them that they should preach nothing save it were repentance and faith on the Lord, who had redeemed his people."
+            },
+            {
+              "number": 21,
+              "text": "And he commanded them that there should be no contention one with another, but that they should look forward with one eye, having one faith and one baptism, having their hearts knit together in unity and in love one towards another."
+            },
+            {
+              "number": 22,
+              "text": "And thus he commanded them to preach. And thus they became the children of God."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": [
+          "Hides the word “unity” in Mosiah 18:21 while it’s played; the whole verse is shown after."
+        ]
+      }
+    },
+    {
+      "type": "verse-detective",
+      "id": "naaman-servants",
+      "date": "2027-02-23",
+      "difficulty": "medium",
+      "title": "A captain from Syria",
+      "content": {
+        "paraphrase": "If he had given you some big, hard task, you would’ve said yes.",
+        "sourceId": "daily-2-kgs-5-10-14",
+        "phrases": [
+          {
+            "id": "seven-times",
+            "verse": 10,
+            "phrase": "Go and wash in Jordan seven times",
+            "feedback": "That’s Elisha’s message. Look for what the servants said."
+          },
+          {
+            "id": "wroth",
+            "verse": 11,
+            "phrase": "Naaman was wroth, and went away",
+            "feedback": "That’s how he reacted. Look for what the servants said."
+          },
+          {
+            "id": "rivers",
+            "verse": 12,
+            "phrase": "Are not Abana and Pharpar, rivers of Damascus, better than all the waters of Israel?",
+            "feedback": "That’s Naaman complaining. Look for what his servants asked."
+          },
+          {
+            "id": "great-thing",
+            "verse": 13,
+            "phrase": "if the prophet had bid thee do some great thing, wouldest thou not have done it?"
+          },
+          {
+            "id": "dipped",
+            "verse": 14,
+            "phrase": "dipped himself seven times in Jordan",
+            "feedback": "That’s what he did after. Look for what changed his mind."
+          }
+        ]
+      },
+      "answer": {
+        "phraseId": "great-thing"
+      },
+      "context": "Naaman, a captain of the Syrian army, had leprosy. A young servant girl from Israel told his household about the prophet Elisha.",
+      "explanation": "Naaman was angry that the cure was so simple. His servants cared enough to reason with him gently, and he listened. Sometimes faith is doing the small, plain thing God asks.",
+      "references": [
+        "daily-2-kgs-5-10-14"
+      ],
+      "reflection": "What simple thing has God asked you to do?",
+      "related": {
+        "kind": "connect",
+        "id": "be-thou-clean"
+      },
+      "concepts": [
+        "faith"
+      ],
+      "sources": [
+        {
+          "id": "daily-2-kgs-5-10-14",
+          "kind": "scripture",
+          "label": "2 Kings 5:10–14",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/2-kgs/5?lang=eng&id=p10-p14#p10",
+          "verses": [
+            {
+              "number": 10,
+              "text": "And Elisha sent a messenger unto him, saying, Go and wash in Jordan seven times, and thy flesh shall come again to thee, and thou shalt be clean."
+            },
+            {
+              "number": 11,
+              "text": "But Naaman was wroth, and went away, and said, Behold, I thought, He will surely come out to me, and stand, and call on the name of the Lord his God, and strike his hand over the place, and recover the leper."
+            },
+            {
+              "number": 12,
+              "text": "Are not Abana and Pharpar, rivers of Damascus, better than all the waters of Israel? may I not wash in them, and be clean? So he turned and went away in a rage."
+            },
+            {
+              "number": 13,
+              "text": "And his servants came near, and spake unto him, and said, My father, if the prophet had bid thee do some great thing, wouldest thou not have done it? how much rather then, when he saith to thee, Wash, and be clean?"
+            },
+            {
+              "number": 14,
+              "text": "Then went he down, and dipped himself seven times in Jordan, according to the saying of the man of God: and his flesh came again like unto the flesh of a little child, and he was clean."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": [
+          "Context uses 2 Kings 5:1–3 (not shown)."
+        ]
+      }
+    },
+    {
+      "type": "verse-wordle",
+      "id": "matthew-6-3",
+      "date": "2027-02-24",
+      "difficulty": "easy",
+      "title": "From Matthew",
+      "content": {
+        "sourceId": "daily-matt-6-1-4",
+        "verse": 3,
+        "reveal": [
+          4,
+          1,
+          2
+        ]
+      },
+      "answer": {
+        "word": "right"
+      },
+      "context": "In the Sermon on the Mount, Jesus taught about giving to the poor, which the Bible calls alms.",
+      "explanation": "Help given quietly, without wanting credit, is between you and Heavenly Father, and He sees it.",
+      "references": [
+        "daily-matt-6-1-4"
+      ],
+      "reflection": "What kind thing could you do this week without anyone knowing?",
+      "related": {
+        "kind": "connect",
+        "id": "consider-the-lilies"
+      },
+      "concepts": [
+        "discipleship",
+        "heavenly-father"
+      ],
+      "sources": [
+        {
+          "id": "daily-matt-6-1-4",
+          "kind": "scripture",
+          "label": "Matthew 6:1–4",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/6?lang=eng&id=p1-p4#p1",
+          "verses": [
+            {
+              "number": 1,
+              "text": "Take heed that ye do not your alms before men, to be seen of them: otherwise ye have no reward of your Father which is in heaven."
+            },
+            {
+              "number": 2,
+              "text": "Therefore when thou doest thine alms, do not sound a trumpet before thee, as the hypocrites do in the synagogues and in the streets, that they may have glory of men. Verily I say unto you, They have their reward."
+            },
+            {
+              "number": 3,
+              "text": "But when thou doest alms, let not thy left hand know what thy right hand doeth:"
+            },
+            {
+              "number": 4,
+              "text": "That thine alms may be in secret: and thy Father which seeth in secret himself shall reward thee openly."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": [
+          "Hides the word “right” in Matthew 6:3 while it’s played; the whole verse is shown after."
+        ]
+      }
+    },
+    {
+      "type": "verse-detective",
+      "id": "service-of-your-god",
+      "date": "2027-02-25",
+      "difficulty": "easy",
+      "title": "A king’s speech",
+      "content": {
+        "paraphrase": "When you help the people around you, you’re really serving God.",
+        "sourceId": "daily-mosiah-2-16-18",
+        "phrases": [
+          {
+            "id": "boast",
+            "verse": 16,
+            "phrase": "I do not desire to boast",
+            "feedback": "That’s the king being humble. Look for who we serve when we help others."
+          },
+          {
+            "id": "only-been",
+            "verse": 16,
+            "phrase": "I have only been in the service of God",
+            "feedback": "That’s about the king’s own service. Look for what’s true when you help others."
+          },
+          {
+            "id": "wisdom",
+            "verse": 17,
+            "phrase": "that ye may learn wisdom",
+            "feedback": "That’s why he’s telling them. Look for what they should learn."
+          },
+          {
+            "id": "fellow-beings",
+            "verse": 17,
+            "phrase": "when ye are in the service of your fellow beings ye are only in the service of your God"
+          },
+          {
+            "id": "one-another",
+            "verse": 18,
+            "phrase": "ought not ye to labor to serve one another?",
+            "feedback": "That asks them to serve each other. Look for who they’re serving when they do."
+          }
+        ]
+      },
+      "answer": {
+        "phraseId": "fellow-beings"
+      },
+      "context": "King Benjamin, an old Nephite king, gathered his people at the temple to hear his last words to them.",
+      "explanation": "King Benjamin had worked hard for his people. He told them that serving anyone is serving God, and asked them to serve one another.",
+      "references": [
+        "daily-mosiah-2-16-18"
+      ],
+      "reflection": "Who could you serve this week, even in a small way?",
+      "related": {
+        "kind": "connect",
+        "id": "dost-thou-wash-my-feet"
+      },
+      "concepts": [
+        "discipleship"
+      ],
+      "sources": [
+        {
+          "id": "daily-mosiah-2-16-18",
+          "kind": "scripture",
+          "label": "Mosiah 2:16–18",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/2?lang=eng&id=p16-p18#p16",
+          "verses": [
+            {
+              "number": 16,
+              "text": "Behold, I say unto you that because I said unto you that I had spent my days in your service, I do not desire to boast, for I have only been in the service of God."
+            },
+            {
+              "number": 17,
+              "text": "And behold, I tell you these things that ye may learn wisdom; that ye may learn that when ye are in the service of your fellow beings ye are only in the service of your God."
+            },
+            {
+              "number": 18,
+              "text": "Behold, ye have called me your king; and if I, whom ye call your king, do labor to serve you, then ought not ye to labor to serve one another?"
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": []
+      }
+    },
+    {
+      "type": "connections",
+      "id": "names-to-know",
+      "date": "2027-02-26",
+      "difficulty": "medium",
+      "title": "Names to know",
+      "content": {
+        "tiles": [
+          {
+            "id": "abel",
+            "text": "Abel"
+          },
+          {
+            "id": "enoch",
+            "text": "Enoch"
+          },
+          {
+            "id": "noah",
+            "text": "Noah"
+          },
+          {
+            "id": "moses",
+            "text": "Moses"
+          },
+          {
+            "id": "aaron",
+            "text": "Aaron"
+          },
+          {
+            "id": "miriam",
+            "text": "Miriam"
+          },
+          {
+            "id": "helaman",
+            "text": "Helaman"
+          },
+          {
+            "id": "shiblon",
+            "text": "Shiblon"
+          },
+          {
+            "id": "corianton",
+            "text": "Corianton"
+          }
+        ]
+      },
+      "answer": {
+        "groups": [
+          {
+            "id": "hebrews",
+            "label": "By faith, says Hebrews 11",
+            "tileIds": [
+              "abel",
+              "enoch",
+              "noah"
+            ],
+            "sourceId": "daily-heb-11-4-7"
+          },
+          {
+            "id": "egypt",
+            "label": "Sent to lead Israel out of Egypt",
+            "tileIds": [
+              "moses",
+              "aaron",
+              "miriam"
+            ],
+            "sourceId": "daily-micah-6-4"
+          },
+          {
+            "id": "alma",
+            "label": "Alma’s sons",
+            "tileIds": [
+              "helaman",
+              "shiblon",
+              "corianton"
+            ],
+            "sourceId": "daily-alma-31-7"
+          }
+        ]
+      },
+      "context": "Hebrews 11 lists people who lived by faith. Micah reminded Israel whom God sent before them out of Egypt. Alma names his three sons as he leaves to teach the Zoramites.",
+      "explanation": "Faith is often shared in families: Moses, Aaron, and Miriam were brother and sister, and Alma took two of his sons to teach with him.",
+      "references": [
+        "daily-heb-11-4-7",
+        "daily-alma-31-7"
+      ],
+      "reflection": "Whose faith has helped yours?",
+      "related": {
+        "kind": "connect",
+        "id": "we-talk-of-christ"
+      },
+      "concepts": [
+        "faith",
+        "eternal-families"
+      ],
+      "sources": [
+        {
+          "id": "daily-heb-11-4-7",
+          "kind": "scripture",
+          "label": "Hebrews 11:4–7",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/heb/11?lang=eng&id=p4-p7#p4",
+          "verses": [
+            {
+              "number": 4,
+              "text": "By faith Abel offered unto God a more excellent sacrifice than Cain, by which he obtained witness that he was righteous, God testifying of his gifts: and by it he being dead yet speaketh."
+            },
+            {
+              "number": 5,
+              "text": "By faith Enoch was translated that he should not see death; and was not found, because God had translated him: for before his translation he had this testimony, that he pleased God."
+            },
+            {
+              "number": 6,
+              "text": "But without faith it is impossible to please him: for he that cometh to God must believe that he is, and that he is a rewarder of them that diligently seek him."
+            },
+            {
+              "number": 7,
+              "text": "By faith Noah, being warned of God of things not seen as yet, moved with fear, prepared an ark to the saving of his house; by the which he condemned the world, and became heir of the righteousness which is by faith."
+            }
+          ]
+        },
+        {
+          "id": "daily-micah-6-4",
+          "kind": "scripture",
+          "label": "Micah 6:4",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/micah/6?lang=eng&id=p4#p4",
+          "verses": [
+            {
+              "number": 4,
+              "text": "For I brought thee up out of the land of Egypt, and redeemed thee out of the house of servants; and I sent before thee Moses, Aaron, and Miriam."
+            }
+          ]
+        },
+        {
+          "id": "daily-alma-31-7",
+          "kind": "scripture",
+          "label": "Alma 31:7",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/31?lang=eng&id=p7#p7",
+          "verses": [
+            {
+              "number": 7,
+              "text": "Now the eldest of his sons he took not with him, and his name was Helaman; but the names of those whom he took with him were Shiblon and Corianton; and these are the names of those who went with him among the Zoramites, to preach unto them the word."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": [
+          "Moses, Aaron, and Miriam being siblings is from Exodus 15:20 and Numbers 26:59 (not shown). Corianton later strayed and was taught by Alma (Alma 39–42); the puzzle only names him as Alma’s son."
+        ]
+      }
+    },
+    {
+      "type": "verse-wordle",
+      "id": "isaiah-40-31",
+      "date": "2027-02-27",
+      "difficulty": "medium",
+      "title": "From Isaiah",
+      "content": {
+        "sourceId": "daily-isa-40-28-31",
+        "verse": 31,
+        "reveal": [
+          29,
+          28,
+          30
+        ]
+      },
+      "answer": {
+        "word": "renew"
+      },
+      "context": "Isaiah comforted Israel by reminding them that their God never grows tired.",
+      "explanation": "God never runs out of strength, and He shares it. Those who wait on Him, trusting His timing, find strength to keep going.",
+      "references": [
+        "daily-isa-40-28-31"
+      ],
+      "reflection": "Where do you need new strength right now?",
+      "related": {
+        "kind": "connect",
+        "id": "rest-unto-your-souls"
+      },
+      "concepts": [
+        "faith",
+        "hope"
+      ],
+      "sources": [
+        {
+          "id": "daily-isa-40-28-31",
+          "kind": "scripture",
+          "label": "Isaiah 40:28–31",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/isa/40?lang=eng&id=p28-p31#p28",
+          "verses": [
+            {
+              "number": 28,
+              "text": "¶ Hast thou not known? hast thou not heard, that the everlasting God, the Lord, the Creator of the ends of the earth, fainteth not, neither is weary? there is no searching of his understanding."
+            },
+            {
+              "number": 29,
+              "text": "He giveth power to the faint; and to them that have no might he increaseth strength."
+            },
+            {
+              "number": 30,
+              "text": "Even the youths shall faint and be weary, and the young men shall utterly fall:"
+            },
+            {
+              "number": 31,
+              "text": "But they that wait upon the Lord shall renew their strength; they shall mount up with wings as eagles; they shall run, and not be weary; and they shall walk, and not faint."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": [
+          "Hides the word “renew” in Isaiah 40:31 while it’s played; the whole verse is shown after."
+        ]
+      }
+    },
+    {
+      "type": "verse-detective",
+      "id": "but-if-not",
+      "date": "2027-02-28",
+      "difficulty": "medium",
+      "title": "Three friends in Babylon",
+      "content": {
+        "paraphrase": "Even if God chooses not to rescue them.",
+        "sourceId": "daily-dan-3-16-18",
+        "phrases": [
+          {
+            "id": "careful",
+            "verse": 16,
+            "phrase": "we are not careful to answer thee in this matter",
+            "feedback": "That’s them saying they don’t need to argue. Look for what if God doesn’t save them."
+          },
+          {
+            "id": "able",
+            "verse": 17,
+            "phrase": "our God whom we serve is able to deliver us",
+            "feedback": "That’s their faith that God can save them. Look for what if He doesn’t."
+          },
+          {
+            "id": "furnace",
+            "verse": 17,
+            "phrase": "the burning fiery furnace",
+            "feedback": "That’s the danger. Look for what if God doesn’t save them."
+          },
+          {
+            "id": "if-not",
+            "verse": 18,
+            "phrase": "But if not"
+          },
+          {
+            "id": "image",
+            "verse": 18,
+            "phrase": "nor worship the golden image which thou hast set up",
+            "feedback": "That’s what they won’t do. Look for the words about God not saving them."
+          }
+        ]
+      },
+      "answer": {
+        "phraseId": "if-not"
+      },
+      "context": "King Nebuchadnezzar ordered everyone to bow to a golden statue or be thrown into a furnace. Shadrach, Meshach, and Abed-nego refused.",
+      "explanation": "They trusted God could save them, and they would stay faithful even if He didn’t. God did protect them in the fire. Faith means trusting Him whatever happens.",
+      "references": [
+        "daily-dan-3-16-18"
+      ],
+      "reflection": "What helps you stay true when you don’t know how things will turn out?",
+      "related": {
+        "kind": "connect",
+        "id": "not-my-will"
+      },
+      "concepts": [
+        "faith",
+        "adversity"
+      ],
+      "sources": [
+        {
+          "id": "daily-dan-3-16-18",
+          "kind": "scripture",
+          "label": "Daniel 3:16–18",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/dan/3?lang=eng&id=p16-p18#p16",
+          "verses": [
+            {
+              "number": 16,
+              "text": "Shadrach, Meshach, and Abed-nego, answered and said to the king, O Nebuchadnezzar, we are not careful to answer thee in this matter."
+            },
+            {
+              "number": 17,
+              "text": "If it be so, our God whom we serve is able to deliver us from the burning fiery furnace, and he will deliver us out of thine hand, O king."
+            },
+            {
+              "number": 18,
+              "text": "But if not, be it known unto thee, O king, that we will not serve thy gods, nor worship the golden image which thou hast set up."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": [
+          "Says God protected them in the fire (Daniel 3:25–27, not shown)."
+        ]
+      }
     }
   ]
 }
