@@ -1,9 +1,10 @@
 /**
- * Paintings of the Savior used as covers: on the home page, investigation
- * pages, and the study tools (3.0's "more Christ-centered look"). Every work
- * here is in the public domain, from a reproduction on Wikimedia Commons; the
- * credits below are copied from each file's Commons page and are listed in
- * Settings › About. Never add Church-owned or other copyrighted art.
+ * Paintings of the Savior (and a few photos of places) used as covers: on the
+ * home page, investigation pages, and the study tools. Every work is free to
+ * use: public domain, CC0, or CC BY / CC BY-SA, which require the credit and a
+ * link to the license (Settings › About lists them). All come from Wikimedia
+ * Commons, with credits copied from each file's page. Never add Church-owned,
+ * NonCommercial/NoDerivatives, or other copyrighted art, or AI images of Christ.
  *
  * Images live in public/art/ as <slug>-600.webp and <slug>-1200.webp.
  */
@@ -18,7 +19,10 @@ export interface Artwork {
   institution?: string;
   /** The Wikimedia Commons file page the image came from. */
   source: string;
+  /** "Public domain", "CC0 1.0", "CC BY 4.0", "CC BY-SA 4.0"…, as the Commons page gives it. */
   license: string;
+  /** The license deed, for anything that isn't plain public domain (CC BY/BY-SA require linking it). */
+  licenseUrl?: string;
   /** What the painting shows, for screen readers. */
   alt: string;
   /** CSS object-position values that keep the subject in view in a wide (16:9) and a 4:3 crop. */
@@ -57,4 +61,8 @@ export const ART_USES: Readonly<Record<ArtUse, string>> = data.uses;
 export const artSrc = (artwork: Artwork, width: 600 | 1200) => `/art/${artwork.slug}-${width}.webp`;
 
 /** "The Sermon on the Mount, Carl Bloch, 1877": the line under a painting, like a museum label. */
-export const artCredit = (artwork: Artwork) => [artwork.title, artwork.artist, artwork.year].filter(Boolean).join(", ");
+export const artCredit = (artwork: Artwork) => {
+  const line = [artwork.title, artwork.artist, artwork.year].filter(Boolean).join(", ");
+  // CC works name their license on the label too; the deed link is in Settings › About.
+  return artwork.licenseUrl ? `${line} · ${artwork.license}` : line;
+};

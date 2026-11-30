@@ -1,5 +1,5 @@
 {
-  "note": "Public-domain paintings: covers (src/lib/art.ts), Advent doors, and a library for the editor to pick from, so not every painting is used yet; only those in use are downloaded ahead for offline (src/lib/art-files.ts). Credits are copied from each file’s Wikimedia Commons page; images are in public/art/. Never add Church-owned or other copyrighted art.",
+  "note": "Free-to-use paintings and photos (public domain, CC0, or CC BY-SA with credit): covers (src/lib/art.ts), Advent doors, and a library for the editor to pick from, so not every painting is used yet; only those in use are downloaded ahead for offline (src/lib/art-files.ts). Credits are copied from each file’s Wikimedia Commons page; images are in public/art/. Never add Church-owned or other copyrighted art.",
   "artworks": [
     {
       "slug": "rembrandt-prodigal-son",
@@ -270,21 +270,6 @@
         "standard": "100% 50%"
       },
       "height1200": 855
-    },
-    {
-      "slug": "tissot-baptism",
-      "title": "The Baptism of Christ",
-      "artist": "James Tissot",
-      "year": "1886–96",
-      "institution": "Brooklyn Museum",
-      "source": "https://commons.wikimedia.org/wiki/File:Baptism_of_Jesus_by_Tissot.jpg",
-      "license": "Public domain",
-      "alt": "James Tissot’s painting of Jesus standing in the river Jordan as John the Baptist raises his hand above Him.",
-      "focus": {
-        "wide": "50% 31%",
-        "standard": "50% 27%"
-      },
-      "height1200": 1908
     },
     {
       "slug": "tissot-zacchaeus",
@@ -780,6 +765,66 @@
         "standard": "50% 60%"
       },
       "height1200": 860
+    },
+    {
+      "slug": "yardenit-jordan-river",
+      "title": "Yardenit Baptismal Site on the Jordan River",
+      "artist": "Mustang Joe",
+      "year": "2023",
+      "source": "https://commons.wikimedia.org/wiki/File:Yardenit_Baptismal_Site_on_the_Jordan_River_(53249606501).jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "alt": "A photo of the green Jordan River in sunlight, with people in white robes being baptized near the bank under tall trees.",
+      "focus": {
+        "wide": "55% 55%",
+        "standard": "45% 55%"
+      },
+      "height1200": 801
+    },
+    {
+      "slug": "mironov-christ-with-disciples",
+      "title": "Christ with His Disciples",
+      "artist": "Andrey Mironov",
+      "year": "2016",
+      "source": "https://commons.wikimedia.org/wiki/File:Christ_with_his_disciples._Mironov.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "alt": "Andrey Mironov’s painting of Jesus in a red and cream robe walking with His disciples across a sunlit hillside.",
+      "focus": {
+        "wide": "48% 45%",
+        "standard": "48% 45%"
+      },
+      "height1200": 721
+    },
+    {
+      "slug": "mironov-martha-mary",
+      "title": "Christ in the House of Martha and Mary",
+      "artist": "Andrey Mironov",
+      "year": "2018",
+      "source": "https://commons.wikimedia.org/wiki/File:Christ_in_the_house_of_Martha_and_Mary._A._Mironov.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "alt": "Andrey Mironov’s painting of Jesus in a red robe, seated and speaking kindly to Mary at His feet while Martha brings food.",
+      "focus": {
+        "wide": "50% 30%",
+        "standard": "50% 28%"
+      },
+      "height1200": 1371
+    },
+    {
+      "slug": "tanner-studying-scriptures",
+      "title": "Christ and His Mother Studying the Scriptures",
+      "artist": "Henry Ossawa Tanner",
+      "year": "c. 1909",
+      "institution": "Dallas Museum of Art",
+      "source": "https://commons.wikimedia.org/wiki/File:Henry_Ossawa_Tanner_-_Christ_and_His_Mother_Studying_the_Scriptures_(c.1909).jpg",
+      "license": "Public domain",
+      "alt": "Henry Ossawa Tanner’s painting of the boy Jesus leaning on His mother Mary as they read a scroll together in soft blue light.",
+      "focus": {
+        "wide": "45% 25%",
+        "standard": "45% 22%"
+      },
+      "height1200": 1477
     }
   ],
   "uses": {
@@ -793,7 +838,7 @@
     "when-faithful-people-suffer": "murillo-bethesda",
     "connect": "bloch-woman-at-the-well",
     "character": "hofmann-rich-young-ruler",
-    "explorer": "siemiradzki-martha-mary",
+    "explorer": "tanner-studying-scriptures",
     "journal": "vermeer-lady-writing",
     "home": "bloch-sermon-on-the-mount",
     "connect:not-my-will": "hofmann-christ",
@@ -810,7 +855,7 @@
     "connect:good-tidings": "flinck-angels-shepherds",
     "connect:let-us-now-go": "honthorst-adoration-shepherds",
     "connect:worshipped-him": "david-adoration-kings",
-    "connect:jesus-wept": "vermeer-martha-mary",
+    "connect:jesus-wept": "mironov-martha-mary",
     "connect:lord-save-me": "raphael-draught-of-fishes",
     "connect:lovest-thou-me": "tissot-feed-my-lambs",
     "connect:rest-unto-your-souls": "murillo-good-shepherd",
@@ -818,7 +863,7 @@
     "connect:a-high-priest-who-understands": "tissot-heals-the-lame",
     "connect:thy-will-be-done": "piero-baptism",
     "connect:we-talk-of-christ": "tissot-teaches-by-the-sea",
-    "connect:my-beloved-son": "tissot-baptism",
+    "connect:my-beloved-son": "yardenit-jordan-river",
     "connect:be-thou-clean": "hole-healing-the-sick",
     "connect:to-seek-and-to-save": "tissot-zacchaeus",
     "connect:go-and-do-thou-likewise": "raphael-charge-to-peter",
@@ -829,7 +874,7 @@
     "connect:tarry-a-little-longer": "bloch-little-children",
     "connect:come-unto-christ": "plockhorst-good-shepherd",
     "connect:i-stand-at-the-door": "hofmann-christ",
-    "connect:abide-in-me": "tissot-discourses-disciples",
+    "connect:abide-in-me": "mironov-christ-with-disciples",
     "connect:look-unto-me": "plockhorst-victory-over-the-grave",
     "advent:1": "michelangelo-isaiah",
     "advent:2": "bloch-consolator",
@@ -837,7 +882,7 @@
     "advent:4": "burne-jones-star-of-bethlehem",
     "advent:5": "david-adoration-kings",
     "advent:6": "plockhorst-good-shepherd",
-    "advent:7": "tissot-baptism",
+    "advent:7": "yardenit-jordan-river",
     "advent:8": "tanner-annunciation",
     "advent:9": "flinck-angels-shepherds",
     "advent:10": "bouguereau-song-of-angels",

@@ -2,7 +2,7 @@
  * The painting behind each Advent door (4.5), by day: an open door shows it, so the calendar fills with art as
  * December goes on. Chosen by the Advent arc's theme for that day (prophets, then Zacharias and Elisabeth, Mary,
  * Joseph, the shepherds, Bethlehem), not by the puzzle, so a puzzle moved to another day never needs a change
- * here. Reuse is fine. Every painting is public domain and credited in art.json and Settings › About.
+ * here. Reuse is fine. Every painting is free to use and credited in art.json and Settings › About.
  *
  * The choices live in src/content/art.json `uses` as `advent:1` … `advent:25` (the content editor picks them).
  */

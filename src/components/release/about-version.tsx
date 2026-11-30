@@ -82,9 +82,9 @@ export function AboutVersion() {
   );
 }
 
-/** Every painting in the app, credited as its source gives it, with a link to the reproduction used. */
+/** Every painting and photo in the app, credited as its source gives it, with a link to the file used and, for CC works, the license. */
 export function ArtCredits() {
-  if (ARTWORKS.length === 0) return <p className="text-sm text-muted">No paintings yet.</p>;
+  if (ARTWORKS.length === 0) return <p className="text-sm text-muted">No art yet.</p>;
   return (
     <ul className="flex flex-col divide-y divide-line border-y border-line">
       {ARTWORKS.map((artwork) => (
@@ -99,10 +99,22 @@ export function ArtCredits() {
             rel="noopener noreferrer"
             className="mt-0.5 inline-flex min-h-11 items-center gap-1.5 text-sm text-accent hover:underline sm:min-h-0 sm:py-1"
           >
-            {artwork.license} · Wikimedia Commons
+            {artwork.licenseUrl ? "Wikimedia Commons" : `${artwork.license} · Wikimedia Commons`}
             <ExternalLink aria-hidden className="size-3.5" />
             <span className="sr-only">(opens in a new tab)</span>
           </a>
+          {artwork.licenseUrl && (
+            <a
+              href={artwork.licenseUrl}
+              target="_blank"
+              rel="noopener noreferrer license"
+              className="ml-3 inline-flex min-h-11 items-center gap-1.5 text-sm text-accent hover:underline sm:min-h-0 sm:py-1"
+            >
+              {artwork.license}
+              <ExternalLink aria-hidden className="size-3.5" />
+              <span className="sr-only">(license, opens in a new tab)</span>
+            </a>
+          )}
         </li>
       ))}
     </ul>
