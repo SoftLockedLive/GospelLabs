@@ -4,6 +4,7 @@ import { Download, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { AcknowledgeCheckbox, Dialog } from "@/components/ui/dialog";
+import { updatePreferences } from "@/lib/preferences";
 import { countOf, DATA_KINDS, describeCounts, totalCount, type DataCounts, type DataKind } from "@/persistence/backup";
 import { getRepository } from "@/persistence/client";
 import { toStorageError } from "@/persistence/storage-errors";
@@ -29,7 +30,8 @@ const INCLUDES: Partial<Record<DataKind, string>> = {
  * Confirms deleting everything stored on this device: research
  * notebooks and all study data, in one transaction. Lists what will be
  * deleted per kind, offers a backup first, and requires an explicit
- * acknowledgement. Appearance and study preferences are kept.
+ * acknowledgement. The display name (Settings › Profile) is removed too;
+ * appearance and study preferences are kept.
  */
 export function DeleteAllDialog({ open, counts, onClose, onDeleted }: DeleteAllDialogProps) {
   const [acknowledged, setAcknowledged] = useState(false);
@@ -46,6 +48,8 @@ export function DeleteAllDialog({ open, counts, onClose, onDeleted }: DeleteAllD
     setBusy(true);
     try {
       const removed = await getRepository().deleteEverything();
+      // The name Home greets you by is personal, so it goes too.
+      updatePreferences({ displayName: undefined });
       close();
       onDeleted(removed);
     } catch (cause) {
@@ -109,7 +113,7 @@ export function DeleteAllDialog({ open, counts, onClose, onDeleted }: DeleteAllD
             ))}
           </ul>
         )}
-        <p className="text-sm text-muted">Your appearance and study preferences are kept.</p>
+        <p className="text-sm text-muted">Your name is removed too. Your appearance and study preferences are kept.</p>
         <div>
           <Button variant="secondary" size="md" onClick={downloadFirst}>
             <Download aria-hidden />

@@ -65,7 +65,7 @@ export function DashboardHero({ now, length, onLengthChange, focus, daily, name 
               <span aria-hidden className="mx-2">
                 ·
               </span>
-              <span className="sm:hidden">{formatShortDate(now)}</span>
+              <span className="whitespace-nowrap sm:hidden">{formatShortDate(now)}</span>
               <span className="hidden sm:inline">{formatLongDate(now)}</span>
             </span>
           )}

@@ -117,7 +117,7 @@ async function deleteEverything(page: Page) {
   for (const text of ["1 research project", "1 investigation", "1 Discovery Card", "1 Map connection", "2 explored passages and attributes"]) {
     await expect(list).toContainText(text);
   }
-  await expect(dialog).toContainText("Your appearance and study preferences are kept.");
+  await expect(dialog).toContainText("Your name is removed too. Your appearance and study preferences are kept.");
   await dialog.getByRole("checkbox", { name: /I understand/ }).check();
   await dialog.getByRole("button", { name: "Delete everything" }).click();
   await expect(savedData(page)).toHaveText(NOTHING_SAVED);

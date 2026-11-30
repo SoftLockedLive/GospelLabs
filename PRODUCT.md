@@ -38,7 +38,7 @@ The learner does the discovering. Gospel Labs never supplies the conclusion, nev
 - All data stays in the browser (IndexedDB + localStorage); export/import backups as versioned JSON. No accounts, analytics, ads, tracking, cookies, AI or cloud services. The app makes no requests to other sites.
 - Optional AI boundary exists in code but ships as a local, non-AI helper; no AI service is included.
 - Four difficulty levels, eight guided investigations, 13 curated research questions, nine Christlike attributes, eight Explorer passages (counts per README.md; re-check before quoting).
-- Versioning is MAJOR.MINOR.CONTENT.PATCH; current release 3.3.0.0 "Start with the question" (2026-11-17).
+- Versioning is MAJOR.MINOR.CONTENT.PATCH; current release 4.1.0.0 "Home, Connect, Study, Notebook" (2026-11-29).
 - **Terminology (binding):**
   - "My research" (route stays `/library`) and "research project"; "Key points" (stored as claims).
   - "Show me the answer"; "Skip this step", and a skipped step is "skipped".

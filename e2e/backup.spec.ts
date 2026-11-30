@@ -20,6 +20,28 @@ async function exportBackup(page: Page, path: string) {
   return JSON.parse(readFileSync(path, "utf8"));
 }
 
+test("delete everything removes the display name, and keeps other preferences", async ({ page }) => {
+  await page.goto("/settings/profile");
+  await page.getByRole("textbox", { name: /Your name/ }).fill("Sam");
+  await page.goto("/settings/study");
+  await page.getByRole("radio", { name: /^Deep study/ }).check({ force: true });
+  await createInvestigation(page, "Grace and works");
+
+  await page.goto("/settings/data");
+  await page.getByRole("button", { name: "Delete all data" }).click();
+  const dialog = page.getByRole("dialog", { name: "Delete all data?" });
+  await expect(dialog).toContainText("Your name is removed too.");
+  await dialog.getByRole("checkbox", { name: /I understand/ }).check();
+  await dialog.getByRole("button", { name: "Delete everything" }).click();
+  await expect(savedData(page)).toHaveText(NOTHING_SAVED);
+
+  const stored = await page.evaluate(() => JSON.parse(localStorage.getItem("gospel-labs:preferences") ?? "{}"));
+  expect(stored.displayName).toBeUndefined();
+  expect(stored.studyLength).toBe("deep");
+  await page.goto("/settings/profile");
+  await expect(page.getByRole("textbox", { name: /Your name/ })).toHaveValue("");
+});
+
 test("export, delete everything, and restore with merge", async ({ page }, testInfo) => {
   await createInvestigation(page, "Grace and works");
   const backupPath = testInfo.outputPath("backup.json");
