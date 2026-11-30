@@ -143,18 +143,18 @@ export function WhoAmIGame({ puzzle, onFinish, confirmReveal = false, onMove, in
                   onClick={() => guess(option.id)}
                   disabled={wrong || !!state.outcome}
                   aria-describedby={feedback[option.id] ? `${puzzle.id}-${option.id}-feedback` : undefined}
-                  className={cn(
-                    "motion-press flex min-h-12 w-full items-center justify-between gap-3 rounded-lg border px-4 py-2.5 text-left text-base font-semibold",
-                    wrong ? "border-line bg-surface-sunken text-subtle line-through" : "border-line-strong bg-surface text-fg hover:border-fg/60 hover:bg-surface-raised",
-                  )}
+                  data-spent={wrong || undefined}
+                  className="tile w-full text-left"
                 >
-                  <span>{option.text}</span>
-                  {wrong && (
-                    <span className="inline-flex shrink-0 items-center gap-1 text-xs font-medium no-underline">
-                      <X aria-hidden className="size-4" />
-                      Not this one
-                    </span>
-                  )}
+                  <span className="tile-face min-h-14 justify-between gap-3 px-4 py-3 text-[1.0625rem] font-semibold">
+                    <span className={cn(wrong && "line-through")}>{option.text}</span>
+                    {wrong && (
+                      <span className="inline-flex shrink-0 items-center gap-1 text-xs font-medium">
+                        <X aria-hidden className="size-4" />
+                        Not this one
+                      </span>
+                    )}
+                  </span>
                 </button>
                 {feedback[option.id] && (
                   <p id={`${puzzle.id}-${option.id}-feedback`} className="motion-reveal px-1 text-sm leading-relaxed text-muted">

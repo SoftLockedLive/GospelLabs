@@ -169,6 +169,18 @@ Until a learner chooses, the theme follows the device ("Follow my device"). Nobo
 ### Season (4.5)
 - **Season** (`text-season`, #a65d0c in Daylight; a warm gold-orange in every theme, ≥ 4.5:1 on surface): the Christmas look, December 1 to January 6 by the learner's local date only (`src/lib/season.ts`). It colors one small filled star on Home's puzzle card and that card's border, nothing else: no snow, no gradients, no motion. Never for actions.
 
+### Puzzle types (game look trial)
+A deliberate extension of the One Accent Rule, for the four daily puzzles only. Each type has a muted tint (`--puzzle-who`, `--puzzle-word`, `--puzzle-detective`, `--puzzle-groups`; a container with `data-puzzle-type` exposes it as `text-puzzle` / `bg-puzzle-soft`). A tint is the type's identity, never an action, a selected state or a status: Play, Check and a picked tile stay ink, right letters stay ink, "wrong spot" stays amber. It appears in three places only: the type mark beside the type's name (its icon in the tint on the tint's soft fill: the one icon in a coloured square the system allows, since it is the type's badge and always sits next to its name), the base and outline of that puzzle's tiles, and Verse detective's phrases.
+
+| Type | Icon | Daylight | Parchment | Evening | Lab | Lowest contrast |
+| --- | --- | --- | --- | --- | --- | --- |
+| Who am I? | user-round-search | plum `#6a49c0` | `#64459f` | `#c3a8ff` | `#b9a4f6` | 5.14:1 |
+| Missing word | text-cursor-input | teal `#086776` | `#1e626c` | `#7fd3e0` | periwinkle `#82aef5` | 5.29:1 |
+| Verse detective | scan-search | rose `#ad3566` | `#a2385e` | `#f5a0c0` | `#f297b6` | 4.88:1 |
+| Groups of three | grid-3x3 | moss `#4f6512` | `#4a5e12` | `#b5d27a` | `#b5d27a` | 5.35:1 |
+
+Each tint is ≥ 4.5:1 on canvas, every surface and its own soft fill (14% over the surface) in every theme; the lowest per row is shown. A tile's base and outline use the tint at 75% over the surface, ≥ 3.4:1 against the page. No tint is the theme's accent hue: Lab's accent is teal, so its Missing word is periwinkle.
+
 ### Highlight
 - **Marker Yellow** (`bg-highlight`, #ffe36e), always paired with a solid underline (`decoration-highlight-line`, #9a7400), so a choice never rests on color alone.
 
@@ -240,6 +252,9 @@ Things on the page are flat: hairlines, no shadow. Depth exists only for things 
 - **Card:** only for one tappable object (an investigation, a study tool). Hairline border, 12 px radius, no shadow. The whole card is the link, with the title as its name.
 - **List row:** the default for collections: a thumbnail or icon, a bold title, one line of detail, and a chevron. Rows are separated by hairlines.
 - **Empty state:** a sunken panel with a quiet line icon, a serif title, and one action.
+
+### Puzzle tiles (game look trial)
+The puzzles' pressable objects (Who am I? answers, Groups of three tiles, the keyboard, Home's puzzle card) are **tiles** (`.tile` > `.tile-face` in globals.css): a face with a 2 px outline sitting on a base 4 px deep (keys 3 px), both drawn with borders and fills, never a shadow, so the Flat Page Rule holds. Pressing pushes the face down onto its base (70 ms; it settles back in 180 ms). A picked tile stays half pressed in, outlined in the accent; a spent answer lies flat on a sunken face with its base gone. Keys keep a neutral outline so the keyboard isn't 26 tinted boxes. Primary buttons on these screens (Play, Keep playing) carry a 4 px `accent-strong` bottom edge to match. Advent doors share the heavier bottom edge. Motion: in Full, a typed letter pops into its tile (130 ms) and a guess's marks flip over one by one (380 ms, 90 ms apart); Subtle fades the marks in; Off and reduced motion drop both, and the press is an instant state change.
 
 ### Case board (4.4)
 The look of a case file, inside the rules above. The question is the page's `text-title`, with `scripture-caps` above it ("CASE FILE · 4 PASSAGES · ABOUT 15 MIN"). The evidence sits on a **board**: a `surface-sunken` well (12 px radius, no border, no shadow) with each passage pinned on it as one tappable **slip**, a white card with a hairline border: its number and reference in `scripture-caps`, its short title in Literata, and its status in words with an icon (Start here, Marked, Skipped, Answer shown). The next slip to open has an ink border, since it's what you can tap next; locked slips (Put it together, Your conclusion) have a dashed `line-strong` border on the bare well. No colour codes the verdicts; the board shows what's marked, never a score. The Study tab's four modes are cards too (each one tappable object); the case-file list reuses the board.

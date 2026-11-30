@@ -68,6 +68,14 @@
  *   `bg-node-concept/15 text-node-concept`)
  *     --node-scripture  --node-concept  --node-question
  *     --node-attribute  --node-vocabulary  --node-investigation
+ *   Puzzle types (game look trial): one muted tint per daily puzzle type, its
+ *   identity only (the type mark, the base of its tiles, Verse detective's
+ *   phrases). Never for actions, selected states or status: those stay ink,
+ *   green and amber. Each is ≥ 4.5:1 on canvas, every surface and its own soft
+ *   tint (lowest: detective on its tint, 4.88:1 in Daylight and Parchment).
+ *   Lab's accent is teal, so its Missing word is a periwinkle instead.
+ *   Set data-puzzle-type on a container; use `text-puzzle`, `bg-puzzle-soft`.
+ *     --puzzle-who  --puzzle-word  --puzzle-detective  --puzzle-groups
  *   Depth (3.0: things on the page are flat and separated by hairlines)
  *     --elevation-1      Sticky bars and a selected segment (shadow-soft).
  *     --elevation-2      Menus, sheets, and dialogs (shadow-lifted).
@@ -121,6 +129,10 @@
   --node-attribute: #f297b6;
   --node-vocabulary: #6fd6a6;
   --node-investigation: #27c6dd;
+  --puzzle-who: #b9a4f6;
+  --puzzle-word: #82aef5;
+  --puzzle-detective: #f297b6;
+  --puzzle-groups: #b5d27a;
   --wash: transparent;
   --scrim: rgb(2 8 11 / 0.66);
   --elevation-1: 0 1px 0 0 rgb(255 255 255 / 0.03) inset, 0 1px 2px rgb(0 0 0 / 0.24);
@@ -165,6 +177,10 @@
   --node-attribute: #ad3566;
   --node-vocabulary: #1c7448;
   --node-investigation: #086776;
+  --puzzle-who: #6a49c0;
+  --puzzle-word: #086776;
+  --puzzle-detective: #ad3566;
+  --puzzle-groups: #4f6512;
   --wash: transparent;
   --scrim: rgb(20 20 20 / 0.45);
   --elevation-1: 0 1px 2px rgb(28 28 28 / 0.06);
@@ -207,6 +223,10 @@
   --node-attribute: #a2385e;
   --node-vocabulary: #2d6a3d;
   --node-investigation: #1e626c;
+  --puzzle-who: #64459f;
+  --puzzle-word: #1e626c;
+  --puzzle-detective: #a2385e;
+  --puzzle-groups: #4a5e12;
   --wash: transparent;
   --scrim: rgb(43 33 24 / 0.42);
   --elevation-1: 0 1px 2px rgb(74 52 24 / 0.06), 0 1px 3px rgb(74 52 24 / 0.05);
@@ -249,6 +269,10 @@
   --node-attribute: #f5a0c0;
   --node-vocabulary: #82d6ae;
   --node-investigation: #7fd3e0;
+  --puzzle-who: #c3a8ff;
+  --puzzle-word: #7fd3e0;
+  --puzzle-detective: #f5a0c0;
+  --puzzle-groups: #b5d27a;
   --wash: transparent;
   --scrim: rgb(5 6 16 / 0.66);
   --elevation-1: 0 1px 0 0 rgb(255 255 255 / 0.03) inset, 0 1px 2px rgb(0 0 0 / 0.28);
@@ -290,6 +314,8 @@
   --color-node-attribute: var(--node-attribute);
   --color-node-vocabulary: var(--node-vocabulary);
   --color-node-investigation: var(--node-investigation);
+  --color-puzzle: var(--puzzle, var(--fg));
+  --color-puzzle-soft: var(--puzzle-soft, var(--surface-sunken));
   --color-wash: var(--wash);
   --color-scrim: var(--scrim);
   --shadow-soft: var(--elevation-1);
@@ -305,6 +331,8 @@
   --radius-2xl: 0.75rem;
   --radius-3xl: 0.75rem;
   --ease-gentle: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Strong ease-out for press feedback: answers at once, settles quickly. */
+  --ease-snap: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 /*
@@ -653,6 +681,138 @@
   &:where([data-motion="full"] *, [data-motion="subtle"] *):active:not(:disabled) {
     transform: scale(var(--motion-press, 1));
   }
+}
+
+/*
+ * Puzzle types and tiles (game look trial). A container with data-puzzle-type gets that type's tint as
+ * --puzzle (and --puzzle-soft, the tint at 14% over the surface). Tiles are the puzzles' pressable objects:
+ * answer options, Groups of three tiles, keyboard keys, Home's puzzle card. A tile is a face sitting on a
+ * base 4px deep, both drawn with borders and fills, never a shadow (the Flat Page Rule). Pressing pushes the
+ * face down onto its base; a picked tile stays pressed in, outlined in the accent; a spent one (a wrong
+ * answer) lies flat. Fills are solid: `linear-gradient(c 0 0)` only layers a translucent tint over the
+ * surface so the base never shows through it.
+ *
+ *   <button class="tile"><span class="tile-face">…</span></button>
+ *   --tile-depth   how deep the base is (4px; keys 3px)
+ *   --tile-edge    the base's (and outline's) colour: the type's tint, muted; the accent when picked
+ *   --tile-line    the face's outline, when it differs (keys use line-strong, so 26 keys aren't all tinted)
+ *   --tile-bg      the face's fill (surface)      --tile-tint   a translucent tint over it
+ */
+[data-puzzle-type="who-am-i"] { --puzzle: var(--puzzle-who); }
+[data-puzzle-type="verse-wordle"] { --puzzle: var(--puzzle-word); }
+[data-puzzle-type="verse-detective"] { --puzzle: var(--puzzle-detective); }
+[data-puzzle-type="connections"] { --puzzle: var(--puzzle-groups); }
+[data-puzzle-type] {
+  --puzzle-soft: color-mix(in srgb, var(--puzzle) 14%, var(--surface));
+}
+
+@layer components {
+  .tile {
+    --tile-depth: 4px;
+    /* The type's tint at 75% over the surface: ≥ 3.4:1 against canvas and surface in every theme. */
+    --tile-edge: color-mix(in srgb, var(--puzzle, var(--fg)) 75%, var(--surface));
+    position: relative;
+    display: flex;
+    border-radius: 0.75rem;
+    padding-bottom: var(--tile-depth);
+    background-color: var(--tile-edge);
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+    cursor: pointer;
+  }
+  .tile:disabled,
+  .tile[aria-disabled="true"] {
+    cursor: default;
+  }
+  .tile-face {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    align-items: center;
+    border-radius: inherit;
+    border: 2px solid var(--tile-line, var(--tile-edge));
+    background: linear-gradient(var(--tile-tint, transparent) 0 0), var(--tile-bg, var(--surface));
+    color: var(--fg);
+    /* Release: a quick settle back up. */
+    transition-property: translate, border-color, background, color;
+    transition-duration: 180ms;
+    transition-timing-function: var(--ease-snap);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .tile:hover:not(:disabled):not([aria-disabled="true"]) > .tile-face {
+      --tile-bg: var(--surface-raised);
+    }
+  }
+  /* Press: the face goes down onto its base, fast. */
+  .tile:active:not(:disabled):not([aria-disabled="true"]) > .tile-face {
+    translate: 0 calc(var(--tile-depth) - 1px);
+    transition-duration: 70ms;
+  }
+  /* Picked (Groups of three): pressed in, in the accent, until it's unpicked or checked. */
+  .tile[aria-pressed="true"] {
+    --tile-edge: var(--accent);
+  }
+  .tile[aria-pressed="true"] > .tile-face {
+    --tile-tint: var(--accent-soft);
+    border-color: var(--accent);
+    translate: 0 calc(var(--tile-depth) / 2);
+  }
+  /* Spent (a wrong answer): flat on the board, its base gone. */
+  .tile[data-spent] {
+    --tile-edge: transparent;
+  }
+  .tile[data-spent] > .tile-face {
+    --tile-bg: var(--surface-sunken);
+    border-color: var(--line);
+    color: var(--subtle);
+    translate: 0 var(--tile-depth);
+  }
+}
+
+/*
+ * Motion for the tiles' letters (game look trial). Full: a typed letter pops in (120ms) and a guess's marks
+ * flip over one after another. Subtle: no pop, and the marks fade in. Off / reduced motion: none; the marks
+ * and words say it all.
+ */
+:root[data-motion="full"] {
+  --motion-pop: gl-pop 130ms var(--ease-snap) both;
+  --motion-flip: gl-flip 380ms var(--ease-snap) both;
+  --motion-flip-stagger: 90ms;
+}
+:root[data-motion="subtle"] {
+  --motion-flip: gl-reveal 220ms ease-out both;
+  --motion-flip-stagger: 40ms;
+}
+
+@keyframes gl-pop {
+  from {
+    scale: 1.12;
+  }
+  to {
+    scale: 1;
+  }
+}
+
+@keyframes gl-flip {
+  from {
+    opacity: 0.4;
+    transform: perspective(240px) rotateX(-80deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility motion-pop {
+  animation: var(--motion-pop, none);
+}
+
+@utility motion-flip {
+  animation: var(--motion-flip, none);
+  animation-delay: calc(var(--motion-index, 0) * var(--motion-flip-stagger, 0ms));
 }
 
 /* "Off" means off: stop everything, including Tailwind's animate-* and transitions. */

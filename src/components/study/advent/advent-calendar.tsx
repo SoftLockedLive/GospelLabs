@@ -187,6 +187,7 @@ interface DoorProps {
   onLocked: () => void;
 }
 
+/** Doors have the puzzle tiles' depth: a heavier bottom edge, drawn with the border, never a shadow. */
 const FRAME = "relative block size-full rounded-xl [perspective:700px]";
 
 function Door({ door, art, big, opening, onOpen, onLocked }: DoorProps) {
@@ -206,7 +207,7 @@ function Door({ door, art, big, opening, onOpen, onLocked }: DoorProps) {
         onClick={onLocked}
         className={cn(
           FRAME,
-          "flex cursor-default flex-col items-center justify-center border bg-season/[0.06] text-subtle",
+          "flex cursor-default flex-col items-center justify-center border border-b-4 bg-season/[0.06] text-subtle",
           door.state === "empty" ? "border-dashed border-line-strong" : "border-season/25",
         )}
       >
@@ -239,7 +240,7 @@ function Door({ door, art, big, opening, onOpen, onLocked }: DoorProps) {
         data-door={door.day}
         data-state={door.state}
         onClick={(event) => onOpen(event, door, href)}
-        className={cn(FRAME, "group overflow-hidden border bg-surface-sunken", door.isToday ? "border-2 border-season" : "border-line")}
+        className={cn(FRAME, "group overflow-hidden border border-b-4 bg-surface-sunken", door.isToday ? "border-2 border-b-4 border-season" : "border-line-strong/60")}
       >
         {painting ?? <Star aria-hidden fill="currentColor" strokeWidth={1.5} className="absolute inset-0 m-auto size-5 text-season" />}
         <NumberTag day={door.day} big={big} />
@@ -263,13 +264,13 @@ function Door({ door, art, big, opening, onOpen, onLocked }: DoorProps) {
       className={cn(FRAME, "group")}
     >
       {/* The inside, seen as the door swings open: its painting. */}
-      <span aria-hidden className="absolute inset-0 overflow-hidden rounded-xl border border-line bg-surface-sunken">
+      <span aria-hidden className="absolute inset-0 overflow-hidden rounded-xl border border-b-4 border-line bg-surface-sunken">
         {painting}
       </span>
       <span
         style={opening !== null ? { transform: "rotateY(-105deg)", transitionDuration: `${opening}ms` } : undefined}
         className={cn(
-          "absolute inset-0 flex origin-left flex-col items-center justify-center rounded-xl border-2 border-season bg-surface text-season [backface-visibility:hidden]",
+          "absolute inset-0 flex origin-left flex-col items-center justify-center rounded-xl border-2 border-b-[5px] border-season bg-surface text-season [backface-visibility:hidden]",
           "transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-off:transition-none",
           "motion-on:group-hover:[transform:rotateY(-12deg)] motion-on:group-active:[transform:rotateY(-18deg)]",
         )}

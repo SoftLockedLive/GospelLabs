@@ -33,6 +33,7 @@ import { useToday } from "./use-today";
 import { PuzzleList } from "./history-view";
 import { ResumableGame } from "./resumable-game";
 import { ResultView } from "./result-view";
+import { PuzzleTypeMark } from "./puzzle-type";
 
 export interface DailyViewProps {
   puzzles: DailyPuzzle[];
@@ -124,7 +125,10 @@ function DailyFor({ date, later, today, puzzles, schedule, steps, results, showS
         </span>
         {formatLongDateKey(date)}
       </p>
-      <h1 className="text-title text-fg">{DAILY_TYPE_LABELS[puzzle.type]}</h1>
+      <h1 className="mt-1 flex items-center gap-3 text-title text-fg">
+        <PuzzleTypeMark type={puzzle.type} size="sm" />
+        {DAILY_TYPE_LABELS[puzzle.type]}
+      </h1>
       <p className="text-base text-muted">{puzzle.title}</p>
     </header>
   );

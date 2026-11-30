@@ -2,8 +2,8 @@
 
 /**
  * Verse detective (4.5): a paraphrase in plain words, then the real passage with a few phrases marked. Tap the
- * one the paraphrase says; a wrong tap rules that phrase out. The phrases are marked like the details in a See
- * Christ moment (a dotted underline), and are keyboard buttons that wrap with the verse.
+ * one the paraphrase says; a wrong tap rules that phrase out. The phrases are chips in the puzzle's tint on a
+ * solid base, like its tiles, and are keyboard buttons that wrap with the verse.
  */
 import { Check, X } from "lucide-react";
 import { Fragment, useRef, useState } from "react";
@@ -137,10 +137,13 @@ function PhraseButton({ text, status, disabled, onTap }: { text: string; status:
         if (!disabled) onTap();
       }}
       className={cn(
-        "rounded-[3px] px-0.5 py-0.5 [box-decoration-break:clone] underline underline-offset-[6px] [-webkit-box-decoration-break:clone]",
-        status === "open" && "cursor-pointer decoration-fg/70 decoration-dotted decoration-[1.5px] hover:bg-surface-raised",
+        // A marked phrase is a tappable chip that wraps with the verse: the puzzle's soft tint on a solid base
+        // in its tint (the same shape as a tile's), darker while pressed.
+        "rounded-md px-1 py-0.5 [box-decoration-break:clone] [-webkit-box-decoration-break:clone] select-none",
+        status === "open" &&
+          "cursor-pointer border-b-[3px] border-puzzle/70 bg-puzzle-soft transition-colors duration-150 [touch-action:manipulation] active:border-puzzle active:bg-puzzle/25 pointer-fine:hover:bg-puzzle/20",
         status === "ruled-out" && "text-subtle line-through decoration-line-strong decoration-1",
-        status === "found" && "bg-highlight text-highlight-fg decoration-highlight-line decoration-2",
+        status === "found" && "bg-highlight text-highlight-fg underline decoration-highlight-line decoration-2 underline-offset-[6px]",
       )}
     >
       {text}

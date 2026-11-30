@@ -74,7 +74,8 @@ export function LetterTile({ letter, mark, size = "md", index = 0 }: { letter?: 
         "relative inline-flex items-center justify-center rounded-lg font-semibold uppercase",
         // 36px on phones, so the grid and the keyboard fit on one screen.
         size === "sm" ? "size-7 text-xs" : "size-9 text-base sm:size-13 sm:text-xl",
-        mark ? cn(markClasses[mark], "motion-reveal") : letter ? "border-2 border-fg/70 bg-surface text-fg" : "border border-line-strong bg-surface",
+        // A guess's marks flip over one by one; a typed letter pops into its tile in the puzzle's tint.
+        mark ? cn(markClasses[mark], "motion-flip") : letter ? "motion-pop border-2 border-puzzle bg-surface text-fg" : "border-2 border-line-strong/70 bg-surface",
       )}
       style={mark ? ({ "--motion-index": index } as React.CSSProperties) : undefined}
     >

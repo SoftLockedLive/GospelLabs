@@ -12,6 +12,7 @@ import Link from "next/link";
 import type { DailyHomeContent } from "@/components/daily/daily-home-card";
 import { StreakLine, streakWords } from "@/components/daily/streak";
 import { useToday } from "@/components/daily/use-today";
+import { PuzzleTypeMark } from "@/components/daily/puzzle-type";
 import { ButtonLink, buttonClasses } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { daysBetween, localDateKey } from "@/domain/daily/date";
@@ -52,19 +53,34 @@ export function TodayPuzzle({ content, packs }: { content: DailyHomeContent; pac
 
   if (puzzle && !done) {
     return (
-      <Link href={dailyHref()} className={cn(CARD, "group flex flex-col hover:bg-surface-raised", season ? "border-season/60" : "border-line-strong")}>
-        <span className="flex items-center gap-2">
-          <span className="kicker text-muted">Today’s puzzle{number && ` · #${number}`}</span>
-          {season && <SeasonStar />}
-        </span>
-        <span className="mt-1.5 block font-serif text-[1.75rem] leading-[2.125rem] font-medium text-fg">{DAILY_TYPE_LABELS[puzzle.type]}</span>
-        <span className="mt-1 block text-[0.9375rem] text-muted">
-          {puzzle.title} · About {DAILY_TYPE_MINUTES[puzzle.type]} min
-        </span>
-        {streak && <span className="mt-3 block">{streak}</span>}
-        <span className={cn(buttonClasses({ size: "lg" }), "mt-5 w-full group-hover:bg-accent-strong")}>
-          {progress ? `Continue · ${progress}` : "Play"}
-          <ArrowRight aria-hidden />
+      // A tile (globals.css): the whole card is the link, and pressing it pushes it down onto its base, which wears
+      // the puzzle type's tint (the season's colour from December 1 to January 6).
+      <Link
+        href={dailyHref()}
+        data-puzzle-type={puzzle.type}
+        className={cn("tile group w-full max-w-xl", season && "[--tile-edge:color-mix(in_srgb,var(--season)_60%,var(--surface))]")}
+      >
+        <span className={cn("tile-face flex-col items-stretch p-5 sm:p-6", season && "border-season/60")}>
+          <span className="flex items-start gap-4">
+            <PuzzleTypeMark type={puzzle.type} className="mt-1" />
+            <span className="min-w-0 flex-1">
+              <span className="flex items-center gap-2">
+                <span className="kicker text-muted">Today’s puzzle{number && ` · #${number}`}</span>
+                {season && <SeasonStar />}
+              </span>
+              <span className="mt-0.5 block font-serif text-[1.75rem] leading-[2.125rem] font-medium text-fg">{DAILY_TYPE_LABELS[puzzle.type]}</span>
+              <span className="mt-1 block text-[0.9375rem] text-pretty text-muted">
+                {puzzle.title} · About {DAILY_TYPE_MINUTES[puzzle.type]} min
+              </span>
+            </span>
+          </span>
+          <span className="mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+            {streak ? <span className="block">{streak}</span> : <span aria-hidden />}
+            <span className={cn(buttonClasses({ size: "lg" }), "ml-auto min-w-32 border-b-4 border-accent-strong px-6 group-hover:bg-accent-strong")}>
+              {progress ? `Continue · ${progress}` : "Play"}
+              <ArrowRight aria-hidden />
+            </span>
+          </span>
         </span>
       </Link>
     );
@@ -81,7 +97,7 @@ export function TodayPuzzle({ content, packs }: { content: DailyHomeContent; pac
           </p>
           {streak && <span className="block">{streak}</span>}
           {more[0] && (
-            <ButtonLink href={puzzlesHref({ pack: more[0].pack.id, puzzle: more[0].puzzle.id })} size="lg" className="mt-4 w-full">
+            <ButtonLink href={puzzlesHref({ pack: more[0].pack.id, puzzle: more[0].puzzle.id })} size="lg" className="mt-4 w-full border-b-4 border-accent-strong">
               Keep playing
               <ArrowRight aria-hidden />
             </ButtonLink>

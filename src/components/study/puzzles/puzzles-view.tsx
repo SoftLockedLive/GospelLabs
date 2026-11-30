@@ -31,6 +31,7 @@ import { usePreferences } from "@/lib/preferences";
 import { dailyHistoryHref, puzzlesHref } from "@/lib/routes";
 import { useDailyResults, useExplorations } from "@/persistence/study-hooks";
 import { useExplorationRecord } from "../shared/use-exploration-record";
+import { PuzzleTypeMark } from "@/components/daily/puzzle-type";
 
 export interface PuzzlesViewProps {
   packs: PuzzlePack[];
@@ -186,7 +187,10 @@ function PackPuzzle({ pack, puzzle, steps }: { pack: PuzzlePack; puzzle: Puzzle;
       <p className="kicker text-muted">
         {pack.title} · {index + 1} of {pack.puzzles.length}
       </p>
-      <h1 className="text-title text-fg">{DAILY_TYPE_LABELS[puzzle.type]}</h1>
+      <h1 className="mt-1 flex items-center gap-3 text-title text-fg">
+        <PuzzleTypeMark type={puzzle.type} size="sm" />
+        {DAILY_TYPE_LABELS[puzzle.type]}
+      </h1>
       <p className="text-base text-muted">{puzzle.title}</p>
     </header>
   );

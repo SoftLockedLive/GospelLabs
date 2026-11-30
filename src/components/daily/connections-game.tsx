@@ -2,9 +2,9 @@
 
 /**
  * Groups of three (type id "connections", 4.5): nine tiles in a 3×3 grid. Pick three that belong together and
- * check them; a group found opens with its verse. Up to three mistakes. Its own look: the page's ink and paper,
- * a picked tile outlined in the accent with a check, a found group as a plain row with its verse. No game
- * colours: every state has a shape or an icon and words for screen readers too.
+ * check them; a group found opens with its verse. Up to three mistakes. The tiles are chunky tiles on a base in
+ * the type's tint (globals.css); a picked tile is pressed in and outlined in the accent with a check, a found
+ * group a plain row with its verse. Every state has a shape or an icon and words for screen readers too.
  */
 import { Check } from "lucide-react";
 import { useRef, useState } from "react";
@@ -13,7 +13,6 @@ import { Button } from "@/components/ui/button";
 import { checkGroup, groupById, MAX_MISTAKES, mistakes, revealConnections, startConnections, tilesLeft, type ConnectionsState } from "@/domain/daily/connections";
 import { CONNECTIONS_SHAPE, type ConnectionsPuzzle } from "@/domain/daily/schema";
 import type { PuzzleOutcome } from "@/domain/daily/who-am-i";
-import { cn } from "@/lib/cn";
 import { MistakeMarks } from "./marks";
 import { RevealButton } from "./reveal-button";
 import { useReportProgress } from "./use-progress";
@@ -101,13 +100,12 @@ export function ConnectionsGame({ puzzle, onFinish, confirmReveal = false, onMov
                     aria-pressed={on}
                     disabled={!!state.outcome}
                     onClick={() => toggle(tile.id)}
-                    className={cn(
-                      "motion-press relative flex min-h-16 w-full items-center justify-center rounded-lg px-1.5 py-2 text-center text-[0.9375rem] leading-tight font-semibold [overflow-wrap:anywhere] sm:min-h-20 sm:text-base",
-                      on ? "border-2 border-accent bg-accent-soft text-fg" : "border border-line-strong bg-surface text-fg hover:border-fg/60 hover:bg-surface-raised",
-                    )}
+                    className="tile w-full"
                   >
-                    {tile.text}
-                    {on && <Check aria-hidden className="absolute top-1 right-1 size-3.5 text-accent" strokeWidth={3} />}
+                    <span className="tile-face min-h-18 justify-center px-1 py-2 text-center text-[0.9375rem] leading-tight font-semibold [overflow-wrap:anywhere] sm:min-h-22 sm:text-base">
+                      {tile.text}
+                      {on && <Check aria-hidden className="absolute top-1 right-1 size-3.5 text-accent" strokeWidth={3} />}
+                    </span>
                   </button>
                 </li>
               );
@@ -156,9 +154,9 @@ export function ConnectionsGame({ puzzle, onFinish, confirmReveal = false, onMov
               if (!group) return null;
               const words = group.tileIds.map((tileId) => puzzle.content.tiles.find((tile) => tile.id === tileId)?.text ?? "");
               return (
-                <li key={id} className="motion-reveal flex flex-col gap-2 py-4">
+                <li key={id} className="motion-success flex flex-col gap-2 py-4">
                   <p className="flex items-start gap-2 font-semibold text-fg">
-                    <Check aria-hidden className="mt-0.5 size-5 shrink-0" />
+                    <Check aria-hidden className="mt-0.5 size-5 shrink-0 text-puzzle" strokeWidth={2.75} />
                     <span>
                       {group.label}
                       <span className="block font-normal text-muted">{words.join(" · ")}</span>

@@ -7,7 +7,7 @@
  * matters, an optional question to think about, "Save as a Discovery Card",
  * and one short step to keep going.
  */
-import { BookmarkPlus, Check, ChevronRight, Share2 } from "lucide-react";
+import { BookmarkPlus, Check, ChevronRight, Eye, Flame, Share2 } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ProvenanceLabel } from "@/components/study/shared/provenance";
@@ -65,7 +65,7 @@ export function ResultView({ puzzle, detail, number, mode, today, results, hasPu
   const primary = packLinks?.find((link) => link.primary);
   const otherLinks = packLinks?.filter((link) => !link.primary);
   return (
-    <div className="flex flex-col gap-8">
+    <div data-puzzle-type={puzzle.type} className="flex flex-col gap-8">
       <section aria-labelledby="result-heading" className="flex flex-col gap-4">
         {/* Revealed: no kicker, since the marks below already say "Answer shown…" (persona pass 2026-11-30). Groups of
             three say it in the heading instead. */}
@@ -202,9 +202,12 @@ function StreakHero({ results, today, hasPuzzle }: { results: readonly DailyResu
   if (days === 0) return <StreakLine results={results} today={today} hasPuzzle={hasPuzzle} />;
   return (
     <div data-daily-streak className="flex flex-wrap items-center gap-x-6 gap-y-3">
-      <p className="flex items-baseline gap-0.5 text-fg">
-        <span className="font-serif text-[2.5rem] leading-none font-medium tabular-nums">{days}</span>
-        <span className="text-base font-semibold">-day streak</span>
+      <p className="flex items-center gap-2 text-fg">
+        <Flame aria-hidden className="motion-success size-8 shrink-0 text-puzzle" fill="currentColor" fillOpacity={0.18} strokeWidth={2} />
+        <span className="flex items-baseline gap-0.5">
+          <span className="font-serif text-[2.75rem] leading-none font-medium tabular-nums">{days}</span>
+          <span className="text-base font-semibold">-day streak</span>
+        </span>
       </p>
       <WeekLights results={results} today={today} hasPuzzle={hasPuzzle} />
     </div>
@@ -262,7 +265,16 @@ function ResultMarks({ puzzle, detail }: { puzzle: Puzzle; detail: ResultDetail 
     );
   }
   const words = resultWords(puzzle.type, detail);
-  return words ? <p className="motion-reveal text-lg font-semibold text-fg">{words}</p> : null;
+  if (!words) return null;
+  const solved = detail.outcome === "solved";
+  return (
+    <p className="motion-reveal flex items-center gap-2.5 text-lg font-semibold text-fg">
+      <span aria-hidden className="inline-flex size-8 shrink-0 items-center justify-center rounded-full border-2 border-puzzle/30 bg-puzzle-soft text-puzzle">
+        {solved ? <Check className="size-4.5" strokeWidth={3} /> : <Eye className="size-4.5" strokeWidth={2.5} />}
+      </span>
+      {words}
+    </p>
+  );
 }
 
 function SaveCard({ puzzle, origin }: { puzzle: Puzzle; origin: PuzzleCardOrigin }) {

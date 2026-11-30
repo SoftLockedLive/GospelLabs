@@ -39,7 +39,16 @@ function celebrate() {
   }
 }
 
-export function PuzzleGame({ puzzle, onFinish: report, confirmReveal, onMove, initial, onProgress }: PuzzleGameProps) {
+/** Every game sits in its type's tint (data-puzzle-type), for its tiles' bases and marks. */
+export function PuzzleGame(props: PuzzleGameProps) {
+  return (
+    <div data-puzzle-type={props.puzzle.type} className="contents">
+      <Game {...props} />
+    </div>
+  );
+}
+
+function Game({ puzzle, onFinish: report, confirmReveal, onMove, initial, onProgress }: PuzzleGameProps) {
   const shared = { confirmReveal, onMove, onProgress };
   const onFinish = (detail: ResultDetail) => {
     if (detail.outcome === "solved") celebrate();

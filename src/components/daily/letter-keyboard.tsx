@@ -8,7 +8,7 @@
 import { CornerDownLeft, Delete } from "lucide-react";
 import type { LetterMark } from "@/domain/daily/verse-wordle";
 import { cn } from "@/lib/cn";
-import { MARK_WORDS, markClasses } from "./marks";
+import { MARK_WORDS } from "./marks";
 
 const ROWS = ["qwertyuiop", "asdfghjkl", "zxcvbnm"] as const;
 
@@ -20,25 +20,35 @@ interface LetterKeyboardProps {
   disabled?: boolean;
 }
 
-const keyBase =
-  "motion-press flex h-11 min-w-0 flex-1 items-center justify-center rounded-lg text-base font-semibold uppercase select-none disabled:opacity-45 sm:h-13";
+/** Keys are tiles (globals.css) with a shallower base. */
+const keyBase = "tile h-12 min-w-0 flex-1 rounded-lg [--tile-depth:3px] disabled:opacity-45 sm:h-14";
+const faceBase = "tile-face justify-center [--tile-line:var(--line-strong)] text-base font-semibold uppercase select-none";
+
+/** A marked key's face: the same marks as the tiles, as fills that sit over the key's base. */
+const keyMarkClasses: Record<LetterMark, string> = {
+  correct: "border-fg [--tile-bg:var(--fg)] text-canvas",
+  present: "border-dashed border-amber [--tile-tint:var(--amber-soft)] text-fg",
+  absent: "border-line [--tile-bg:var(--surface-sunken)] text-subtle",
+};
 
 export function LetterKeyboard({ marks, onLetter, onEnter, onBackspace, disabled }: LetterKeyboardProps) {
   return (
-    <div role="group" aria-label="Keyboard" className="flex w-full max-w-lg flex-col gap-1.5 self-center">
+    <div role="group" aria-label="Keyboard" className="flex w-full max-w-lg flex-col gap-2 self-center">
       {ROWS.map((row, rowIndex) => (
-        <div key={row} className={cn("flex gap-1", rowIndex === 1 && "px-[5%]")}>
+        <div key={row} className={cn("flex gap-1.5", rowIndex === 1 && "px-[5%]")}>
           {rowIndex === 2 && (
             <button
               type="button"
               onClick={onEnter}
               disabled={disabled}
               aria-label="Enter guess"
-              className={cn(keyBase, "flex-[1.6] border border-line-strong bg-surface text-sm normal-case")}
+              className={cn(keyBase, "flex-[1.6]")}
             >
-              <CornerDownLeft aria-hidden className="size-4 sm:hidden" />
-              <span aria-hidden className="hidden sm:inline">
-                Enter
+              <span className={cn(faceBase, "text-sm normal-case")}>
+                <CornerDownLeft aria-hidden className="size-4 sm:hidden" />
+                <span aria-hidden className="hidden sm:inline">
+                  Enter
+                </span>
               </span>
             </button>
           )}
@@ -51,15 +61,17 @@ export function LetterKeyboard({ marks, onLetter, onEnter, onBackspace, disabled
                 onClick={() => onLetter(letter)}
                 disabled={disabled}
                 aria-label={mark ? `${letter.toUpperCase()}, ${MARK_WORDS[mark]}` : letter.toUpperCase()}
-                className={cn(keyBase, mark ? markClasses[mark] : "border border-line-strong bg-surface text-fg hover:bg-surface-raised")}
+                className={keyBase}
               >
-                {letter}
+                <span className={cn(faceBase, mark && keyMarkClasses[mark])}>{letter}</span>
               </button>
             );
           })}
           {rowIndex === 2 && (
-            <button type="button" onClick={onBackspace} disabled={disabled} aria-label="Delete letter" className={cn(keyBase, "flex-[1.6] border border-line-strong bg-surface")}>
-              <Delete aria-hidden className="size-5" />
+            <button type="button" onClick={onBackspace} disabled={disabled} aria-label="Delete letter" className={cn(keyBase, "flex-[1.6]")}>
+              <span className={faceBase}>
+                <Delete aria-hidden className="size-5" />
+              </span>
             </button>
           )}
         </div>
