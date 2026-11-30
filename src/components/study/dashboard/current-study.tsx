@@ -10,6 +10,7 @@ import type { StudyPositionSummary, Suggestion } from "@/domain/study/suggestion
 import type { StudyProgress } from "@/domain/study/user-data";
 import { investigateHref, personalStudyHref, resumeInvestigationHref, studyInvestigationHref } from "@/lib/routes";
 import type { InvestigationSummary } from "./types";
+import { StudyLength } from "@/components/ui/study-length";
 
 export type StudyFocus =
   | { kind: "loading" }
@@ -100,12 +101,7 @@ function StartStudy({ suggestion }: { suggestion: Suggestion }) {
   return (
     <StudyRow href={studyInvestigationHref(investigation.id)} kicker="Up next" title={investigation.title} art={investigation.id} action="Start this study">
       <span className="mt-0.5 block text-sm text-muted">
-        <span className="sr-only">Time: </span>About {investigation.estimatedMinutes} min
-        <span aria-hidden className="mx-1.5">
-          ·
-        </span>
-        <span className="sr-only">, </span>
-        {steps} {steps === 1 ? "step" : "steps"}
+        <StudyLength minutes={investigation.estimatedMinutes} steps={steps} />
       </span>
     </StudyRow>
   );

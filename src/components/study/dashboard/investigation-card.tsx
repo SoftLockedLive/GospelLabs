@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import { ArtImage } from "@/components/ui/art-image";
 import type { Suggestion } from "@/domain/study/suggestions";
 import { studyInvestigationHref } from "@/lib/routes";
+import { StudyLength } from "@/components/ui/study-length";
 
 /**
  * A suggested investigation: a row with a small square of its painting (4.5: rows at every size, since studies sit
@@ -33,12 +34,7 @@ export function InvestigationCard({ suggestion, index = 0 }: { suggestion: Sugge
         </h3>
         <p className="mt-1 line-clamp-2 font-serif text-[0.9375rem] leading-relaxed text-muted italic">{investigation.question}</p>
         <p className="mt-1.5 text-[13px] text-muted">
-          <span className="sr-only">Time: </span>About {investigation.estimatedMinutes} min
-          <span aria-hidden className="mx-1.5">
-            ·
-          </span>
-          <span className="sr-only">, </span>
-          {steps} {steps === 1 ? "step" : "steps"}
+          <StudyLength minutes={investigation.estimatedMinutes} steps={steps} />
         </p>
       </div>
     </article>

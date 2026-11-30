@@ -15,6 +15,7 @@ import { formatDate } from "@/lib/format";
 import { studyInvestigationHref } from "@/lib/routes";
 import { useStudyProgressList } from "@/persistence/study-hooks";
 import { libraryStatus, type InvestigationSummary, type LibraryStatus } from "./library";
+import { StudyLength } from "@/components/ui/study-length";
 
 export function InvestigationLibrary({ items }: { items: readonly InvestigationSummary[] }) {
   const progress = useStudyProgressList();
@@ -82,12 +83,7 @@ function LibraryCard({ item, status, index }: { item: InvestigationSummary; stat
         <p className="mt-2 text-base leading-relaxed text-muted">{item.hook}</p>
         <div className="mt-auto flex flex-col gap-3 pt-5">
           <p className="text-sm text-muted">
-            About {item.estimatedMinutes} min
-            <span aria-hidden className="mx-1.5">
-              ·
-            </span>
-            <span className="sr-only">, </span>
-            {steps} {steps === 1 ? "step" : "steps"}
+            <StudyLength minutes={item.estimatedMinutes} steps={steps} />
           </p>
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3">
             <StatusText status={status} />
