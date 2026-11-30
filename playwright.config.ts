@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { defineConfig, devices, type Project } from "@playwright/test";
 
-const PORT = 3210;
+const PORT = Number(process.env.E2E_PORT ?? 3210);
 /** The release being tested (package.json; see docs/VERSIONING.md). */
 const RELEASE = (JSON.parse(readFileSync(join(__dirname, "package.json"), "utf8")) as { version: string }).version;
 
