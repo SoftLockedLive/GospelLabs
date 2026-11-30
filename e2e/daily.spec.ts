@@ -6,12 +6,13 @@
  * and a backup round trip. The clock is set for each test, since which
  * puzzle is today's depends on the date.
  */
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import type { DailyResult } from "@/domain/daily/results";
 import type { DailyPuzzle, VerseWordlePuzzle, WhoAmIPuzzle } from "@/domain/daily/schema";
 import type { DiscoveryCard } from "@/domain/study/user-data";
 import { DAILY_CONTENT } from "@/lib/daily-content";
+import { BACKUP_FROM_3_0 } from "@/persistence/legacy-fixtures";
 import { expectNoScoring, expectStored, readStore } from "./study-helpers";
 
 const puzzleOn = <T extends DailyPuzzle>(date: string) => {
@@ -113,6 +114,8 @@ test("Missing word: marks every letter with a shape and words, opens a verse per
   await page.keyboard.type("stair");
   await page.keyboard.press("Enter");
   await expect(main(page)).toContainText("Not yet. One more verse is open.");
+  // The live message says the marks too, in a few words.
+  await expect(main(page)).toContainText("S elsewhere, T elsewhere, A no, I no, R elsewhere. Not yet.");
   await expect(passage.locator("[data-verse]")).toHaveCount(2);
   await expect(passage.locator(`[data-verse="${puzzle.content.reveal[0]}"]`)).toBeVisible();
   // Each tile says what it means; nothing rests on colour.
@@ -241,4 +244,60 @@ test("daily results survive export, delete everything, and import", async ({ pag
   await dialog.getByRole("button", { name: "Import", exact: true }).click();
   await expect(page.getByRole("list", { name: "Saved on this device" })).toContainText("1 daily puzzle result");
   expect(await readStore<DailyResult>(page, "dailyResults")).toEqual(before);
+});
+
+test("on today's puzzle, Show me the answer asks once more before ending it", async ({ page }) => {
+  await openOn(page, "2026-12-01");
+  await main(page).getByRole("button", { name: "Show me the answer" }).click();
+  const ask = main(page).getByRole("group", { name: "Show the answer?" });
+  await expect(ask).toContainText("This ends today’s puzzle.");
+  await ask.getByRole("button", { name: "Keep trying" }).click();
+  await expect(main(page).getByRole("region", { name: "Your answer" })).toBeVisible();
+  expect(await readStore<DailyResult>(page, "dailyResults")).toEqual([]);
+
+  await main(page).getByRole("button", { name: "Show me the answer" }).click();
+  await main(page).getByRole("group", { name: "Show the answer?" }).getByRole("button", { name: "Show the answer" }).click();
+  await expect(main(page)).toContainText("Here’s the answer");
+  await expectStored<DailyResult>(page, "dailyResults", (records) => records[0]?.outcome === "revealed");
+});
+
+test("an app left open moves on to the new day when shown again, but never under a game in progress", async ({ page }) => {
+  const showAgain = () => page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+  // Home, resumed the next morning: the new day's puzzle.
+  await openOn(page, "2026-12-01", "/");
+  await expect(main(page).getByRole("link", { name: /^Today’s puzzle · #2/ })).toBeVisible();
+  await page.clock.setFixedTime(at("2026-12-02", "07:00:00"));
+  await showAgain();
+  await expect(main(page).getByRole("link", { name: /^Today’s puzzle · #3/ })).toBeVisible();
+
+  // /daily opened yesterday and not played: the new day's puzzle.
+  await openOn(page, "2026-12-01");
+  await expect(main(page)).toContainText("Tuesday, December 1");
+  await page.clock.setFixedTime(at("2026-12-02", "07:00:00"));
+  await showAgain();
+  await expect(main(page)).toContainText("Wednesday, December 2");
+
+  // A game in progress keeps its date until it's done, and is saved for that date.
+  const puzzle = puzzleOn<WhoAmIPuzzle>("2026-12-01");
+  await openOn(page, "2026-12-01", "/daily", "23:00:00");
+  const wrong = puzzle.content.options.find((option) => option.id !== puzzle.answer.optionId)!;
+  await options(page).getByRole("button", { name: wrong.text, exact: true }).click();
+  await page.clock.setFixedTime(at("2026-12-02", "07:00:00"));
+  await showAgain();
+  await expect(main(page)).toContainText("Tuesday, December 1");
+  await playWhoAmI(page, puzzle, { wrongFirst: false });
+  await expectStored<DailyResult>(page, "dailyResults", (records) => records.length === 1 && records[0].date === "2026-12-01");
+});
+
+test("replacing with a backup that has no puzzle history says the past puzzles will be cleared", async ({ page }, testInfo) => {
+  await openOn(page, "2026-12-01");
+  await playWhoAmI(page, puzzleOn("2026-12-01"));
+  await expect(main(page).getByRole("heading", { level: 2, name: "Zacchaeus" })).toBeVisible();
+  await page.goto("/settings/data");
+  const path = testInfo.outputPath("from-3.0.json");
+  writeFileSync(path, BACKUP_FROM_3_0);
+  await page.locator('input[type="file"]').setInputFiles(path);
+  const dialog = page.getByRole("dialog", { name: "Import backup" });
+  await dialog.getByText("Replace all my data").click();
+  await expect(dialog).toContainText("This backup has no daily puzzle history, so your past puzzle results will be cleared.");
 });

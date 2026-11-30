@@ -295,6 +295,15 @@ describe("streak", () => {
     expect(currentStreak(run("2026-12-01", 3), "2026-12-06").days).toBe(0);
   });
 
+  it("covers missing the same weekday every week (one grace day per 7 days)", () => {
+    // Never on Sundays: Dec 6, 13, 20, 27 missed, every other day from Nov 30 to Dec 28 played.
+    const played = run("2026-11-30", 29).filter((date) => weekdayOf(date) !== "sunday");
+    expect(currentStreak(played, "2026-12-28")).toEqual({ days: 25, graceDays: 4, playedToday: true });
+    // Two misses six days apart still start it again.
+    const closer = run("2026-11-30", 14).filter((date) => date !== "2026-12-02" && date !== "2026-12-08");
+    expect(currentStreak(closer, "2026-12-13").days).toBe(5);
+  });
+
   it("covers missed days more than a week apart", () => {
     // Missed Dec 4 and Dec 12.
     const played = [...run("2026-12-01", 3), ...run("2026-12-05", 7), ...run("2026-12-13", 2)];

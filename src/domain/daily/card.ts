@@ -6,7 +6,7 @@
  */
 import { snapshotSource } from "../study/cards/common";
 import type { Source } from "../study/content-schema";
-import type { DiscoveryCard } from "../study/user-data";
+import { DISCOVERY_DATA_VERSION, type DiscoveryCard } from "../study/user-data";
 import type { DailyPuzzle } from "./schema";
 import { answerOption } from "./who-am-i";
 
@@ -28,6 +28,8 @@ export function dailyDiscoveryCard({ puzzle, id, now }: { puzzle: DailyPuzzle; i
   const at = now.toISOString();
   return {
     id,
+    // Stamped 2 so versions before 4.0, which don't know the "daily" origin, keep it as stored (see user-data.ts).
+    dataVersion: DISCOVERY_DATA_VERSION,
     createdAt: at,
     updatedAt: at,
     origin: { kind: "daily", contentId: puzzle.id },

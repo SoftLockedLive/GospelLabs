@@ -6,7 +6,6 @@
  * guess opens one more verse of the passage around it.
  */
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Button } from "@/components/ui/button";
 import type { VerseWordlePuzzle } from "@/domain/daily/schema";
 import {
   blankedVerse,
@@ -19,16 +18,22 @@ import {
   startWordle,
   submitGuess,
   WORD_LENGTH,
+  type LetterMark,
   type WordleState,
 } from "@/domain/daily/verse-wordle";
 import type { PuzzleOutcome } from "@/domain/daily/who-am-i";
 import { cn } from "@/lib/cn";
 import { GuessGrid } from "./marks";
+import { RevealButton } from "./reveal-button";
 import { LetterKeyboard } from "./letter-keyboard";
 
 interface VerseWordleGameProps {
   puzzle: VerseWordlePuzzle;
   onFinish: (state: WordleState, outcome: PuzzleOutcome) => void;
+  /** Today's puzzle: "Show me the answer" asks once more, since it ends the day's puzzle. */
+  confirmReveal?: boolean;
+  /** Called on every move (a guess, a clue, a letter), so the page can keep this puzzle's date. */
+  onMove?: () => void;
 }
 
 const REASONS = {
@@ -37,7 +42,7 @@ const REASONS = {
   over: "",
 } as const;
 
-export function VerseWordleGame({ puzzle, onFinish }: VerseWordleGameProps) {
+export function VerseWordleGame({ puzzle, onFinish, confirmReveal = false, onMove }: VerseWordleGameProps) {
   const [state, setState] = useState<WordleState>(startWordle);
   const [typed, setTyped] = useState("");
   const [message, setMessage] = useState("");
@@ -63,18 +68,22 @@ export function VerseWordleGame({ puzzle, onFinish }: VerseWordleGameProps) {
       setMessage(REASONS[result.reason]);
       return;
     }
+    onMove?.();
     setState(result.state);
     setTyped("");
+    // Screen readers hear the marks too, briefly: "T right, R no, U elsewhere…".
+    const said = describeMarks(result.state.guesses[result.state.guesses.length - 1], result.marks);
     if (result.correct) setMessage("You found it.");
-    else if (result.state.outcome) setMessage("That was the last guess.");
-    else setMessage(left - 1 === 1 ? "Not yet. One more verse is open, and one guess is left." : "Not yet. One more verse is open.");
+    else if (result.state.outcome) setMessage(`${said}. That was the last guess.`);
+    else setMessage(left - 1 === 1 ? `${said}. Not yet. One more verse is open, and one guess is left.` : `${said}. Not yet. One more verse is open.`);
     if (result.state.outcome) finish(result.state);
-  }, [finish, left, puzzle, state, typed]);
+  }, [finish, left, onMove, puzzle, state, typed]);
 
   const type = useCallback((letter: string) => {
+    onMove?.();
     setMessage("");
     setTyped((current) => normalizeGuess(current + letter));
-  }, []);
+  }, [onMove]);
   const backspace = useCallback(() => setTyped((current) => current.slice(0, -1)), []);
 
   // A real keyboard types too, unless the learner is typing somewhere else.
@@ -122,20 +131,24 @@ export function VerseWordleGame({ puzzle, onFinish }: VerseWordleGameProps) {
 
       <LetterKeyboard marks={keyboardMarks(state.guesses, word)} onLetter={type} onEnter={enter} onBackspace={backspace} disabled={!!state.outcome} />
 
-      <Button
-        variant="ghost"
+      <RevealButton
+        confirm={confirmReveal}
         className="self-center"
-        onClick={() => {
+        onReveal={() => {
           const next = revealWordle(state);
           setState(next);
           finish(next);
         }}
-      >
-        Show me the answer
-      </Button>
+      />
     </div>
   );
 }
+
+const SHORT_MARKS: Record<LetterMark, string> = { correct: "right", present: "elsewhere", absent: "no" };
+
+/** A guess's marks in a few words, for the live region: "T right, R no, U elsewhere, S right, T right". */
+export const describeMarks = (guess: string, marks: readonly LetterMark[]) =>
+  [...guess].map((letter, i) => `${letter.toUpperCase()} ${SHORT_MARKS[marks[i]]}`).join(", ");
 
 /** The verse with the hidden word as five slots, filled in as the learner types. */
 function BlankedText({ text, word, typed }: { text: string; word: string; typed: string }) {

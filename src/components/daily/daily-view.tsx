@@ -10,7 +10,6 @@ import { CalendarDays } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { puzzleSummary } from "@/domain/daily/card";
-import { useClientDate } from "@/components/study/dashboard/use-client-date";
 import { ButtonLink } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Skeleton, SkeletonText } from "@/components/ui/skeleton";
@@ -26,6 +25,7 @@ import { connectHref, dailyHistoryHref } from "@/lib/routes";
 import { useDailyResults } from "@/persistence/study-hooks";
 import { toStorageError } from "@/persistence/storage-errors";
 import { saveDailyResult } from "./daily-storage";
+import { useToday } from "./use-today";
 import { PuzzleList } from "./history-view";
 import { ResultView, type ResultDetail } from "./result-view";
 import { VerseWordleGame } from "./verse-wordle-game";
@@ -44,13 +44,19 @@ function targetDate(puzzles: readonly DailyPuzzle[], today: DateKey, params: URL
 }
 
 export function DailyView({ puzzles, schedule, steps }: DailyViewProps) {
-  const now = useClientDate();
+  const now = useToday();
   const params = useSearchParams();
   const results = useDailyResults();
   const { hideStreak } = usePreferences();
+  // Today's date moves on when the app is resumed on a new day, but never under a game in progress:
+  // the date stays pinned from the first move until the puzzle ends.
+  const fresh = now ? localDateKey(now) : null;
+  const [pinned, setPinned] = useState<DateKey | null>(null);
+  const [busy, setBusy] = useState(false);
+  if (fresh && fresh !== pinned && (!busy || pinned === null)) setPinned(fresh);
 
-  if (!now || results.status === "loading") return <DailyLoading />;
-  const today = localDateKey(now);
+  if (!fresh || results.status === "loading") return <DailyLoading />;
+  const today = pinned ?? fresh;
   const date = targetDate(puzzles, today, params);
   const stored = results.status === "ready" ? results.value.records : [];
   return (
@@ -65,6 +71,7 @@ export function DailyView({ puzzles, schedule, steps }: DailyViewProps) {
       results={stored}
       showStreak={!hideStreak}
       storageError={results.status === "error" ? results.error.message : undefined}
+      onBusy={setBusy}
     />
   );
 }
@@ -75,9 +82,11 @@ interface DailyForProps extends DailyViewProps {
   results: DailyResult[];
   showStreak: boolean;
   storageError?: string;
+  /** True from the first move until the puzzle ends, so the page keeps this date meanwhile. */
+  onBusy: (busy: boolean) => void;
 }
 
-function DailyFor({ date, today, puzzles, schedule, steps, results, showStreak, storageError }: DailyForProps) {
+function DailyFor({ date, today, puzzles, schedule, steps, results, showStreak, storageError, onBusy }: DailyForProps) {
   const [startedAt] = useState(() => new Date());
   const [practice, setPractice] = useState<{ round: number; detail?: ResultDetail }>({ round: 0 });
   const [justSaved, setJustSaved] = useState<DailyResult | null>(null);
@@ -93,6 +102,7 @@ function DailyFor({ date, today, puzzles, schedule, steps, results, showStreak, 
   const next = keepGoing(puzzle, steps);
 
   function finish(detail: ResultDetail, record: DailyResult) {
+    onBusy(false);
     if (!isToday) {
       setPractice((current) => ({ ...current, detail }));
       return;
@@ -162,6 +172,8 @@ function DailyFor({ date, today, puzzles, schedule, steps, results, showStreak, 
         <WhoAmIGame
           key={practice.round}
           puzzle={puzzle}
+          confirmReveal={isToday}
+          onMove={() => onBusy(true)}
           onFinish={(state, outcome) => {
             const record = whoAmIResult({ ...input, completedAt: new Date() }, state, outcome);
             finish({ outcome, cluesUsed: record.cluesUsed, clueCount: record.clueCount }, record);
@@ -171,6 +183,8 @@ function DailyFor({ date, today, puzzles, schedule, steps, results, showStreak, 
         <VerseWordleGame
           key={practice.round}
           puzzle={puzzle}
+          confirmReveal={isToday}
+          onMove={() => onBusy(true)}
           onFinish={(state, outcome) => {
             const record = wordleResult({ ...input, completedAt: new Date() }, state, outcome);
             finish({ outcome, guesses: state.guesses, marks: state.guesses.map((guess) => encodeMarks(markGuess(guess, puzzle.answer.word))) }, record);

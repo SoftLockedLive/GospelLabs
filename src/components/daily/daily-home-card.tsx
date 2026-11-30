@@ -16,6 +16,7 @@ import { usePreferences } from "@/lib/preferences";
 import { dailyHistoryHref, dailyHref } from "@/lib/routes";
 import { useDailyResults } from "@/persistence/study-hooks";
 import { StreakLine } from "./streak";
+import { useToday } from "./use-today";
 
 export interface DailyHomeContent {
   /** Puzzle summaries without answers: the Home page never needs them. */
@@ -23,7 +24,9 @@ export interface DailyHomeContent {
   schedule: Pick<DailySchedule, "startDate">;
 }
 
-export function DailyHomeCard({ content, now }: { content: DailyHomeContent; now: Date | null }) {
+/** Follows useToday, so a resumed app moves on to the new day's puzzle. */
+export function DailyHomeCard({ content }: { content: DailyHomeContent }) {
+  const now = useToday();
   const results = useDailyResults();
   const { hideStreak } = usePreferences();
   if (!now || content.puzzles.length === 0) return null;

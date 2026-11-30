@@ -5,9 +5,11 @@
  */
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { RECORD_DATA_VERSION, type Investigation } from "@/domain/investigation";
-import { STUDY_DATA_VERSION } from "@/domain/study/user-data";
+import { z } from "zod";
+import { discoveryCardSchema, STUDY_DATA_VERSION } from "@/domain/study/user-data";
+import { createStudyRepository } from "./study-repository";
 import { richInvestigation } from "@/domain/test-fixtures";
-import { parseBackup, serializeBackup, STUDY_KINDS, type ParsedBackup, type StudyData, type StudyKind } from "./backup";
+import { describeStored, parseBackup, planRecords, RECORD_RULES, serializeBackup, STUDY_KINDS, type ParsedBackup, type StudyData, type StudyKind } from "./backup";
 import type { GospelLabsDatabase } from "./db";
 import {
   BACKUP_FROM_1_0,
@@ -316,8 +318,9 @@ describe.each(STUDY_KINDS.filter((kind) => kind !== "daily"))("merging %s", (kin
 
   it("never replaces a stored record saved by a newer version, even one it can't read", async () => {
     const { db, repository } = createTestRepository();
-    const readable = { ...base(), dataVersion: STUDY_DATA_VERSION + 1 };
-    const unreadable = { id: "unreadable-future", dataVersion: STUDY_DATA_VERSION + 1 };
+    const newer = RECORD_RULES[kind].dataVersion + 1;
+    const readable = { ...base(), dataVersion: newer };
+    const unreadable = { id: "unreadable-future", dataVersion: newer };
     await putRaw(db, table, [readable, unreadable]);
     const summary = await repository.importBackup(
       { investigations: [], study: { [kind]: [edited("2030-01-01T00:00:00.000Z"), { ...base(), id: "unreadable-future", updatedAt: "2030-01-01T00:00:00.000Z" }] } },
@@ -512,5 +515,47 @@ describe("counting", () => {
       journal: 2,
       daily: 2,
     });
+  });
+});
+
+describe("Discovery Cards from a daily puzzle", () => {
+  // As 3.x defines a card: the same schema, without the "daily" origin (and STUDY_DATA_VERSION 1).
+  const discoveryCardSchemaIn3x = discoveryCardSchema.safeExtend({
+    origin: discoveryCardSchema.shape.origin.safeExtend({ kind: z.enum(["investigation", "passage", "attribute", "connect"]) }),
+  });
+  const VERSION_IN_3X = 1;
+  const dailyCard = () => ({
+    ...structuredClone(STUDY_FROM_2_0.discoveries[0]),
+    id: "daily-card",
+    origin: { kind: "daily", contentId: "zacchaeus" },
+  });
+
+  it("are saved stamped 2, and other cards still 1", async () => {
+    const { db } = createTestRepository();
+    const study = createStudyRepository(db);
+    await study.discoveries.put(dailyCard() as never);
+    await study.discoveries.put(structuredClone(STUDY_FROM_2_0.discoveries[0]) as never);
+    expect((await db.discoveries.get("daily-card"))?.dataVersion).toBe(2);
+    expect((await db.discoveries.get(STUDY_FROM_2_0.discoveries[0].id))?.dataVersion).toBe(1);
+    // 4.0 reads and edits them like any card.
+    expect((await study.discoveries.list()).records).toHaveLength(2);
+    await study.discoveries.put({ ...(await study.discoveries.get("daily-card"))!, notes: "Edited" });
+  });
+
+  it("are, to a 3.x tab, from a newer version: exported as stored and never overwritten, so a later restore keeps them", async () => {
+    const { db } = createTestRepository();
+    await createStudyRepository(db).discoveries.put(dailyCard() as never);
+    const [stored] = await db.discoveries.toArray();
+    // 3.x can't read the card…
+    expect(discoveryCardSchemaIn3x.safeParse(stored).success).toBe(false);
+    // …but sees it's from a newer version, so its export keeps it exactly (full-backup.ts) instead of
+    // dropping it as damaged, and its merge never replaces it (planRecords).
+    expect(describeStored(stored, false, VERSION_IN_3X)).toMatchObject({ readable: false, newer: true });
+    const plan = planRecords([describeStored(stored, false, VERSION_IN_3X)], [{ ...stored, notes: "From 3.x", updatedAt: "2030-01-01T00:00:00.000Z" }], "merge");
+    expect(plan).toMatchObject({ toWrite: [], kept: 1 });
+    // And 4.0 restores that export with the card intact.
+    const { repository } = createTestRepository();
+    await repository.importBackup({ investigations: [], study: { discoveries: [stored] } }, "replace");
+    expect((await repository.exportBackup(EXPORTED_AT)).backup.study.discoveries).toEqual([stored]);
   });
 });

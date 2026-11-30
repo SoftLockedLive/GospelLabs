@@ -61,7 +61,9 @@ import { DAILY_DATA_VERSION, dailyResultSchema, type DailyResult } from "@/domai
 import { investigationSchema, RECORD_DATA_VERSION, type Investigation } from "@/domain/investigation";
 import { journalEntrySchema, type JournalEntry } from "@/domain/study/journal";
 import {
+  DISCOVERY_DATA_VERSION,
   discoveryCardSchema,
+  discoveryDataVersion,
   explorationSchema,
   personalConnectionSchema,
   STUDY_DATA_VERSION,
@@ -167,10 +169,11 @@ export function countContents(contents: { investigations: readonly unknown[]; st
  * How each kind is validated, the record format this version writes for it, and which copy a merge keeps
  * when both sides have a record ("newest": the one updated most recently; "first": the one completed first).
  */
-export const RECORD_RULES: Record<DataKind, { schema: z.ZodType; dataVersion: number; merge?: MergeRule }> = {
+export const RECORD_RULES: Record<DataKind, { schema: z.ZodType; dataVersion: number; merge?: MergeRule; stamp?: (record: never) => number }> = {
   investigations: { schema: investigationSchema, dataVersion: RECORD_DATA_VERSION },
   progress: { schema: studyProgressSchema, dataVersion: STUDY_DATA_VERSION },
-  discoveries: { schema: discoveryCardSchema, dataVersion: STUDY_DATA_VERSION },
+  // Cards from a daily puzzle are stamped 2 (see discoveryDataVersion); this version reads both.
+  discoveries: { schema: discoveryCardSchema, dataVersion: DISCOVERY_DATA_VERSION, stamp: discoveryDataVersion as (record: never) => number },
   personalConnections: { schema: personalConnectionSchema, dataVersion: STUDY_DATA_VERSION },
   explorations: { schema: explorationSchema, dataVersion: STUDY_DATA_VERSION },
   journal: { schema: journalEntrySchema, dataVersion: STUDY_DATA_VERSION },

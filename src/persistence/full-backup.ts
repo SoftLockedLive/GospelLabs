@@ -153,11 +153,11 @@ const NEWER_IN_BACKUP =
  * that don't use it.)
  */
 function prepare(kind: DataKind, record: unknown): Stamped {
-  const { schema, dataVersion } = RECORD_RULES[kind];
+  const { schema, dataVersion, stamp } = RECORD_RULES[kind];
   if (isNewerStamp(record, dataVersion)) throw new StorageError("invalid-data", { message: NEWER_IN_BACKUP });
   const result = schema.safeParse(record);
   if (!result.success) throw new StorageError("invalid-data", { cause: result.error });
-  return { ...(result.data as Stamped), dataVersion };
+  return { ...(result.data as Stamped), dataVersion: stamp ? stamp(result.data as never) : dataVersion };
 }
 
 function prepareAll(contents: BackupContents): Record<DataKind, Stamped[]> {

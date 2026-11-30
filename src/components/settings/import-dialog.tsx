@@ -333,6 +333,9 @@ export function ImportDialog({ pending, onClose, onImported }: ImportDialogProps
                 </strong>{" "}
                 {describeCounts(removed)}. Anything you haven&rsquo;t exported will be lost.
               </p>
+              {removed.daily > 0 && previews && previews.replace.kinds.daily.added === 0 && (
+                <p className="text-sm text-fg">This backup has no daily puzzle history, so your past puzzle results will be cleared.</p>
+              )}
               {downloadButton}
               <AcknowledgeCheckbox checked={acknowledged} onChange={setAcknowledged}>
                 I understand that everything now on this device will be deleted and can&rsquo;t be

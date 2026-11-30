@@ -396,6 +396,8 @@ export async function scoringLanguage(page: Page): Promise<string[]> {
   const main = page.getByRole("main");
   let text = await main.innerText();
   // The daily puzzle's streak is allowed where it's marked; take its text out before checking the rest.
+  // This exemption is ONLY for the puzzle's own streak, milestones, and Home Screen hint. data-daily-streak
+  // must never wrap anything about faith, testimony, reflections, the Journal, or Connect with Christ.
   for (const allowed of await main.locator("[data-daily-streak]").allInnerTexts()) text = text.replace(allowed, "");
   return text
     .split(/\n+|(?<=[.!?])\s+/)

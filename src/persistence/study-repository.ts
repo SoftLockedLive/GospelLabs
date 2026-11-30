@@ -17,7 +17,9 @@ import type { z } from "zod";
 import { dailyResultSchema, type DailyResult } from "@/domain/daily/results";
 import { journalEntrySchema, type JournalEntry } from "@/domain/study/journal";
 import {
+  DISCOVERY_DATA_VERSION,
   discoveryCardSchema,
+  discoveryDataVersion,
   explorationSchema,
   isFromNewerStudyVersion,
   personalConnectionSchema,
@@ -56,12 +58,23 @@ const unreadableError = () =>
 
 const byMostRecent = (a: Stamped, b: Stamped) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt);
 
+interface StoreVersions<T> {
+  /** The newest record format this version reads and writes. */
+  current: number;
+  /** The format a record is saved with. */
+  stamp: (record: T) => number;
+}
+
 /** Typed, validated access to one study table. */
-function createStore<T extends Stamped>(table: Table<T, string>, schema: z.ZodType<T>) {
+function createStore<T extends Stamped>(
+  table: Table<T, string>,
+  schema: z.ZodType<T>,
+  versions: StoreVersions<T> = { current: STUDY_DATA_VERSION, stamp: () => STUDY_DATA_VERSION },
+) {
   function validate(record: unknown): T {
     const result = schema.safeParse(record);
     if (!result.success) throw new StorageError("invalid-data", { cause: result.error });
-    return { ...result.data, dataVersion: STUDY_DATA_VERSION };
+    return { ...result.data, dataVersion: versions.stamp(result.data) };
   }
 
   async function readAll({ asStored = false } = {}): Promise<RecordList<T>> {
@@ -80,7 +93,7 @@ function createStore<T extends Stamped>(table: Table<T, string>, schema: z.ZodTy
     const valid = validate(record);
     const existing: unknown = await table.get(valid.id);
     if (existing !== undefined) {
-      if (isFromNewerStudyVersion(existing as Stamped)) throw new StorageError("version");
+      if (isFromNewerStudyVersion(existing as Stamped, versions.current)) throw new StorageError("version");
       // Never replace a stored record this version can't read: it may hold the learner's work (a damaged
       // field, or data from a version that didn't bump STUDY_DATA_VERSION). Backup import replaces such
       // records only through its own, previewed path.
@@ -137,7 +150,10 @@ export const emptyStudySnapshot = (): StudySnapshot => ({
 
 export function createStudyRepository(db: GospelLabsDatabase) {
   const progress = createStore(db.studyProgress, studyProgressSchema as z.ZodType<StudyProgress>);
-  const discoveries = createStore(db.discoveries, discoveryCardSchema as z.ZodType<DiscoveryCard>);
+  const discoveries = createStore(db.discoveries, discoveryCardSchema as z.ZodType<DiscoveryCard>, {
+    current: DISCOVERY_DATA_VERSION,
+    stamp: discoveryDataVersion,
+  });
   const personalConnections = createStore(db.personalConnections, personalConnectionSchema as z.ZodType<PersonalConnection>);
   const explorations = createStore(db.explorations, explorationSchema as z.ZodType<Exploration>);
   const journal = createStore(db.journal, journalEntrySchema as z.ZodType<JournalEntry>);

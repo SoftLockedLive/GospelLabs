@@ -33,7 +33,18 @@ import {
 /** Raise when stored study records change in a way older versions would damage on save. */
 export const STUDY_DATA_VERSION = 1;
 
-export const isFromNewerStudyVersion = (record: { dataVersion?: number }) => (record.dataVersion ?? 0) > STUDY_DATA_VERSION;
+export const isFromNewerStudyVersion = (record: { dataVersion?: number }, current: number = STUDY_DATA_VERSION) =>
+  (record.dataVersion ?? 0) > current;
+
+/**
+ * Discovery Cards saved from a daily puzzle (4.0) are stamped 2: versions before 4.0 don't know the
+ * "daily" origin and would read such a card as damaged, leaving it out of their exports (so a later
+ * Replace restore would lose it). Stamped 2, those versions treat it as saved by a newer version: kept,
+ * exported exactly as stored, and never overwritten. Every other card is still stamped 1, so older
+ * versions go on reading and editing it. This version reads cards up to 2.
+ */
+export const DISCOVERY_DATA_VERSION = 2;
+export const discoveryDataVersion = (card: { origin?: { kind?: string } }) => (card.origin?.kind === "daily" ? DISCOVERY_DATA_VERSION : STUDY_DATA_VERSION);
 
 const idSchema = z.string().min(1);
 const timestampSchema = z.iso.datetime();

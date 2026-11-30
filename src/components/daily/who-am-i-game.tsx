@@ -13,14 +13,19 @@ import { cluesOpen, guessWhoAmI, hasMoreClues, openNextClue, startWhoAmI, whoAmI
 import { choiceOptions } from "@/domain/study/activities/choice";
 import { cn } from "@/lib/cn";
 import { ClueDots } from "./marks";
+import { RevealButton } from "./reveal-button";
 
 interface WhoAmIGameProps {
   puzzle: WhoAmIPuzzle;
   /** `state` is as it was when solved, or just before the answer was shown. */
   onFinish: (state: WhoAmIState, outcome: PuzzleOutcome) => void;
+  /** Today's puzzle: "Show me the answer" asks once more, since it ends the day's puzzle. */
+  confirmReveal?: boolean;
+  /** Called on every move (a guess, a clue, a letter), so the page can keep this puzzle's date. */
+  onMove?: () => void;
 }
 
-export function WhoAmIGame({ puzzle, onFinish }: WhoAmIGameProps) {
+export function WhoAmIGame({ puzzle, onFinish, confirmReveal = false, onMove }: WhoAmIGameProps) {
   const [state, setState] = useState<WhoAmIState>(() => startWhoAmI(puzzle));
   const [feedback, setFeedback] = useState<Record<string, string>>({});
   const [message, setMessage] = useState("");
@@ -38,6 +43,7 @@ export function WhoAmIGame({ puzzle, onFinish }: WhoAmIGameProps) {
   }
 
   function guess(optionId: string) {
+    onMove?.();
     const result = guessWhoAmI(puzzle, state, optionId);
     setState(result.state);
     if (result.correct) {
@@ -119,14 +125,15 @@ export function WhoAmIGame({ puzzle, onFinish }: WhoAmIGameProps) {
 
       <div className="flex flex-wrap items-center gap-3">
         {more && (
-          <Button variant="secondary" onClick={() => setState(openNextClue(puzzle, state))}>
+          <Button variant="secondary" onClick={() => {
+              onMove?.();
+              setState(openNextClue(puzzle, state));
+            }}>
             <ArrowDown aria-hidden />
             Next clue
           </Button>
         )}
-        <Button variant="ghost" onClick={() => finish(state, "revealed")} className="ml-auto">
-          Show me the answer
-        </Button>
+        <RevealButton confirm={confirmReveal} onReveal={() => finish(state, "revealed")} className="ml-auto" />
       </div>
     </div>
   );

@@ -7,7 +7,6 @@
  */
 import { ChevronRight } from "lucide-react";
 import Link from "next/link";
-import { useClientDate } from "@/components/study/dashboard/use-client-date";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { PuzzleSummary } from "@/domain/daily/card";
 import { daysBetween, formatShortDateKey, localDateKey } from "@/domain/daily/date";
@@ -19,9 +18,10 @@ import { dailyHref } from "@/lib/routes";
 import { useDailyResults } from "@/persistence/study-hooks";
 import { ClueDots } from "./marks";
 import { StreakLine } from "./streak";
+import { useToday } from "./use-today";
 
 export function HistoryView({ puzzles }: { puzzles: PuzzleSummary[] }) {
-  const now = useClientDate();
+  const now = useToday();
   const results = useDailyResults();
   const { hideStreak } = usePreferences();
   if (!now || results.status === "loading") {
@@ -49,7 +49,7 @@ export function HistoryView({ puzzles }: { puzzles: PuzzleSummary[] }) {
         <section aria-label="Your streak" className="flex flex-col gap-1.5">
           <StreakLine results={records} today={today} className="text-base" />
           <p data-daily-streak className="text-sm leading-relaxed text-muted">
-            Missed a day? Your streak keeps going, as long as you haven’t missed another day in the week before.
+            Missed a day? Your streak keeps going: one missed day a week is fine.
           </p>
         </section>
       )}

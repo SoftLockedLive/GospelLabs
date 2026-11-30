@@ -10,9 +10,9 @@ import { addDays, daysBetween, type DateKey } from "./date";
 import type { DailyResult } from "./results";
 
 /**
- * Grace days: a missed day doesn't end the streak, as long as no other day
- * was missed in the `perDays` days before it. The owner's rule, in one
- * place: one grace day per 7 days. (Grace days keep the streak going; they
+ * Grace days: one missed day per `perDays` days doesn't end the streak, so
+ * two missed days must be at least `perDays` apart (missing every Sunday is
+ * fine). The owner's rule, in one place: one grace day per 7 days. (Grace days keep the streak going; they
  * don't add to it.)
  */
 export const GRACE_RULE = { perDays: 7 } as const;
@@ -33,8 +33,8 @@ export interface Streak {
 
 /**
  * The current streak on `today`. Today not being played yet doesn't end it
- * (there's still time); a missed day is covered by grace if no other missed
- * day is within `GRACE_RULE.perDays` days after it, counting back from today.
+ * (there's still time); a missed day is covered by grace if the next missed
+ * day is at least `GRACE_RULE.perDays` days after it, counting back from today.
  */
 export function currentStreak(dates: Iterable<DateKey>, today: DateKey): Streak {
   const played = new Set(dates);
@@ -52,7 +52,7 @@ export function currentStreak(dates: Iterable<DateKey>, today: DateKey): Streak 
       continue;
     }
     // Two missed days within the window: the newer one isn't covered, so the streak is what came after it.
-    if (lastMiss !== null && daysBetween(day, lastMiss.day) <= GRACE_RULE.perDays) return { days: lastMiss.days, graceDays: lastMiss.graceDays, playedToday };
+    if (lastMiss !== null && daysBetween(day, lastMiss.day) < GRACE_RULE.perDays) return { days: lastMiss.days, graceDays: lastMiss.graceDays, playedToday };
     lastMiss = { day, days, graceDays };
     graceDays++;
   }

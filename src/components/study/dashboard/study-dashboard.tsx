@@ -78,7 +78,7 @@ export function StudyDashboard({ content }: { content: DashboardContent }) {
         length={studyLength}
         onLengthChange={setLength}
         focus={focus}
-        daily={content.daily && <DailyHomeCard content={content.daily} now={now} />}
+        daily={content.daily && <DailyHomeCard content={content.daily} />}
       />
 
       {storageError && (
