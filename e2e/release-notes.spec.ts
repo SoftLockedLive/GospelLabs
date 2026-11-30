@@ -89,8 +89,8 @@ test("a new learner gets the welcome, a tour, and a theme choice, but not What's
   expect(await stored(page, LAST_SEEN)).toBe(RELEASE);
   expect(await stored(page, WELCOME)).toBe("pending");
 
-  // The welcome comes after the first study, so its Start button is still on the first screen.
-  await expect(page.getByRole("link", { name: "Start this investigation" })).toBeInViewport();
+  // The welcome comes after today's puzzle, so the puzzle is still on the first screen.
+  await expect(page.getByRole("main").getByRole("link", { name: /^(Today’s puzzle|Play a past puzzle)/ })).toBeInViewport();
 
   // Choosing a look applies at once: until then the device decides, and Evening is one tap away.
   const looks = welcome(page).getByRole("group", { name: "Choose your look" });

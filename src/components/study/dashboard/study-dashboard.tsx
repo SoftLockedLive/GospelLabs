@@ -2,7 +2,6 @@
 
 import { ArrowRight, DatabaseZap } from "lucide-react";
 import Link from "next/link";
-import { DailyHomeCard } from "@/components/daily/daily-home-card";
 import { WelcomeCard } from "@/components/release/welcome-card";
 import { Skeleton, SkeletonText } from "@/components/ui/skeleton";
 import { inProgressInvestigations, studyPosition, suggestInvestigations } from "@/domain/study/suggestions";
@@ -10,23 +9,24 @@ import { usePreferences } from "@/lib/preferences";
 import { investigateHref } from "@/lib/routes";
 import { useDiscoveryCards, useExplorations, useStudyProgressList } from "@/persistence/study-hooks";
 import { ContinueList } from "./continue-list";
-import { DashboardHero, type HeroFocus } from "./dashboard-hero";
+import { CurrentStudy, type StudyFocus } from "./current-study";
+import { DashboardHero } from "./dashboard-hero";
 import { DashboardSection } from "./dashboard-section";
 import { InvestigationCard } from "./investigation-card";
 import { RECENT_DISCOVERIES, RecentDiscoveries } from "./recent-discoveries";
 import { WhatsNewRow } from "./whats-new-row";
 import { ConnectCard } from "./connect-card";
+import { TodayPuzzle } from "./today-puzzle";
 import type { DashboardContent } from "./types";
 import { useClientDate } from "./use-client-date";
 
 const SUGGESTION_COUNT = 3;
 
 /**
- * Home (4.1). Content summaries come from the page; everything personal
- * (progress, discoveries, the name) is read live from this
- * device. Today's puzzle on top, one clear next step, then what's in progress,
- * Recommended, today's Connect moment, recent discoveries, and what's new.
- * Every other way to study is on the Study tab.
+ * Home (4.5: puzzles first). Content summaries come from the page; everything personal (progress, discoveries,
+ * the name) is read live from this device. The greeting, today's puzzle, big, and once it's done "Keep playing"
+ * (pack puzzles); then today's Connect moment, the current study and Recommended (smaller), recent
+ * discoveries, and what's new. Every other way to study is on the Study tab.
  */
 export function StudyDashboard({ content }: { content: DashboardContent }) {
   const { displayName } = usePreferences();
@@ -50,7 +50,7 @@ export function StudyDashboard({ content }: { content: DashboardContent }) {
     limit: SUGGESTION_COUNT + 1,
   });
 
-  let focus: HeroFocus;
+  let focus: StudyFocus;
   if (loading) focus = { kind: "loading" };
   else if (current) focus = { kind: "continue", ...current, position: studyPosition(current.progress, current.investigation) };
   else if (suggestions[0]) focus = { kind: "start", suggestion: suggestions[0] };
@@ -65,12 +65,9 @@ export function StudyDashboard({ content }: { content: DashboardContent }) {
 
   return (
     <div className="flex flex-col gap-10 sm:gap-14">
-      <DashboardHero
-        now={now}
-        focus={focus}
-        daily={content.daily && <DailyHomeCard content={content.daily} />}
-        name={displayName?.trim() || undefined}
-      />
+      <DashboardHero now={now} name={displayName?.trim() || undefined}>
+        {content.daily && <TodayPuzzle content={content.daily} packs={content.packs ?? []} />}
+      </DashboardHero>
 
       {storageError && (
         <div role="alert" className="flex items-start gap-3 rounded-xl border border-danger/30 bg-danger-soft p-4 sm:p-5">
@@ -84,14 +81,25 @@ export function StudyDashboard({ content }: { content: DashboardContent }) {
         </div>
       )}
 
-      {/* For someone new: after the first study, so its Start button stays on a phone's first screen. */}
+      {/* For someone new: after the puzzle, so its Play button stays on a phone's first screen. */}
       <WelcomeCard />
 
-      {!loading && othersInProgress.length > 0 && (
-        <DashboardSection id="continue" title={focus.kind === "continue" ? "Also in progress" : "In progress"}>
-          <ContinueList items={othersInProgress} now={now} />
-        </DashboardSection>
-      )}
+      <ConnectCard
+        sessions={content.connectSessions}
+        explorations={connectState.status === "ready" ? connectState.value : []}
+        now={now}
+        headingLevel="h2"
+        className="max-w-xl"
+      />
+
+      <div className="flex flex-col gap-6">
+        <CurrentStudy focus={focus} />
+        {!loading && othersInProgress.length > 0 && (
+          <DashboardSection id="continue" title={focus.kind === "continue" ? "Also in progress" : "In progress"} className="max-w-xl">
+            <ContinueList items={othersInProgress} now={now} />
+          </DashboardSection>
+        )}
+      </div>
 
       {(loading || listed.length > 0) && (
         <DashboardSection
@@ -107,8 +115,8 @@ export function StudyDashboard({ content }: { content: DashboardContent }) {
           {loading ? (
             <div role="status" aria-label="Loading suggestions" className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
               {Array.from({ length: SUGGESTION_COUNT }, (_, i) => (
-                <div key={i} className="flex gap-4 sm:flex-col">
-                  <Skeleton className="size-24 shrink-0 sm:aspect-video sm:h-auto sm:w-full" />
+                <div key={i} className="flex gap-4">
+                  <Skeleton className="size-20 shrink-0" />
                   <div className="flex flex-1 flex-col gap-2">
                     <Skeleton className="h-3 w-20" />
                     <Skeleton className="h-5 w-3/4" />
@@ -126,14 +134,6 @@ export function StudyDashboard({ content }: { content: DashboardContent }) {
           )}
         </DashboardSection>
       )}
-
-      <ConnectCard
-        sessions={content.connectSessions}
-        explorations={connectState.status === "ready" ? connectState.value : []}
-        now={now}
-        headingLevel="h2"
-        className="max-w-xl"
-      />
 
       <DashboardSection
         id="discoveries"

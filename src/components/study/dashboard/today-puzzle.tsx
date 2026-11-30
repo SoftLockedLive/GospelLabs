@@ -1,0 +1,153 @@
+"use client";
+
+/**
+ * The top of Home (4.5): today's puzzle, big. Once it's done (or when there's no new one today), "Keep playing"
+ * offers a few pack puzzles not yet solved. From December 1 to January 6 the card wears a small star in the warm
+ * `season` colour; nothing moves, so it's the same with reduced motion.
+ */
+import { ArrowRight, Check, ChevronRight, Puzzle, Star } from "lucide-react";
+import Link from "next/link";
+import type { DailyHomeContent } from "@/components/daily/daily-home-card";
+import { StreakLine, streakWords } from "@/components/daily/streak";
+import { useToday } from "@/components/daily/use-today";
+import { buttonClasses } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
+import { daysBetween, localDateKey } from "@/domain/daily/date";
+import { puzzleForDate, puzzleNumber } from "@/domain/daily/rotation";
+import { DAILY_TYPE_LABELS, DAILY_TYPE_MINUTES } from "@/domain/daily/schema";
+import { cn } from "@/lib/cn";
+import { usePreferences } from "@/lib/preferences";
+import { dailyHistoryHref, dailyHref, puzzlesHref } from "@/lib/routes";
+import { isChristmasSeason } from "@/lib/season";
+import { useDailyResults, useExplorations } from "@/persistence/study-hooks";
+import { keepPlaying, type PackSummary } from "./keep-playing";
+
+const CARD = "w-full max-w-xl rounded-xl border bg-surface p-5 sm:p-6";
+
+export function TodayPuzzle({ content, packs }: { content: DailyHomeContent; packs: readonly PackSummary[] }) {
+  const now = useToday();
+  const results = useDailyResults();
+  const { hideStreak } = usePreferences();
+  if (content.puzzles.length === 0) return null;
+  if (!now || results.status === "loading") return <PuzzleSkeleton />;
+
+  const today = localDateKey(now);
+  const season = isChristmasSeason(now);
+  const records = results.status === "ready" ? results.value.records : [];
+  const started = daysBetween(content.puzzles[0].date, today) >= 0;
+  const puzzle = started ? puzzleForDate(content.puzzles, today) : undefined;
+  const done = records.some((result) => result.date === today);
+  const number = puzzleNumber(content.schedule, today);
+  const streak = !hideStreak && streakWords(records, today) && <StreakLine results={records} today={today} className="font-normal text-muted" />;
+
+  if (puzzle && !done) {
+    return (
+      <Link href={dailyHref()} className={cn(CARD, "group flex flex-col hover:bg-surface-raised", season ? "border-season/60" : "border-line-strong")}>
+        <span className="flex items-center gap-2">
+          <span className="kicker text-muted">Today’s puzzle{number && ` · #${number}`}</span>
+          {season && <SeasonStar />}
+        </span>
+        <span className="mt-1.5 block font-serif text-[1.75rem] leading-[2.125rem] font-medium text-fg">{DAILY_TYPE_LABELS[puzzle.type]}</span>
+        <span className="mt-1 block text-[0.9375rem] text-muted">
+          {puzzle.title} · About {DAILY_TYPE_MINUTES[puzzle.type]} min
+        </span>
+        {streak && <span className="mt-3 block">{streak}</span>}
+        <span className={cn(buttonClasses({ size: "lg" }), "mt-5 w-full group-hover:bg-accent-strong")}>
+          Play
+          <ArrowRight aria-hidden />
+        </span>
+      </Link>
+    );
+  }
+
+  return (
+    <div className="flex flex-col gap-8">
+      {done ? (
+        <section aria-label="Today’s puzzle" className={cn(CARD, "flex flex-col gap-1", season ? "border-season/60" : "border-line")}>
+          <p className="flex items-center gap-2 font-semibold text-fg">
+            <Check aria-hidden className="size-5 shrink-0 text-green" />
+            Today’s puzzle is done
+            {season && <SeasonStar />}
+          </p>
+          {streak && <span className="block">{streak}</span>}
+          <span className="mt-1 flex flex-wrap gap-x-5">
+            <Link href={dailyHref()} className="inline-flex min-h-11 items-center text-sm font-semibold text-accent hover:text-accent-strong">
+              See it again
+            </Link>
+            <Link href={dailyHistoryHref()} className="inline-flex min-h-11 items-center text-sm font-semibold text-accent hover:text-accent-strong">
+              Past puzzles
+            </Link>
+          </span>
+        </section>
+      ) : (
+        started && (
+          <Link href={dailyHref()} className="group flex min-h-16 w-full max-w-xl items-center gap-4 rounded-xl border border-line bg-surface p-4 hover:bg-surface-raised">
+            <Puzzle aria-hidden className="size-6 shrink-0 text-muted" />
+            <span className="min-w-0 flex-1">
+              <span className="flex items-center gap-2 font-semibold text-fg">
+                Play a past puzzle
+                {season && <SeasonStar />}
+              </span>
+              <span className="block text-sm text-muted">There’s no new one today.</span>
+            </span>
+            <ArrowRight aria-hidden className="size-5 shrink-0 text-muted" />
+          </Link>
+        )
+      )}
+      <KeepPlaying packs={packs} />
+    </div>
+  );
+}
+
+/** The Christmas mark: a small filled star, never animated. */
+function SeasonStar() {
+  return <Star aria-hidden data-season-star fill="currentColor" strokeWidth={1.5} className="size-4 shrink-0 text-season" />;
+}
+
+function PuzzleSkeleton() {
+  return (
+    <div role="status" aria-label="Loading today’s puzzle" className={cn(CARD, "flex flex-col gap-2 border-line")}>
+      <Skeleton className="h-4 w-32" />
+      <Skeleton className="h-8 w-40" />
+      <Skeleton className="h-4 w-56" />
+      <Skeleton className="mt-4 h-12 w-full" />
+    </div>
+  );
+}
+
+function KeepPlaying({ packs }: { packs: readonly PackSummary[] }) {
+  const progress = useExplorations("puzzle-pack");
+  if (progress.status === "loading") return null;
+  const items = keepPlaying(packs, progress.status === "ready" ? progress.value : []);
+  if (items.length === 0) return null;
+  return (
+    <section aria-labelledby="keep-playing-heading" className="motion-reveal min-w-0">
+      <div className="mb-3 flex items-end justify-between gap-4">
+        <h2 id="keep-playing-heading" className="text-heading text-fg">
+          Keep playing
+        </h2>
+        <Link href={puzzlesHref()} className="inline-flex min-h-11 items-center gap-1.5 text-[0.9375rem] font-semibold text-accent hover:text-accent-strong">
+          All puzzles
+          <ArrowRight aria-hidden className="size-4" />
+        </Link>
+      </div>
+      <ul className="flex flex-col divide-y divide-line border-y border-line sm:grid sm:grid-cols-3 sm:gap-3 sm:divide-y-0 sm:border-0">
+        {items.map(({ pack, puzzle }) => (
+          <li key={puzzle.id} className="min-w-0">
+            <Link
+              href={puzzlesHref({ pack: pack.id, puzzle: puzzle.id })}
+              className="group flex h-full min-h-16 items-center gap-3 py-3 hover:bg-surface-raised sm:rounded-xl sm:border sm:border-line sm:bg-surface sm:p-4 sm:hover:border-line-strong"
+            >
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-sm text-muted">{pack.title}</span>
+                <span className="block font-semibold text-fg">{DAILY_TYPE_LABELS[puzzle.type]}</span>
+                <span className="block truncate text-sm text-muted">{puzzle.title}</span>
+              </span>
+              <ChevronRight aria-hidden className="size-5 shrink-0 text-muted transition-transform group-hover:translate-x-0.5" />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}

@@ -96,7 +96,7 @@ test("study data and preferences made in the app survive export, delete everythi
 
   // And the app shows it all again.
   await page.goto("/");
-  await expect(page.getByRole("region", { name: /^Search the scriptures/ }).getByRole("heading", { level: 2 })).toHaveText(inProgress.title);
+  await expect(page.getByRole("region", { name: "Your study" }).getByRole("heading", { level: 2 })).toHaveText(inProgress.title);
   await expect(page.getByRole("region", { name: "Your discoveries" })).toContainText(card.title);
   await page.goto(`/notebook?card=${card.id}`);
   await expect(page.getByRole("textbox", { name: /Your note/ })).toHaveValue("Each one, by name.");

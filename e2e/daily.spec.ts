@@ -179,9 +179,8 @@ test("Home: today's puzzle is the top card, then done with the streak; the strea
   const card = main(page).getByRole("link", { name: /^Today’s puzzle · #3/ });
   await expect(card).toContainText("Who am I?");
   await expect(card).toContainText("About 3 min");
-  // The puzzle card leaves the rest of the top of Home on a phone's first screen.
-  const fewMinutes = await main(page).getByRole("link", { name: /^Only a few minutes\?/ }).boundingBox();
-  expect(fewMinutes!.y + fewMinutes!.height).toBeLessThanOrEqual(page.viewportSize()!.height);
+  // 4.5: the card is big, and its Play button is on a phone's first screen (e2e/home-puzzles.spec.ts has the rest).
+  await expect(card.getByText("Play", { exact: true })).toBeInViewport();
   await card.click();
   await expect(page).toHaveURL(/\/daily$/);
   await playWhoAmI(page, puzzleOn("2026-12-01"), { wrongFirst: false });

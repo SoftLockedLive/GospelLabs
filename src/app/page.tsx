@@ -4,6 +4,7 @@ import type { DashboardContent, InvestigationSummary } from "@/components/study/
 import type { StudyInvestigation } from "@/domain/study/content-schema";
 import { parseNodeRef, type NodeRef } from "@/domain/study/vocabulary";
 import { DAILY_CONTENT } from "@/lib/daily-content";
+import { listPuzzlePacks } from "@/lib/puzzle-packs";
 import { listConnectSessions, listInvestigations, STUDY_CONTENT } from "@/lib/study-content";
 
 const RELATED_KINDS = new Set(["concept", "vocabulary", "attribute"]);
@@ -53,6 +54,7 @@ function dashboardContent(): DashboardContent {
       puzzles: DAILY_CONTENT.puzzles.map(({ id, date, type, title }) => ({ id, date, type, title })),
       schedule: { startDate: DAILY_CONTENT.schedule.startDate },
     },
+    packs: listPuzzlePacks().map(({ id, title, puzzles }) => ({ id, title, puzzles: puzzles.map(({ id, type, title }) => ({ id, type, title })) })),
   };
 }
 

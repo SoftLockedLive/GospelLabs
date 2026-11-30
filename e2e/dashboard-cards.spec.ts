@@ -2,7 +2,7 @@
  * Home's Connect with Christ card opens its page when tapped anywhere on the
  * card, not only on its title (the 2.0 bug where its link only covered its
  * heading). Scripture Explorer and Character of Christ moved to the Study tab
- * in 4.1 (e2e/study-hub.spec.ts).
+ * in 4.1 (e2e/study-hub.spec.ts). Since 4.5 it comes right after today's puzzle.
  */
 import { expect, test } from "@playwright/test";
 
@@ -24,13 +24,12 @@ for (const card of CARDS) {
   });
 }
 
-test("someone with only a few minutes is offered Connect with Christ near the top of the dashboard", async ({ page }) => {
+test("today's Connect with Christ moment comes right after today's puzzle", async ({ page }) => {
+  // 4.5: it replaced the "Only a few minutes?" link under the old study card.
   await page.goto("/");
-  const fewMinutes = page.getByRole("link", { name: /^Only a few minutes\?/ });
-  await expect(fewMinutes).toBeVisible();
-  // On a phone it's on the first screen, before any scrolling.
-  const box = await fewMinutes.boundingBox();
-  expect(box!.y + box!.height).toBeLessThanOrEqual(page.viewportSize()!.height);
-  await fewMinutes.click();
-  await expect(page).toHaveURL(/\/connect$/);
+  await expect(page.getByRole("link", { name: /^Only a few minutes\?/ })).toHaveCount(0);
+  const connect = page.getByRole("main").getByRole("link", { name: "Connect with Christ" });
+  await expect(connect).toHaveAttribute("href", "/connect");
+  const study = page.getByRole("region", { name: "Your study" });
+  expect((await connect.boundingBox())!.y).toBeLessThan((await study.boundingBox())!.y);
 });

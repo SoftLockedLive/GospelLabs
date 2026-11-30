@@ -1,15 +1,16 @@
 /**
- * The home dashboard: one clear way to start studying (one length per
- * investigation), "pick up where you left off" once an investigation is under
- * way, and the latest Discovery Cards once one is finished.
+ * The home dashboard's study card (4.5: below today's puzzle and Connect):
+ * one clear way to start studying (one length per investigation), "pick up
+ * where you left off" once an investigation is under way, and the latest
+ * Discovery Cards once one is finished.
  */
 import { expect, test } from "@playwright/test";
 import type { DiscoveryCard } from "@/domain/study/user-data";
 import { completeInvestigation, expectNoScoring, investigation, pathSteps, readStore, solveStep, startInvestigation, stepArticle } from "./study-helpers";
 
-const hero = (page: import("@playwright/test").Page) => page.getByRole("region", { name: /^Search the scriptures/ });
+const hero = (page: import("@playwright/test").Page) => page.getByRole("region", { name: "Your study" });
 
-test("starting to study takes two interactions from the dashboard", async ({ page }) => {
+test("starting to study takes two interactions from the dashboard's study card", async ({ page }) => {
   await page.goto("/");
   const start = hero(page).getByRole("link", { name: "Start this investigation" });
   await expect(start).toBeVisible();
@@ -18,7 +19,7 @@ test("starting to study takes two interactions from the dashboard", async ({ pag
   const suggested = investigation(id);
   await expect(hero(page).getByRole("heading", { level: 2 })).toHaveText(suggested.title);
 
-  // 1: the hero's primary action; 2: begin with the defaults.
+  // 1: the study card's action; 2: begin with the defaults.
   await start.click();
   await expect(page.getByRole("heading", { level: 1, name: suggested.title })).toBeVisible();
   await page.getByRole("region", { name: "How would you like to study?" }).getByRole("button", { name: "Begin", exact: true }).click();
@@ -84,7 +85,7 @@ test("an investigation in progress is offered first, and others under Also in pr
   await page.goBack();
   await expect(page.getByRole("button", { name: `Resume · step 2 of ${pathSteps(first).length}` })).toBeVisible();
 
-  // So does the hero's "Continue studying".
+  // So does the study card's "Continue studying".
   await page.goto("/");
   await focus.getByRole("link", { name: "Continue studying" }).click();
   await expect(stepArticle(page, pathSteps(second)[0])).toBeVisible();

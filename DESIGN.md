@@ -166,6 +166,9 @@ Until a learner chooses, the theme follows the device ("Follow my device"). Nobo
 ### Sacred
 - **Sacred** (#fbf6ec) with `sacred-fg` (#2a2217), `sacred-muted` (#5f5241) and small gold `sacred-accent` (#7f5a12): the warm surface is for Connect with Christ and other reflective moments only.
 
+### Season (4.5)
+- **Season** (`text-season`, #a65d0c in Daylight; a warm gold-orange in every theme, ≥ 4.5:1 on surface): the Christmas look, December 1 to January 6 by the learner's local date only (`src/lib/season.ts`). It colors one small filled star on Home's puzzle card and that card's border, nothing else: no snow, no gradients, no motion. Never for actions.
+
 ### Highlight
 - **Marker Yellow** (`bg-highlight`, #ffe36e), always paired with a solid underline (`decoration-highlight-line`, #9a7400), so a choice never rests on color alone.
 

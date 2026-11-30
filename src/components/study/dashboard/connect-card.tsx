@@ -15,7 +15,8 @@ import type { ConnectSessionSummary } from "./types";
  * Today's Connect with Christ moment: the one /connect opens (the moment
  * opened earlier today, or else the one opened least recently in today's
  * format), with its painting where one fits. The date is only known in the
- * browser, so the moment appears once the page is running.
+ * browser, so the moment appears once the page is running. A row at every size (4.5), since on Home it sits
+ * between today's puzzle and the current study.
  */
 export function ConnectCard({
   sessions,
@@ -40,7 +41,7 @@ export function ConnectCard({
   return (
     <article
       className={cn(
-        "group relative flex gap-4 overflow-hidden rounded-xl border border-sacred-line bg-sacred p-3 text-sacred-fg transition-colors has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-accent hover:border-sacred-accent/50 sm:flex-col sm:gap-0 sm:p-0",
+        "group relative flex gap-4 overflow-hidden rounded-xl border border-sacred-line bg-sacred p-3 text-sacred-fg transition-colors has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-accent hover:border-sacred-accent/50",
         className,
       )}
     >
@@ -49,16 +50,16 @@ export function ConnectCard({
         use={art}
         ratio="square"
         decorative
-        sizes="(min-width: 40rem) 24rem, 6rem"
-        className="size-24 shrink-0 rounded-lg sm:aspect-video sm:h-auto sm:w-full sm:rounded-none"
+        sizes="6rem"
+        className="size-24 shrink-0 rounded-lg"
       />
-      <div className="flex min-w-0 flex-1 flex-col sm:p-5">
-        <Heading className="text-[1.0625rem] font-bold sm:font-serif sm:text-xl sm:font-medium">
+      <div className="flex min-w-0 flex-1 flex-col">
+        <Heading className="text-[1.0625rem] font-bold">
           <Link href={connectHref()} className="outline-none after:absolute after:inset-0 after:z-10 after:rounded-xl group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">
             Connect with Christ
           </Link>
         </Heading>
-        <div className="mt-3 border-t border-sacred-line pt-3 sm:mt-4 sm:pt-4" aria-live="polite">
+        <div className="mt-3 border-t border-sacred-line pt-3" aria-live="polite">
           {format ? (
             <div className="motion-reveal">
               <p className="scripture-caps text-sacred-accent">Today · {CONNECT_FORMAT_LABELS[format]}</p>
