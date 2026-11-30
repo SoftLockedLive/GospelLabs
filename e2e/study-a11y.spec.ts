@@ -57,6 +57,7 @@ const PAGES = [
   "/study/puzzles?puzzle=lazarus",
   "/study/cases",
   "/study/cases/why-parables",
+  "/christmas",
   "/questions",
 ];
 

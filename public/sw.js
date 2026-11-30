@@ -34,6 +34,7 @@ const SHELL_PAGES = [
   "/study/personal",
   "/study/puzzles",
   "/study/cases",
+  "/christmas",
   "/daily",
   "/daily/history",
   "/notebook",

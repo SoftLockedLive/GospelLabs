@@ -3,6 +3,7 @@
 import { ArrowRight, DatabaseZap } from "lucide-react";
 import Link from "next/link";
 import { WelcomeCard } from "@/components/release/welcome-card";
+import { AdventHomeRow } from "@/components/study/advent/advent-entry";
 import { Skeleton, SkeletonText } from "@/components/ui/skeleton";
 import { inProgressInvestigations, studyPosition, suggestInvestigations } from "@/domain/study/suggestions";
 import { usePreferences } from "@/lib/preferences";
@@ -67,6 +68,8 @@ export function StudyDashboard({ content }: { content: DashboardContent }) {
     <div className="flex flex-col gap-10 sm:gap-14">
       <DashboardHero now={now} name={displayName?.trim() || undefined}>
         {content.daily && <TodayPuzzle content={content.daily} packs={content.packs ?? []} />}
+        {/* December 1 to January 6 only. */}
+        <AdventHomeRow className="mt-4" />
       </DashboardHero>
 
       {storageError && (

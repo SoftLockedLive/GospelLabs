@@ -11,6 +11,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { DailyHomeCard, type DailyHomeContent } from "@/components/daily/daily-home-card";
+import { AdventPackRow } from "@/components/study/advent/advent-entry";
 import { PuzzleList } from "@/components/daily/history-view";
 import { PuzzleGame } from "@/components/daily/puzzle-game";
 import { ResultView } from "@/components/daily/result-view";
@@ -76,6 +77,8 @@ function PuzzlesHub({ packs, today, daily }: PuzzlesViewProps) {
           <p className="mt-1 text-sm text-muted">Play them any time.{!hideStreak && " They don’t change your streak."}</p>
         </div>
         <ul className="flex flex-col divide-y divide-line border-y border-line">
+          {/* December 1 to January 6 only. */}
+          <AdventPackRow />
           {packs.map((pack) => {
             const solved = solvedInPack(
               explorations.find((record) => record.id === packExplorationId(pack.id)),

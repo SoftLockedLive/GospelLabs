@@ -73,3 +73,8 @@ export const caseFilesHref = () => "/study/cases";
 
 /** One case file (one static page per case file; progress loads in the browser). */
 export const caseFileHref = (id: string) => `/study/cases/${encodeURIComponent(id)}`;
+
+// --- 4.5: Christmas ----------------------------------------------------------
+
+/** The Advent calendar (one static page; which doors are open is decided in the browser, by date). */
+export const christmasHref = () => "/christmas";
