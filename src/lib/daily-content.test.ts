@@ -7,7 +7,7 @@ import { DAILY_CONTENT, dailyContentIssues, keepGoingSteps } from "./daily-conte
 import { keepGoing } from "@/domain/daily/keep-going";
 
 /** How far ahead puzzles must be written, from the schedule's start date. */
-const DAYS_WRITTEN_AHEAD = 29;
+const DAYS_WRITTEN_AHEAD = 64; // 2026-11-29 through 2027-01-31
 
 describe("daily puzzle content", () => {
   it("is valid, with no problems across files", () => {

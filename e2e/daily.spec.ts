@@ -68,17 +68,17 @@ test("Who am I?: clues open one at a time, a wrong guess opens the next, and the
   await expect(main(page).getByRole("img", { name: `1 of ${puzzle.content.clues.length} clues open` })).toBeVisible();
 
   await playWhoAmI(page, puzzle);
-  await expect(main(page).getByRole("heading", { level: 2, name: "Zacchaeus" })).toBeVisible();
+  await expect(main(page).getByRole("heading", { level: 2, name: "King Benjamin" })).toBeVisible();
   await expect(main(page)).toContainText("You found it");
   await expect(main(page).getByRole("img", { name: "Found with 2 of 3 clues" })).toBeVisible();
   // The game's buttons are gone, so focus moves to the answer.
   await expect(main(page).locator("#result-heading")).toBeFocused();
   // The verse in the app, with the Church link, and one paragraph, labeled as Gospel Labs' suggestion.
-  await expect(main(page).getByRole("link", { name: /Read on ChurchofJesusChrist\.org/ }).first()).toHaveAttribute("href", /churchofjesuschrist\.org\/study\/scriptures\/nt\/luke\/19/);
+  await expect(main(page).getByRole("link", { name: /Read on ChurchofJesusChrist\.org/ }).first()).toHaveAttribute("href", /churchofjesuschrist\.org\/study\/scriptures\/bofm\/mosiah\/3/);
   await expect(main(page)).toContainText(puzzle.explanation);
   await expect(main(page)).toContainText("Suggested by Gospel Labs");
   await expect(main(page)).toContainText(puzzle.reflection!);
-  await expect(main(page).getByRole("link", { name: /This Man Receiveth Sinners/ })).toHaveAttribute("href", "/connect?session=receiveth-sinners");
+  await expect(main(page).getByRole("link", { name: /Jesus Stood Still/ })).toHaveAttribute("href", "/connect?session=what-will-ye");
   // The win: the streak as a big number with the week's days as pips.
   await expect(main(page).locator("[data-daily-streak]").first()).toHaveText("1 day streak");
   await expect(main(page).getByRole("img", { name: "Played 1 of the last 7 days" })).toBeVisible();
@@ -99,11 +99,11 @@ test("Who am I?: clues open one at a time, a wrong guess opens the next, and the
   // Save as a Discovery Card.
   await main(page).getByRole("button", { name: "Save as a Discovery Card" }).click();
   await expect(main(page)).toContainText("Saved as a Discovery Card.");
-  await expectStored<DiscoveryCard>(page, "discoveries", (cards) => cards.length === 1 && cards[0].origin.kind === "daily" && cards[0].title === "Zacchaeus");
+  await expectStored<DiscoveryCard>(page, "discoveries", (cards) => cards.length === 1 && cards[0].origin.kind === "daily" && cards[0].title === "King Benjamin");
 
   // Coming back shows the same result, not a new game.
   await page.reload();
-  await expect(main(page).getByRole("heading", { level: 2, name: "Zacchaeus" })).toBeVisible();
+  await expect(main(page).getByRole("heading", { level: 2, name: "King Benjamin" })).toBeVisible();
   await expect(main(page).getByRole("img", { name: "Found with 2 of 3 clues" })).toBeVisible();
 });
 
@@ -113,9 +113,9 @@ test("Missing word: marks every letter with a shape and words, opens a verse per
   await expect(page.getByRole("heading", { level: 1, name: "Missing word" })).toBeVisible();
   const passage = main(page).getByRole("region", { name: "The passage" });
   await expect(passage.locator("[data-verse]")).toHaveCount(1);
-  await expect(passage.getByRole("img", { name: "missing word, 5 letters" })).toBeVisible();
+  await expect(passage.getByRole("img", { name: "missing word, 5 letters" }).first()).toBeVisible(); // Isaiah 9:2 has the word twice
   // The word itself isn't on the page while it's played.
-  await expect(passage).not.toContainText(/\btrust\b/i);
+  await expect(passage).not.toContainText(/\blight\b/i);
 
   // A real keyboard: too short, then a wrong guess.
   await page.keyboard.type("hop");
@@ -128,22 +128,22 @@ test("Missing word: marks every letter with a shape and words, opens a verse per
   await page.keyboard.press("Enter");
   // On screen, a short line; screen readers also hear the marks, in a few words (the tiles show them on screen).
   await expect(main(page).getByText("Not yet. Another verse is open.", { exact: true })).toBeVisible();
-  await expect(main(page).getByText("S elsewhere, T elsewhere, A no, I no, R elsewhere.")).toHaveClass(/sr-only/);
+  await expect(main(page).getByText("S no, T elsewhere, A no, I elsewhere, R no.")).toHaveClass(/sr-only/);
   // Only the rows used and the one being typed are drawn, so the keyboard stays on a phone's screen.
   await expect(main(page).getByRole("list", { name: "Your guesses" }).getByRole("listitem")).toHaveCount(2);
   await expect(passage.locator("[data-verse]")).toHaveCount(2);
   await expect(passage.locator(`[data-verse="${puzzle.content.reveal[0]}"]`)).toBeVisible();
   // Each tile says what it means; nothing rests on colour.
   const guesses = main(page).getByRole("list", { name: "Your guesses" });
-  await expect(guesses).toContainText("S, in the word, wrong spot");
+  await expect(guesses).toContainText("T, in the word, wrong spot");
   await expect(guesses).toContainText("A, not in the word");
   await expect(main(page).getByRole("group", { name: "Keyboard" }).getByRole("button", { name: "A, not in the word" })).toBeVisible();
 
   await typeGuess(page, puzzle.answer.word);
   await expect(main(page)).toContainText("You found it");
-  await expect(main(page).getByRole("heading", { level: 2, name: "trust" })).toBeVisible();
-  await expect(main(page)).toContainText("Trust in the Lord with all thine heart");
-  await expectStored<DailyResult>(page, "dailyResults", (records) => records[0]?.guesses?.join(",") === "stair,trust" && records[0].marks?.[1] === "ccccc");
+  await expect(main(page).getByRole("heading", { level: 2, name: "light" })).toBeVisible();
+  await expect(main(page)).toContainText("The people that walked in darkness have seen a great light");
+  await expectStored<DailyResult>(page, "dailyResults", (records) => records[0]?.guesses?.join(",") === "stair,light" && records[0].marks?.[1] === "ccccc");
   await expectNoScoring(page);
 });
 
@@ -153,7 +153,7 @@ test("the puzzle's date is fixed when it opens, so midnight never swaps it mid-g
   await expect(main(page)).toContainText("Tuesday, December 1");
   await page.clock.setFixedTime(at("2026-12-02", "00:01:00"));
   await playWhoAmI(page, puzzle, { wrongFirst: false });
-  await expect(main(page).getByRole("heading", { level: 2, name: "Zacchaeus" })).toBeVisible();
+  await expect(main(page).getByRole("heading", { level: 2, name: "King Benjamin" })).toBeVisible();
   await expectStored<DailyResult>(page, "dailyResults", (records) => records.length === 1 && records[0].date === "2026-12-01");
   // The next day's puzzle is there on the next visit.
   await page.goto("/daily");
@@ -163,7 +163,7 @@ test("the puzzle's date is fixed when it opens, so midnight never swaps it mid-g
 test("past puzzles can be played as practice from history; practice never changes the streak", async ({ page }) => {
   await openOn(page, "2026-12-01");
   await playWhoAmI(page, puzzleOn("2026-12-01"));
-  await expect(main(page).getByRole("heading", { level: 2, name: "Zacchaeus" })).toBeVisible();
+  await expect(main(page).getByRole("heading", { level: 2, name: "King Benjamin" })).toBeVisible();
 
   await openOn(page, "2026-12-03", "/daily/history");
   await expect(page.getByRole("heading", { level: 1, name: "Past puzzles" })).toBeVisible();
@@ -171,7 +171,7 @@ test("past puzzles can be played as practice from history; practice never change
   await expect(rows).toHaveCount(5);
   await expect(rows.nth(0)).toContainText("Today");
   // A played day shows its answer and dots; an unplayed one hides the answer.
-  await expect(rows.filter({ hasText: "Zacchaeus" })).toHaveCount(1);
+  await expect(rows.filter({ hasText: "King Benjamin" })).toHaveCount(1);
   await expect(rows.filter({ hasText: "Nov 30" })).toContainText("Play for practice");
   await expect(main(page).getByRole("heading", { name: "Your bests" })).toBeVisible();
   await expect(main(page).locator("[data-daily-streak]").first()).toHaveText("1-day streak");
@@ -199,7 +199,7 @@ test("Home: today's puzzle is the top card, then done with the streak; the strea
   await card.click();
   await expect(page).toHaveURL(/\/daily$/);
   await playWhoAmI(page, puzzleOn("2026-12-01"), { wrongFirst: false });
-  await expect(main(page).getByRole("heading", { level: 2, name: "Zacchaeus" })).toBeVisible();
+  await expect(main(page).getByRole("heading", { level: 2, name: "King Benjamin" })).toBeVisible();
 
   await page.goto("/");
   const done = main(page).getByRole("region", { name: "Today’s puzzle" });
@@ -237,7 +237,7 @@ test("the puzzle page works offline", async ({ page, context }) => {
 test("daily results survive export, delete everything, and import", async ({ page }, testInfo) => {
   await openOn(page, "2026-12-01");
   await playWhoAmI(page, puzzleOn("2026-12-01"));
-  await expect(main(page).getByRole("heading", { level: 2, name: "Zacchaeus" })).toBeVisible();
+  await expect(main(page).getByRole("heading", { level: 2, name: "King Benjamin" })).toBeVisible();
   const before = await readStore<DailyResult>(page, "dailyResults");
 
   await page.goto("/settings/data");
@@ -306,7 +306,7 @@ test("an app left open moves on to the new day when shown again, but never under
 test("replacing with a backup that has no puzzle history says the past puzzles will be cleared", async ({ page }, testInfo) => {
   await openOn(page, "2026-12-01");
   await playWhoAmI(page, puzzleOn("2026-12-01"));
-  await expect(main(page).getByRole("heading", { level: 2, name: "Zacchaeus" })).toBeVisible();
+  await expect(main(page).getByRole("heading", { level: 2, name: "King Benjamin" })).toBeVisible();
   await page.goto("/settings/data");
   const path = testInfo.outputPath("from-3.0.json");
   writeFileSync(path, BACKUP_FROM_3_0);

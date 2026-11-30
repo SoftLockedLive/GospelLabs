@@ -5,9 +5,17 @@
 import miraclesOfJesus from "./miracles-of-jesus.json";
 import bookOfMormonProphets from "./book-of-mormon-prophets.json";
 import christmas from "./christmas.json";
+import parables from "./parables.json";
+import oldTestamentHeroes from "./old-testament-heroes.json";
+import womenOfTheScriptures from "./women-of-the-scriptures.json";
+import theRestoration from "./the-restoration.json";
 
 export const PUZZLE_PACK_FILES: Record<string, unknown> = {
   "miracles-of-jesus": miraclesOfJesus,
   "book-of-mormon-prophets": bookOfMormonProphets,
   christmas,
+  parables,
+  "old-testament-heroes": oldTestamentHeroes,
+  "women-of-the-scriptures": womenOfTheScriptures,
+  "the-restoration": theRestoration,
 };

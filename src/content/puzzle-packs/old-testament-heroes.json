@@ -1,0 +1,558 @@
+{
+  "id": "old-testament-heroes",
+  "status": "ready",
+  "reviewStatus": "ai-draft",
+  "title": "Old Testament heroes",
+  "description": "Faith when it was hard.",
+  "puzzles": [
+    {
+      "type": "who-am-i",
+      "id": "moses",
+      "difficulty": "easy",
+      "title": "An Old Testament person",
+      "content": {
+        "category": "person",
+        "prompt": "Who is it?",
+        "clues": [
+          {
+            "id": "clue-1",
+            "sourceId": "pack-ex-2-3",
+            "lead": "A mother hides her baby:"
+          },
+          {
+            "id": "clue-2",
+            "sourceId": "pack-ex-3-2",
+            "lead": "Years later, while he kept sheep:"
+          },
+          {
+            "id": "clue-3",
+            "sourceId": "pack-ex-14-16",
+            "lead": "At the edge of the sea, the Lord told him:"
+          }
+        ],
+        "options": [
+          {
+            "id": "moses",
+            "text": "Moses"
+          },
+          {
+            "id": "noah",
+            "text": "Noah",
+            "feedback": "Noah built an ark of wood, not of bulrushes. Read the next clue."
+          },
+          {
+            "id": "joshua",
+            "text": "Joshua",
+            "feedback": "Joshua led Israel later, into the promised land."
+          },
+          {
+            "id": "aaron",
+            "text": "Aaron",
+            "feedback": "Aaron helped him speak. Read the next clue."
+          }
+        ]
+      },
+      "answer": {
+        "optionId": "moses",
+        "names": [
+          "Moses"
+        ]
+      },
+      "context": "Moses was born in Egypt while the Israelites were slaves there.",
+      "explanation": "God protected Moses as a baby and called him from a burning bush. Through him, God led Israel out of slavery and through the sea.",
+      "references": [
+        "pack-ex-14-21"
+      ],
+      "reflection": "When has God helped you through something that looked impossible?",
+      "related": {
+        "kind": "passage",
+        "id": "weak-things-become-strong"
+      },
+      "concepts": [
+        "faith",
+        "revelation"
+      ],
+      "sources": [
+        {
+          "id": "pack-ex-2-3",
+          "kind": "scripture",
+          "label": "Exodus 2:3",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/ex/2?lang=eng&id=p3#p3",
+          "verses": [
+            {
+              "number": 3,
+              "text": "And when she could not longer hide him, she took for him an ark of bulrushes, and daubed it with slime and with pitch, and put the child therein; and she laid it in the flags by the river’s brink."
+            }
+          ]
+        },
+        {
+          "id": "pack-ex-3-2",
+          "kind": "scripture",
+          "label": "Exodus 3:2",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/ex/3?lang=eng&id=p2#p2",
+          "verses": [
+            {
+              "number": 2,
+              "text": "And the angel of the Lord appeared unto him in a flame of fire out of the midst of a bush: and he looked, and, behold, the bush burned with fire, and the bush was not consumed."
+            }
+          ]
+        },
+        {
+          "id": "pack-ex-14-16",
+          "kind": "scripture",
+          "label": "Exodus 14:16",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/ex/14?lang=eng&id=p16#p16",
+          "verses": [
+            {
+              "number": 16,
+              "text": "But lift thou up thy rod, and stretch out thine hand over the sea, and divide it: and the children of Israel shall go on dry ground through the midst of the sea."
+            }
+          ]
+        },
+        {
+          "id": "pack-ex-14-21",
+          "kind": "scripture",
+          "label": "Exodus 14:21",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/ex/14?lang=eng&id=p21#p21",
+          "verses": [
+            {
+              "number": 21,
+              "text": "And Moses stretched out his hand over the sea; and the Lord caused the sea to go back by a strong east wind all that night, and made the sea dry land, and the waters were divided."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": []
+      }
+    },
+    {
+      "type": "who-am-i",
+      "id": "elijah",
+      "difficulty": "medium",
+      "title": "An Old Testament prophet",
+      "content": {
+        "category": "person",
+        "prompt": "Who is it?",
+        "clues": [
+          {
+            "id": "clue-1",
+            "sourceId": "pack-1-kgs-19-12",
+            "lead": "God spoke to this prophet, but not loudly:"
+          },
+          {
+            "id": "clue-2",
+            "sourceId": "pack-1-kgs-17-6",
+            "lead": "While he hid by a brook:"
+          },
+          {
+            "id": "clue-3",
+            "sourceId": "pack-1-kgs-18-38",
+            "lead": "After he prayed on Mount Carmel:"
+          }
+        ],
+        "options": [
+          {
+            "id": "elijah",
+            "text": "Elijah"
+          },
+          {
+            "id": "elisha",
+            "text": "Elisha",
+            "feedback": "Elisha came after this prophet. Read the next clue."
+          },
+          {
+            "id": "isaiah",
+            "text": "Isaiah",
+            "feedback": "Isaiah wrote a long book of prophecy. Read the next clue."
+          },
+          {
+            "id": "jonah",
+            "text": "Jonah",
+            "feedback": "Jonah ran from God. This prophet stood up for Him."
+          }
+        ]
+      },
+      "answer": {
+        "optionId": "elijah",
+        "names": [
+          "Elijah",
+          "Elias"
+        ]
+      },
+      "context": "Elijah was a prophet in Israel when King Ahab and many people worshipped the idol Baal.",
+      "explanation": "Elijah saw God send fire from heaven. Later, when he felt alone, God spoke to him in a still, small voice.",
+      "references": [
+        "pack-1-kgs-18-38-39",
+        "pack-1-kgs-19-11-12"
+      ],
+      "reflection": "How does God speak to you?",
+      "related": {
+        "kind": "passage",
+        "id": "a-still-small-voice"
+      },
+      "concepts": [
+        "still-small-voice",
+        "prayer"
+      ],
+      "sources": [
+        {
+          "id": "pack-1-kgs-19-12",
+          "kind": "scripture",
+          "label": "1 Kings 19:12",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/1-kgs/19?lang=eng&id=p12#p12",
+          "verses": [
+            {
+              "number": 12,
+              "text": "And after the earthquake a fire; but the Lord was not in the fire: and after the fire a still small voice."
+            }
+          ]
+        },
+        {
+          "id": "pack-1-kgs-17-6",
+          "kind": "scripture",
+          "label": "1 Kings 17:6",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/1-kgs/17?lang=eng&id=p6#p6",
+          "verses": [
+            {
+              "number": 6,
+              "text": "And the ravens brought him bread and flesh in the morning, and bread and flesh in the evening; and he drank of the brook."
+            }
+          ]
+        },
+        {
+          "id": "pack-1-kgs-18-38",
+          "kind": "scripture",
+          "label": "1 Kings 18:38",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/1-kgs/18?lang=eng&id=p38#p38",
+          "verses": [
+            {
+              "number": 38,
+              "text": "Then the fire of the Lord fell, and consumed the burnt sacrifice, and the wood, and the stones, and the dust, and licked up the water that was in the trench."
+            }
+          ]
+        },
+        {
+          "id": "pack-1-kgs-18-38-39",
+          "kind": "scripture",
+          "label": "1 Kings 18:38–39",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/1-kgs/18?lang=eng&id=p38-p39#p38",
+          "verses": [
+            {
+              "number": 38,
+              "text": "Then the fire of the Lord fell, and consumed the burnt sacrifice, and the wood, and the stones, and the dust, and licked up the water that was in the trench."
+            },
+            {
+              "number": 39,
+              "text": "And when all the people saw it, they fell on their faces: and they said, The Lord, he is the God; the Lord, he is the God."
+            }
+          ]
+        },
+        {
+          "id": "pack-1-kgs-19-11-12",
+          "kind": "scripture",
+          "label": "1 Kings 19:11–12",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/1-kgs/19?lang=eng&id=p11-p12#p11",
+          "verses": [
+            {
+              "number": 11,
+              "text": "And he said, Go forth, and stand upon the mount before the Lord. And, behold, the Lord passed by, and a great and strong wind rent the mountains, and brake in pieces the rocks before the Lord; but the Lord was not in the wind: and after the wind an earthquake; but the Lord was not in the earthquake:"
+            },
+            {
+              "number": 12,
+              "text": "And after the earthquake a fire; but the Lord was not in the fire: and after the fire a still small voice."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": []
+      }
+    },
+    {
+      "type": "verse-detective",
+      "id": "daniel-lions",
+      "difficulty": "easy",
+      "title": "A night with lions",
+      "content": {
+        "paraphrase": "God sent help so the animals couldn’t bite him.",
+        "sourceId": "pack-dan-6-20-23",
+        "phrases": [
+          {
+            "id": "servest",
+            "verse": 20,
+            "phrase": "whom thou servest continually",
+            "feedback": "That’s what the king said about Daniel."
+          },
+          {
+            "id": "live",
+            "verse": 21,
+            "phrase": "O king, live for ever",
+            "feedback": "That’s Daniel’s greeting."
+          },
+          {
+            "id": "shut",
+            "verse": 22,
+            "phrase": "My God hath sent his angel, and hath shut the lions’ mouths"
+          },
+          {
+            "id": "innocency",
+            "verse": 22,
+            "phrase": "before him innocency was found in me",
+            "feedback": "That’s why Daniel says he was saved."
+          },
+          {
+            "id": "believed",
+            "verse": 23,
+            "phrase": "because he believed in his God",
+            "feedback": "That’s why no hurt was found. Look for what God sent."
+          }
+        ]
+      },
+      "answer": {
+        "phraseId": "shut"
+      },
+      "context": "Daniel kept praying to God even after a law said not to, so he was thrown into a den of lions.",
+      "explanation": "The king worried all night. In the morning Daniel said God had sent an angel. He was safe because he trusted God.",
+      "references": [
+        "pack-dan-6-20-23"
+      ],
+      "reflection": "What helps you keep praying when it’s hard?",
+      "related": {
+        "kind": "connect",
+        "id": "lord-save-me"
+      },
+      "concepts": [
+        "faith",
+        "prayer"
+      ],
+      "sources": [
+        {
+          "id": "pack-dan-6-20-23",
+          "kind": "scripture",
+          "label": "Daniel 6:20–23",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/dan/6?lang=eng&id=p20-p23#p20",
+          "verses": [
+            {
+              "number": 20,
+              "text": "And when he came to the den, he cried with a lamentable voice unto Daniel: and the king spake and said to Daniel, O Daniel, servant of the living God, is thy God, whom thou servest continually, able to deliver thee from the lions?"
+            },
+            {
+              "number": 21,
+              "text": "Then said Daniel unto the king, O king, live for ever."
+            },
+            {
+              "number": 22,
+              "text": "My God hath sent his angel, and hath shut the lions’ mouths, that they have not hurt me: forasmuch as before him innocency was found in me; and also before thee, O king, have I done no hurt."
+            },
+            {
+              "number": 23,
+              "text": "Then was the king exceeding glad for him, and commanded that they should take Daniel up out of the den. So Daniel was taken up out of the den, and no manner of hurt was found upon him, because he believed in his God."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": []
+      }
+    },
+    {
+      "type": "verse-wordle",
+      "id": "joshua-24-15",
+      "difficulty": "easy",
+      "title": "From Joshua",
+      "content": {
+        "sourceId": "pack-josh-24-14-16",
+        "verse": 15,
+        "reveal": [
+          14,
+          16
+        ]
+      },
+      "answer": {
+        "word": "house"
+      },
+      "context": "Joshua was old and gathered the people of Israel one last time.",
+      "explanation": "Joshua made his choice out loud: his family would serve the Lord. Everyone has to choose who they’ll follow.",
+      "references": [
+        "pack-josh-24-14-16"
+      ],
+      "reflection": "What choice would you say out loud?",
+      "related": {
+        "kind": "connect",
+        "id": "thy-will-be-done"
+      },
+      "concepts": [
+        "agency",
+        "eternal-families"
+      ],
+      "sources": [
+        {
+          "id": "pack-josh-24-14-16",
+          "kind": "scripture",
+          "label": "Joshua 24:14–16",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/josh/24?lang=eng&id=p14-p16#p14",
+          "verses": [
+            {
+              "number": 14,
+              "text": "¶ Now therefore fear the Lord, and serve him in sincerity and in truth: and put away the gods which your fathers served on the other side of the flood, and in Egypt; and serve ye the Lord."
+            },
+            {
+              "number": 15,
+              "text": "And if it seem evil unto you to serve the Lord, choose you this day whom ye will serve; whether the gods which your fathers served that were on the other side of the flood, or the gods of the Amorites, in whose land ye dwell: but as for me and my house, we will serve the Lord."
+            },
+            {
+              "number": 16,
+              "text": "And the people answered and said, God forbid that we should forsake the Lord, to serve other gods;"
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": [
+          "Hides the word “house” in Joshua 24:15 while it’s played; the whole verse is shown after."
+        ]
+      }
+    },
+    {
+      "type": "connections",
+      "id": "into-battle",
+      "difficulty": "medium",
+      "title": "Into battle",
+      "content": {
+        "tiles": [
+          {
+            "id": "staff",
+            "text": "Staff"
+          },
+          {
+            "id": "stones",
+            "text": "Stones"
+          },
+          {
+            "id": "sling",
+            "text": "Sling"
+          },
+          {
+            "id": "sword",
+            "text": "Sword"
+          },
+          {
+            "id": "spear",
+            "text": "Spear"
+          },
+          {
+            "id": "shield",
+            "text": "Shield"
+          },
+          {
+            "id": "trumpets",
+            "text": "Trumpets"
+          },
+          {
+            "id": "pitchers",
+            "text": "Pitchers"
+          },
+          {
+            "id": "lamps",
+            "text": "Lamps"
+          }
+        ]
+      },
+      "answer": {
+        "groups": [
+          {
+            "id": "david",
+            "label": "What David took to meet Goliath",
+            "tileIds": [
+              "staff",
+              "stones",
+              "sling"
+            ],
+            "sourceId": "pack-1-sam-17-40"
+          },
+          {
+            "id": "goliath",
+            "label": "What Goliath came with",
+            "tileIds": [
+              "sword",
+              "spear",
+              "shield"
+            ],
+            "sourceId": "pack-1-sam-17-45"
+          },
+          {
+            "id": "gideon",
+            "label": "What Gideon’s men carried",
+            "tileIds": [
+              "trumpets",
+              "pitchers",
+              "lamps"
+            ],
+            "sourceId": "pack-judg-7-16"
+          }
+        ]
+      },
+      "context": "David faced the giant Goliath with a sling. Gideon’s three hundred men faced a huge army.",
+      "explanation": "In both stories, God’s people had less. David said it plainly: he came “in the name of the Lord.”",
+      "references": [
+        "pack-1-sam-17-45",
+        "pack-judg-7-16"
+      ],
+      "reflection": "What giant are you facing?",
+      "related": {
+        "kind": "passage",
+        "id": "weak-things-become-strong"
+      },
+      "concepts": [
+        "faith"
+      ],
+      "sources": [
+        {
+          "id": "pack-1-sam-17-40",
+          "kind": "scripture",
+          "label": "1 Samuel 17:40",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/1-sam/17?lang=eng&id=p40#p40",
+          "verses": [
+            {
+              "number": 40,
+              "text": "And he took his staff in his hand, and chose him five smooth stones out of the brook, and put them in a shepherd’s bag which he had, even in a scrip; and his sling was in his hand: and he drew near to the Philistine."
+            }
+          ]
+        },
+        {
+          "id": "pack-1-sam-17-45",
+          "kind": "scripture",
+          "label": "1 Samuel 17:45",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/1-sam/17?lang=eng&id=p45#p45",
+          "verses": [
+            {
+              "number": 45,
+              "text": "Then said David to the Philistine, Thou comest to me with a sword, and with a spear, and with a shield: but I come to thee in the name of the Lord of hosts, the God of the armies of Israel, whom thou hast defied."
+            }
+          ]
+        },
+        {
+          "id": "pack-judg-7-16",
+          "kind": "scripture",
+          "label": "Judges 7:16",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/judg/7?lang=eng&id=p16#p16",
+          "verses": [
+            {
+              "number": 16,
+              "text": "And he divided the three hundred men into three companies, and he put a trumpet in every man’s hand, with empty pitchers, and lamps within the pitchers."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": []
+      }
+    }
+  ]
+}

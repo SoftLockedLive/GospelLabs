@@ -7,198 +7,6 @@
   "puzzles": [
     {
       "type": "who-am-i",
-      "id": "mary",
-      "difficulty": "easy",
-      "title": "A woman in the Christmas story",
-      "content": {
-        "category": "person",
-        "prompt": "Who is it?",
-        "clues": [
-          {
-            "id": "clue-1",
-            "sourceId": "pack-luke-1-47",
-            "lead": "A young woman says:"
-          },
-          {
-            "id": "clue-2",
-            "sourceId": "pack-luke-1-28",
-            "lead": "Earlier, an angel greeted her:"
-          },
-          {
-            "id": "clue-3",
-            "sourceId": "pack-1-nephi-11-18",
-            "lead": "Long before, an angel showed Nephi a virgin in a vision and said:"
-          },
-          {
-            "id": "clue-4",
-            "sourceId": "pack-luke-2-7",
-            "lead": "In Bethlehem:"
-          }
-        ],
-        "options": [
-          {
-            "id": "mary",
-            "text": "Mary"
-          },
-          {
-            "id": "elisabeth",
-            "text": "Elisabeth",
-            "feedback": "Elisabeth was the mother of John the Baptist. Read the clue from Bethlehem."
-          },
-          {
-            "id": "anna",
-            "text": "Anna",
-            "feedback": "Anna was a prophetess at the temple. Read the clue from Bethlehem."
-          },
-          {
-            "id": "hannah",
-            "text": "Hannah",
-            "feedback": "Hannah lived in the Old Testament, long before this. Read the clue from Bethlehem."
-          }
-        ]
-      },
-      "answer": {
-        "optionId": "mary",
-        "names": [
-          "Mary"
-        ]
-      },
-      "context": "An angel told Mary she would have a son, the Son of God, and that she would call His name Jesus.",
-      "explanation": "Mary didn’t know how it could happen, but she told the angel, be it unto me according to thy word. Nephi had seen her in a vision long before.",
-      "references": [
-        "pack-luke-1-30-38",
-        "pack-luke-2-4-7"
-      ],
-      "reflection": "Mary trusted the Lord before she understood everything. What helps you trust Him?",
-      "concepts": [
-        "faith",
-        "jesus-christ"
-      ],
-      "sources": [
-        {
-          "id": "pack-luke-1-47",
-          "kind": "scripture",
-          "label": "Luke 1:47",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/1?lang=eng&id=p47#p47",
-          "verses": [
-            {
-              "number": 47,
-              "text": "And my spirit hath rejoiced in God my Saviour."
-            }
-          ]
-        },
-        {
-          "id": "pack-luke-1-28",
-          "kind": "scripture",
-          "label": "Luke 1:28",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/1?lang=eng&id=p28#p28",
-          "verses": [
-            {
-              "number": 28,
-              "text": "And the angel came in unto her, and said, Hail, thou that art highly favoured, the Lord is with thee: blessed art thou among women."
-            }
-          ]
-        },
-        {
-          "id": "pack-1-nephi-11-18",
-          "kind": "scripture",
-          "label": "1 Nephi 11:18",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/1-ne/11?lang=eng&id=p18#p18",
-          "verses": [
-            {
-              "number": 18,
-              "text": "And he said unto me: Behold, the virgin whom thou seest is the mother of the Son of God, after the manner of the flesh."
-            }
-          ]
-        },
-        {
-          "id": "pack-luke-2-7",
-          "kind": "scripture",
-          "label": "Luke 2:7",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/2?lang=eng&id=p7#p7",
-          "verses": [
-            {
-              "number": 7,
-              "text": "And she brought forth her firstborn son, and wrapped him in swaddling clothes, and laid him in a manger; because there was no room for them in the inn."
-            }
-          ]
-        },
-        {
-          "id": "pack-luke-1-30-38",
-          "kind": "scripture",
-          "label": "Luke 1:30–38",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/1?lang=eng&id=p30-p38#p30",
-          "verses": [
-            {
-              "number": 30,
-              "text": "And the angel said unto her, Fear not, Mary: for thou hast found favour with God."
-            },
-            {
-              "number": 31,
-              "text": "And, behold, thou shalt conceive in thy womb, and bring forth a son, and shalt call his name Jesus."
-            },
-            {
-              "number": 32,
-              "text": "He shall be great, and shall be called the Son of the Highest: and the Lord God shall give unto him the throne of his father David:"
-            },
-            {
-              "number": 33,
-              "text": "And he shall reign over the house of Jacob for ever; and of his kingdom there shall be no end."
-            },
-            {
-              "number": 34,
-              "text": "Then said Mary unto the angel, How shall this be, seeing I know not a man?"
-            },
-            {
-              "number": 35,
-              "text": "And the angel answered and said unto her, The Holy Ghost shall come upon thee, and the power of the Highest shall overshadow thee: therefore also that holy thing which shall be born of thee shall be called the Son of God."
-            },
-            {
-              "number": 36,
-              "text": "And, behold, thy cousin Elisabeth, she hath also conceived a son in her old age: and this is the sixth month with her, who was called barren."
-            },
-            {
-              "number": 37,
-              "text": "For with God nothing shall be impossible."
-            },
-            {
-              "number": 38,
-              "text": "And Mary said, Behold the handmaid of the Lord; be it unto me according to thy word. And the angel departed from her."
-            }
-          ]
-        },
-        {
-          "id": "pack-luke-2-4-7",
-          "kind": "scripture",
-          "label": "Luke 2:4–7",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/2?lang=eng&id=p4-p7#p4",
-          "verses": [
-            {
-              "number": 4,
-              "text": "And Joseph also went up from Galilee, out of the city of Nazareth, into Judæa, unto the city of David, which is called Bethlehem; (because he was of the house and lineage of David:)"
-            },
-            {
-              "number": 5,
-              "text": "To be taxed with Mary his espoused wife, being great with child."
-            },
-            {
-              "number": 6,
-              "text": "And so it was, that, while they were there, the days were accomplished that she should be delivered."
-            },
-            {
-              "number": 7,
-              "text": "And she brought forth her firstborn son, and wrapped him in swaddling clothes, and laid him in a manger; because there was no room for them in the inn."
-            }
-          ]
-        }
-      ],
-      "reviewStatus": "ai-draft",
-      "review": {
-        "notes": []
-      }
-    },
-    {
-      "type": "who-am-i",
       "id": "simeon",
       "difficulty": "medium",
       "title": "A man in the Christmas story",
@@ -342,6 +150,96 @@
             {
               "number": 32,
               "text": "A light to lighten the Gentiles, and the glory of thy people Israel."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": []
+      }
+    },
+    {
+      "type": "verse-detective",
+      "id": "anna-temple",
+      "difficulty": "medium",
+      "title": "Waiting in the temple",
+      "content": {
+        "paraphrase": "She told everyone who was waiting for the Savior about Him.",
+        "sourceId": "pack-luke-2-36-38",
+        "phrases": [
+          {
+            "id": "prophetess",
+            "verse": 36,
+            "phrase": "a prophetess, the daughter of Phanuel",
+            "feedback": "That says who she was."
+          },
+          {
+            "id": "widow",
+            "verse": 37,
+            "phrase": "a widow of about fourscore and four years",
+            "feedback": "That’s how old she was."
+          },
+          {
+            "id": "departed",
+            "verse": 37,
+            "phrase": "departed not from the temple",
+            "feedback": "That’s where she stayed."
+          },
+          {
+            "id": "fastings",
+            "verse": 37,
+            "phrase": "served God with fastings and prayers night and day",
+            "feedback": "That’s how she served."
+          },
+          {
+            "id": "thanks",
+            "verse": 38,
+            "phrase": "gave thanks likewise unto the Lord",
+            "feedback": "That’s what she did first."
+          },
+          {
+            "id": "spake",
+            "verse": 38,
+            "phrase": "spake of him to all them that looked for redemption in Jerusalem"
+          }
+        ]
+      },
+      "answer": {
+        "phraseId": "spake"
+      },
+      "context": "When Mary and Joseph brought baby Jesus to the temple, Simeon blessed Him. Then Anna came in.",
+      "explanation": "Anna had waited and served for years. When she saw the baby, she gave thanks and told others their Redeemer had come.",
+      "references": [
+        "pack-luke-2-36-38"
+      ],
+      "reflection": "Who could you tell about Him?",
+      "related": {
+        "kind": "connect",
+        "id": "good-tidings"
+      },
+      "concepts": [
+        "testimony",
+        "jesus-christ"
+      ],
+      "sources": [
+        {
+          "id": "pack-luke-2-36-38",
+          "kind": "scripture",
+          "label": "Luke 2:36–38",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/2?lang=eng&id=p36-p38#p36",
+          "verses": [
+            {
+              "number": 36,
+              "text": "And there was one Anna, a prophetess, the daughter of Phanuel, of the tribe of Aser: she was of a great age, and had lived with an husband seven years from her virginity;"
+            },
+            {
+              "number": 37,
+              "text": "And she was a widow of about fourscore and four years, which departed not from the temple, but served God with fastings and prayers night and day."
+            },
+            {
+              "number": 38,
+              "text": "And she coming in that instant gave thanks likewise unto the Lord, and spake of him to all them that looked for redemption in Jerusalem."
             }
           ]
         }

@@ -348,7 +348,7 @@ describe("puzzle packs (4.4)", () => {
     expect(single).toMatchObject({ ok: true, written: true });
     let data = JSON.parse(await read(FILE));
     expect(data.reviewStatus).toBe("ai-draft");
-    expect(data.puzzles.map((p: { reviewStatus: string }) => p.reviewStatus)).toEqual(["ai-draft", "ai-draft", "ceo-reviewed", "ai-draft", "ai-draft"]);
+    expect(data.puzzles.map((p: { reviewStatus: string }) => p.reviewStatus)).toEqual(data.puzzles.map((_: unknown, index: number) => (index === 2 ? "ceo-reviewed" : "ai-draft")));
 
     const again = (await getItem(root, "puzzle-packs", "miracles-of-jesus"))!;
     expect(await saveItem(root, { type: "puzzle-packs", id: "miracles-of-jesus", hash: again.hash, changes: [{ path: ["reviewStatus"], value: "ceo-reviewed" }] }, offlineVerifier())).toMatchObject({ ok: true, written: true });

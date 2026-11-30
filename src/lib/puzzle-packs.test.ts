@@ -12,8 +12,8 @@ describe("shipped puzzle packs", () => {
     expect(puzzlePackIssues(PUZZLE_PACK_FILES).issues).toEqual([]);
   });
 
-  it("are three packs of five puzzles, each with a review status", () => {
-    expect(PUZZLE_PACKS.map((pack) => pack.puzzles.length)).toEqual([5, 5, 5]);
+  it("are seven packs, Miracles of Jesus with seven puzzles and the rest with five, each with a review status", () => {
+    expect(PUZZLE_PACKS.map((pack) => pack.puzzles.length)).toEqual([7, 5, 5, 5, 5, 5, 5]);
     for (const pack of PUZZLE_PACKS) {
       expect(REVIEW_STATUSES).toContain(pack.reviewStatus);
       for (const puzzle of pack.puzzles) expect(REVIEW_STATUSES).toContain(puzzle.reviewStatus);
@@ -34,7 +34,7 @@ describe("pack checks", () => {
     const wordle = pack.puzzles.find((puzzle) => puzzle.type === "verse-wordle")!;
     const daily = DAILY_CONTENT.puzzles.find((puzzle) => puzzle.type === "verse-wordle")!;
     const clashing = { ...daily, answer: { word: wordle.type === "verse-wordle" ? wordle.answer.word : "" } } as typeof daily;
-    const context = { passages: new Set<string>(), sessions: new Set(["jesus-wept", "lord-save-me"]), concepts: new Set(STUDY_CONTENT.concepts.keys()), sources: new Map() };
+    const context = { passages: new Set<string>(), sessions: new Set(["jesus-wept", "lord-save-me", "tarry-a-little-longer"]), concepts: new Set(STUDY_CONTENT.concepts.keys()), sources: new Map() };
     expect(checkPuzzlePacks({ [pack.id]: raw }, [clashing], context).issues.join("\n")).toMatch(/also the daily puzzle/);
     expect(checkPuzzlePacks({ [pack.id]: raw }, [daily], context).issues).toEqual([]);
   });

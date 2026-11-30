@@ -1,0 +1,547 @@
+{
+  "id": "the-restoration",
+  "status": "ready",
+  "reviewStatus": "ai-draft",
+  "title": "The Restoration",
+  "description": "The plates, the keys, and the Prophet’s witness.",
+  "puzzles": [
+    {
+      "type": "who-am-i",
+      "id": "first-vision",
+      "difficulty": "easy",
+      "title": "A Pearl of Great Price event",
+      "content": {
+        "category": "event",
+        "prompt": "What happened?",
+        "clues": [
+          {
+            "id": "clue-1",
+            "sourceId": "pack-js-h-1-12",
+            "lead": "A boy reads a verse in the Bible and writes:"
+          },
+          {
+            "id": "clue-2",
+            "sourceId": "pack-js-h-1-14"
+          },
+          {
+            "id": "clue-3",
+            "sourceId": "pack-js-h-1-17"
+          }
+        ],
+        "options": [
+          {
+            "id": "first-vision",
+            "text": "The First Vision"
+          },
+          {
+            "id": "moroni",
+            "text": "Moroni’s first visit",
+            "feedback": "Moroni came to Joseph’s room at night, years later. Look at where this happened."
+          },
+          {
+            "id": "priesthood",
+            "text": "The priesthood is restored",
+            "feedback": "That happened by a river in 1829. Check the year in the clues."
+          },
+          {
+            "id": "kirtland",
+            "text": "The Kirtland Temple is dedicated",
+            "feedback": "That was in a temple in 1836. Read where this boy went to pray."
+          }
+        ]
+      },
+      "answer": {
+        "optionId": "first-vision",
+        "names": [
+          "First Vision"
+        ]
+      },
+      "context": "In 1820, young Joseph Smith wanted to know which church to join. After reading James 1:5, he went into the woods near his home to pray.",
+      "explanation": "Joseph’s prayer was answered by Heavenly Father and His Son, Jesus Christ. It began the Restoration of the gospel, and it started with a teenager asking a sincere question.",
+      "references": [
+        "pack-js-h-1-16",
+        "pack-js-h-1-17"
+      ],
+      "reflection": "What question would you like to ask Heavenly Father?",
+      "related": {
+        "kind": "passage",
+        "id": "a-still-small-voice"
+      },
+      "concepts": [
+        "restoration",
+        "prayer",
+        "personal-revelation"
+      ],
+      "sources": [
+        {
+          "id": "pack-js-h-1-12",
+          "kind": "scripture",
+          "label": "Joseph Smith—History 1:12",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/pgp/js-h/1?lang=eng&id=p12#p12",
+          "verses": [
+            {
+              "number": 12,
+              "text": "Never did any passage of scripture come with more power to the heart of man than this did at this time to mine. It seemed to enter with great force into every feeling of my heart. I reflected on it again and again, knowing that if any person needed wisdom from God, I did; for how to act I did not know, and unless I could get more wisdom than I then had, I would never know; for the teachers of religion of the different sects understood the same passages of scripture so differently as to destroy all confidence in settling the question by an appeal to the Bible."
+            }
+          ]
+        },
+        {
+          "id": "pack-js-h-1-14",
+          "kind": "scripture",
+          "label": "Joseph Smith—History 1:14",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/pgp/js-h/1?lang=eng&id=p14#p14",
+          "verses": [
+            {
+              "number": 14,
+              "text": "So, in accordance with this, my determination to ask of God, I retired to the woods to make the attempt. It was on the morning of a beautiful, clear day, early in the spring of eighteen hundred and twenty. It was the first time in my life that I had made such an attempt, for amidst all my anxieties I had never as yet made the attempt to pray vocally."
+            }
+          ]
+        },
+        {
+          "id": "pack-js-h-1-17",
+          "kind": "scripture",
+          "label": "Joseph Smith—History 1:17",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/pgp/js-h/1?lang=eng&id=p17#p17",
+          "verses": [
+            {
+              "number": 17,
+              "text": "It no sooner appeared than I found myself delivered from the enemy which held me bound. When the light rested upon me I saw two Personages, whose brightness and glory defy all description, standing above me in the air. One of them spake unto me, calling me by name and said, pointing to the other—This is My Beloved Son. Hear Him!"
+            }
+          ]
+        },
+        {
+          "id": "pack-js-h-1-16",
+          "kind": "scripture",
+          "label": "Joseph Smith—History 1:16",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/pgp/js-h/1?lang=eng&id=p16#p16",
+          "verses": [
+            {
+              "number": 16,
+              "text": "But, exerting all my powers to call upon God to deliver me out of the power of this enemy which had seized upon me, and at the very moment when I was ready to sink into despair and abandon myself to destruction—not to an imaginary ruin, but to the power of some actual being from the unseen world, who had such marvelous power as I had never before felt in any being—just at this moment of great alarm, I saw a pillar of light exactly over my head, above the brightness of the sun, which descended gradually until it fell upon me."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": [
+          "States that Heavenly Father and Jesus Christ appeared to Joseph Smith (Joseph Smith—History 1:17). Standard teaching; check the wording."
+        ]
+      }
+    },
+    {
+      "type": "who-am-i",
+      "id": "emma-smith",
+      "difficulty": "medium",
+      "title": "A woman of the Restoration",
+      "content": {
+        "category": "person",
+        "prompt": "Who is it?",
+        "clues": [
+          {
+            "id": "clue-1",
+            "sourceId": "pack-dc-25-11",
+            "lead": "The Lord asked a woman to:"
+          },
+          {
+            "id": "clue-2",
+            "sourceId": "pack-dc-25-3",
+            "lead": "He told her:"
+          },
+          {
+            "id": "clue-3",
+            "sourceId": "pack-dc-25-5"
+          }
+        ],
+        "options": [
+          {
+            "id": "emma-smith",
+            "text": "Emma Smith"
+          },
+          {
+            "id": "lucy-mack-smith",
+            "text": "Lucy Mack Smith",
+            "feedback": "Read the next clue."
+          },
+          {
+            "id": "eliza-r-snow",
+            "text": "Eliza R. Snow",
+            "feedback": "Read the next clue."
+          }
+        ]
+      },
+      "answer": {
+        "optionId": "emma-smith",
+        "names": [
+          "Emma",
+          "Emma Smith"
+        ]
+      },
+      "context": "Doctrine and Covenants 25 is a revelation given through Joseph Smith to his wife, Emma, in 1830.",
+      "explanation": "The Lord called Emma an elect lady and gave her work: helping Joseph, writing, and choosing hymns for the Church. He said the song of the righteous is a prayer to Him.",
+      "references": [
+        "pack-dc-25-11-12"
+      ],
+      "reflection": "What song helps you feel close to God?",
+      "related": {
+        "kind": "connect",
+        "id": "abide-in-me"
+      },
+      "concepts": [
+        "restoration",
+        "prayer"
+      ],
+      "sources": [
+        {
+          "id": "pack-dc-25-11",
+          "kind": "scripture",
+          "label": "Doctrine and Covenants 25:11",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/dc-testament/dc/25?lang=eng&id=p11#p11",
+          "verses": [
+            {
+              "number": 11,
+              "text": "And it shall be given thee, also, to make a selection of sacred hymns, as it shall be given thee, which is pleasing unto me, to be had in my church."
+            }
+          ]
+        },
+        {
+          "id": "pack-dc-25-3",
+          "kind": "scripture",
+          "label": "Doctrine and Covenants 25:3",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/dc-testament/dc/25?lang=eng&id=p3#p3",
+          "verses": [
+            {
+              "number": 3,
+              "text": "Behold, thy sins are forgiven thee, and thou art an elect lady, whom I have called."
+            }
+          ]
+        },
+        {
+          "id": "pack-dc-25-5",
+          "kind": "scripture",
+          "label": "Doctrine and Covenants 25:5",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/dc-testament/dc/25?lang=eng&id=p5#p5",
+          "verses": [
+            {
+              "number": 5,
+              "text": "And the office of thy calling shall be for a comfort unto my servant, Joseph Smith, Jun., thy husband, in his afflictions, with consoling words, in the spirit of meekness."
+            }
+          ]
+        },
+        {
+          "id": "pack-dc-25-11-12",
+          "kind": "scripture",
+          "label": "Doctrine and Covenants 25:11–12",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/dc-testament/dc/25?lang=eng&id=p11-p12#p11",
+          "verses": [
+            {
+              "number": 11,
+              "text": "And it shall be given thee, also, to make a selection of sacred hymns, as it shall be given thee, which is pleasing unto me, to be had in my church."
+            },
+            {
+              "number": 12,
+              "text": "For my soul delighteth in the song of the heart; yea, the song of the righteous is a prayer unto me, and it shall be answered with a blessing upon their heads."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": []
+      }
+    },
+    {
+      "type": "verse-detective",
+      "id": "moroni-visit",
+      "difficulty": "medium",
+      "title": "A visitor at night",
+      "content": {
+        "paraphrase": "People all over the world would say good and bad things about Joseph.",
+        "sourceId": "pack-js-h-1-33-34",
+        "phrases": [
+          {
+            "id": "messenger",
+            "verse": 33,
+            "phrase": "a messenger sent from the presence of God",
+            "feedback": "That’s who the visitor was."
+          },
+          {
+            "id": "work",
+            "verse": 33,
+            "phrase": "God had a work for me to do",
+            "feedback": "That’s about Joseph’s work. Look for what people would say."
+          },
+          {
+            "id": "name",
+            "verse": 33,
+            "phrase": "my name should be had for good and evil among all nations, kindreds, and tongues"
+          },
+          {
+            "id": "book",
+            "verse": 34,
+            "phrase": "a book deposited, written upon gold plates",
+            "feedback": "That’s about the plates."
+          },
+          {
+            "id": "fulness",
+            "verse": 34,
+            "phrase": "the fulness of the everlasting Gospel was contained in it",
+            "feedback": "That’s what the book holds."
+          }
+        ]
+      },
+      "answer": {
+        "phraseId": "name"
+      },
+      "context": "In 1823, the angel Moroni visited young Joseph Smith at night.",
+      "explanation": "Moroni told Joseph that his name would be known all over the world, for good and for bad. That is still true today.",
+      "references": [
+        "pack-js-h-1-33-34"
+      ],
+      "reflection": "What do you know about Joseph Smith for yourself?",
+      "related": {
+        "kind": "connect",
+        "id": "we-talk-of-christ"
+      },
+      "concepts": [
+        "restoration",
+        "revelation"
+      ],
+      "sources": [
+        {
+          "id": "pack-js-h-1-33-34",
+          "kind": "scripture",
+          "label": "Joseph Smith—History 1:33–34",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/pgp/js-h/1?lang=eng&id=p33-p34#p33",
+          "verses": [
+            {
+              "number": 33,
+              "text": "He called me by name, and said unto me that he was a messenger sent from the presence of God to me, and that his name was Moroni; that God had a work for me to do; and that my name should be had for good and evil among all nations, kindreds, and tongues, or that it should be both good and evil spoken of among all people."
+            },
+            {
+              "number": 34,
+              "text": "He said there was a book deposited, written upon gold plates, giving an account of the former inhabitants of this continent, and the source from whence they sprang. He also said that the fulness of the everlasting Gospel was contained in it, as delivered by the Savior to the ancient inhabitants;"
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": []
+      }
+    },
+    {
+      "type": "verse-wordle",
+      "id": "dc-76-22",
+      "difficulty": "easy",
+      "title": "From the Doctrine and Covenants",
+      "content": {
+        "sourceId": "pack-dc-76-20-24",
+        "verse": 22,
+        "reveal": [
+          23,
+          21,
+          20,
+          24
+        ]
+      },
+      "answer": {
+        "word": "lives"
+      },
+      "context": "Joseph Smith and Sidney Rigdon saw this vision together in 1832.",
+      "explanation": "After seeing the Savior, Joseph and Sidney added their witness to all the others: He is alive.",
+      "references": [
+        "pack-dc-76-20-24"
+      ],
+      "reflection": "What would you add to their witness?",
+      "related": {
+        "kind": "connect",
+        "id": "that-he-lives"
+      },
+      "concepts": [
+        "testimony",
+        "jesus-christ"
+      ],
+      "sources": [
+        {
+          "id": "pack-dc-76-20-24",
+          "kind": "scripture",
+          "label": "Doctrine and Covenants 76:20–24",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/dc-testament/dc/76?lang=eng&id=p20-p24#p20",
+          "verses": [
+            {
+              "number": 20,
+              "text": "And we beheld the glory of the Son, on the right hand of the Father, and received of his fulness;"
+            },
+            {
+              "number": 21,
+              "text": "And saw the holy angels, and them who are sanctified before his throne, worshiping God, and the Lamb, who worship him forever and ever."
+            },
+            {
+              "number": 22,
+              "text": "And now, after the many testimonies which have been given of him, this is the testimony, last of all, which we give of him: That he lives!"
+            },
+            {
+              "number": 23,
+              "text": "For we saw him, even on the right hand of God; and we heard the voice bearing record that he is the Only Begotten of the Father—"
+            },
+            {
+              "number": 24,
+              "text": "That by him, and through him, and of him, the worlds are and were created, and the inhabitants thereof are begotten sons and daughters unto God."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": [
+          "Hides the word “lives” in Doctrine and Covenants 76:22 while it’s played; the whole verse is shown after."
+        ]
+      }
+    },
+    {
+      "type": "connections",
+      "id": "keys-and-records",
+      "difficulty": "medium",
+      "title": "Keys and records",
+      "content": {
+        "tiles": [
+          {
+            "id": "moses",
+            "text": "Moses"
+          },
+          {
+            "id": "elias",
+            "text": "Elias"
+          },
+          {
+            "id": "elijah",
+            "text": "Elijah"
+          },
+          {
+            "id": "plates",
+            "text": "Plates"
+          },
+          {
+            "id": "urim",
+            "text": "Urim and Thummim"
+          },
+          {
+            "id": "breastplate",
+            "text": "Breastplate"
+          },
+          {
+            "id": "honest",
+            "text": "Honest"
+          },
+          {
+            "id": "true",
+            "text": "True"
+          },
+          {
+            "id": "virtuous",
+            "text": "Virtuous"
+          }
+        ]
+      },
+      "answer": {
+        "groups": [
+          {
+            "id": "kirtland",
+            "label": "Came to the Kirtland Temple",
+            "tileIds": [
+              "moses",
+              "elias",
+              "elijah"
+            ],
+            "sourceId": "pack-dc-110-11-13"
+          },
+          {
+            "id": "box",
+            "label": "In the stone box on the hill",
+            "tileIds": [
+              "plates",
+              "urim",
+              "breastplate"
+            ],
+            "sourceId": "pack-js-h-1-52"
+          },
+          {
+            "id": "aof",
+            "label": "From the thirteenth article of faith",
+            "tileIds": [
+              "honest",
+              "true",
+              "virtuous"
+            ],
+            "sourceId": "pack-aof-1-13"
+          }
+        ]
+      },
+      "context": "Moses, Elias and Elijah came to the Kirtland Temple in 1836. Joseph first saw the plates in a stone box on a hill. The Articles of Faith sum up what Latter-day Saints believe.",
+      "explanation": "The Restoration brought back records, priesthood keys, and a way of living: honest, true, and good to all.",
+      "references": [
+        "pack-dc-110-11-13",
+        "pack-js-h-1-52"
+      ],
+      "reflection": "Which part of the Restoration means the most to you?",
+      "related": {
+        "kind": "connect",
+        "id": "we-talk-of-christ"
+      },
+      "concepts": [
+        "restoration"
+      ],
+      "sources": [
+        {
+          "id": "pack-dc-110-11-13",
+          "kind": "scripture",
+          "label": "Doctrine and Covenants 110:11–13",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/dc-testament/dc/110?lang=eng&id=p11-p13#p11",
+          "verses": [
+            {
+              "number": 11,
+              "text": "After this vision closed, the heavens were again opened unto us; and Moses appeared before us, and committed unto us the keys of the gathering of Israel from the four parts of the earth, and the leading of the ten tribes from the land of the north."
+            },
+            {
+              "number": 12,
+              "text": "After this, Elias appeared, and committed the dispensation of the gospel of Abraham, saying that in us and our seed all generations after us should be blessed."
+            },
+            {
+              "number": 13,
+              "text": "After this vision had closed, another great and glorious vision burst upon us; for Elijah the prophet, who was taken to heaven without tasting death, stood before us, and said:"
+            }
+          ]
+        },
+        {
+          "id": "pack-js-h-1-52",
+          "kind": "scripture",
+          "label": "Joseph Smith—History 1:52",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/pgp/js-h/1?lang=eng&id=p52#p52",
+          "verses": [
+            {
+              "number": 52,
+              "text": "Having removed the earth, I obtained a lever, which I got fixed under the edge of the stone, and with a little exertion raised it up. I looked in, and there indeed did I behold the plates, the Urim and Thummim, and the breastplate, as stated by the messenger. The box in which they lay was formed by laying stones together in some kind of cement. In the bottom of the box were laid two stones crossways of the box, and on these stones lay the plates and the other things with them."
+            }
+          ]
+        },
+        {
+          "id": "pack-aof-1-13",
+          "kind": "scripture",
+          "label": "Articles of Faith 1:13",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/pgp/a-of-f/1?lang=eng&id=p13#p13",
+          "verses": [
+            {
+              "number": 13,
+              "text": "We believe in being honest, true, chaste, benevolent, virtuous, and in doing good to all men; indeed, we may say that we follow the admonition of Paul—We believe all things, we hope all things, we have endured many things, and hope to be able to endure all things. If there is anything virtuous, lovely, or of good report or praiseworthy, we seek after these things."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": []
+      }
+    }
+  ]
+}

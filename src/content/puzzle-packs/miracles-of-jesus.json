@@ -667,6 +667,247 @@
       "review": {
         "notes": []
       }
+    },
+    {
+      "type": "who-am-i",
+      "id": "feeding-the-five-thousand",
+      "difficulty": "easy",
+      "title": "A New Testament event",
+      "content": {
+        "category": "event",
+        "prompt": "What happened?",
+        "clues": [
+          {
+            "id": "clue-1",
+            "sourceId": "pack-john-6-12"
+          },
+          {
+            "id": "clue-2",
+            "sourceId": "pack-john-6-9",
+            "lead": "Earlier, one of the disciples said:"
+          },
+          {
+            "id": "clue-3",
+            "sourceId": "pack-john-6-11"
+          }
+        ],
+        "options": [
+          {
+            "id": "feeds-five-thousand",
+            "text": "Jesus feeds the five thousand"
+          },
+          {
+            "id": "cana",
+            "text": "The wedding at Cana",
+            "feedback": "At Cana, Jesus turned water into wine. Read the next clue."
+          },
+          {
+            "id": "last-supper",
+            "text": "The Last Supper",
+            "feedback": "The Last Supper was with the Twelve. This was a great crowd."
+          },
+          {
+            "id": "manna",
+            "text": "Manna in the wilderness",
+            "feedback": "Manna fell from heaven for Israel. Here, the food started as one boy’s lunch."
+          }
+        ]
+      },
+      "answer": {
+        "optionId": "feeds-five-thousand",
+        "names": [
+          "five thousand"
+        ]
+      },
+      "context": "A huge crowd had followed Jesus to a hillside near the Sea of Galilee. There was nothing for them to eat.",
+      "explanation": "A boy’s small lunch didn’t look like much, but in Jesus’ hands it fed everyone, with twelve baskets left over. He even made sure nothing was wasted.",
+      "references": [
+        "pack-john-6-10",
+        "pack-john-6-11"
+      ],
+      "reflection": "What small thing could you offer the Lord today?",
+      "related": {
+        "kind": "connect",
+        "id": "tarry-a-little-longer"
+      },
+      "concepts": [
+        "love-of-god",
+        "faith"
+      ],
+      "sources": [
+        {
+          "id": "pack-john-6-12",
+          "kind": "scripture",
+          "label": "John 6:12",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/john/6?lang=eng&id=p12#p12",
+          "verses": [
+            {
+              "number": 12,
+              "text": "When they were filled, he said unto his disciples, Gather up the fragments that remain, that nothing be lost."
+            }
+          ]
+        },
+        {
+          "id": "pack-john-6-9",
+          "kind": "scripture",
+          "label": "John 6:9",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/john/6?lang=eng&id=p9#p9",
+          "verses": [
+            {
+              "number": 9,
+              "text": "There is a lad here, which hath five barley loaves, and two small fishes: but what are they among so many?"
+            }
+          ]
+        },
+        {
+          "id": "pack-john-6-11",
+          "kind": "scripture",
+          "label": "John 6:11",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/john/6?lang=eng&id=p11#p11",
+          "verses": [
+            {
+              "number": 11,
+              "text": "And Jesus took the loaves; and when he had given thanks, he distributed to the disciples, and the disciples to them that were set down; and likewise of the fishes as much as they would."
+            }
+          ]
+        },
+        {
+          "id": "pack-john-6-10",
+          "kind": "scripture",
+          "label": "John 6:10",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/john/6?lang=eng&id=p10#p10",
+          "verses": [
+            {
+              "number": 10,
+              "text": "And Jesus said, Make the men sit down. Now there was much grass in the place. So the men sat down, in number about five thousand."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": []
+      }
+    },
+    {
+      "type": "who-am-i",
+      "id": "calming-the-storm",
+      "difficulty": "easy",
+      "title": "A New Testament event",
+      "content": {
+        "category": "event",
+        "prompt": "What happened?",
+        "clues": [
+          {
+            "id": "clue-1",
+            "sourceId": "pack-mark-4-38"
+          },
+          {
+            "id": "clue-2",
+            "sourceId": "pack-mark-4-41"
+          },
+          {
+            "id": "clue-3",
+            "sourceId": "pack-mark-4-39"
+          }
+        ],
+        "options": [
+          {
+            "id": "calms-the-storm",
+            "text": "Jesus calms the storm"
+          },
+          {
+            "id": "walks-on-water",
+            "text": "Jesus walks on the water",
+            "feedback": "In that account, Jesus came to the boat across the water. Here, He was already on board."
+          },
+          {
+            "id": "jonah",
+            "text": "Jonah and the great fish",
+            "feedback": "Jonah slept in a ship in a storm too, but read what happened when this man woke up."
+          },
+          {
+            "id": "catch-of-fish",
+            "text": "The great catch of fish",
+            "feedback": "That account is about nets full of fish. Read what the clues say about the wind."
+          }
+        ]
+      },
+      "answer": {
+        "optionId": "calms-the-storm",
+        "names": [
+          "calms the storm"
+        ]
+      },
+      "context": "Jesus and His disciples were crossing the Sea of Galilee in the evening when a great storm hit. He was asleep in the back of the boat.",
+      "explanation": "The disciples asked if He cared. He did, and with a few words the wind stopped. Then He asked them about their faith, and they were left asking who He really is.",
+      "references": [
+        "pack-mark-4-39",
+        "pack-mark-4-40"
+      ],
+      "reflection": "What storm in your life would you like to bring to the Savior?",
+      "related": {
+        "kind": "connect",
+        "id": "lord-save-me"
+      },
+      "concepts": [
+        "faith",
+        "adversity"
+      ],
+      "sources": [
+        {
+          "id": "pack-mark-4-38",
+          "kind": "scripture",
+          "label": "Mark 4:38",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/mark/4?lang=eng&id=p38#p38",
+          "verses": [
+            {
+              "number": 38,
+              "text": "And he was in the hinder part of the ship, asleep on a pillow: and they awake him, and say unto him, Master, carest thou not that we perish?"
+            }
+          ]
+        },
+        {
+          "id": "pack-mark-4-41",
+          "kind": "scripture",
+          "label": "Mark 4:41",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/mark/4?lang=eng&id=p41#p41",
+          "verses": [
+            {
+              "number": 41,
+              "text": "And they feared exceedingly, and said one to another, What manner of man is this, that even the wind and the sea obey him?"
+            }
+          ]
+        },
+        {
+          "id": "pack-mark-4-39",
+          "kind": "scripture",
+          "label": "Mark 4:39",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/mark/4?lang=eng&id=p39#p39",
+          "verses": [
+            {
+              "number": 39,
+              "text": "And he arose, and rebuked the wind, and said unto the sea, Peace, be still. And the wind ceased, and there was a great calm."
+            }
+          ]
+        },
+        {
+          "id": "pack-mark-4-40",
+          "kind": "scripture",
+          "label": "Mark 4:40",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/mark/4?lang=eng&id=p40#p40",
+          "verses": [
+            {
+              "number": 40,
+              "text": "And he said unto them, Why are ye so fearful? how is it that ye have no faith?"
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": []
+      }
     }
   ]
 }

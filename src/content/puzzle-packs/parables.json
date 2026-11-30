@@ -1,0 +1,653 @@
+{
+  "id": "parables",
+  "status": "ready",
+  "reviewStatus": "ai-draft",
+  "title": "Parables",
+  "description": "Stories Jesus told, and what they teach.",
+  "puzzles": [
+    {
+      "type": "who-am-i",
+      "id": "good-samaritan",
+      "difficulty": "easy",
+      "title": "A parable in Luke",
+      "content": {
+        "category": "event",
+        "prompt": "Which parable is it?",
+        "clues": [
+          {
+            "id": "clue-1",
+            "sourceId": "pack-luke-10-30"
+          },
+          {
+            "id": "clue-2",
+            "sourceId": "pack-luke-10-34",
+            "lead": "Then a traveler:"
+          },
+          {
+            "id": "clue-3",
+            "sourceId": "pack-luke-10-35",
+            "lead": "The next day:"
+          }
+        ],
+        "options": [
+          {
+            "id": "good-samaritan",
+            "text": "The good Samaritan"
+          },
+          {
+            "id": "prodigal-son",
+            "text": "The prodigal son",
+            "feedback": "That son left home. This story is about a stranger who helps."
+          },
+          {
+            "id": "sower",
+            "text": "The sower",
+            "feedback": "The sower is about seeds and soil."
+          },
+          {
+            "id": "lost-sheep",
+            "text": "The lost sheep",
+            "feedback": "That one is about a shepherd. Read the next clue."
+          }
+        ]
+      },
+      "answer": {
+        "optionId": "good-samaritan",
+        "names": [
+          "Samaritan",
+          "good Samaritan"
+        ]
+      },
+      "context": "A lawyer asked Jesus who his neighbor was. Jesus answered with a story.",
+      "explanation": "The one who stopped to help was the outsider. Jesus said to go and do the same: help whoever needs it.",
+      "references": [
+        "pack-luke-10-33",
+        "pack-luke-10-36-37"
+      ],
+      "reflection": "Who might need you to stop and help?",
+      "related": {
+        "kind": "connect",
+        "id": "go-and-do-thou-likewise"
+      },
+      "concepts": [
+        "discipleship",
+        "love-of-god"
+      ],
+      "sources": [
+        {
+          "id": "pack-luke-10-30",
+          "kind": "scripture",
+          "label": "Luke 10:30",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/10?lang=eng&id=p30#p30",
+          "verses": [
+            {
+              "number": 30,
+              "text": "And Jesus answering said, A certain man went down from Jerusalem to Jericho, and fell among thieves, which stripped him of his raiment, and wounded him, and departed, leaving him half dead."
+            }
+          ]
+        },
+        {
+          "id": "pack-luke-10-34",
+          "kind": "scripture",
+          "label": "Luke 10:34",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/10?lang=eng&id=p34#p34",
+          "verses": [
+            {
+              "number": 34,
+              "text": "And went to him, and bound up his wounds, pouring in oil and wine, and set him on his own beast, and brought him to an inn, and took care of him."
+            }
+          ]
+        },
+        {
+          "id": "pack-luke-10-35",
+          "kind": "scripture",
+          "label": "Luke 10:35",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/10?lang=eng&id=p35#p35",
+          "verses": [
+            {
+              "number": 35,
+              "text": "And on the morrow when he departed, he took out two pence, and gave them to the host, and said unto him, Take care of him; and whatsoever thou spendest more, when I come again, I will repay thee."
+            }
+          ]
+        },
+        {
+          "id": "pack-luke-10-33",
+          "kind": "scripture",
+          "label": "Luke 10:33",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/10?lang=eng&id=p33#p33",
+          "verses": [
+            {
+              "number": 33,
+              "text": "But a certain Samaritan, as he journeyed, came where he was: and when he saw him, he had compassion on him,"
+            }
+          ]
+        },
+        {
+          "id": "pack-luke-10-36-37",
+          "kind": "scripture",
+          "label": "Luke 10:36–37",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/10?lang=eng&id=p36-p37#p36",
+          "verses": [
+            {
+              "number": 36,
+              "text": "Which now of these three, thinkest thou, was neighbour unto him that fell among the thieves?"
+            },
+            {
+              "number": 37,
+              "text": "And he said, He that shewed mercy on him. Then said Jesus unto him, Go, and do thou likewise."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": [
+          "Every clue is Jesus’ own words in the parable; only which story it is gets guessed."
+        ]
+      }
+    },
+    {
+      "type": "verse-detective",
+      "id": "prodigal-son-home",
+      "difficulty": "easy",
+      "title": "A son comes home",
+      "content": {
+        "paraphrase": "His dad saw him coming from far down the road.",
+        "sourceId": "pack-luke-15-20-24",
+        "phrases": [
+          {
+            "id": "far",
+            "verse": 20,
+            "phrase": "when he was yet a great way off"
+          },
+          {
+            "id": "ran",
+            "verse": 20,
+            "phrase": "had compassion, and ran",
+            "feedback": "That’s what the father did next."
+          },
+          {
+            "id": "worthy",
+            "verse": 21,
+            "phrase": "am no more worthy to be called thy son",
+            "feedback": "That’s what the son said."
+          },
+          {
+            "id": "robe",
+            "verse": 22,
+            "phrase": "Bring forth the best robe",
+            "feedback": "That’s what the father asked for."
+          },
+          {
+            "id": "alive",
+            "verse": 24,
+            "phrase": "was dead, and is alive again",
+            "feedback": "That’s how the father described it."
+          }
+        ]
+      },
+      "answer": {
+        "phraseId": "far"
+      },
+      "context": "Jesus told this story to people who complained that He ate with sinners.",
+      "explanation": "The father didn’t wait for his son to reach the door. The story shows how Heavenly Father runs to meet us when we turn back.",
+      "references": [
+        "pack-luke-15-20-24"
+      ],
+      "reflection": "What does this story tell you about how God sees you?",
+      "related": {
+        "kind": "passage",
+        "id": "the-prodigal-son"
+      },
+      "concepts": [
+        "repentance",
+        "love-of-god"
+      ],
+      "sources": [
+        {
+          "id": "pack-luke-15-20-24",
+          "kind": "scripture",
+          "label": "Luke 15:20–24",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/15?lang=eng&id=p20-p24#p20",
+          "verses": [
+            {
+              "number": 20,
+              "text": "And he arose, and came to his father. But when he was yet a great way off, his father saw him, and had compassion, and ran, and fell on his neck, and kissed him."
+            },
+            {
+              "number": 21,
+              "text": "And the son said unto him, Father, I have sinned against heaven, and in thy sight, and am no more worthy to be called thy son."
+            },
+            {
+              "number": 22,
+              "text": "But the father said to his servants, Bring forth the best robe, and put it on him; and put a ring on his hand, and shoes on his feet:"
+            },
+            {
+              "number": 23,
+              "text": "And bring hither the fatted calf, and kill it; and let us eat, and be merry:"
+            },
+            {
+              "number": 24,
+              "text": "For this my son was dead, and is alive again; he was lost, and is found. And they began to be merry."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": []
+      }
+    },
+    {
+      "type": "verse-detective",
+      "id": "sower-thorns",
+      "difficulty": "medium",
+      "title": "Seeds and soil",
+      "content": {
+        "paraphrase": "Weeds grew up around the plants and crushed them.",
+        "sourceId": "pack-matt-13-3-8",
+        "phrases": [
+          {
+            "id": "sower",
+            "verse": 3,
+            "phrase": "a sower went forth to sow",
+            "feedback": "That’s how the story starts."
+          },
+          {
+            "id": "wayside",
+            "verse": 4,
+            "phrase": "some seeds fell by the way side",
+            "feedback": "Birds got those seeds."
+          },
+          {
+            "id": "stony",
+            "verse": 5,
+            "phrase": "Some fell upon stony places",
+            "feedback": "Those had too little soil."
+          },
+          {
+            "id": "scorched",
+            "verse": 6,
+            "phrase": "they were scorched",
+            "feedback": "That’s what the sun did."
+          },
+          {
+            "id": "thorns",
+            "verse": 7,
+            "phrase": "some fell among thorns; and the thorns sprung up, and choked them"
+          },
+          {
+            "id": "good",
+            "verse": 8,
+            "phrase": "other fell into good ground",
+            "feedback": "Those seeds did well."
+          }
+        ]
+      },
+      "answer": {
+        "phraseId": "thorns"
+      },
+      "context": "Jesus taught this from a boat to a crowd on the shore.",
+      "explanation": "Jesus later explained that the thorns are the cares of the world, crowding out His word. Good soil takes care.",
+      "references": [
+        "pack-matt-13-3-8"
+      ],
+      "reflection": "What crowds out good things in your life?",
+      "related": {
+        "kind": "passage",
+        "id": "experiment-upon-my-words"
+      },
+      "concepts": [
+        "scriptures",
+        "conversion"
+      ],
+      "sources": [
+        {
+          "id": "pack-matt-13-3-8",
+          "kind": "scripture",
+          "label": "Matthew 13:3–8",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/13?lang=eng&id=p3-p8#p3",
+          "verses": [
+            {
+              "number": 3,
+              "text": "And he spake many things unto them in parables, saying, Behold, a sower went forth to sow;"
+            },
+            {
+              "number": 4,
+              "text": "And when he sowed, some seeds fell by the way side, and the fowls came and devoured them up:"
+            },
+            {
+              "number": 5,
+              "text": "Some fell upon stony places, where they had not much earth: and forthwith they sprung up, because they had no deepness of earth:"
+            },
+            {
+              "number": 6,
+              "text": "And when the sun was up, they were scorched; and because they had no root, they withered away."
+            },
+            {
+              "number": 7,
+              "text": "And some fell among thorns; and the thorns sprung up, and choked them:"
+            },
+            {
+              "number": 8,
+              "text": "But other fell into good ground, and brought forth fruit, some an hundredfold, some sixtyfold, some thirtyfold."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": []
+      }
+    },
+    {
+      "type": "connections",
+      "id": "three-stories",
+      "difficulty": "easy",
+      "title": "Three stories",
+      "content": {
+        "tiles": [
+          {
+            "id": "lamps",
+            "text": "Lamps"
+          },
+          {
+            "id": "oil",
+            "text": "Oil"
+          },
+          {
+            "id": "bridegroom",
+            "text": "Bridegroom"
+          },
+          {
+            "id": "rock",
+            "text": "Rock"
+          },
+          {
+            "id": "sand",
+            "text": "Sand"
+          },
+          {
+            "id": "floods",
+            "text": "Floods"
+          },
+          {
+            "id": "sheep",
+            "text": "Sheep"
+          },
+          {
+            "id": "silver",
+            "text": "Silver"
+          },
+          {
+            "id": "neighbours",
+            "text": "Neighbours"
+          }
+        ]
+      },
+      "answer": {
+        "groups": [
+          {
+            "id": "virgins",
+            "label": "In the ten virgins",
+            "tileIds": [
+              "lamps",
+              "oil",
+              "bridegroom"
+            ],
+            "sourceId": "pack-matt-25-1-4"
+          },
+          {
+            "id": "houses",
+            "label": "In the two houses",
+            "tileIds": [
+              "rock",
+              "sand",
+              "floods"
+            ],
+            "sourceId": "pack-matt-7-24-27"
+          },
+          {
+            "id": "lost",
+            "label": "Lost, then found",
+            "tileIds": [
+              "sheep",
+              "silver",
+              "neighbours"
+            ],
+            "sourceId": "pack-luke-15-4-9"
+          }
+        ]
+      },
+      "context": "Jesus told these parables in Matthew 7, Matthew 25 and Luke 15.",
+      "explanation": "Be ready like the wise virgins, build on the rock, and know that God goes looking for anyone who’s lost.",
+      "references": [
+        "pack-matt-7-24-27",
+        "pack-luke-15-4-9"
+      ],
+      "reflection": "Which of these stories fits your life right now?",
+      "related": {
+        "kind": "connect",
+        "id": "receiveth-sinners"
+      },
+      "concepts": [
+        "discipleship",
+        "love-of-god"
+      ],
+      "sources": [
+        {
+          "id": "pack-matt-25-1-4",
+          "kind": "scripture",
+          "label": "Matthew 25:1–4",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/25?lang=eng&id=p1-p4#p1",
+          "verses": [
+            {
+              "number": 1,
+              "text": "Then shall the kingdom of heaven be likened unto ten virgins, which took their lamps, and went forth to meet the bridegroom."
+            },
+            {
+              "number": 2,
+              "text": "And five of them were wise, and five were foolish."
+            },
+            {
+              "number": 3,
+              "text": "They that were foolish took their lamps, and took no oil with them:"
+            },
+            {
+              "number": 4,
+              "text": "But the wise took oil in their vessels with their lamps."
+            }
+          ]
+        },
+        {
+          "id": "pack-matt-7-24-27",
+          "kind": "scripture",
+          "label": "Matthew 7:24–27",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/7?lang=eng&id=p24-p27#p24",
+          "verses": [
+            {
+              "number": 24,
+              "text": "¶ Therefore whosoever heareth these sayings of mine, and doeth them, I will liken him unto a wise man, which built his house upon a rock:"
+            },
+            {
+              "number": 25,
+              "text": "And the rain descended, and the floods came, and the winds blew, and beat upon that house; and it fell not: for it was founded upon a rock."
+            },
+            {
+              "number": 26,
+              "text": "And every one that heareth these sayings of mine, and doeth them not, shall be likened unto a foolish man, which built his house upon the sand:"
+            },
+            {
+              "number": 27,
+              "text": "And the rain descended, and the floods came, and the winds blew, and beat upon that house; and it fell: and great was the fall of it."
+            }
+          ]
+        },
+        {
+          "id": "pack-luke-15-4-9",
+          "kind": "scripture",
+          "label": "Luke 15:4–9",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/15?lang=eng&id=p4-p9#p4",
+          "verses": [
+            {
+              "number": 4,
+              "text": "What man of you, having an hundred sheep, if he lose one of them, doth not leave the ninety and nine in the wilderness, and go after that which is lost, until he find it?"
+            },
+            {
+              "number": 5,
+              "text": "And when he hath found it, he layeth it on his shoulders, rejoicing."
+            },
+            {
+              "number": 6,
+              "text": "And when he cometh home, he calleth together his friends and neighbours, saying unto them, Rejoice with me; for I have found my sheep which was lost."
+            },
+            {
+              "number": 7,
+              "text": "I say unto you, that likewise joy shall be in heaven over one sinner that repenteth, more than over ninety and nine just persons, which need no repentance."
+            },
+            {
+              "number": 8,
+              "text": "¶ Either what woman having ten pieces of silver, if she lose one piece, doth not light a candle, and sweep the house, and seek diligently till she find it?"
+            },
+            {
+              "number": 9,
+              "text": "And when she hath found it, she calleth her friends and her neighbours together, saying, Rejoice with me; for I have found the piece which I had lost."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": []
+      }
+    },
+    {
+      "type": "who-am-i",
+      "id": "talents",
+      "difficulty": "medium",
+      "title": "A parable in Matthew",
+      "content": {
+        "category": "event",
+        "prompt": "Which parable is it?",
+        "clues": [
+          {
+            "id": "clue-1",
+            "sourceId": "pack-matt-25-14"
+          },
+          {
+            "id": "clue-2",
+            "sourceId": "pack-matt-25-18",
+            "lead": "One of them:"
+          },
+          {
+            "id": "clue-3",
+            "sourceId": "pack-matt-25-21",
+            "lead": "To another, the master said:"
+          }
+        ],
+        "options": [
+          {
+            "id": "talents",
+            "text": "The talents"
+          },
+          {
+            "id": "ten-virgins",
+            "text": "The ten virgins",
+            "feedback": "That one is about lamps and oil. Read the next clue."
+          },
+          {
+            "id": "sower",
+            "text": "The sower",
+            "feedback": "The sower is about seeds and soil. Read the next clue."
+          },
+          {
+            "id": "prodigal-son",
+            "text": "The prodigal son",
+            "feedback": "That one is about a son who left home."
+          }
+        ]
+      },
+      "answer": {
+        "optionId": "talents",
+        "names": [
+          "talent",
+          "talents"
+        ]
+      },
+      "context": "Jesus told this story near the end of His life, along with the parable of the ten virgins.",
+      "explanation": "The servants who used what they were given grew it. Heavenly Father gives each of us gifts and wants us to use them, not hide them.",
+      "references": [
+        "pack-matt-25-14-15",
+        "pack-matt-25-21"
+      ],
+      "reflection": "What gift has God given you that you could use more?",
+      "related": {
+        "kind": "connect",
+        "id": "lovest-thou-me"
+      },
+      "concepts": [
+        "discipleship"
+      ],
+      "sources": [
+        {
+          "id": "pack-matt-25-14",
+          "kind": "scripture",
+          "label": "Matthew 25:14",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/25?lang=eng&id=p14#p14",
+          "verses": [
+            {
+              "number": 14,
+              "text": "¶ For the kingdom of heaven is as a man travelling into a far country, who called his own servants, and delivered unto them his goods."
+            }
+          ]
+        },
+        {
+          "id": "pack-matt-25-18",
+          "kind": "scripture",
+          "label": "Matthew 25:18",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/25?lang=eng&id=p18#p18",
+          "verses": [
+            {
+              "number": 18,
+              "text": "But he that had received one went and digged in the earth, and hid his lord’s money."
+            }
+          ]
+        },
+        {
+          "id": "pack-matt-25-21",
+          "kind": "scripture",
+          "label": "Matthew 25:21",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/25?lang=eng&id=p21#p21",
+          "verses": [
+            {
+              "number": 21,
+              "text": "His lord said unto him, Well done, thou good and faithful servant: thou hast been faithful over a few things, I will make thee ruler over many things: enter thou into the joy of thy lord."
+            }
+          ]
+        },
+        {
+          "id": "pack-matt-25-14-15",
+          "kind": "scripture",
+          "label": "Matthew 25:14–15",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/25?lang=eng&id=p14-p15#p14",
+          "verses": [
+            {
+              "number": 14,
+              "text": "¶ For the kingdom of heaven is as a man travelling into a far country, who called his own servants, and delivered unto them his goods."
+            },
+            {
+              "number": 15,
+              "text": "And unto one he gave five talents, to another two, and to another one; to every man according to his several ability; and straightway took his journey."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": [
+          "Every clue is Jesus’ own words in the parable; only which story it is gets guessed."
+        ]
+      }
+    }
+  ]
+}

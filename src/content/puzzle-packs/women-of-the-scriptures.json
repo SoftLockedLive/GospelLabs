@@ -1,0 +1,550 @@
+{
+  "id": "women-of-the-scriptures",
+  "status": "ready",
+  "reviewStatus": "ai-draft",
+  "title": "Women of the scriptures",
+  "description": "Faithful women, and what they did.",
+  "puzzles": [
+    {
+      "type": "who-am-i",
+      "id": "esther",
+      "difficulty": "medium",
+      "title": "An Old Testament person",
+      "content": {
+        "category": "person",
+        "prompt": "Who is it?",
+        "clues": [
+          {
+            "id": "clue-1",
+            "sourceId": "pack-esth-8-6",
+            "lead": "She pleads with a king:"
+          },
+          {
+            "id": "clue-2",
+            "sourceId": "pack-esth-4-16",
+            "lead": "Before going to the king without being called, she says:"
+          },
+          {
+            "id": "clue-3",
+            "sourceId": "pack-esth-4-14",
+            "lead": "Her cousin tells her:"
+          }
+        ],
+        "options": [
+          {
+            "id": "esther",
+            "text": "Esther"
+          },
+          {
+            "id": "ruth",
+            "text": "Ruth",
+            "feedback": "Ruth was loyal to her mother-in-law. This woman went before a king."
+          },
+          {
+            "id": "deborah",
+            "text": "Deborah",
+            "feedback": "Deborah was a judge in Israel. This woman lived in a king’s palace far from Israel."
+          },
+          {
+            "id": "miriam",
+            "text": "Miriam",
+            "feedback": "Miriam was Moses’ sister. Read the next clue."
+          }
+        ]
+      },
+      "answer": {
+        "optionId": "esther",
+        "names": [
+          "Esther"
+        ]
+      },
+      "context": "Esther was a young Jewish woman who became queen of Persia. When a law was made to destroy her people, she was the one who could ask the king to stop it.",
+      "explanation": "Going to the king without being called could cost her life. Esther asked her people to fast with her, then went anyway. The king held out his sceptre, and she was able to plead for her people.",
+      "references": [
+        "pack-esth-5-2",
+        "pack-esth-4-14"
+      ],
+      "reflection": "Could you be where you are right now for a reason?",
+      "related": {
+        "kind": "passage",
+        "id": "weak-things-become-strong"
+      },
+      "concepts": [
+        "faith"
+      ],
+      "sources": [
+        {
+          "id": "pack-esth-8-6",
+          "kind": "scripture",
+          "label": "Esther 8:6",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/esth/8?lang=eng&id=p6#p6",
+          "verses": [
+            {
+              "number": 6,
+              "text": "For how can I endure to see the evil that shall come unto my people? or how can I endure to see the destruction of my kindred?"
+            }
+          ]
+        },
+        {
+          "id": "pack-esth-4-16",
+          "kind": "scripture",
+          "label": "Esther 4:16",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/esth/4?lang=eng&id=p16#p16",
+          "verses": [
+            {
+              "number": 16,
+              "text": "Go, gather together all the Jews that are present in Shushan, and fast ye for me, and neither eat nor drink three days, night or day: I also and my maidens will fast likewise; and so will I go in unto the king, which is not according to the law: and if I perish, I perish."
+            }
+          ]
+        },
+        {
+          "id": "pack-esth-4-14",
+          "kind": "scripture",
+          "label": "Esther 4:14",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/esth/4?lang=eng&id=p14#p14",
+          "verses": [
+            {
+              "number": 14,
+              "text": "For if thou altogether holdest thy peace at this time, then shall there enlargement and deliverance arise to the Jews from another place; but thou and thy father’s house shall be destroyed: and who knoweth whether thou art come to the kingdom for such a time as this?"
+            }
+          ]
+        },
+        {
+          "id": "pack-esth-5-2",
+          "kind": "scripture",
+          "label": "Esther 5:2",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/esth/5?lang=eng&id=p2#p2",
+          "verses": [
+            {
+              "number": 2,
+              "text": "And it was so, when the king saw Esther the queen standing in the court, that she obtained favour in his sight: and the king held out to Esther the golden sceptre that was in his hand. So Esther drew near, and touched the top of the sceptre."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": []
+      }
+    },
+    {
+      "type": "who-am-i",
+      "id": "abish",
+      "difficulty": "hard",
+      "title": "A Book of Mormon woman",
+      "content": {
+        "category": "person",
+        "prompt": "Who is it?",
+        "clues": [
+          {
+            "id": "clue-1",
+            "sourceId": "pack-alma-19-28",
+            "lead": "While a crowd argued:"
+          },
+          {
+            "id": "clue-2",
+            "sourceId": "pack-alma-19-29",
+            "lead": "Then she:"
+          },
+          {
+            "id": "clue-3",
+            "sourceId": "pack-alma-19-17",
+            "lead": "Earlier, when the king and queen fell:"
+          }
+        ],
+        "options": [
+          {
+            "id": "abish",
+            "text": "Abish"
+          },
+          {
+            "id": "queen",
+            "text": "Lamoni’s queen",
+            "feedback": "The queen had fallen to the earth. This woman helped her up."
+          },
+          {
+            "id": "sariah",
+            "text": "Sariah",
+            "feedback": "Sariah lived long before, with Lehi’s family."
+          }
+        ]
+      },
+      "answer": {
+        "optionId": "abish",
+        "names": [
+          "Abish"
+        ]
+      },
+      "context": "Ammon taught King Lamoni. The king, the queen and their servants fell to the earth, overcome by the Spirit.",
+      "explanation": "Abish had believed quietly for years. When the moment came, she ran to gather people and helped the queen rise. One person’s faith helped many believe.",
+      "references": [
+        "pack-alma-19-16",
+        "pack-alma-19-29"
+      ],
+      "reflection": "How could your quiet faith help someone else?",
+      "related": {
+        "kind": "connect",
+        "id": "he-loveth-his-children"
+      },
+      "concepts": [
+        "conversion",
+        "testimony"
+      ],
+      "sources": [
+        {
+          "id": "pack-alma-19-28",
+          "kind": "scripture",
+          "label": "Alma 19:28",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/19?lang=eng&id=p28#p28",
+          "verses": [
+            {
+              "number": 28,
+              "text": "And thus the contention began to be exceedingly sharp among them. And while they were thus contending, the woman servant who had caused the multitude to be gathered together came, and when she saw the contention which was among the multitude she was exceedingly sorrowful, even unto tears."
+            }
+          ]
+        },
+        {
+          "id": "pack-alma-19-29",
+          "kind": "scripture",
+          "label": "Alma 19:29",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/19?lang=eng&id=p29#p29",
+          "verses": [
+            {
+              "number": 29,
+              "text": "And it came to pass that she went and took the queen by the hand, that perhaps she might raise her from the ground; and as soon as she touched her hand she arose and stood upon her feet, and cried with a loud voice, saying: O blessed Jesus, who has saved me from an awful hell! O blessed God, have mercy on this people!"
+            }
+          ]
+        },
+        {
+          "id": "pack-alma-19-17",
+          "kind": "scripture",
+          "label": "Alma 19:17",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/19?lang=eng&id=p17#p17",
+          "verses": [
+            {
+              "number": 17,
+              "text": "Thus, having been converted to the Lord, and never having made it known, therefore, when she saw that all the servants of Lamoni had fallen to the earth, and also her mistress, the queen, and the king, and Ammon lay prostrate upon the earth, she knew that it was the power of God; and supposing that this opportunity, by making known unto the people what had happened among them, that by beholding this scene it would cause them to believe in the power of God, therefore she ran forth from house to house, making it known unto the people."
+            }
+          ]
+        },
+        {
+          "id": "pack-alma-19-16",
+          "kind": "scripture",
+          "label": "Alma 19:16",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/19?lang=eng&id=p16#p16",
+          "verses": [
+            {
+              "number": 16,
+              "text": "And it came to pass that they did call on the name of the Lord, in their might, even until they had all fallen to the earth, save it were one of the Lamanitish women, whose name was Abish, she having been converted unto the Lord for many years, on account of a remarkable vision of her father—"
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": []
+      }
+    },
+    {
+      "type": "verse-detective",
+      "id": "hannah-asked",
+      "difficulty": "easy",
+      "title": "A mother keeps a promise",
+      "content": {
+        "paraphrase": "God gave me what I asked Him for.",
+        "sourceId": "pack-1-sam-1-26-28",
+        "phrases": [
+          {
+            "id": "stood",
+            "verse": 26,
+            "phrase": "I am the woman that stood by thee here",
+            "feedback": "She’s reminding Eli who she is."
+          },
+          {
+            "id": "prayed",
+            "verse": 27,
+            "phrase": "For this child I prayed",
+            "feedback": "That’s what she prayed for. Look for God’s answer."
+          },
+          {
+            "id": "given",
+            "verse": 27,
+            "phrase": "the Lord hath given me my petition which I asked of him"
+          },
+          {
+            "id": "lent",
+            "verse": 28,
+            "phrase": "I have lent him to the Lord",
+            "feedback": "That’s what Hannah does next."
+          },
+          {
+            "id": "worshipped",
+            "verse": 28,
+            "phrase": "he worshipped the Lord there",
+            "feedback": "That’s what happened at the end."
+          }
+        ]
+      },
+      "answer": {
+        "phraseId": "given"
+      },
+      "context": "Hannah prayed at the tabernacle for a son. Years later she brought her son, Samuel, to Eli the priest.",
+      "explanation": "God answered Hannah’s prayer. She kept her promise and gave her son to serve the Lord. Samuel became a prophet.",
+      "references": [
+        "pack-1-sam-1-26-28"
+      ],
+      "reflection": "What would you like to ask God for?",
+      "related": {
+        "kind": "connect",
+        "id": "thy-will-be-done"
+      },
+      "concepts": [
+        "prayer",
+        "covenants"
+      ],
+      "sources": [
+        {
+          "id": "pack-1-sam-1-26-28",
+          "kind": "scripture",
+          "label": "1 Samuel 1:26–28",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/1-sam/1?lang=eng&id=p26-p28#p26",
+          "verses": [
+            {
+              "number": 26,
+              "text": "And she said, Oh my lord, as thy soul liveth, my lord, I am the woman that stood by thee here, praying unto the Lord."
+            },
+            {
+              "number": 27,
+              "text": "For this child I prayed; and the Lord hath given me my petition which I asked of him:"
+            },
+            {
+              "number": 28,
+              "text": "Therefore also I have lent him to the Lord; as long as he liveth he shall be lent to the Lord. And he worshipped the Lord there."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": []
+      }
+    },
+    {
+      "type": "verse-wordle",
+      "id": "acts-9-36",
+      "difficulty": "easy",
+      "title": "From Acts",
+      "content": {
+        "sourceId": "pack-acts-9-36-39",
+        "verse": 36,
+        "reveal": [
+          37,
+          39,
+          38
+        ]
+      },
+      "answer": {
+        "word": "works"
+      },
+      "context": "Peter was in Lydda when the disciples in Joppa sent for him.",
+      "explanation": "Tabitha, also called Dorcas, was known for helping people. The widows showed Peter the coats she had made. Then Peter prayed, and she lived again.",
+      "references": [
+        "pack-acts-9-36-39",
+        "pack-acts-9-40"
+      ],
+      "reflection": "What good work could you do for someone this week?",
+      "related": {
+        "kind": "connect",
+        "id": "go-and-do-thou-likewise"
+      },
+      "concepts": [
+        "discipleship",
+        "faith"
+      ],
+      "sources": [
+        {
+          "id": "pack-acts-9-36-39",
+          "kind": "scripture",
+          "label": "Acts 9:36–39",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/acts/9?lang=eng&id=p36-p39#p36",
+          "verses": [
+            {
+              "number": 36,
+              "text": "¶ Now there was at Joppa a certain disciple named Tabitha, which by interpretation is called Dorcas: this woman was full of good works and almsdeeds which she did."
+            },
+            {
+              "number": 37,
+              "text": "And it came to pass in those days, that she was sick, and died: whom when they had washed, they laid her in an upper chamber."
+            },
+            {
+              "number": 38,
+              "text": "And forasmuch as Lydda was nigh to Joppa, and the disciples had heard that Peter was there, they sent unto him two men, desiring him that he would not delay to come to them."
+            },
+            {
+              "number": 39,
+              "text": "Then Peter arose and went with them. When he was come, they brought him into the upper chamber: and all the widows stood by him weeping, and shewing the coats and garments which Dorcas made, while she was with them."
+            }
+          ]
+        },
+        {
+          "id": "pack-acts-9-40",
+          "kind": "scripture",
+          "label": "Acts 9:40",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/acts/9?lang=eng&id=p40#p40",
+          "verses": [
+            {
+              "number": 40,
+              "text": "But Peter put them all forth, and kneeled down, and prayed; and turning him to the body said, Tabitha, arise. And she opened her eyes: and when she saw Peter, she sat up."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": [
+          "Hides the word “works” in Acts 9:36 while it’s played; the whole verse is shown after."
+        ]
+      }
+    },
+    {
+      "type": "connections",
+      "id": "ready-to-help",
+      "difficulty": "medium",
+      "title": "Ready to help",
+      "content": {
+        "tiles": [
+          {
+            "id": "magdalene",
+            "text": "Mary Magdalene"
+          },
+          {
+            "id": "joanna",
+            "text": "Joanna"
+          },
+          {
+            "id": "susanna",
+            "text": "Susanna"
+          },
+          {
+            "id": "loaves",
+            "text": "Loaves"
+          },
+          {
+            "id": "raisins",
+            "text": "Raisins"
+          },
+          {
+            "id": "figs",
+            "text": "Figs"
+          },
+          {
+            "id": "pitcher",
+            "text": "Pitcher"
+          },
+          {
+            "id": "trough",
+            "text": "Trough"
+          },
+          {
+            "id": "camels",
+            "text": "Camels"
+          }
+        ]
+      },
+      "answer": {
+        "groups": [
+          {
+            "id": "followers",
+            "label": "Women who traveled with Jesus",
+            "tileIds": [
+              "magdalene",
+              "joanna",
+              "susanna"
+            ],
+            "sourceId": "pack-luke-8-2-3"
+          },
+          {
+            "id": "abigail",
+            "label": "What Abigail brought David",
+            "tileIds": [
+              "loaves",
+              "raisins",
+              "figs"
+            ],
+            "sourceId": "pack-1-sam-25-18"
+          },
+          {
+            "id": "rebekah",
+            "label": "What Rebekah used at the well",
+            "tileIds": [
+              "pitcher",
+              "trough",
+              "camels"
+            ],
+            "sourceId": "pack-gen-24-20"
+          }
+        ]
+      },
+      "context": "Luke names women who followed Jesus and helped Him. Abigail brought food to David’s men. Rebekah gave water to a stranger and his camels.",
+      "explanation": "Each woman saw a need and acted fast. Abigail “made haste,” Rebekah “hasted,” and the women gave what they had to help Jesus.",
+      "references": [
+        "pack-luke-8-2-3",
+        "pack-gen-24-20"
+      ],
+      "reflection": "Whose need could you notice this week?",
+      "related": {
+        "kind": "connect",
+        "id": "go-and-do-thou-likewise"
+      },
+      "concepts": [
+        "discipleship"
+      ],
+      "sources": [
+        {
+          "id": "pack-luke-8-2-3",
+          "kind": "scripture",
+          "label": "Luke 8:2–3",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/8?lang=eng&id=p2-p3#p2",
+          "verses": [
+            {
+              "number": 2,
+              "text": "And certain women, which had been healed of evil spirits and infirmities, Mary called Magdalene, out of whom went seven devils,"
+            },
+            {
+              "number": 3,
+              "text": "And Joanna the wife of Chuza Herod’s steward, and Susanna, and many others, which ministered unto him of their substance."
+            }
+          ]
+        },
+        {
+          "id": "pack-1-sam-25-18",
+          "kind": "scripture",
+          "label": "1 Samuel 25:18",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/1-sam/25?lang=eng&id=p18#p18",
+          "verses": [
+            {
+              "number": 18,
+              "text": "¶ Then Abigail made haste, and took two hundred loaves, and two bottles of wine, and five sheep ready dressed, and five measures of parched corn, and an hundred clusters of raisins, and two hundred cakes of figs, and laid them on asses."
+            }
+          ]
+        },
+        {
+          "id": "pack-gen-24-20",
+          "kind": "scripture",
+          "label": "Genesis 24:20",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/gen/24?lang=eng&id=p20#p20",
+          "verses": [
+            {
+              "number": 20,
+              "text": "And she hasted, and emptied her pitcher into the trough, and ran again unto the well to draw water, and drew for all his camels."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": []
+      }
+    }
+  ]
+}
