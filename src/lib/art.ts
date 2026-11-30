@@ -33,7 +33,7 @@ export type ArtUse = string;
 interface ArtFile {
   note?: string;
   artworks: Artwork[];
-  /** Investigation id, section name, or `connect:<session id>` → artwork slug. */
+  /** Investigation id, section name, `connect:<session id>`, or `advent:<day>` (src/lib/advent-art.ts) → artwork slug. */
   uses: Record<ArtUse, string>;
 }
 

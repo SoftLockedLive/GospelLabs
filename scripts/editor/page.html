@@ -169,6 +169,13 @@
   .art-row li .link { padding: 2px 0; font-weight: 400; }
   .art-row .type { color: var(--subtle); }
   h2.view-title { margin: 20px 0 8px; font: 500 20px/28px var(--serif); }
+  .doors .door { display: flex; flex-direction: column; gap: 4px; padding: 6px 6px 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+  .doors .door .thumb { width: 100%; aspect-ratio: 1; height: auto; }
+  .doors .door .none { display: grid; place-items: center; aspect-ratio: 1; border-radius: 8px; border: 1px dashed var(--line-strong); color: var(--muted); }
+  .doors .door b { font-size: 14px; font-weight: 600; }
+  .doors .door span { font-size: 13px; line-height: 1.3; color: var(--muted); overflow-wrap: anywhere; flex: 1 1 auto; }
+  .doors .door button { margin-top: 4px; }
+  .doors { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
   .sections .art-row .thumb { width: 72px; height: 54px; }
   .sections .art-row { align-items: center; }
 
@@ -546,12 +553,7 @@ async function openEditor(item, row) {
     el("label", { className: "lock" }, unlock, "Unlock scripture (checked against the originals before saving)"),
     el("span", { className: "file", textContent: detail.file }),
   );
-  const painting = artTarget(item.type, item.id) ? el("div", { className: "painting-slot" }) : null;
-  if (painting) {
-    painting.dataset.type = item.type;
-    painting.dataset.id = item.id;
-    painting.append(paintingField(artTarget(item.type, item.id)));
-  }
+  const painting = paintingSlot(item);
   box.replaceChildren(tools, errors, ...(painting ? [painting] : []), ...sections);
   box.querySelectorAll("details[open] textarea").forEach(autosize);
   box.querySelector("textarea:not([readonly])")?.focus({ preventScroll: true });
@@ -567,6 +569,27 @@ const usedSlug = (target) => (Object.hasOwn(state.art.uses, target.use) ? state.
 const byLine = (art) => [art.artist, art.year].filter(Boolean).join(", ");
 const thumb = (slug, width, height) => el("img", { className: "thumb", src: artSrc(slug), alt: "", width, height, loading: "lazy", decoding: "async" });
 
+/**
+ * What painting an item's edit form offers: its own (investigations, Connect moments), or for a daily puzzle
+ * dated December 1 to 25, that day's Advent door (the door's painting follows the day, not the puzzle).
+ */
+function itemArtTarget(item) {
+  const own = artTarget(item.type, item.id);
+  if (own) return own;
+  const door = item.type === "daily" && /^\d{4}-12-(\d{2})$/.exec(item.goLive ?? "");
+  return door && Number(door[1]) >= 1 && Number(door[1]) <= 25 ? artTarget("advent", String(Number(door[1]))) : null;
+}
+
+/** The painting field for an item's edit form, or null when it has none. */
+function paintingSlot(item) {
+  const target = itemArtTarget(item);
+  if (!target) return null;
+  const slot = el("div", { className: "painting-slot" }, paintingField(target));
+  slot.dataset.type = target.type;
+  slot.dataset.id = target.id;
+  return slot;
+}
+
 /** The painting an item shows, with Change. */
 function paintingField(target) {
   const slug = usedSlug(target);
@@ -575,7 +598,7 @@ function paintingField(target) {
   change.setAttribute("aria-haspopup", "dialog");
   change.onclick = () => openPicker(target, change);
   const what = art
-    ? el("span", { className: "what" }, el("span", { className: "label", textContent: "Painting" }), el("span", { className: "name", textContent: art.title }), el("span", { className: "by", textContent: byLine(art) }))
+    ? el("span", { className: "what" }, el("span", { className: "label", textContent: target.type === "advent" ? `Painting · Advent door, ${target.title} (follows the day, not the puzzle)` : "Painting" }), el("span", { className: "name", textContent: art.title }), el("span", { className: "by", textContent: byLine(art) }))
     : el("span", { className: "what" }, el("span", { className: "label", textContent: "Painting · Default" }), el("span", { className: "hint", textContent: target.fallback ?? "" }));
   return el("div", { className: "painting" }, art ? thumb(art.slug, 96, 72) : el("span", { className: "none", textContent: "None", ariaHidden: "true" }), what, change);
 }
@@ -721,8 +744,9 @@ function renderPaintings() {
   search.oninput = () => {
     state.paintingsQuery = search.value;
     renderPaintings();
-    $("paintings").querySelector("input[type=search]").focus();
   };
+  // A re-render (typing, or the live check arriving) keeps the filter's focus.
+  const typing = document.activeElement?.closest("#paintings") && document.activeElement.type === "search";
   const shown = state.art.artworks.filter((art) => !query || `${art.title} ${art.artist}`.toLowerCase().includes(query));
   const list = el("ul", { className: "art-list" });
   for (const art of shown) {
@@ -735,7 +759,7 @@ function renderPaintings() {
           "ul",
           {},
           ...uses.map((target) => {
-            if (target.type && target.type !== "section") {
+            if (target.type && target.type !== "section" && target.type !== "advent") {
               const link = el("a", { className: "link", href: "#", textContent: target.title });
               link.onclick = (event) => {
                 event.preventDefault();
@@ -758,14 +782,36 @@ function renderPaintings() {
     change.onclick = () => openPicker(target, change);
     sections.append(el("li", { className: "art-row" }, art ? thumb(art.slug, 72, 54) : el("span", { className: "thumb", style: "width:72px;height:54px" }), el("div", { className: "what" }, el("span", { className: "name", textContent: target.title }), el("span", { className: "by", textContent: art ? `${art.title} · ${byLine(art)}` : "No painting" })), change));
   }
+  const doors = el("ul", { className: "art-grid doors", ariaLabel: "Advent doors" });
+  for (const target of state.art.targets.filter((entry) => entry.type === "advent")) {
+    const slug = usedSlug(target);
+    const art = slug && artwork(slug);
+    const change = el("button", { type: "button", textContent: "Change", ariaLabel: `Change the painting for ${target.title}` });
+    change.setAttribute("aria-haspopup", "dialog");
+    change.onclick = () => openPicker(target, change);
+    doors.append(
+      el(
+        "li",
+        { className: "door" },
+        art ? thumb(art.slug, 150, 112) : el("span", { className: "none", textContent: "No painting" }),
+        el("b", { textContent: target.title }),
+        el("span", { textContent: art ? art.title : "Choose one" }),
+        change,
+      ),
+    );
+  }
   const n = state.art.artworks.length;
   box.replaceChildren(
     el("div", { className: "toolbar" }, search),
     el("p", { className: "count", textContent: `${shown.length === n ? n : `${shown.length} of ${n}`} paintings · ${state.art.file}` }),
     shown.length ? list : el("p", { className: "empty" }, el("b", { textContent: "No paintings match" }), "Try another title or artist."),
+    el("h2", { className: "view-title", textContent: "Advent doors" }),
+    el("p", { className: "count", textContent: "The painting behind each door, by day. Every door has one." }),
+    doors,
     el("h2", { className: "view-title", textContent: "Sections" }),
     sections,
   );
+  if (typing) search.focus();
 }
 
 async function loadArt() {
@@ -781,11 +827,8 @@ async function loadArt() {
     const row = box.closest("li.row");
     const item = row && state.items.find((entry) => key(entry) === row.dataset.key);
     const tools = box.querySelector(".tools");
-    if (!item || !tools || box.querySelector(".painting-slot") || !artTarget(item.type, item.id)) continue;
-    const slot = el("div", { className: "painting-slot" }, paintingField(artTarget(item.type, item.id)));
-    slot.dataset.type = item.type;
-    slot.dataset.id = item.id;
-    tools.nextElementSibling.after(slot);
+    const slot = item && tools && !box.querySelector(".painting-slot") ? paintingSlot(item) : null;
+    if (slot) tools.nextElementSibling.after(slot);
   }
 }
 

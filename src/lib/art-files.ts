@@ -2,11 +2,10 @@
  * The painting files the service worker keeps (public/sw.js reads them from /art-files.json). art.json holds a
  * larger library than the app shows (the editor picks from it), so only paintings in use are downloaded ahead.
  */
-import { ADVENT_ART } from "./advent-art";
 import { ARTWORKS, ART_USES, artSrc } from "./art";
 
-/** Slugs of the paintings the app shows: every `uses` entry in art.json and every Advent door. */
-export const USED_ART_SLUGS: ReadonlySet<string> = new Set([...Object.values(ART_USES), ...Object.values(ADVENT_ART)]);
+/** Slugs of the paintings the app shows: every `uses` entry in art.json, the Advent doors (`advent:<day>`) included. */
+export const USED_ART_SLUGS: ReadonlySet<string> = new Set(Object.values(ART_USES));
 
 /**
  * `ahead` is the 600 file of every painting in use, downloaded when the app is installed, so a painting shows

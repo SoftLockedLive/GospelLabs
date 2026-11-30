@@ -76,6 +76,7 @@ describe("saving a painting", () => {
     expect(art.targets.find((target) => target.type === "investigations" && target.id === "one-by-one")).toMatchObject({ use: "one-by-one", fallback: expect.any(String) });
     expect(art.targets.find((target) => target.type === "connect" && target.id === "it-is-written")).toMatchObject({ use: "connect:it-is-written" });
     expect(art.targets.filter((target) => target.type === "section").map((target) => target.id)).toEqual(["home", "connect", "character", "explorer", "journal"]);
+    expect(art.targets.filter((target) => target.type === "advent").map((target) => target.use)).toEqual(Array.from({ length: 25 }, (_, index) => `advent:${index + 1}`));
     expect(art.targets.some((target) => target.type === "daily" || target.type === "questions")).toBe(false);
   });
 
@@ -142,6 +143,43 @@ describe("saving a painting", () => {
     const result = await saveArtUse(root, { type: "section", id: "journal", slug: slugs[0], hash: (await readArt(root)).hash });
     expect(result).toMatchObject({ ok: true, written: true });
     expect((await uses()).journal).toBe(slugs[0]);
+  });
+});
+
+describe("Advent doors", () => {
+  it("change a door's painting in place, touching only that line", async () => {
+    const before = await readArtText();
+    const current = (await uses())["advent:7"];
+    expect(current).toBeDefined();
+    const next = slugs.find((slug) => slug !== current)!;
+    const result = await saveArtUse(root, { type: "advent", id: "7", slug: next, hash: (await readArt(root)).hash });
+    expect(result).toMatchObject({ ok: true, written: true, target: { use: "advent:7", title: "December 7" } });
+    expect(lineDiff(before, await readArtText())).toEqual({ added: [`    "advent:7": "${next}",`], removed: [`    "advent:7": "${current}",`] });
+  });
+
+  it("refuse Default, days outside 1 to 25, other spellings, and unknown paintings", async () => {
+    const before = await readArtText();
+    const { hash } = await readArt(root);
+    const refused = [
+      { type: "advent", id: "7", slug: null, hash },
+      { type: "advent", id: "25", slug: null, hash },
+      ...["0", "26", "31", "07", "-1", "1.5", " 7", "7 ", "advent:7", "", "x"].map((id) => ({ type: "advent", id, slug: slugs[0], hash })),
+      { type: "advent", id: 7 as unknown as string, slug: slugs[0], hash },
+      { type: "advent", id: "7", slug: "no-such-painting", hash },
+      { type: "section", id: "advent:7", slug: slugs[0], hash },
+    ];
+    for (const request of refused) expect((await saveArtUse(root, request)).ok, JSON.stringify(request)).toBe(false);
+    expect(await readArtText()).toBe(before);
+  });
+
+  it("set door 1 and door 25", async () => {
+    let { hash } = await readArt(root);
+    for (const id of ["1", "25"]) {
+      const result = await saveArtUse(root, { type: "advent", id, slug: slugs[1], hash });
+      expect(result.ok, id).toBe(true);
+      if (result.ok) hash = result.art.hash;
+      expect((await uses())[`advent:${id}`]).toBe(slugs[1]);
+    }
   });
 });
 
@@ -286,6 +324,18 @@ describe("hosted mode: a painting save is a commit", () => {
     expect((await call(port, "POST", "/api/art-use", writeHeaders, { ...save, slug: "nope" })).status).toBe(422);
     expect(git("rev-list", "--count", "HEAD").trim()).toBe("1");
     expect(git("status", "--porcelain")).toBe("");
+  });
+
+  it("commits an Advent door's painting as art.json alone", async () => {
+    const port = await serve(hostedOptions);
+    const { hash } = json(await call(port, "GET", "/api/art", signedIn)) as { hash: string };
+    const reply = await call(port, "POST", "/api/art-use", writeHeaders, { type: "advent", id: "12", slug: slugs[3], hash });
+    expect(json(reply)).toMatchObject({ ok: true, commit: { subject: `Set the painting for Advent door 12: ${slugs[3]}` } });
+    expect(git("show", "--name-only", "--format=", "HEAD").trim()).toBe(ART_FILE);
+    expect(git("status", "--porcelain")).toBe("");
+    const refused = await call(port, "POST", "/api/art-use", writeHeaders, { type: "advent", id: "12", slug: null, hash: (json(reply).art as { hash: string }).hash });
+    expect(refused.status).toBe(422);
+    expect(git("rev-list", "--count", "HEAD").trim()).toBe("2");
   });
 
   it("refuses to write when the working tree isn't clean", async () => {
