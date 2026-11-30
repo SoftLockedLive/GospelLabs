@@ -191,7 +191,7 @@ test("a moment is short: one phrase and one question, with the rest of the sessi
   for (const question of moment.deeper.questions) await expect(deeper.getByText(question, { exact: true })).toBeVisible();
 
   // The end offers the next moment.
-  await article.getByRole("button", { name: "Next moment" }).click();
+  await moments(page).getByRole("button", { name: "Next moment" }).click();
   const reflect = sessions.filter((s) => s.format === "reflect");
   await expect(article.getByRole("heading", { level: 2 })).toHaveText(reflect[(reflect.indexOf(chosen) + 1) % reflect.length].title);
   await expectNothingCounted(page);

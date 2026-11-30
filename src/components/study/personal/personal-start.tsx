@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Personal Study's start page (4.2): pick a topic (optional) and a passage. The passage opens in Scripture
+ * Read & reflect's start page (Personal Study in 4.2): pick a passage, narrowed by a topic if you like. The passage opens in Scripture
  * Explorer, where highlights, notes, and Save to Notebook already live, so everything lands in the Notebook
  * and Journal. Nothing is stored here.
  */
@@ -38,30 +38,25 @@ export function PersonalStart({ passages, topics }: { passages: readonly Persona
 
   return (
     <>
-      <section aria-labelledby="personal-topic">
-        <h2 id="personal-topic" className="text-heading text-fg">
-          Pick a topic
+      <section aria-labelledby="personal-passage">
+        <h2 id="personal-passage" className="text-heading text-fg">
+          Pick a passage
         </h2>
-        <ul aria-label="Topics" className="mt-3 flex flex-wrap gap-2">
-          <li>
+        {/* Topics narrow the list: one row that scrolls sideways, so the passages stay on the first screen. */}
+        <ul aria-label="Topics" className="-mx-5 mt-3 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+          <li className="shrink-0">
             <TopicButton pressed={topic === null} onClick={() => setTopic(null)}>
               All
             </TopicButton>
           </li>
           {topics.map((t) => (
-            <li key={t.id}>
+            <li key={t.id} className="shrink-0">
               <TopicButton pressed={topic === t.id} onClick={() => setTopic(topic === t.id ? null : t.id)}>
                 {t.label}
               </TopicButton>
             </li>
           ))}
         </ul>
-      </section>
-
-      <section aria-labelledby="personal-passage">
-        <h2 id="personal-passage" className="text-heading text-fg">
-          Pick a passage
-        </h2>
         <p aria-live="polite" className="sr-only">
           {topicLabel ? `${shown.length} ${shown.length === 1 ? "passage" : "passages"} about ${topicLabel}.` : ""}
         </p>
@@ -98,7 +93,7 @@ function TopicButton({ pressed, onClick, children }: { pressed: boolean; onClick
       aria-pressed={pressed}
       onClick={onClick}
       className={cn(
-        "inline-flex min-h-11 items-center rounded-full border px-4 text-[0.9375rem] font-medium motion-press",
+        "inline-flex min-h-11 items-center rounded-full border px-4 whitespace-nowrap text-base font-medium motion-press",
         pressed ? "border-accent bg-accent-soft text-fg" : "border-line-strong bg-surface text-fg hover:bg-surface-raised",
       )}
     >

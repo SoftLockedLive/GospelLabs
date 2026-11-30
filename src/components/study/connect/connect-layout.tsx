@@ -11,7 +11,7 @@ export function ConnectFrame({ children }: { children: ReactNode }) {
   return (
     // The sacred surface fills the screen, and below lg also the space <main> keeps clear of the tab bar.
     <div className="relative -mb-[calc(6rem+env(safe-area-inset-bottom))] min-h-dvh bg-sacred pb-[calc(6rem+env(safe-area-inset-bottom))] text-sacred-fg lg:mb-0 lg:pb-0">
-      <div className="mx-auto w-full max-w-[38rem] px-4 pt-10 pb-16 sm:px-6 sm:pt-14 lg:pt-20 lg:pb-24">{children}</div>
+      <div className="mx-auto w-full max-w-[38rem] px-4 pt-8 pb-16 sm:px-6 sm:pt-14 lg:pt-20 lg:pb-24">{children}</div>
     </div>
   );
 }
@@ -19,7 +19,7 @@ export function ConnectFrame({ children }: { children: ReactNode }) {
 export function ConnectHeader() {
   return (
     <header className="text-center">
-      <ArtImage use="connect" ratio="square" decorative sizes="6rem" priority className="mx-auto mb-5 size-24 rounded-full ring-1 ring-sacred-line" />
+      <ArtImage use="connect" ratio="square" decorative sizes="6rem" priority className="mx-auto mb-5 hidden size-24 rounded-full ring-1 ring-sacred-line sm:block" />
       <p className="scripture-caps text-sacred-accent">A few quiet minutes</p>
       <h1 className="text-title mt-2">Connect with Christ</h1>
     </header>

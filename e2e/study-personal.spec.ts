@@ -20,11 +20,11 @@ const word = (page: Page, verse: number, text: string) =>
     .locator(`[data-verse="${verse}"]`)
     .getByRole("button", { name: text, exact: true });
 
-test("Personal Study starts from a topic and a passage, and everything lands in the Notebook", async ({ page }) => {
+test("Read & reflect starts from a passage, narrowed by a topic, and everything lands in the Notebook", async ({ page }) => {
   await page.goto("/study");
   await page.locator("main").getByRole("link", { name: /^Read & reflect/ }).click();
   await expect(page).toHaveURL("/study/personal");
-  await expect(page.getByRole("heading", { level: 1, name: "Personal Study" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Read & reflect" })).toBeVisible();
 
   // Every passage is listed; a topic narrows the list, and tapping it again shows them all.
   const passages = page.getByRole("region", { name: "Pick a passage" }).getByRole("link");
@@ -78,7 +78,7 @@ test("Personal Study starts from a topic and a passage, and everything lands in 
   await expect(page.getByRole("region", { name: "Pick a passage" }).getByRole("link").filter({ hasText: passage.title })).toContainText("Started");
 });
 
-test("Personal Study can start with writing, too", async ({ page }) => {
+test("Read & reflect can start with writing, too", async ({ page }) => {
   await page.goto("/study/personal");
   await page.getByRole("button", { name: "Write in your journal" }).click();
   const sheet = page.getByRole("dialog", { name: "Write in your journal" });

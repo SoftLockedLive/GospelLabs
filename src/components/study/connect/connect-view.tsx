@@ -112,18 +112,6 @@ export function ConnectView({ sessions, sources }: ConnectViewProps) {
       ) : (
         <>
           <FormatPicker value={lane ?? session.format} today={today} onChange={chooseLane} available={available} series={series} />
-          {another && (
-            <nav aria-label="Moments" className="mt-3 flex justify-center gap-2">
-              <Button variant="ghost" onClick={() => step(-1)}>
-                <ChevronLeft aria-hidden />
-                Previous<span className="sr-only"> moment</span>
-              </Button>
-              <Button variant="ghost" onClick={() => step(1)}>
-                Next<span className="sr-only"> moment</span>
-                <ChevronRight aria-hidden />
-              </Button>
-            </nav>
-          )}
           <p aria-live="polite" className="sr-only">
             {chosen ? `Now showing ${session.title}.` : ""}
           </p>
@@ -137,9 +125,21 @@ export function ConnectView({ sessions, sources }: ConnectViewProps) {
             savedCard={savedCard}
             cardsReady={cards.status === "ready"}
             cardsUnavailable={cards.status === "error" ? cards.error.message : undefined}
-            onNext={another ? () => step(1) : undefined}
             focusOnShow={chosen?.focus ?? false}
           />
+          {/* The other moments, after this one rather than above it, so the moment comes first on a phone. */}
+          {another && (
+            <nav aria-label="Moments" className="mt-10 flex justify-center gap-2 border-t border-sacred-line pt-6">
+              <Button variant="ghost" onClick={() => step(-1)}>
+                <ChevronLeft aria-hidden />
+                Previous<span className="sr-only"> moment</span>
+              </Button>
+              <Button variant="ghost" onClick={() => step(1)}>
+                Next<span className="sr-only"> moment</span>
+                <ChevronRight aria-hidden />
+              </Button>
+            </nav>
+          )}
         </>
       )}
     </ConnectFrame>
