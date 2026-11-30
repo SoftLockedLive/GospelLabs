@@ -43,6 +43,7 @@ const PAGES = [
   `/map?node=${encodeURIComponent("concept:atonement")}`,
   "/notebook?view=journal",
   "/settings",
+  "/settings/account",
   "/settings/profile",
   "/settings/appearance",
   "/settings/study",

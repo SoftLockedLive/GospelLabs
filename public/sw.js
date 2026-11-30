@@ -9,7 +9,9 @@
  *
  * Only same-origin GET requests are handled. Requests to other sites, such as
  * ChurchofJesusChrist.org, are never intercepted or cached, so external
- * resources are only available when the device is online.
+ * resources are only available when the device is online. That includes the
+ * SoftLocked account server (sign-in and sync): its API is never cached, and
+ * any /api/ path is left alone even on this origin.
  *
  * The version comes from the registration URL (/sw.js?v=<build>), so every
  * deployment installs a fresh worker and discards the previous caches, except
@@ -51,6 +53,7 @@ const SHELL_PAGES = [
   "/questions",
   "/library",
   "/settings",
+  "/settings/account",
   "/settings/profile",
   "/settings/appearance",
   "/settings/study",
@@ -270,7 +273,8 @@ self.addEventListener("fetch", (event) => {
   const { request } = event;
   if (request.method !== "GET") return;
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin) return; // never touch other sites
+  if (url.origin !== self.location.origin) return; // never touch other sites (the account server included)
+  if (url.pathname.startsWith("/api/")) return; // account API calls: never cached
 
   // The deployed build's identifier must always come from the server, never a cache.
   if (url.pathname === "/version.json") return;

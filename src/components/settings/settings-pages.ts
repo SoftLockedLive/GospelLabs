@@ -1,4 +1,4 @@
-import { CircleUser, Database, GraduationCap, Info, MessageSquare, Palette, ShieldCheck, type LucideIcon } from "lucide-react";
+import { CircleUser, Cloud, Database, GraduationCap, Info, MessageSquare, Palette, ShieldCheck, type LucideIcon } from "lucide-react";
 
 export interface SettingsPageLink {
   href: string;
@@ -13,6 +13,7 @@ export interface SettingsPageLink {
  * each page holds one kind of thing.
  */
 export const SETTINGS_PAGES: readonly SettingsPageLink[] = [
+  { href: "/settings/account", title: "Account", description: "Sync across your devices", icon: Cloud },
   { href: "/settings/profile", title: "Profile", description: "Your name on Home", icon: CircleUser },
   { href: "/settings/study", title: "Study", description: "Difficulty, side questions, and your streak", icon: GraduationCap },
   { href: "/settings/appearance", title: "Appearance", description: "Theme and motion", icon: Palette },

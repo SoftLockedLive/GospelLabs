@@ -38,7 +38,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <SidebarNav />
           </Suspense>
         </nav>
-        <p className="px-6 pt-1 pb-5 text-[13px] leading-snug text-subtle">No accounts or tracking. Your study stays on this device.</p>
+        <p className="px-6 pt-1 pb-5 text-[13px] leading-snug text-subtle">No tracking. Your study stays on this device unless you sign in to sync.</p>
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col lg:pl-64">

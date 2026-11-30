@@ -53,7 +53,7 @@ export const TOUR_STEPS: readonly TourStep[] = [
     icon: ShieldCheck,
     label: "Private by design",
     title: "Your study stays with you",
-    text: "There’s no account or tracking, and nothing you write is sent to an AI or a server. Everything is saved in this browser on this device, so back it up now and then in Settings. Found a problem? Report it from Settings › Send feedback.",
+    text: "No tracking, and nothing you write is sent to an AI. Everything is saved on this device, and leaves it only if you sign in to sync (Settings › Account). Found a problem? Report it from Settings › Send feedback.",
   },
 ];
 

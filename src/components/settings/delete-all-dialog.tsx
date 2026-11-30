@@ -8,6 +8,7 @@ import { updatePreferences } from "@/lib/preferences";
 import { countOf, DATA_KINDS, describeCounts, totalCount, type DataCounts, type DataKind } from "@/persistence/backup";
 import { getRepository } from "@/persistence/client";
 import { toStorageError } from "@/persistence/storage-errors";
+import { useAccount } from "@/sync/status";
 import { exportAllData } from "./export-backup";
 
 interface DeleteAllDialogProps {
@@ -37,6 +38,7 @@ export function DeleteAllDialog({ open, counts, onClose, onDeleted }: DeleteAllD
   const [acknowledged, setAcknowledged] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ tone: "status" | "alert"; text: string } | null>(null);
+  const { session } = useAccount();
 
   const close = () => {
     setAcknowledged(false);
@@ -114,6 +116,9 @@ export function DeleteAllDialog({ open, counts, onClose, onDeleted }: DeleteAllD
           </ul>
         )}
         <p className="text-sm text-muted">Your name is removed too. Your appearance and study preferences are kept.</p>
+        {session && (
+          <p className="text-sm font-medium text-fg">You’re signed in, so this deletes it from your other devices too.</p>
+        )}
         <div>
           <Button variant="secondary" size="md" onClick={downloadFirst}>
             <Download aria-hidden />

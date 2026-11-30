@@ -15,7 +15,8 @@ let database: GospelLabsDatabase | null = null;
 let repository: InvestigationRepository | null = null;
 let studyRepository: StudyRepository | null = null;
 
-function getDatabase(): GospelLabsDatabase {
+/** The one database (account sync reads and writes it directly, like backups do). */
+export function getDatabase(): GospelLabsDatabase {
   database ??= new GospelLabsDatabase();
   return database;
 }

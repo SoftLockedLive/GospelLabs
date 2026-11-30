@@ -253,7 +253,7 @@ describe("database versions 2, 3, and 4", () => {
     expect(loaded.status).toBe("found");
     expect(await db.table("investigations").get(record.id)).toEqual(record);
     expect(db.tables.map((table) => table.name).sort()).toEqual(
-      ["dailyResults", "discoveries", "explorations", "investigations", "journal", "personalConnections", "puzzleDrafts", "studyProgress"].sort(),
+      ["dailyResults", "discoveries", "explorations", "investigations", "journal", "personalConnections", "puzzleDrafts", "studyProgress", "syncShadow"].sort(),
     );
     db.close();
   });

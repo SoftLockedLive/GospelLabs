@@ -25,6 +25,7 @@
     "dexie": "^4.4.6",
     "lucide-react": "^1.59.0",
     "next": "16.4.6",
+    "pocketbase": "^0.29.0",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "zod": "^4.6.5"

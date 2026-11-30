@@ -14,7 +14,8 @@ export const CONTENT_SECURITY_POLICY = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
-  "connect-src 'self'",
+  // The SoftLocked account server (sign-in and sync; only contacted once someone signs in).
+  "connect-src 'self' https://account.softlockedlive.com",
   "worker-src 'self'",
   "manifest-src 'self'",
   "object-src 'none'",

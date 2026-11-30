@@ -177,8 +177,8 @@ describe("database version 5 (4.6)", () => {
     // Every table 4.5 had is still there, with the same records and indexes.
     for (const [table, records] of Object.entries(before)) expect(await db.table(table).toArray()).toEqual(records);
     for (const [table, indexes] of Object.entries(indexesBefore)) expect(db.table(table).schema.indexes.map((index) => index.name)).toEqual(indexes);
-    expect(db.tables.map((table) => table.name).sort()).toEqual([...Object.keys(before), "puzzleDrafts"].sort());
-    expect(db.verno).toBe(5);
+    expect(db.tables.map((table) => table.name).sort()).toEqual([...Object.keys(before), "puzzleDrafts", "syncShadow"].sort());
+    expect(db.verno).toBe(6);
     // The new table works at once.
     await study.drafts.save(draft("2026-12-02"));
     expect(await study.drafts.get(dailyDraftId("2026-12-02"))).toEqual(draft("2026-12-02"));

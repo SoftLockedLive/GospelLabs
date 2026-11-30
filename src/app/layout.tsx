@@ -3,6 +3,7 @@ import { Literata, Source_Sans_3 } from "next/font/google";
 import { AppShell } from "@/components/layout/app-shell";
 import { ThemeColorSync } from "@/components/layout/theme-color";
 import { ServiceWorkerRegistration } from "@/components/pwa/service-worker-registration";
+import { SyncBoot } from "@/components/pwa/sync-boot";
 import { themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
@@ -67,6 +68,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <AppShell>{children}</AppShell>
         <ThemeColorSync />
         <ServiceWorkerRegistration />
+        <SyncBoot />
       </body>
     </html>
   );

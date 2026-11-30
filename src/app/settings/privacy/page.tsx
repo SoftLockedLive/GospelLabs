@@ -4,10 +4,10 @@ import { SettingsPage } from "@/components/settings/settings-page";
 export const metadata: Metadata = { title: "Privacy" };
 
 const PRIVACY_POINTS = [
-  "No account or sign-in. Gospel Labs doesn’t know who you are.",
   "No analytics, advertising, or tracking of any kind.",
-  "Nothing you write is sent to an AI or a server.",
-  "Everything you save stays in this browser, on this device, and is included in your backups. Nothing goes to a cloud service.",
+  "Nothing you write is ever sent to an AI.",
+  "Without an account, nothing leaves this device. Everything you save stays in this browser and in your backups.",
+  "An account is optional. If you sign in, your study syncs to SoftLocked’s own server, a computer at the owner’s home, not a cloud company. Only you can read it there, and you can delete it any time in Settings › Account.",
   "Progress records what you’ve studied, never how spiritual you are. Nothing you write or reflect on is graded.",
   "Clearing this site’s data in your browser deletes everything you’ve saved here, so export backups regularly.",
 ];

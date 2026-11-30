@@ -25,6 +25,11 @@
  *      like versions 2–4: no other table or record changes, so no data
  *      migration runs, and a 4.5 tab (or a rollback) still opens the database
  *      and ignores the table. Drafts are device state: never in a backup.
+ *   6  Accounts: adds `syncShadow` (for each synced record, the version this
+ *      device last agreed with the account server; see src/sync/merge.ts).
+ *      Purely additive, like versions 2–5. Device state: never in a backup,
+ *      emptied on sign-out, and untouched by Delete everything (so the delete
+ *      reaches the server).
  *
  * New fields inside a record don't need a database version: their defaults
  * are filled in when older records are read (see the Zod schemas).
@@ -35,6 +40,7 @@ import type { DailyResult } from "@/domain/daily/results";
 import type { Investigation } from "@/domain/investigation";
 import type { JournalEntry } from "@/domain/study/journal";
 import type { DiscoveryCard, Exploration, PersonalConnection, StudyProgress } from "@/domain/study/user-data";
+import type { ShadowEntry } from "@/sync/merge";
 
 export const DATABASE_NAME = "gospel-labs";
 
@@ -47,6 +53,7 @@ export class GospelLabsDatabase extends Dexie {
   journal!: Table<JournalEntry, string>;
   dailyResults!: Table<DailyResult, string>;
   puzzleDrafts!: Table<PuzzleDraft, string>;
+  syncShadow!: Table<ShadowEntry, string>;
 
   constructor(name: string = DATABASE_NAME, options?: DexieOptions) {
     super(name, options);
@@ -70,6 +77,10 @@ export class GospelLabsDatabase extends Dexie {
     this.version(5).stores({
       // "daily:2026-11-30" or "pack:<pack>:<puzzle>"; updatedAt for clearing old drafts.
       puzzleDrafts: "id, updatedAt",
+    });
+    this.version(6).stores({
+      // "<store>/<key>", e.g. "journal/abc123".
+      syncShadow: "id",
     });
   }
 }

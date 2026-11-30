@@ -59,6 +59,7 @@ const PAGES = [
   "/map",
   "/notebook?view=journal",
   "/settings",
+  "/settings/account",
   "/settings/profile",
   "/settings/appearance",
   "/settings/study",

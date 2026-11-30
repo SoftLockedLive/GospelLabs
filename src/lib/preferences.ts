@@ -43,7 +43,7 @@ export const preferencesSchema = z.object({
     .default({ offerBranches: true, showReflections: true, suggestDifficulty: true }),
   /** "Hide my streak": the daily puzzle's streak isn't shown anywhere (4.0). It's still worked out from history. */
   hideStreak: z.boolean().catch(false).default(false),
-  /** The name Home greets you by (Settings › Profile, 4.1). Stays on this device; there are no accounts. */
+  /** The name Home greets you by (Settings › Profile, 4.1). Synced when signed in (src/sync/stores.ts). */
   displayName: z.string().max(DISPLAY_NAME_MAX).optional().catch(undefined),
   /** When the Discovery Map was last opened, so newly added nodes can be marked. */
   lastMapVisit: z.iso.datetime().optional().catch(undefined),
