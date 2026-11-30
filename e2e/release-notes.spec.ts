@@ -1,6 +1,6 @@
 /**
  * Welcome and What's new (2.1). New learners get the welcome on the dashboard
- * (a tour, a theme choice, the version, and how to report a bug) and never
+ * (one line offering a tour, which ends with a theme choice) and never
  * What's new. Returning learners get What's new for every release since the
  * one they last saw: recorded from 2.1 on, and before that inferred from what
  * is stored on the device. Patches are never announced (2.2.0.1). Most other
@@ -81,7 +81,7 @@ async function expectNoViolations(page: Page, where: string, include: Locator) {
   expect(violations, `Accessibility violations in ${where}`).toEqual([]);
 }
 
-test("a new learner gets the welcome, a tour, and a theme choice, but not What's new", async ({ page }) => {
+test("a new learner gets a one-line welcome and a tour that ends with a theme choice, but not What's new", async ({ page }) => {
   await page.goto("/");
   await expect(welcome(page)).toBeVisible();
   await expect(whatsNew(page)).toHaveCount(0);
@@ -92,22 +92,29 @@ test("a new learner gets the welcome, a tour, and a theme choice, but not What's
   // The welcome comes after today's puzzle, so the puzzle is still on the first screen.
   await expect(page.getByRole("main").getByRole("link", { name: /^(Today’s puzzle|Play a past puzzle)/ })).toBeInViewport();
 
-  // Choosing a look applies at once: until then the device decides, and Evening is one tap away.
-  const looks = welcome(page).getByRole("group", { name: "Choose your look" });
-  await expect(looks.getByRole("radio", { name: /^Follow my device/ })).toBeChecked();
-  await pick(looks.getByRole("radio", { name: /^Evening/ }));
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "evening");
+  // One line (audit 2026-11-30): a tour to take, and nothing else to decide here.
+  expect((await welcome(page).boundingBox())!.height).toBeLessThan(64);
+  await expect(welcome(page).getByRole("group", { name: "Choose your look" })).toHaveCount(0);
 
   // The tour, from the keyboard: Next keeps focus from step to step.
-  await welcome(page).getByRole("button", { name: "Take a quick tour" }).click();
+  await welcome(page).getByRole("button", { name: "Take a tour" }).click();
   const tour = page.getByRole("dialog", { name: "A quick tour" });
-  await expect(tour).toContainText("Step 1 of 6");
+  await expect(tour).toContainText("Step 1 of 7");
   await expect(tour.getByRole("button", { name: "Next" })).toBeFocused();
   for (let step = 2; step <= 6; step++) {
     await page.keyboard.press("Enter");
-    await expect(tour).toContainText(`Step ${step} of 6`);
+    await expect(tour).toContainText(`Step ${step} of 7`);
   }
   await expect(tour).toContainText("Your study stays with you");
+  await page.keyboard.press("Enter");
+  await expect(tour).toContainText("Step 7 of 7");
+
+  // The tour ends with a choice of look, which applies at once: until then the device decides, and Evening is
+  // one tap away.
+  const looks = tour.getByRole("group", { name: "Choose your look" });
+  await expect(looks.getByRole("radio", { name: /^Follow my device/ })).toBeChecked();
+  await pick(looks.getByRole("radio", { name: /^Evening/ }));
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "evening");
   await tour.getByRole("button", { name: "Start studying" }).click();
   await expect(tour).toBeHidden();
 
@@ -226,9 +233,13 @@ test("the welcome, the tour, and What's new have no accessibility violations", a
   await page.addInitScript({ path: AXE_PATH });
   await page.goto("/");
   await expect(welcome(page)).toBeVisible();
-  await expectNoViolations(page, "the welcome card", welcome(page));
-  await welcome(page).getByRole("button", { name: "Take a quick tour" }).click();
-  await expectNoViolations(page, "the tour", page.getByRole("dialog", { name: "A quick tour" }));
+  await expectNoViolations(page, "the welcome line", welcome(page));
+  await welcome(page).getByRole("button", { name: "Take a tour" }).click();
+  const tour = page.getByRole("dialog", { name: "A quick tour" });
+  await expectNoViolations(page, "the tour", tour);
+  for (let step = 2; step <= 7; step++) await tour.getByRole("button", { name: "Next" }).click();
+  await expect(tour).toContainText("Step 7 of 7");
+  await expectNoViolations(page, "the tour's choice of look", tour);
   await page.keyboard.press("Escape");
 
   await page.evaluate(([key]) => localStorage.setItem(key, "2.0.0"), [LAST_SEEN]);

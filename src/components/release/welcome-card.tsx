@@ -1,13 +1,13 @@
 "use client";
 
 /**
- * The welcome for someone new to Gospel Labs, on the dashboard just after its opening card (so the first study
- * and its Start button stay on a phone's first screen) until they dismiss it: a short tour and a choice of look.
+ * The welcome for someone new to Gospel Labs, on the dashboard just after today's puzzle until they dismiss it:
+ * one line with "Take a tour" (audit 2026-11-30: it was a card with a theme picker between the puzzle and
+ * Connect). The choice of look is the tour's last step, and is always in Settings › Appearance.
  * Returning learners never see it; they get What's new instead (see whats-new.tsx, which decides who is new).
  */
-import { Compass, X } from "lucide-react";
+import { X } from "lucide-react";
 import { useState, useSyncExternalStore } from "react";
-import { LookChoice } from "@/components/settings/theme-selector";
 import { Button } from "@/components/ui/button";
 import { readWelcome, setWelcome, subscribeToReleaseState } from "@/lib/release-state";
 import { TourDialog } from "./tour-dialog";
@@ -32,41 +32,23 @@ export function WelcomeCard() {
   };
 
   return (
-    <section aria-labelledby="welcome-heading" className="motion-reveal rounded-xl border border-line-strong bg-surface p-5 sm:p-7">
-      <div className="flex items-start justify-between gap-4">
-        <div className="min-w-0">
-          <h2 id="welcome-heading" className="font-serif text-2xl leading-snug text-fg">
-            Welcome to Gospel Labs
-          </h2>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
-            Study real gospel questions in the scriptures, and keep what you discover.
-          </p>
-        </div>
-        <button
-          type="button"
-          aria-label="Close the welcome"
-          onClick={done}
-          className="-mt-1 -mr-1 flex size-11 shrink-0 items-center justify-center rounded-lg text-subtle hover:bg-surface-raised hover:text-fg"
-        >
-          <X aria-hidden className="size-4" />
-        </button>
-      </div>
+    <section aria-labelledby="welcome-heading" className="motion-reveal flex max-w-xl items-center gap-1 border-y border-line py-1.5">
+      <h2 id="welcome-heading" className="min-w-0 flex-1 text-[0.9375rem] font-semibold text-fg">
+        Welcome to Gospel Labs
+      </h2>
+      <Button variant="link" className="px-3" onClick={() => setTour(true)}>
+        Take a tour
+      </Button>
+      <button
+        type="button"
+        aria-label="Close the welcome"
+        onClick={done}
+        className="-mr-2 flex size-11 shrink-0 items-center justify-center rounded-lg text-subtle hover:bg-surface-raised hover:text-fg"
+      >
+        <X aria-hidden className="size-4" />
+      </button>
 
-      <div className="mt-5 flex flex-col gap-2 sm:flex-row">
-        <Button onClick={() => setTour(true)}>
-          <Compass aria-hidden />
-          Take a quick tour
-        </Button>
-        <Button variant="ghost" onClick={done}>
-          Start studying
-        </Button>
-      </div>
-
-      <div className="mt-5 border-t border-line pt-4">
-        <LookChoice />
-      </div>
-
-      <TourDialog open={tour} onClose={() => setTour(false)} onFinish={done} />
+      <TourDialog open={tour} onClose={() => setTour(false)} onFinish={done} withLook />
     </section>
   );
 }

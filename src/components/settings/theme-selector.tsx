@@ -48,17 +48,18 @@ export function ThemeSelector() {
 const QUICK_LOOKS: readonly ThemePreference[] = ["system", "light", "evening"];
 
 /**
- * "Choose your look", in the welcome and in What's new for 3.0: follow the device, Daylight, or Evening, so
+ * "Choose your look", in the welcome's tour and in What's new for 3.0: follow the device, Daylight, or Evening, so
  * nobody has to go looking for a darker screen at night. Someone on Lab or Parchment sees theirs as a fourth
- * choice, already selected. Every look is in Settings › Appearance.
+ * choice, already selected. Every look is in Settings › Appearance. `hideLegend`: a heading beside it already
+ * says "Choose your look" (the tour), so the legend is for screen readers only.
  */
-export function LookChoice() {
+export function LookChoice({ hideLegend = false }: { hideLegend?: boolean } = {}) {
   const current = useThemePreference();
   const name = useId();
   const looks = QUICK_LOOKS.includes(current) ? QUICK_LOOKS : [...QUICK_LOOKS, current];
   return (
     <fieldset>
-      <legend className="text-base font-semibold text-fg">Choose your look</legend>
+      <legend className={hideLegend ? "sr-only" : "text-base font-semibold text-fg"}>Choose your look</legend>
       <div className={looks.length > 3 ? "mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4" : "mt-2 grid grid-cols-3 gap-2"}>
         {looks.map((value) => (
           <ChoiceCard

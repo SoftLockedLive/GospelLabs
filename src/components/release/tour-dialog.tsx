@@ -2,11 +2,12 @@
 
 /**
  * A short tour of Gospel Labs: one step per study mode, then privacy. Offered
- * to new learners from the welcome card, to returning learners after a major
- * update, and any time from Settings › About.
+ * to new learners from the welcome line (with a last step to choose a look),
+ * to returning learners after a major update, and any time from Settings › About.
  */
-import { BookOpenText, Compass, HandHeart, NotebookPen, ShieldCheck, Sunrise, type LucideIcon } from "lucide-react";
+import { BookOpenText, Compass, HandHeart, NotebookPen, Palette, ShieldCheck, Sunrise, type LucideIcon } from "lucide-react";
 import { useState } from "react";
+import { LookChoice } from "@/components/settings/theme-selector";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 
@@ -56,6 +57,9 @@ export const TOUR_STEPS: readonly TourStep[] = [
   },
 ];
 
+/** The welcome's last step: the look picker that used to sit in the welcome card. */
+const LOOK_STEP: TourStep = { icon: Palette, label: "Your look", title: "Choose your look", text: "" };
+
 interface TourDialogProps {
   open: boolean;
   onClose: () => void;
@@ -63,12 +67,15 @@ interface TourDialogProps {
   finishLabel?: string;
   /** Called, after closing, when the learner finishes the tour with the last step's button. */
   onFinish?: () => void;
+  /** Ends with a choice of look (the welcome, for someone new). */
+  withLook?: boolean;
 }
 
-export function TourDialog({ open, onClose, finishLabel = "Start studying", onFinish }: TourDialogProps) {
+export function TourDialog({ open, onClose, finishLabel = "Start studying", onFinish, withLook = false }: TourDialogProps) {
   const [index, setIndex] = useState(0);
-  const step = TOUR_STEPS[index];
-  const last = index === TOUR_STEPS.length - 1;
+  const steps = withLook ? [...TOUR_STEPS, LOOK_STEP] : TOUR_STEPS;
+  const step = steps[index];
+  const last = index === steps.length - 1;
   const Icon = step.icon;
 
   const close = () => {
@@ -86,7 +93,7 @@ export function TourDialog({ open, onClose, finishLabel = "Start studying", onFi
       open={open}
       onClose={close}
       title="A quick tour"
-      description={`Step ${index + 1} of ${TOUR_STEPS.length}`}
+      description={`Step ${index + 1} of ${steps.length}`}
       footer={
         <>
           {index > 0 && (
@@ -115,9 +122,9 @@ export function TourDialog({ open, onClose, finishLabel = "Start studying", onFi
           {step.label}
         </p>
         <h3 className="font-serif text-xl leading-snug text-fg">{step.title}</h3>
-        <p className="text-sm leading-relaxed text-muted">{step.text}</p>
+        {step === LOOK_STEP ? <LookChoice hideLegend /> : <p className="text-sm leading-relaxed text-muted">{step.text}</p>}
         <ol aria-hidden className="mt-2 flex gap-1.5">
-          {TOUR_STEPS.map((tourStep, i) => (
+          {steps.map((tourStep, i) => (
             <li key={tourStep.label} className={i === index ? "h-1.5 w-6 rounded-full bg-accent" : "h-1.5 w-1.5 rounded-full bg-line-strong"} />
           ))}
         </ol>
