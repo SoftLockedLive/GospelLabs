@@ -21,10 +21,13 @@ function webpSize(file: string): { width: number; height: number } {
 }
 
 describe("paintings", () => {
-  it("each come from a public-domain file page on Wikimedia Commons", () => {
+  it("each come from a free-to-use file page on Wikimedia Commons", () => {
     for (const artwork of ARTWORKS) {
       expect(artwork.source, artwork.slug).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
-      expect(artwork.license, artwork.slug).toBe("Public domain");
+      // Public domain, CC0, CC BY or CC BY-SA only: never NonCommercial or NoDerivatives.
+      expect(artwork.license, artwork.slug).toMatch(/^(Public domain|CC0 1\.0|CC BY(-SA)? [1-4]\.0)$/);
+      if (artwork.license !== "Public domain")
+        expect(artwork.licenseUrl, artwork.slug).toMatch(/^https:\/\/creativecommons\.org\/(licenses|publicdomain)\//);
       expect(artwork.alt.length, artwork.slug).toBeGreaterThan(20);
     }
   });
