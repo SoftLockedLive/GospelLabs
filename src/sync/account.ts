@@ -218,22 +218,27 @@ function withLock(task: () => Promise<void>): Promise<void> {
   return locks ? locks.request("gospel-labs:sync", task).then(() => undefined) : task();
 }
 
-/** Joins Gospel Labs on the server if this account hasn't yet. False if the email must be confirmed first. */
-async function ensureMembership(userId: string): Promise<boolean> {
-  if (member) return true;
+/**
+ * Joins Gospel Labs on the server if this account hasn't yet. "verify" if the email must be confirmed
+ * first; "left" if this device synced this account before and the membership is gone, i.e. the data was
+ * deleted from the server on another device (rejoining would quietly re-upload part of it).
+ */
+async function ensureMembership(userId: string): Promise<"member" | "verify" | "left"> {
+  if (member) return "member";
   const memberships = pb().collection("memberships");
   const found = await patiently(() => memberships.getList(1, 1, { filter: pb().filter("user = {:me} && app = {:app}", { me: userId, app: ACCOUNT_APP }), skipTotal: true }));
   if (!found.items.length) {
+    if (readSyncMeta()?.userId === userId) return "left";
     try {
       await patiently(() => memberships.create({ user: userId, app: ACCOUNT_APP }));
     } catch (error) {
-      if (status(error) === 403) return false;
+      if (status(error) === 403) return "verify";
       // Another tab or device joined at the same moment.
       if (status(error) !== 400) throw error;
     }
   }
   member = true;
-  return true;
+  return "member";
 }
 
 async function syncOnce(): Promise<void> {
@@ -251,9 +256,16 @@ async function syncOnce(): Promise<void> {
       await patiently(() => pb().collection("users").authRefresh());
       refreshed = true;
     }
-    if (!(await ensureMembership(session.id))) {
+    const membership = await ensureMembership(session.id);
+    if (membership === "verify") {
       setSyncPhase("verify");
       refreshed = false; // ask again next time: the email may be confirmed by then
+      return;
+    }
+    if (membership === "left") {
+      // Data here stays; signing in again starts afresh (a first sync merges).
+      await forgetSignIn();
+      setSyncPhase("expired", "Your synced data was deleted from the server. Sign in to sync again.");
       return;
     }
     // Wait for any research edits recovered from a closed page, so they're synced as stored.
@@ -340,7 +352,8 @@ export async function confirmPasswordReset(token: string, password: string): Pro
 
 export async function signOut(): Promise<void> {
   if (running) await running;
-  await forgetSignIn();
+  // Waits for a sync in another tab too, so it can't write the shadow or cursor back after they're cleared.
+  await withLock(forgetSignIn);
   setSyncPhase("idle");
 }
 
