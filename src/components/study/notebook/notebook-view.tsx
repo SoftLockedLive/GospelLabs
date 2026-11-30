@@ -7,6 +7,7 @@ import { PageHeader } from "@/components/ui/page-header";
 import { Tabs } from "@/components/ui/tabs";
 import { EMPTY_NOTEBOOK_FILTERS, type NotebookFilters } from "@/domain/study/notebook";
 import { journalHref, mapHref, notebookHref } from "@/lib/routes";
+import { useDiscoveryCards } from "@/persistence/study-hooks";
 import { JournalView } from "../journal/journal-view";
 import type { JournalPlacesData } from "../journal/journal-places";
 import { CardDetail } from "./card-detail";
@@ -27,6 +28,9 @@ export function NotebookView({ places }: { places: JournalPlacesData }) {
   const tab: NotebookTab = params.get("view") === "journal" ? "journal" : "discoveries";
   const [filters, setFilters] = useState<NotebookFilters>(EMPTY_NOTEBOOK_FILTERS);
   const [announcement, setAnnouncement] = useState("");
+  // With no cards the Map is empty too, so the header doesn't point there.
+  const cards = useDiscoveryCards();
+  const noCards = cards.status === "ready" && cards.value.records.length === 0;
   const [lastOpened, setLastOpened] = useState<string | null>(null);
 
   // Remember the open card, so focus can return to it in the list.
@@ -49,9 +53,11 @@ export function NotebookView({ places }: { places: JournalPlacesData }) {
         <PageHeader
           title="Notebook"
           actions={
-            <ButtonLink href={mapHref()} variant="secondary">
-              Open your Map
-            </ButtonLink>
+            noCards ? undefined : (
+              <ButtonLink href={mapHref()} variant="secondary">
+                Open your Map
+              </ButtonLink>
+            )
           }
         />
         <Tabs<NotebookTab>

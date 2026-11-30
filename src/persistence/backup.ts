@@ -115,7 +115,7 @@ export const emptyStudyData = (): StudyData => ({
 /** Words for each kind in messages: "1 Discovery Card", "Discovery Cards: 2 new". */
 export const DATA_KIND_LABELS: Record<DataKind, { one: string; many: string; heading: string }> = {
   investigations: { one: "research project", many: "research projects", heading: "Research projects" },
-  progress: { one: "investigation", many: "investigations", heading: "Investigation progress" },
+  progress: { one: "guided study", many: "guided studies", heading: "Guided study progress" },
   discoveries: { one: "Discovery Card", many: "Discovery Cards", heading: "Discovery Cards" },
   personalConnections: { one: "Map connection", many: "Map connections", heading: "Your Map connections" },
   explorations: { one: "explored passage or attribute", many: "explored passages and attributes", heading: "Explored passages and attributes" },
@@ -491,11 +491,11 @@ function parseStudySection(section: unknown, notes: string[]): { study: StudyDat
   const study = emptyStudyData();
   const skipped: SkippedStudyEntry[] = [];
   if (section === undefined) {
-    notes.push("This file has no investigation progress, Discovery Cards, or Map connections to import.");
+    notes.push("This file has no study progress, Discovery Cards, or Map connections to import.");
     return { study, skipped };
   }
   if (!isRecord(section)) {
-    notes.push("The part of the file with investigation progress, Discovery Cards, and Map connections is damaged and can't be read, so none of it will be imported.");
+    notes.push("The part of the file with study progress, Discovery Cards, and Map connections is damaged and can't be read, so none of it will be imported.");
     return { study, skipped };
   }
   for (const kind of STUDY_KINDS) {

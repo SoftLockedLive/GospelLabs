@@ -87,7 +87,7 @@ test("a finished investigation's card shows its sources, concepts, connections, 
   const card = await finishWithOneStepShown(page);
 
   // The completion view opens with a short card: the big idea and the concepts, each labeled with who established it.
-  await expect(page.getByText("You finished the investigation!")).toBeVisible();
+  await expect(page.getByText("You finished the study!")).toBeVisible();
   const bigIdea = page.getByRole("region", { name: "The big idea" });
   await expect(bigIdea).toContainText(inv.discovery.keyIdeas[0]);
   await expect(bigIdea).toContainText("Suggested by Gospel Labs");

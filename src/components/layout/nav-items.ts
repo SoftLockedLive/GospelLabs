@@ -7,6 +7,7 @@ import {
   HandHeart,
   House,
   NotebookPen,
+  PenLine,
   Puzzle,
   Settings,
   Sunrise,
@@ -55,7 +56,15 @@ export const INVESTIGATE_ITEM: NavItem = {
   href: "/investigate",
   label: "Guided studies",
   icon: Compass,
-  description: "Guided investigations of gospel questions",
+  description: "A real question, step by step",
+};
+
+/** Read & reflect (Personal Study in 4.2): pick a passage, highlight it, and write. */
+export const READ_REFLECT_ITEM: NavItem = {
+  href: "/study/personal",
+  label: "Read & reflect",
+  icon: PenLine,
+  description: "Pick a passage, highlight it, and write",
 };
 
 export const EXPLORER_ITEM: NavItem = {
@@ -132,15 +141,18 @@ export const TAB_ITEMS: readonly NavItem[] = [
 
 export const STUDY_ITEM: NavItem = TAB_ITEMS[2];
 
-/** The sidebar's information architecture: the four main places, then the ways to study. */
+/** The sidebar's information architecture: the four main places, then the four ways to study (the Study hub's). */
 export const NAV_GROUPS: readonly NavGroup[] = [
   { id: "main", label: "Gospel Labs", items: TAB_ITEMS },
-  // 4.4: the Study hub's modes first (Puzzles, Guided studies, Case files), then the tools.
-  { id: "study", label: "Ways to study", items: [PUZZLES_ITEM, INVESTIGATE_ITEM, CASE_FILES_ITEM, EXPLORER_ITEM, QUESTION_BANK_ITEM, MAP_ITEM, CHARACTER_ITEM] },
+  // The tools (Scripture Explorer, Question Bank, Map, Character of Christ) are on the Study hub, not repeated here.
+  { id: "study", label: "Ways to study", items: [PUZZLES_ITEM, INVESTIGATE_ITEM, CASE_FILES_ITEM, READ_REFLECT_ITEM] },
 ];
 
+/** The study tools, reached from the Study hub. */
+export const STUDY_TOOL_ITEMS: readonly NavItem[] = [EXPLORER_ITEM, CHARACTER_ITEM, QUESTION_BANK_ITEM, MAP_ITEM];
+
 /** Every destination with a place in the navigation (kept for code written against 1.x). My research was retired in 4.2. */
-export const NAV_ITEMS: readonly NavItem[] = [...NAV_GROUPS.flatMap((group) => group.items), SETTINGS_ITEM];
+export const NAV_ITEMS: readonly NavItem[] = [...NAV_GROUPS.flatMap((group) => group.items), ...STUDY_TOOL_ITEMS, SETTINGS_ITEM];
 
 export function isNavItemActive(item: NavItem, pathname: string): boolean {
   const under = (prefix: string) => (prefix === "/" ? pathname === "/" : pathname === prefix || pathname.startsWith(`${prefix}/`));

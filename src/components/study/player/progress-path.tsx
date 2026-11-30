@@ -42,7 +42,7 @@ export function ProgressPath({ investigation, progress, onOpen }: ProgressPathPr
   }, [currentIndex]);
 
   return (
-    <nav aria-label="Investigation steps">
+    <nav aria-label="Study steps">
       {/* `relative` keeps each step's screen-reader text (absolutely positioned) inside this scrolling list;
           without it, the hidden text of steps scrolled out of view widens the whole page. */}
       <ol ref={listRef} className="scrollbar-none relative -mx-1 flex items-center gap-0.5 overflow-x-auto px-1 py-1 sm:gap-1">
@@ -81,7 +81,7 @@ export function ProgressPath({ investigation, progress, onOpen }: ProgressPathPr
 }
 
 function StepDot({ n, status, current }: { n: number; status: StepStatus; current: boolean }) {
-  const base = "flex size-8 shrink-0 items-center justify-center rounded-full border font-semibold tabular-nums text-[11px]";
+  const base = "flex size-8 shrink-0 items-center justify-center rounded-full border font-semibold tabular-nums text-xs";
   if (status === "complete")
     return (
       <span aria-hidden className={cn(base, "border-green/50 bg-green-soft text-green", current && "ring-2 ring-accent/50")}>

@@ -9,6 +9,9 @@ export const retiredResearchHref = () => "/library";
 /** Personal Study's start page (4.2): pick a passage or a topic, read, highlight, and save. */
 export const personalStudyHref = () => "/study/personal";
 
+/** The Study hub: every way to study. */
+export const studyHref = () => "/study";
+
 /** The guided investigation library. */
 export const investigateHref = () => "/investigate";
 

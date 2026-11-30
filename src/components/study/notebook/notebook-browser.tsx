@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpenText, Compass, FileWarning, NotebookPen, Search, SearchX, X } from "lucide-react";
+import { FileWarning, NotebookPen, Search, SearchX, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, type CSSProperties } from "react";
 import { StorageErrorState } from "@/components/investigations/storage-error-state";
@@ -20,7 +20,7 @@ import {
 } from "@/domain/study/notebook";
 import type { DiscoveryOrigin } from "@/domain/study/user-data";
 import type { NodeRef, SourceKind } from "@/domain/study/vocabulary";
-import { explorerHref, investigateHref, retiredResearchHref } from "@/lib/routes";
+import { retiredResearchHref, studyHref } from "@/lib/routes";
 import { useInvestigationList } from "@/persistence/hooks";
 import { useDiscoveryCards } from "@/persistence/study-hooks";
 import { cardLinkId, DiscoveryCardItem } from "./discovery-card-item";
@@ -210,20 +210,8 @@ function NotebookEmptyState() {
     <EmptyState
       icon={NotebookPen}
       headingLevel={2}
-      title="Your Notebook grows as you study"
-      description="Finish an investigation, or choose Save in Scripture Explorer, Character of Christ, or Connect with Christ."
-      action={
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href={investigateHref()}>
-            <Compass aria-hidden />
-            Start an investigation
-          </ButtonLink>
-          <ButtonLink href={explorerHref()} variant="secondary">
-            <BookOpenText aria-hidden />
-            Explore scripture
-          </ButtonLink>
-        </div>
-      }
+      title="Nothing saved yet"
+      action={<ButtonLink href={studyHref()}>Start studying</ButtonLink>}
     />
   );
 }

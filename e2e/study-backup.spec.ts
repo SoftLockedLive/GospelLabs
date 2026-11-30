@@ -56,7 +56,7 @@ test("study data and preferences made in the app survive export, delete everythi
   await page.goto("/settings/study");
   await pick(page.getByRole("group", { name: "Default difficulty" }).getByRole("radio", { name: /^Hard/ }));
   await page.goto("/settings/data");
-  await expect(savedData(page)).toHaveText(["0 research projects", "2 investigations", "1 Discovery Card", "1 Map connection", "2 explored passages and attributes", "0 journal entries", "0 daily puzzle results"]);
+  await expect(savedData(page)).toHaveText(["0 research projects", "2 guided studies", "1 Discovery Card", "1 Map connection", "2 explored passages and attributes", "0 journal entries", "0 daily puzzle results"]);
   const before = await snapshot(page);
 
   // Export.
@@ -71,7 +71,7 @@ test("study data and preferences made in the app survive export, delete everythi
   const confirm = page.getByRole("dialog", { name: "Delete all data?" });
   await confirm.getByRole("checkbox", { name: /I understand/ }).check();
   await confirm.getByRole("button", { name: "Delete everything" }).click();
-  await expect(savedData(page)).toHaveText(["0 research projects", "0 investigations", "0 Discovery Cards", "0 Map connections", "0 explored passages and attributes", "0 journal entries", "0 daily puzzle results"]);
+  await expect(savedData(page)).toHaveText(["0 research projects", "0 guided studies", "0 Discovery Cards", "0 Map connections", "0 explored passages and attributes", "0 journal entries", "0 daily puzzle results"]);
   await page.goto("/settings/appearance");
   await pick(page.getByRole("group", { name: "Theme" }).getByRole("radio", { name: /^Lab/ }));
   await page.goto("/settings/study");
@@ -86,7 +86,7 @@ test("study data and preferences made in the app survive export, delete everythi
   await importDialog.getByRole("checkbox", { name: /Also restore appearance and study preferences/ }).check();
   await importDialog.getByRole("button", { name: "Import", exact: true }).click();
   await expect(page.getByText(/^Imported: 6 new, 0 updated, 0 unchanged\. Appearance and study preferences restored\.$/)).toBeVisible();
-  await expect(savedData(page)).toHaveText(["0 research projects", "2 investigations", "1 Discovery Card", "1 Map connection", "2 explored passages and attributes", "0 journal entries", "0 daily puzzle results"]);
+  await expect(savedData(page)).toHaveText(["0 research projects", "2 guided studies", "1 Discovery Card", "1 Map connection", "2 explored passages and attributes", "0 journal entries", "0 daily puzzle results"]);
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dawn");
   await expect(page.locator("html")).toHaveAttribute("data-motion", "off");
   await page.goto("/settings/study");

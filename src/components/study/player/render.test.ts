@@ -111,7 +111,7 @@ describe.each(investigations.map(({ registry, investigation }) => [investigation
         expect(html).not.toContain(action);
       }
     }
-    expect(render(createElement(StartScreen, { ...props, progress: { ...started, completedAt: NOW }, blocked }))).toContain("You completed this investigation on");
+    expect(render(createElement(StartScreen, { ...props, progress: { ...started, completedAt: NOW }, blocked }))).toContain("You finished this study on");
   });
 
   it("while saved progress can't be read, offers only to study without saving", () => {

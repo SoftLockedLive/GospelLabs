@@ -37,7 +37,7 @@ export function originHref(origin: { kind: DiscoveryOrigin; contentId: string })
 }
 
 export const ORIGIN_LINK_LABELS: Record<DiscoveryOrigin, string> = {
-  investigation: "Open the investigation",
+  investigation: "Open the study",
   passage: "Open in Scripture Explorer",
   attribute: "Open in Character of Christ",
   connect: "Open Connect with Christ",

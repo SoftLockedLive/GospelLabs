@@ -33,7 +33,7 @@ export function StudyView({ bundle, progress, session, onOverview, ...stepProps 
   const [updateNoticeSeen, setUpdateNoticeSeen] = useState(false);
   const branch = progress.position.branchId ? findBranch(investigation, progress.position.branchId) : undefined;
   const branchIndex = branch ? branch.steps.findIndex((step) => step.id === progress.position.stepId) : -1;
-  // Once the side question's last step is done, the step's own "Return to the investigation" takes over from the banner's.
+  // Once the side question's last step is done, the step's own "Back to the study" takes over from the banner's.
   const branchFinished = !!branch && branchIndex === branch.steps.length - 1 && isStepDone(stepStateAt(progress, progress.position));
   const storageMessage = session.saveStatus.state === "error" ? session.saveStatus.message : (session.unsaved ?? session.loadError);
   useFocusMode(true);
@@ -66,7 +66,7 @@ export function StudyView({ bundle, progress, session, onOverview, ...stepProps 
         <div role="status" className="flex items-start justify-between gap-3 rounded-xl border border-line bg-surface-sunken px-4 py-3 text-sm leading-relaxed text-fg">
           <p className="flex items-start gap-2">
             <Info aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />
-            This investigation was updated since you last studied it. Steps you finished are kept; unfinished ones start fresh.
+            This study was updated since you last studied it. Steps you finished are kept; unfinished ones start fresh.
           </p>
           <Button variant="ghost" size="sm" onClick={() => setUpdateNoticeSeen(true)} className="shrink-0">
             Got it
@@ -84,7 +84,7 @@ export function StudyView({ bundle, progress, session, onOverview, ...stepProps 
           {!branchFinished && (
             <Button variant="secondary" size="sm" onClick={() => session.dispatch({ type: "returnFromBranch" })} className="mt-4 h-11 sm:h-9">
               <CornerDownLeft aria-hidden />
-              Return to the investigation
+              Back to the study
             </Button>
           )}
         </section>

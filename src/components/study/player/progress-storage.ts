@@ -15,7 +15,7 @@ import type { DiscoveryCard, StudyProgress } from "@/domain/study/user-data";
 import { StorageError, toStorageError } from "@/persistence/storage-errors";
 import type { StudyRepository } from "@/persistence/study-repository";
 
-export const NEWER_CONTENT_MESSAGE = "This investigation was saved by a newer version of Gospel Labs. Reload to update before continuing.";
+export const NEWER_CONTENT_MESSAGE = "This study was saved by a newer version of Gospel Labs. Reload to update before continuing.";
 
 async function guard<T>(operation: () => Promise<T>): Promise<T> {
   try {

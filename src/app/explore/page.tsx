@@ -30,8 +30,7 @@ export default function ExplorePage() {
     <PageContainer className="flex flex-col gap-8">
       <PageCover use="explorer" />
       <PageHeader
-        eyebrow="Scripture Explorer"
-        title="Explore a passage"
+        title="Scripture Explorer"
         description="Choose a passage to read closely, highlight, and compare."
       />
 

@@ -121,7 +121,7 @@ export const NODE_KIND_LABELS: Record<NodeKind, string> = {
   question: "Question",
   attribute: "Christlike attribute",
   vocabulary: "Vocabulary",
-  investigation: "Investigation",
+  investigation: "Guided study",
 };
 
 export type NodeRef = `${NodeKind}:${string}`;

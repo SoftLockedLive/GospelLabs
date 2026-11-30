@@ -112,9 +112,9 @@ export function CompletionView({ investigation, progress, card, saved, saveError
     <div className="mx-auto flex max-w-3xl flex-col gap-6">
       <header className="motion-reveal">
         <ArtImage use={investigation.id} sizes="(min-width: 48rem) 48rem, 100vw" className="mb-5 w-full rounded-xl" decorative />
-        <p className="flex items-center gap-2 text-[0.9375rem] font-semibold text-green">
+        <p className="flex items-center gap-2 text-base font-semibold text-green">
           <CircleCheck aria-hidden className="motion-success size-5" />
-          You finished the investigation!
+          You finished the study!
         </p>
         {saved && (
           <p role="status" className="motion-success mt-3 inline-flex items-center gap-2 rounded-full border border-green/35 bg-green-soft px-3 py-1 text-sm text-fg">

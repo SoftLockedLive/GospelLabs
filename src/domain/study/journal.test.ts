@@ -139,10 +139,10 @@ describe("places", () => {
   it("read as a title, then the part of the app or the step", () => {
     expect(placeLabel("attribute", "Charity")).toBe("Charity · Character of Christ");
     expect(placeLabel("investigation", "One by One", "Step 2")).toBe("One by One · Step 2");
-    expect(placeLabel("investigation", "One by One")).toBe("One by One · Investigation");
+    expect(placeLabel("investigation", "One by One")).toBe("One by One · Guided study");
     expect(placeLabel("card", "One by One")).toBe("One by One · Discovery Card");
     expect(placeLabel("passage", " ")).toBe("Scripture Explorer");
-    expect(placeLabel("investigation", undefined, "Step 2")).toBe("Investigation · Step 2");
+    expect(placeLabel("investigation", undefined, "Step 2")).toBe("Guided study · Step 2");
   });
 
   it("link to the page where they are", () => {
@@ -226,8 +226,8 @@ describe("compileJournal", () => {
       ],
     });
     expect(Object.fromEntries(items.map((item) => [item.text, item.where]))).toEqual({
-      "Branch thought.": "Investigation · Side question",
-      "Main thought.": "Investigation · Reflection",
+      "Branch thought.": "Guided study · Side question",
+      "Main thought.": "Guided study · Reflection",
       "Named by its card.": "Hope · Character of Christ",
       "Named by nothing.": "Scripture Explorer",
     });

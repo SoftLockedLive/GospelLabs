@@ -146,7 +146,7 @@ export function DataManagement() {
             }
           />
           <DataAction
-            description="Permanently remove your research projects, investigation progress, Discovery Cards, journal, Map connections, and everything else you’ve saved from this device. Preferences are kept."
+            description="Permanently remove your research projects, study progress, Discovery Cards, journal, Map connections, and everything else you’ve saved from this device. Preferences are kept."
             action={
               <Button
                 variant="danger"

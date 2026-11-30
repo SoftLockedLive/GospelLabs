@@ -23,7 +23,7 @@ import { TourDialog } from "./tour-dialog";
 const VERSION_PARTS = [
   { name: "Major", meaning: "A new look or a new way to study. You’ll see what’s new, with a tour." },
   { name: "Update", meaning: "New features and changes you’ll notice. You’ll see what’s new." },
-  { name: "Content", meaning: "Investigations, passages, or Connect sessions added, revised, or corrected. You’ll get a one-line note." },
+  { name: "Content", meaning: "Guided studies, passages, or Connect sessions added, revised, or corrected. You’ll get a one-line note." },
   { name: "Fix", meaning: "A small repair, made quietly. It’s listed here, and nowhere else." },
 ] as const;
 
@@ -43,7 +43,7 @@ export function AboutVersion() {
           </p>
         </div>
         <Disclosure summary="What the numbers mean" variant="plain">
-          <p className="text-[0.9375rem] leading-relaxed text-muted">
+          <p className="text-base leading-relaxed text-muted">
             A version has four numbers. When one goes up, the numbers after it go back to 0.
           </p>
           <ol aria-label={`The four numbers in ${APP_RELEASE}`} className="mt-3 grid grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2">

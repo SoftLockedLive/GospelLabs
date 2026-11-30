@@ -14,10 +14,10 @@ test("the old pages say My research was retired, with no export when nothing is 
   for (const path of OLD_PAGES) {
     await page.goto(path);
     await expect(page.getByRole("heading", { level: 1, name: "My research was retired" }), path).toBeVisible();
-    await expect(page.getByRole("link", { name: "Start Personal Study" }), path).toBeVisible();
+    await expect(page.getByRole("link", { name: "Open Read & reflect" }), path).toBeVisible();
     await expect(page.getByRole("button", { name: "Export your old research" }), path).toHaveCount(0);
   }
-  await page.getByRole("link", { name: "Start Personal Study" }).click();
+  await page.getByRole("link", { name: "Open Read & reflect" }).click();
   await expect(page).toHaveURL("/study/personal");
 });
 

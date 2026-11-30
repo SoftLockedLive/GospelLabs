@@ -33,7 +33,7 @@ export function RetiredResearch() {
 
   return (
     <div className="flex max-w-2xl flex-col gap-6">
-      <PageHeader title="My research was retired" description="Try Personal Study instead." />
+      <PageHeader title="My research was retired" description="Try Read & reflect instead." />
 
       {saved > 0 && (
         <section aria-labelledby="old-research" className="flex flex-col gap-3 border-y border-line py-4">
@@ -52,7 +52,7 @@ export function RetiredResearch() {
       )}
 
       <ButtonLink href={personalStudyHref()} className="self-start">
-        Start Personal Study
+        Open Read & reflect
       </ButtonLink>
     </div>
   );

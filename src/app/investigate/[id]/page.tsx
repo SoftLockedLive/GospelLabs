@@ -23,7 +23,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const investigation = getInvestigation((await params).id);
-  if (!investigation) return { title: "Investigation not found" };
+  if (!investigation) return { title: "Study not found" };
   return { title: investigation.title, description: investigation.question };
 }
 

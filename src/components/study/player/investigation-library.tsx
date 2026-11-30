@@ -25,8 +25,8 @@ export function InvestigationLibrary({ items }: { items: readonly InvestigationS
       <EmptyState
         icon={Telescope}
         headingLevel={2}
-        title="Investigations are on their way"
-        description="Guided investigations are being written and checked against their sources. Until they’re ready, try Personal Study."
+        title="Guided studies are on their way"
+        description="They’re being written and checked against their sources. Until they’re ready, try Read & reflect."
       />
     );
   }
@@ -79,7 +79,7 @@ function LibraryCard({ item, status, index }: { item: InvestigationSummary; stat
         </h2>
         <p className="mt-2 font-serif text-[1.0625rem] leading-relaxed text-fg italic">{item.question}</p>
         {/* The primary question it rests on is on the investigation's own page: most cards share the same one. */}
-        <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">{item.hook}</p>
+        <p className="mt-2 text-base leading-relaxed text-muted">{item.hook}</p>
         <div className="mt-auto flex flex-col gap-3 pt-5">
           <p className="text-sm text-muted">
             About {item.estimatedMinutes} min
@@ -91,7 +91,7 @@ function LibraryCard({ item, status, index }: { item: InvestigationSummary; stat
           </p>
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3">
             <StatusText status={status} />
-            <span className="ml-auto text-[0.9375rem] font-semibold text-accent">{action}</span>
+            <span className="ml-auto text-base font-semibold text-accent">{action}</span>
           </div>
         </div>
       </div>

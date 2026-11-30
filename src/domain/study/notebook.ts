@@ -8,7 +8,7 @@ import { DISCOVERY_ORIGINS, type DiscoveryCard, type DiscoveryOrigin } from "./u
 import { NODE_KIND_LABELS, parseNodeRef, SOURCE_KIND_LABELS, SOURCE_KINDS, type NodeRef, type SourceKind } from "./vocabulary";
 
 export const ORIGIN_LABELS: Record<DiscoveryOrigin, string> = {
-  investigation: "Investigation",
+  investigation: "Guided study",
   passage: "Scripture Explorer",
   attribute: "Character of Christ",
   connect: "Connect with Christ",

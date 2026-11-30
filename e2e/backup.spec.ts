@@ -6,7 +6,7 @@ import { getRawRecord, researchRecord, seedResearch } from "./helpers";
 /** The per-kind summary in Settings › Your data. */
 const savedData = (page: Page) => page.getByRole("list", { name: "Saved on this device" }).getByRole("listitem");
 
-const NOTHING_SAVED = ["0 research projects", "0 investigations", "0 Discovery Cards", "0 Map connections", "0 explored passages and attributes", "0 journal entries", "0 daily puzzle results"];
+const NOTHING_SAVED = ["0 research projects", "0 guided studies", "0 Discovery Cards", "0 Map connections", "0 explored passages and attributes", "0 journal entries", "0 daily puzzle results"];
 const NO_STUDY_DATA = { progress: [], discoveries: [], personalConnections: [], explorations: [], journal: [], daily: [] };
 
 async function exportBackup(page: Page, path: string) {

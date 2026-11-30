@@ -1,10 +1,10 @@
-import { ChevronRight, FileSearch, PenLine, Puzzle, type LucideIcon } from "lucide-react";
+import { ChevronRight, type LucideIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageContainer } from "@/components/layout/app-shell";
-import { CHARACTER_ITEM, EXPLORER_ITEM, INVESTIGATE_ITEM, MAP_ITEM, QUESTION_BANK_ITEM } from "@/components/layout/nav-items";
+import { CHARACTER_ITEM, EXPLORER_ITEM, INVESTIGATE_ITEM, MAP_ITEM, QUESTION_BANK_ITEM, READ_REFLECT_ITEM } from "@/components/layout/nav-items";
 import { PageHeader } from "@/components/ui/page-header";
-import { caseFilesHref, personalStudyHref, puzzlesHref } from "@/lib/routes";
+import { caseFilesHref, puzzlesHref } from "@/lib/routes";
 
 export const metadata: Metadata = {
   title: "Study",
@@ -15,19 +15,20 @@ interface StudyLink {
   href: string;
   title: string;
   detail: string;
-  icon: LucideIcon;
+  /** Only the "More ways in" rows have one; the four ways are named by their titles alone. */
+  icon?: LucideIcon;
 }
 
 /**
  * The four ways to study (4.4), each named by what you do and each its own kind of screen: Puzzles (a puzzle
  * you solve by reading), Guided studies (the investigations), Case files (question, evidence, your conclusion),
- * and Read & reflect (Personal Study).
+ * and Read & reflect (Personal Study). The sidebar lists the same four.
  */
 const MODES: readonly StudyLink[] = [
-  { href: puzzlesHref(), title: "Puzzles", detail: "Solve a puzzle by reading the verses", icon: Puzzle },
-  { href: INVESTIGATE_ITEM.href, title: "Guided studies", detail: "A real question, step by step, about 15 minutes", icon: INVESTIGATE_ITEM.icon },
-  { href: caseFilesHref(), title: "Case files", detail: "Mark the evidence, then decide what it shows", icon: FileSearch },
-  { href: personalStudyHref(), title: "Read & reflect", detail: "Pick a passage, highlight it, and write", icon: PenLine },
+  { href: puzzlesHref(), title: "Puzzles", detail: "Solve a puzzle by reading the verses" },
+  { href: INVESTIGATE_ITEM.href, title: "Guided studies", detail: "A real question, step by step, about 15 minutes" },
+  { href: caseFilesHref(), title: "Case files", detail: "Mark the evidence, then decide what it shows" },
+  { href: READ_REFLECT_ITEM.href, title: READ_REFLECT_ITEM.label, detail: "Pick a passage, highlight it, and write" },
 ];
 
 /** Tools every mode leads to. Every older page keeps its own address. */
@@ -72,10 +73,9 @@ export default function StudyPage() {
 }
 
 /** One way to study: a single tappable card, its title as its name. */
-function ModeCard({ href, title, detail, icon: Icon }: StudyLink) {
+function ModeCard({ href, title, detail }: StudyLink) {
   return (
-    <Link href={href} className="group flex h-full min-h-28 flex-col gap-2 rounded-xl border border-line bg-surface p-4 hover:bg-surface-raised sm:p-5">
-      <Icon aria-hidden className="size-6 text-muted" strokeWidth={1.75} />
+    <Link href={href} className="group flex h-full min-h-20 flex-col gap-1 rounded-xl border border-line bg-surface p-4 hover:bg-surface-raised sm:p-5">
       <span className="flex items-center justify-between gap-2 font-serif text-xl font-medium text-fg">
         {title}
         <ChevronRight aria-hidden className="size-5 shrink-0 text-muted transition-transform group-hover:translate-x-0.5" />
@@ -88,7 +88,7 @@ function ModeCard({ href, title, detail, icon: Icon }: StudyLink) {
 function StudyRow({ href, title, detail, icon: Icon }: StudyLink) {
   return (
     <Link href={href} className="group flex min-h-16 items-center gap-4 rounded-lg py-3 hover:bg-surface-raised sm:px-2">
-      <Icon aria-hidden className="size-6 shrink-0 text-muted" strokeWidth={1.75} />
+      {Icon && <Icon aria-hidden className="size-6 shrink-0 text-muted" strokeWidth={1.75} />}
       <span className="min-w-0 flex-1">
         <span className="block text-[1.0625rem] font-semibold text-fg">{title}</span>
         <span className="block text-sm text-muted">{detail}</span>

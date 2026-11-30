@@ -16,7 +16,7 @@ test("keeps working offline after the first visit", async ({ page, context, brow
 
   // The app shell loads from the cache and says what needs a connection.
   await page.goto("/study/personal");
-  await expect(page.getByRole("heading", { level: 1, name: "Personal Study" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Read & reflect" })).toBeVisible();
   await expect(page.getByText("You’re offline.")).toBeVisible();
   await expect(page.getByText("Links to ChurchofJesusChrist.org won’t open.")).toBeVisible();
 

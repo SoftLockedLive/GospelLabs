@@ -46,7 +46,7 @@ export const TOUR_STEPS: readonly TourStep[] = [
     icon: NotebookPen,
     label: "Notebook and Map",
     title: "Keep what you discover",
-    text: "Finishing an investigation adds a Discovery Card to your Notebook, along with anything else you choose to save. Your Map shows how your discoveries connect.",
+    text: "Finishing a guided study adds a Discovery Card to your Notebook, along with anything else you choose to save. Your Map shows how your discoveries connect.",
   },
   {
     icon: ShieldCheck,

@@ -21,8 +21,8 @@ const WHERE_TO_FIND: Record<MapBranch, { href: string; label: string }[]> = {
     { href: connectHref(), label: "Connect with Christ" },
   ],
   character: [{ href: characterHref(), label: "Character of Christ" }],
-  taught: [{ href: investigateHref(), label: "Start an investigation" }],
-  questions: [{ href: investigateHref(), label: "Start an investigation" }],
+  taught: [{ href: investigateHref(), label: "Start a guided study" }],
+  questions: [{ href: investigateHref(), label: "Start a guided study" }],
 };
 
 /** 2 Nephi 25:26, as it reads in the Connect session "We Talk of Christ" (checked by a test). */

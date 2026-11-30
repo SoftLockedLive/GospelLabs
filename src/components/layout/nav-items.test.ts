@@ -47,7 +47,8 @@ describe("navigation", () => {
   it("marks one sidebar item: the mode's own, not Study as well", () => {
     expect(activeNavHref(sidebarItems, "/investigate/one-by-one")).toBe(INVESTIGATE_ITEM.href);
     expect(activeNavHref(sidebarItems, "/study")).toBe(STUDY_ITEM.href);
-    expect(activeNavHref(sidebarItems, "/study/personal")).toBe(STUDY_ITEM.href);
+    expect(activeNavHref(sidebarItems, "/study/personal")).toBe("/study/personal");
+    expect(activeNavHref(sidebarItems, "/explore/the-prodigal-son")).toBe(STUDY_ITEM.href);
     expect(activeNavHref(sidebarItems, "/study/puzzles")).toBe("/study/puzzles");
     expect(activeNavHref(sidebarItems, "/study/cases/why-parables")).toBe("/study/cases");
     expect(activeNavHref(TAB_ITEMS, "/study/cases/why-parables")).toBe(STUDY_ITEM.href);
@@ -56,10 +57,10 @@ describe("navigation", () => {
     expect(activeNavHref(sidebarItems, "/daily")).toBe("/");
   });
 
-  it("starts the sidebar with the four tabs, then the study modes", () => {
+  it("starts the sidebar with the four tabs, then the four ways to study", () => {
     expect(NAV_GROUPS[0].items).toEqual(TAB_ITEMS);
-    expect(NAV_GROUPS[1].items.map((item) => item.href)).toEqual(["/study/puzzles", "/investigate", "/study/cases", "/explore", "/questions", "/map", "/character"]);
-    expect(NAV_GROUPS[1].items.slice(0, 3).map((item) => item.label)).toEqual(["Puzzles", "Guided studies", "Case files"]);
+    expect(NAV_GROUPS[1].items.map((item) => item.href)).toEqual(["/study/puzzles", "/investigate", "/study/cases", "/study/personal"]);
+    expect(NAV_GROUPS[1].items.map((item) => item.label)).toEqual(["Puzzles", "Guided studies", "Case files", "Read & reflect"]);
   });
 
   it("lists every destination once, with Settings outside the sidebar groups, and no My research (retired in 4.2)", () => {

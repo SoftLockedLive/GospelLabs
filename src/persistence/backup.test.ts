@@ -430,7 +430,7 @@ describe("version 3 files", () => {
   });
 
   it("without a study section, or with a damaged one, are reported as before", () => {
-    expect(parsedOrThrow(v3({ study: undefined })).notes).toEqual([expect.stringContaining("no investigation progress")]);
+    expect(parsedOrThrow(v3({ study: undefined })).notes).toEqual([expect.stringContaining("no study progress")]);
     expect(parsedOrThrow(v3({ study: "junk" })).notes).toEqual([expect.stringContaining("Map connections is damaged")]);
     expect(parsedOrThrow(v3({ study: "junk" })).study).toEqual(emptyStudyData());
   });
@@ -547,7 +547,7 @@ describe("study records in a backup", () => {
   it("are treated as empty when a file has no study section, and the preview says so", () => {
     const parsed = parsedOrThrow(envelope([richInvestigation("a")]));
     expect(parsed.study).toEqual(emptyStudyData());
-    expect(parsed.notes).toEqual([expect.stringContaining("no investigation progress")]);
+    expect(parsed.notes).toEqual([expect.stringContaining("no study progress")]);
     expect(parsed.investigations).toHaveLength(1);
   });
 
@@ -690,7 +690,7 @@ describe("describing counts", () => {
       "2 research projects and 1 Discovery Card",
     );
     expect(describeCounts({ ...zeroCounts(), investigations: 1, progress: 2, personalConnections: 1 })).toBe(
-      "1 research project, 2 investigations, and 1 Map connection",
+      "1 research project, 2 guided studies, and 1 Map connection",
     );
     expect(describeCounts({ ...zeroCounts(), discoveries: 2, journal: 1 })).toBe("2 Discovery Cards and 1 journal entry");
   });

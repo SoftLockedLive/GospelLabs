@@ -13,7 +13,7 @@ export default function NotFound() {
         <>
           <ButtonLink href="/">Back to Home</ButtonLink>
           <ButtonLink href={investigateHref()} variant="secondary">
-            Browse investigations
+            Browse guided studies
           </ButtonLink>
         </>
       }

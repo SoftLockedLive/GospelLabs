@@ -368,7 +368,7 @@ function RelationshipItem({ graph, edge, cardsById, current, onNavigate, onEdit,
 function evidenceNote(edge: GraphEdge, note: string): string {
   if (note.trim()) return note;
   if (edge.relation === "rests-on" && edge.to.startsWith("question:primary-")) {
-    return "The question beneath this investigation.";
+    return "The question beneath this study.";
   }
   return "";
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpenText, Compass, FileWarning, List, NotebookText, Plus, Waypoints } from "lucide-react";
+import { FileWarning, List, NotebookText, Plus, Waypoints } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { StorageErrorState } from "@/components/investigations/storage-error-state";
@@ -13,7 +13,7 @@ import { buildDiscoveryGraph, nodesNewSince } from "@/domain/study/graph";
 import type { DiscoveryCard, PersonalConnection } from "@/domain/study/user-data";
 import { isNodeRef, NODE_KIND_LABELS, NODE_KINDS, type NodeRef } from "@/domain/study/vocabulary";
 import { currentMotionLevel, readPreferences, updatePreferences } from "@/lib/preferences";
-import { explorerHref, investigateHref, mapHref, notebookHref } from "@/lib/routes";
+import { mapHref, notebookHref, studyHref } from "@/lib/routes";
 import { useDiscoveryCards, usePersonalConnections } from "@/persistence/study-hooks";
 import { ConnectionDialog, type ConnectionEditor } from "./connection-dialog";
 import { DeleteConnectionDialog } from "./delete-connection-dialog";
@@ -142,15 +142,18 @@ export function MapView() {
     setEditor(value);
   };
 
-  // The description is about selecting things, so it's left off while the Map is still empty.
+  // While the Map is empty, so is the Notebook: the empty state's one button is the way on, not a link there.
+  const mapEmpty = ready && graph.nodes.length === 0;
   const header = (
     <PageHeader
       title="Discovery Map"
       actions={
-        <ButtonLink href={notebookHref()} variant="secondary">
-          <NotebookText aria-hidden />
-          Open your Notebook
-        </ButtonLink>
+        mapEmpty ? undefined : (
+          <ButtonLink href={notebookHref()} variant="secondary">
+            <NotebookText aria-hidden />
+            Open your Notebook
+          </ButtonLink>
+        )
       }
     />
   );
@@ -178,6 +181,17 @@ export function MapView() {
   const missing = nodeParam !== null && selected === null;
   const empty = graph.nodes.length === 0;
 
+  // Nothing to draw yet: only the empty state, not an empty canvas around Jesus Christ.
+  if (empty && !missing) {
+    return (
+      <div className="flex flex-col gap-6">
+        {header}
+        {unreadable > 0 && <UnreadableNote count={unreadable} />}
+        <MapEmptyState />
+      </div>
+    );
+  }
+
   return (
     <div className="flex flex-col gap-6">
       {header}
@@ -185,13 +199,7 @@ export function MapView() {
         {announcement}
       </p>
 
-      {unreadable > 0 && (
-        <p role="status" className="flex items-start gap-2 rounded-lg border border-amber/40 bg-amber-soft px-4 py-3 text-sm text-fg">
-          <FileWarning aria-hidden className="mt-0.5 size-4 shrink-0 text-amber" />
-          {unreadable === 1 ? "One saved record" : `${unreadable} saved records`} couldn&rsquo;t be read and{" "}
-          {unreadable === 1 ? "isn’t" : "aren’t"} on your Map. Nothing has been deleted.
-        </p>
-      )}
+      {unreadable > 0 && <UnreadableNote count={unreadable} />}
 
       {missing && (
         <div role="status" className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-line-strong bg-surface px-4 py-3 text-sm text-muted">
@@ -350,26 +358,23 @@ function focusHeading(heading: Element | null) {
   heading.focus({ preventScroll: true });
 }
 
+function UnreadableNote({ count }: { count: number }) {
+  return (
+    <p role="status" className="flex items-start gap-2 rounded-lg border border-amber/40 bg-amber-soft px-4 py-3 text-sm text-fg">
+      <FileWarning aria-hidden className="mt-0.5 size-4 shrink-0 text-amber" />
+      {count === 1 ? "One saved record" : `${count} saved records`} couldn&rsquo;t be read and {count === 1 ? "isn’t" : "aren’t"} on your
+      Map. Nothing has been deleted.
+    </p>
+  );
+}
+
 function MapEmptyState() {
   return (
     <EmptyState
       icon={Waypoints}
       headingLevel={2}
       title="Your Map grows from your discoveries"
-      description="Finish an investigation or save a study, and what you found shows up here, connected."
-      action={
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href={investigateHref()}>
-            <Compass aria-hidden />
-            Start an investigation
-          </ButtonLink>
-          <ButtonLink href={explorerHref()} variant="secondary">
-            <BookOpenText aria-hidden />
-            Explore scripture
-          </ButtonLink>
-        </div>
-      }
-      className="bg-surface py-16"
+      action={<ButtonLink href={studyHref()}>Start studying</ButtonLink>}
     />
   );
 }

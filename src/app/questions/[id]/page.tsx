@@ -53,7 +53,7 @@ export default async function QuestionDetailPage({ params }: PageProps<"/questio
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
           <ButtonLink href={personalStudyHref()} size="lg">
             <PenLine aria-hidden />
-            Start Personal Study
+            Open Read & reflect
           </ButtonLink>
           <RandomQuestionButton
             questionIds={QUESTION_BANK.map((q) => q.id)}
