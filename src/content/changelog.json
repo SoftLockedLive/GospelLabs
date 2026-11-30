@@ -2,6 +2,18 @@
   "note": "What changed in each release, newest first, in plain words for learners. Drives the What's new card, the update notice, and Settings › About. Version numbers are MAJOR.MINOR.CONTENT.PATCH (docs/VERSIONING.md; three parts before 2.2.0.1); patches are listed only in Settings › About. The newest entry must match package.json (checked by tests).",
   "releases": [
     {
+      "version": "4.6.0.0",
+      "date": "2026-11-30",
+      "kind": "minor",
+      "title": "Advent calendar",
+      "highlights": [
+        "New: an Advent calendar. Open a door each day from December 1, with a painting behind every one.",
+        "Who am I? is retired. Its days are now Verse detective.",
+        "Connect moments show more of the passage, about five minutes each.",
+        "Your result says how it went in words, and the week runs Sunday to Saturday."
+      ]
+    },
+    {
       "version": "4.5.1.0",
       "date": "2026-11-30",
       "kind": "content",
