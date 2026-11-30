@@ -238,15 +238,19 @@ async function handleArt(request) {
     refresh.catch(() => undefined);
     return cached;
   }
+  // A 1200 file that can't be had (offline, or a server error) falls back to the 600 one; with no fallback, the
+  // network's own answer (a 404, say) is passed on, and only a failed request with nothing to offer is an error.
+  const smaller = () => (path.endsWith("-1200.webp") ? art.match(path.replace(/-1200\.webp$/, "-600.webp")) : Promise.resolve(undefined));
+  let response;
   try {
-    const response = await refresh;
-    if (response.ok) return response;
-    throw new Error(`${response.status}`);
+    response = await refresh;
   } catch (error) {
-    const smaller = path.endsWith("-1200.webp") ? await art.match(path.replace(/-1200\.webp$/, "-600.webp")) : undefined;
-    if (smaller) return smaller;
+    const fallback = await smaller();
+    if (fallback) return fallback;
     throw error;
   }
+  if (response.ok) return response;
+  return (await smaller()) || response;
 }
 
 /** Icons and the manifest: serve from cache, refresh in the background. */

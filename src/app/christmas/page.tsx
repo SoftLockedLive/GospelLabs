@@ -11,7 +11,7 @@ import { getCaseFile, listConnectSessions } from "@/lib/study-content";
 const TITLE = "Advent with Gospel Labs";
 const DESCRIPTION = "A door a day from December 1 to Christmas, each one a short scripture puzzle.";
 
-/** Its own link preview (4.5): the image is opengraph-image.png beside this file (made by scripts/advent-preview.mjs). */
+/** Its own link preview (4.5): the image is opengraph-image.jpg beside this file (made by scripts/advent-preview.mjs). */
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,

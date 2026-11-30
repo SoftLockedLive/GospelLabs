@@ -1,5 +1,5 @@
 /**
- * Makes the Advent calendar's link preview, src/app/christmas/opengraph-image.png (1200×630): Correggio's Holy
+ * Makes the Advent calendar's link preview, src/app/christmas/opengraph-image.jpg (1200×630, under 300 KB): Correggio's Holy
  * Night beside "Advent with Gospel Labs · Dec 1–25", in the app's own fonts and colours. No puzzle or answer is on it.
  *
  * Run against a served build (npm run build, then node scripts/serve-out.mjs 3222):
@@ -10,7 +10,7 @@ import { chromium } from "@playwright/test";
 import { fileURLToPath } from "node:url";
 
 const base = process.argv[2] ?? "http://localhost:3210";
-const out = fileURLToPath(new URL("../src/app/christmas/opengraph-image.png", import.meta.url));
+const out = fileURLToPath(new URL("../src/app/christmas/opengraph-image.jpg", import.meta.url));
 
 const STAR = `<svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>`;
 
@@ -34,6 +34,7 @@ await page.evaluate(async () => {
   await document.fonts.ready;
   await Promise.all([...document.images].map((image) => image.decode()));
 });
-await page.screenshot({ path: out });
+// A JPEG keeps a painting under 300 KB (WhatsApp drops larger previews; a PNG was 450–650 KB).
+await page.screenshot({ path: out, type: "jpeg", quality: 82 });
 await browser.close();
 console.log(`Wrote ${out}`);

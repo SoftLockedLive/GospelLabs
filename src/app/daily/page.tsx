@@ -7,7 +7,7 @@ import { DAILY_CONTENT, keepGoingSteps } from "@/lib/daily-content";
 const TITLE = "Today’s puzzle · Gospel Labs";
 const DESCRIPTION = "A short daily scripture puzzle: read the verses to solve it, then see what they say.";
 
-/** Its own link preview: the image is opengraph-image.png beside this file (made by scripts/daily-preview.mjs), with no puzzle or answer on it. */
+/** Its own link preview: the image is opengraph-image.jpg beside this file (made by scripts/daily-preview.mjs), with no puzzle or answer on it. */
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,

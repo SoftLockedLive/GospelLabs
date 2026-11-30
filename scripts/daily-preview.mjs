@@ -1,5 +1,5 @@
 /**
- * Makes the daily puzzle's link preview, src/app/daily/opengraph-image.png (1200×630), in the style of the Advent
+ * Makes the daily puzzle's link preview, src/app/daily/opengraph-image.jpg (1200×630, under 300 KB), in the style of the Advent
  * one (scripts/advent-preview.mjs): Tissot's Jesus Teaches the People by the Sea beside "Today's puzzle · with
  * Gospel Labs" and a row of blank puzzle tiles, in the app's own fonts and colours. The tiles carry no letters,
  * so no puzzle or answer is on it, and it never needs remaking when the puzzles change.
@@ -12,7 +12,7 @@ import { chromium } from "@playwright/test";
 import { fileURLToPath } from "node:url";
 
 const base = process.argv[2] ?? "http://localhost:3210";
-const out = fileURLToPath(new URL("../src/app/daily/opengraph-image.png", import.meta.url));
+const out = fileURLToPath(new URL("../src/app/daily/opengraph-image.jpg", import.meta.url));
 
 /** The missing word's three marks (src/components/daily/marks.tsx), as blank tiles: right spot, wrong spot, not in the word. */
 const TILE = "width:76px;height:76px;border-radius:12px;box-sizing:border-box";
@@ -46,6 +46,7 @@ await page.evaluate(async () => {
   await document.fonts.ready;
   await Promise.all([...document.images].map((image) => image.decode()));
 });
-await page.screenshot({ path: out });
+// A JPEG keeps a painting under 300 KB (WhatsApp drops larger previews; a PNG was 450–650 KB).
+await page.screenshot({ path: out, type: "jpeg", quality: 82 });
 await browser.close();
 console.log(`Wrote ${out}`);
