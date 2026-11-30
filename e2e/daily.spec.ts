@@ -58,7 +58,7 @@ test("Who am I?: clues open one at a time, a wrong guess opens the next, and the
   });
   await openOn(page, "2026-12-01");
   await expect(page.getByRole("heading", { level: 1, name: "Who am I?" })).toBeVisible();
-  await expect(main(page)).toContainText("Today’s puzzle · #2");
+  await expect(main(page)).toContainText("Today’s puzzle · #3");
   await expect(main(page).getByRole("listitem", { name: /^Clue/ })).toHaveCount(1);
   await expect(main(page).getByRole("img", { name: `1 of ${puzzle.content.clues.length} clues open` })).toBeVisible();
 
@@ -81,7 +81,7 @@ test("Who am I?: clues open one at a time, a wrong guess opens the next, and the
   // Share: spoiler-free, with the number, date, dots and link; never the streak.
   await main(page).getByRole("button", { name: "Share" }).click();
   const shared = await page.evaluate(() => (window as unknown as { __shared: string }).__shared);
-  expect(shared).toBe("Gospel Labs daily puzzle #2 · Dec 1\nWho am I?\n●●○\n\nhttp://localhost:3210/daily");
+  expect(shared).toBe("Gospel Labs daily puzzle #3 · Dec 1\nWho am I?\n●●○\n\nhttp://localhost:3210/daily");
 
   // Save as a Discovery Card.
   await main(page).getByRole("button", { name: "Save as a Discovery Card" }).click();
@@ -153,7 +153,7 @@ test("past puzzles can be played as practice from history; practice never change
   await openOn(page, "2026-12-03", "/daily/history");
   await expect(page.getByRole("heading", { level: 1, name: "Past puzzles" })).toBeVisible();
   const rows = main(page).getByRole("list").last().getByRole("listitem");
-  await expect(rows).toHaveCount(4);
+  await expect(rows).toHaveCount(5);
   await expect(rows.nth(0)).toContainText("Today");
   // A played day shows its answer and dots; an unplayed one hides the answer.
   await expect(rows.filter({ hasText: "Zacchaeus" })).toHaveCount(1);
@@ -176,7 +176,7 @@ test("past puzzles can be played as practice from history; practice never change
 
 test("Home: today's puzzle is the top card, then done with the streak; the streak can be hidden", async ({ page }) => {
   await openOn(page, "2026-12-01", "/");
-  const card = main(page).getByRole("link", { name: /^Today’s puzzle · #2/ });
+  const card = main(page).getByRole("link", { name: /^Today’s puzzle · #3/ });
   await expect(card).toContainText("Who am I?");
   await expect(card).toContainText("About 3 min");
   // The puzzle card leaves the rest of the top of Home on a phone's first screen.
@@ -265,10 +265,10 @@ test("an app left open moves on to the new day when shown again, but never under
   const showAgain = () => page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
   // Home, resumed the next morning: the new day's puzzle.
   await openOn(page, "2026-12-01", "/");
-  await expect(main(page).getByRole("link", { name: /^Today’s puzzle · #2/ })).toBeVisible();
+  await expect(main(page).getByRole("link", { name: /^Today’s puzzle · #3/ })).toBeVisible();
   await page.clock.setFixedTime(at("2026-12-02", "07:00:00"));
   await showAgain();
-  await expect(main(page).getByRole("link", { name: /^Today’s puzzle · #3/ })).toBeVisible();
+  await expect(main(page).getByRole("link", { name: /^Today’s puzzle · #4/ })).toBeVisible();
 
   // /daily opened yesterday and not played: the new day's puzzle.
   await openOn(page, "2026-12-01");
