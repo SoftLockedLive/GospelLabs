@@ -4,9 +4,15 @@ import { ReadingContainer } from "@/components/layout/app-shell";
 import { DailyLoading, DailyView } from "@/components/daily/daily-view";
 import { DAILY_CONTENT, keepGoingSteps } from "@/lib/daily-content";
 
+const TITLE = "Today’s puzzle · Gospel Labs";
+const DESCRIPTION = "A short daily scripture puzzle: read the verses to solve it, then see what they say.";
+
+/** Its own link preview: the image is opengraph-image.png beside this file (made by scripts/daily-preview.mjs), with no puzzle or answer on it. */
 export const metadata: Metadata = {
-  title: "Today’s puzzle",
-  description: "A short daily scripture puzzle: read the verses to solve it, then see what they say.",
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
+  openGraph: { type: "website", siteName: "Gospel Labs", title: TITLE, description: DESCRIPTION, url: "/daily" },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
 };
 
 /**

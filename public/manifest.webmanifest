@@ -1,7 +1,7 @@
 {
   "name": "Gospel Labs",
   "short_name": "Gospel Labs",
-  "description": "Search the scriptures and come to know Jesus Christ. Guided, interactive investigations, a Scripture Explorer, and a private notebook of your discoveries, all on your own device.",
+  "description": "Search the scriptures and come to know Jesus Christ. A short scripture puzzle every day, a few quiet minutes with the Savior in Connect, and guided studies, all kept private on your own device.",
   "id": "/",
   "start_url": "/",
   "scope": "/",
@@ -17,10 +17,10 @@
   ],
   "shortcuts": [
     {
-      "name": "Investigate",
-      "short_name": "Investigate",
-      "description": "Guided investigations of gospel questions",
-      "url": "/investigate",
+      "name": "Today’s puzzle",
+      "short_name": "Puzzle",
+      "description": "A short daily scripture puzzle",
+      "url": "/daily",
       "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
@@ -28,6 +28,13 @@
       "short_name": "Connect",
       "description": "A quiet five minutes with the Savior",
       "url": "/connect",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Study",
+      "short_name": "Study",
+      "description": "Puzzles, guided studies, case files, and Read & reflect",
+      "url": "/study",
       "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
