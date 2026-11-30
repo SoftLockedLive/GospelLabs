@@ -2,13 +2,16 @@ import { describe, expect, it } from "vitest";
 import {
   activeNavHref,
   CONNECT_ITEM,
+  GUIDED_TOOLS,
   HOME_ITEM,
   INVESTIGATE_ITEM,
   isNavItemActive,
   NAV_GROUPS,
   NAV_ITEMS,
+  READ_REFLECT_TOOLS,
   SETTINGS_ITEM,
   STUDY_ITEM,
+  STUDY_TOOL_ITEMS,
   TAB_ITEMS,
 } from "./nav-items";
 
@@ -48,7 +51,11 @@ describe("navigation", () => {
     expect(activeNavHref(sidebarItems, "/investigate/one-by-one")).toBe(INVESTIGATE_ITEM.href);
     expect(activeNavHref(sidebarItems, "/study")).toBe(STUDY_ITEM.href);
     expect(activeNavHref(sidebarItems, "/study/personal")).toBe("/study/personal");
-    expect(activeNavHref(sidebarItems, "/explore/the-prodigal-son")).toBe(STUDY_ITEM.href);
+    // A tool marks the way it sits in on the Study hub.
+    expect(activeNavHref(sidebarItems, "/explore/the-prodigal-son")).toBe("/study/personal");
+    expect(activeNavHref(sidebarItems, "/questions")).toBe("/study/personal");
+    expect(activeNavHref(sidebarItems, "/map")).toBe("/study/personal");
+    expect(activeNavHref(sidebarItems, "/character/meekness")).toBe(INVESTIGATE_ITEM.href);
     expect(activeNavHref(sidebarItems, "/study/puzzles")).toBe("/study/puzzles");
     expect(activeNavHref(sidebarItems, "/study/cases/why-parables")).toBe("/study/cases");
     expect(activeNavHref(TAB_ITEMS, "/study/cases/why-parables")).toBe(STUDY_ITEM.href);
@@ -61,6 +68,12 @@ describe("navigation", () => {
     expect(NAV_GROUPS[0].items).toEqual(TAB_ITEMS);
     expect(NAV_GROUPS[1].items.map((item) => item.href)).toEqual(["/study/puzzles", "/investigate", "/study/cases", "/study/personal"]);
     expect(NAV_GROUPS[1].items.map((item) => item.label)).toEqual(["Puzzles", "Guided studies", "Case files", "Read & reflect"]);
+  });
+
+  it("puts every tool inside one of the four ways", () => {
+    expect(GUIDED_TOOLS.map((item) => item.href)).toEqual(["/character"]);
+    expect(READ_REFLECT_TOOLS.map((item) => item.href)).toEqual(["/explore", "/questions", "/map"]);
+    expect([...GUIDED_TOOLS, ...READ_REFLECT_TOOLS].map((item) => item.href).sort()).toEqual(STUDY_TOOL_ITEMS.map((item) => item.href).sort());
   });
 
   it("lists every destination once, with Settings outside the sidebar groups, and no My research (retired in 4.2)", () => {

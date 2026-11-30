@@ -1,8 +1,8 @@
-import { ChevronRight, type LucideIcon } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageContainer } from "@/components/layout/app-shell";
-import { CHARACTER_ITEM, EXPLORER_ITEM, INVESTIGATE_ITEM, MAP_ITEM, QUESTION_BANK_ITEM, READ_REFLECT_ITEM } from "@/components/layout/nav-items";
+import { GUIDED_TOOLS, INVESTIGATE_ITEM, READ_REFLECT_ITEM, READ_REFLECT_TOOLS, type NavItem } from "@/components/layout/nav-items";
 import { PageHeader } from "@/components/ui/page-header";
 import { caseFilesHref, puzzlesHref } from "@/lib/routes";
 
@@ -15,31 +15,25 @@ interface StudyLink {
   href: string;
   title: string;
   detail: string;
-  /** Only the "More ways in" rows have one; the four ways are named by their titles alone. */
-  icon?: LucideIcon;
+  /** Tools that belong to this way (4.8: they used to sit apart under "More ways in"). Each keeps its own address. */
+  tools?: readonly NavItem[];
 }
 
 /**
  * The four ways to study (4.4), each named by what you do and each its own kind of screen: Puzzles (a puzzle
  * you solve by reading), Guided studies (the investigations), Case files (question, evidence, your conclusion),
- * and Read & reflect (Personal Study). The sidebar lists the same four.
+ * and Read & reflect (Personal Study). The sidebar lists the same four. The older tools sit inside the way they
+ * belong to: Character of Christ's attribute studies with the guided studies; Scripture Explorer, the Question
+ * Bank, and the Discovery Map with Read & reflect.
  */
 const MODES: readonly StudyLink[] = [
   { href: puzzlesHref(), title: "Puzzles", detail: "Solve a puzzle by reading the verses" },
-  { href: INVESTIGATE_ITEM.href, title: "Guided studies", detail: "A real question, step by step, about 15 minutes" },
+  { href: INVESTIGATE_ITEM.href, title: "Guided studies", detail: "A real question, step by step, about 15 minutes", tools: GUIDED_TOOLS },
   { href: caseFilesHref(), title: "Case files", detail: "Mark the evidence, then decide what it shows" },
-  { href: READ_REFLECT_ITEM.href, title: READ_REFLECT_ITEM.label, detail: "Pick a passage, highlight it, and write" },
+  { href: READ_REFLECT_ITEM.href, title: READ_REFLECT_ITEM.label, detail: "Pick a passage, highlight it, and write", tools: READ_REFLECT_TOOLS },
 ];
 
-/** Tools every mode leads to. Every older page keeps its own address. */
-const MORE: readonly StudyLink[] = [
-  { href: EXPLORER_ITEM.href, title: EXPLORER_ITEM.label, detail: "Read a passage phrase by phrase", icon: EXPLORER_ITEM.icon },
-  { href: CHARACTER_ITEM.href, title: CHARACTER_ITEM.label, detail: "His attributes, and how He showed them", icon: CHARACTER_ITEM.icon },
-  { href: QUESTION_BANK_ITEM.href, title: QUESTION_BANK_ITEM.label, detail: "Questions to dig into", icon: QUESTION_BANK_ITEM.icon },
-  { href: MAP_ITEM.href, title: MAP_ITEM.label, detail: "How your discoveries connect", icon: MAP_ITEM.icon },
-];
-
-/** The Study tab: the four ways to study, then the tools. */
+/** The Study tab: the four ways to study, each with its tools. */
 export default function StudyPage() {
   return (
     <PageContainer className="flex max-w-3xl flex-col gap-8">
@@ -56,44 +50,34 @@ export default function StudyPage() {
           ))}
         </ul>
       </section>
-      <section aria-labelledby="study-more">
-        <h2 id="study-more" className="text-heading text-fg">
-          More ways in
-        </h2>
-        <ul className="mt-2 flex flex-col divide-y divide-line border-y border-line">
-          {MORE.map((link) => (
-            <li key={link.href}>
-              <StudyRow {...link} />
-            </li>
-          ))}
-        </ul>
-      </section>
     </PageContainer>
   );
 }
 
-/** One way to study: a single tappable card, its title as its name. */
-function ModeCard({ href, title, detail }: StudyLink) {
+/**
+ * One way to study: the whole card opens it (its title is the link's name, stretched over the card), and its tools
+ * are small links of their own along the bottom.
+ */
+function ModeCard({ href, title, detail, tools }: StudyLink) {
   return (
-    <Link href={href} className="group flex h-full min-h-20 flex-col gap-1 rounded-xl border border-line bg-surface p-4 hover:bg-surface-raised sm:p-5">
-      <span className="flex items-center justify-between gap-2 font-serif text-xl font-medium text-fg">
+    <div className="group relative flex h-full min-h-20 flex-col gap-1 rounded-xl border border-line bg-surface p-4 hover:bg-surface-raised sm:p-5">
+      <Link href={href} className="flex items-center justify-between gap-2 font-serif text-xl font-medium text-fg after:absolute after:inset-0 after:rounded-xl">
         {title}
         <ChevronRight aria-hidden className="size-5 shrink-0 text-muted transition-transform group-hover:translate-x-0.5" />
-      </span>
+      </Link>
       <span className="text-sm text-muted">{detail}</span>
-    </Link>
-  );
-}
-
-function StudyRow({ href, title, detail, icon: Icon }: StudyLink) {
-  return (
-    <Link href={href} className="group flex min-h-16 items-center gap-4 rounded-lg py-3 hover:bg-surface-raised sm:px-2">
-      {Icon && <Icon aria-hidden className="size-6 shrink-0 text-muted" strokeWidth={1.75} />}
-      <span className="min-w-0 flex-1">
-        <span className="block text-[1.0625rem] font-semibold text-fg">{title}</span>
-        <span className="block text-sm text-muted">{detail}</span>
-      </span>
-      <ChevronRight aria-hidden className="size-5 shrink-0 text-muted transition-transform group-hover:translate-x-0.5" />
-    </Link>
+      {tools && (
+        <ul aria-label={`More in ${title}`} className="relative mt-2 flex flex-wrap gap-x-4 gap-y-1">
+          {tools.map(({ href: toolHref, label, icon: Icon }) => (
+            <li key={toolHref}>
+              <Link href={toolHref} className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-accent hover:text-accent-strong">
+                <Icon aria-hidden className="size-4 shrink-0" strokeWidth={1.75} />
+                {label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   );
 }

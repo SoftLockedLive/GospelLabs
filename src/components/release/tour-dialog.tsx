@@ -33,7 +33,7 @@ export const TOUR_STEPS: readonly TourStep[] = [
   },
   {
     icon: BookOpenText,
-    label: "More ways in",
+    label: "Read & reflect",
     title: "Read closely",
     text: "Highlight a short passage and compare related scriptures in Scripture Explorer, or study the Savior’s attributes in Character of Christ.",
   },

@@ -6,8 +6,19 @@
 import { expect, test } from "@playwright/test";
 import changelog from "@/content/changelog.json";
 
+test("the Study tab shows the four ways, each tool inside the way it belongs to", async ({ page }) => {
+  await page.goto("/study");
+  // No separate "More ways in": Character of Christ sits in Guided studies; Explorer, Questions, and Map in Read & reflect.
+  await expect(page.getByRole("heading", { name: "More ways in" })).toHaveCount(0);
+  const guided = page.getByRole("list", { name: "More in Guided studies" });
+  await expect(guided.getByRole("link")).toHaveText(["Character of Christ"]);
+  const reflect = page.getByRole("list", { name: "More in Read & reflect" });
+  await expect(reflect.getByRole("link")).toHaveText(["Scripture Explorer", "Question Bank", "Discovery Map"]);
+  await expect(page.locator("main").getByRole("list", { name: /^More in / })).toHaveCount(2);
+});
+
 test("the Study tab links every way to study, and each opens its page", async ({ page }) => {
-  // 4.4: the four modes, named by what you do, then the tools.
+  // 4.4: the four modes, named by what you do; their tools are inside them.
   const links: [RegExp, RegExp][] = [
     [/^Puzzles/, /\/study\/puzzles$/],
     [/^Guided studies/, /\/investigate$/],
