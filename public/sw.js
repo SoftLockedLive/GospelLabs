@@ -25,7 +25,7 @@ const PAGES_CACHE = `${PREFIX}pages-${VERSION}`;
 const ASSETS_CACHE = `${PREFIX}assets-${VERSION}`;
 /** Paintings: not versioned (see above). */
 const ART_CACHE = `${PREFIX}art`;
-/** This build's painting files: `ahead` (each painting's 600 file) and `all` (both sizes). */
+/** This build's painting files: `ahead` (the 600 file of each painting in use) and `all` (both sizes of every painting). */
 const ART_LIST = "/art-files.json";
 /** How many files install downloads at once, so a first visit's own requests aren't stuck behind them. */
 const INSTALL_CONCURRENCY = 6;
@@ -85,7 +85,7 @@ const pageKey = (url) => new URL(url, self.location.origin).pathname;
 
 /**
  * Build files in a page's HTML (/_next/static/…). Paintings aren't read from
- * pages: every painting's 600 file is downloaded from the build's list
+ * pages: the 600 file of every painting in use is downloaded from the build's list
  * (/art-files.json), whichever page shows it. Pages also embed URLs in
  * escaped JSON (\"/_next/static/…\"), so a backslash ends a URL too;
  * otherwise it's kept and the request 404s.
@@ -137,7 +137,7 @@ async function cachePage(path, pages, assets) {
 }
 
 /**
- * Downloads the paintings' 600 files that aren't kept yet. The list is also kept in this version's page cache,
+ * Downloads the 600 files of the paintings in use that aren't kept yet. The list is also kept in this version's page cache,
  * so activation can remove the files a deployment dropped.
  */
 async function cacheArt(pages) {

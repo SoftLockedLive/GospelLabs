@@ -54,18 +54,7 @@ export const connectArtUse = (sessionId: string): ArtUse => `connect:${sessionId
 /** Every use art.json names, for checks. */
 export const ART_USES: Readonly<Record<ArtUse, string>> = data.uses;
 
-/**
- * The painting files the service worker keeps (public/sw.js reads them from /art-files.json): `ahead` is every
- * painting's 600 file, downloaded when the app is installed, so a painting shows offline wherever it's used;
- * `all` is both sizes, and anything in the worker's painting cache that isn't listed is removed. A 1200 file is
- * cached the first time it's shown, and offline the 600 file stands in for it.
- */
-export function artFiles(): { ahead: string[]; all: string[] } {
-  const ahead = ARTWORKS.map((artwork) => artSrc(artwork, 600));
-  return { ahead, all: [...ahead, ...ARTWORKS.map((artwork) => artSrc(artwork, 1200))] };
-}
-
 export const artSrc = (artwork: Artwork, width: 600 | 1200) => `/art/${artwork.slug}-${width}.webp`;
 
-/** "Christ in Gethsemane, Heinrich Hofmann, 1886": the line under a painting, like a museum label. */
+/** "The Sermon on the Mount, Carl Bloch, 1877": the line under a painting, like a museum label. */
 export const artCredit = (artwork: Artwork) => [artwork.title, artwork.artist, artwork.year].filter(Boolean).join(", ");

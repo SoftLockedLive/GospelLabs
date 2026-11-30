@@ -1,21 +1,6 @@
 {
-  "note": "Public-domain paintings used as covers (src/lib/art.ts). Credits are copied from each file’s Wikimedia Commons page; images are in public/art/. Never add Church-owned or other copyrighted art.",
+  "note": "Public-domain paintings: covers (src/lib/art.ts), Advent doors, and a library for the editor to pick from, so not every painting is used yet; only those in use are downloaded ahead for offline (src/lib/art-files.ts). Credits are copied from each file’s Wikimedia Commons page; images are in public/art/. Never add Church-owned or other copyrighted art.",
   "artworks": [
-    {
-      "slug": "bloch-gethsemane",
-      "title": "An Angel Comforting Jesus in Gethsemane",
-      "artist": "Carl Bloch",
-      "year": "1873",
-      "institution": "Frederiksborg Castle",
-      "source": "https://commons.wikimedia.org/wiki/File:Gethsemane_Carl_Bloch.jpg",
-      "license": "Public domain",
-      "alt": "Carl Bloch’s painting of an angel comforting Jesus in Gethsemane.",
-      "focus": {
-        "wide": "50% 39%",
-        "standard": "50% 34%"
-      },
-      "height1200": 1438
-    },
     {
       "slug": "rembrandt-prodigal-son",
       "title": "The Return of the Prodigal Son",
@@ -45,21 +30,6 @@
         "standard": "50% 0%"
       },
       "height1200": 1346
-    },
-    {
-      "slug": "holbein-noli-me-tangere",
-      "title": "Noli Me Tangere",
-      "artist": "Hans Holbein the Younger",
-      "year": "1526–28",
-      "institution": "Royal Collection",
-      "source": "https://commons.wikimedia.org/wiki/File:Hans_Holbein_the_Younger_%281497-8-1543%29_-_%27Noli_Me_Tangere%27_-_RCIN_400001_-_Royal_Collection.jpg",
-      "license": "Public domain",
-      "alt": "Hans Holbein’s painting of the risen Jesus meeting Mary Magdalene in the garden by the tomb.",
-      "focus": {
-        "wide": "50% 3%",
-        "standard": "50% 0%"
-      },
-      "height1200": 961
     },
     {
       "slug": "brown-washing-feet",
@@ -92,20 +62,6 @@
       "height1200": 735
     },
     {
-      "slug": "rembrandt-emmaus",
-      "title": "The Supper at Emmaus",
-      "artist": "Rembrandt",
-      "year": "1648",
-      "source": "https://commons.wikimedia.org/wiki/File:Rembrandt_The_Supper_at_Emmaus.jpg",
-      "license": "Public domain",
-      "alt": "Rembrandt’s painting of the risen Jesus breaking bread with two disciples at Emmaus.",
-      "focus": {
-        "wide": "50% 61%",
-        "standard": "50% 69%"
-      },
-      "height1200": 1244
-    },
-    {
       "slug": "murillo-bethesda",
       "title": "Christ healing the Paralytic at the Pool of Bethesda",
       "artist": "Bartolomé Esteban Murillo",
@@ -121,21 +77,6 @@
       "height1200": 1092
     },
     {
-      "slug": "hofmann-gethsemane",
-      "title": "Christ in Gethsemane",
-      "artist": "Heinrich Hofmann",
-      "year": "1886",
-      "institution": "Riverside Church, New York City",
-      "source": "https://commons.wikimedia.org/wiki/File:Christ_in_Gethsemane.jpg",
-      "license": "Public domain",
-      "alt": "Heinrich Hofmann’s painting of Jesus praying in Gethsemane, looking up into the light.",
-      "focus": {
-        "wide": "50% 22%",
-        "standard": "45% 20%"
-      },
-      "height1200": 1683
-    },
-    {
       "slug": "hofmann-rich-young-ruler",
       "title": "Christ and the Rich Young Ruler",
       "artist": "Heinrich Hofmann",
@@ -149,21 +90,6 @@
         "standard": "50% 0%"
       },
       "height1200": 947
-    },
-    {
-      "slug": "rembrandt-prophetess-hannah",
-      "title": "An Old Woman Reading, Probably the Prophetess Hannah",
-      "artist": "Rembrandt",
-      "year": "1631",
-      "institution": "Rijksmuseum",
-      "source": "https://commons.wikimedia.org/wiki/File:Oude_lezende_vrouw%2C_waarschijnlijk_de_profetes_Hanna_Rijksmuseum_SK-A-3066.jpeg",
-      "license": "Public domain",
-      "alt": "Rembrandt’s painting of an old woman reading a large book.",
-      "focus": {
-        "wide": "50% 41%",
-        "standard": "50% 38%"
-      },
-      "height1200": 1505
     },
     {
       "slug": "vermeer-lady-writing",
@@ -286,36 +212,6 @@
       "height1200": 1214
     },
     {
-      "slug": "tissot-jesus-wept",
-      "title": "Jesus Wept",
-      "artist": "James Tissot",
-      "year": "1886–94",
-      "institution": "Brooklyn Museum",
-      "source": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Jesus_Wept_(J%C3%A9sus_pleura)_-_James_Tissot.jpg",
-      "license": "Public domain",
-      "alt": "James Tissot’s painting of Jesus sitting in sorrow outside Bethany as Mary kneels nearby and mourners watch.",
-      "focus": {
-        "wide": "50% 50%",
-        "standard": "50% 50%"
-      },
-      "height1200": 900
-    },
-    {
-      "slug": "tissot-peter-walks-on-the-sea",
-      "title": "Saint Peter Walks on the Sea",
-      "artist": "James Tissot",
-      "year": "1886–94",
-      "institution": "Brooklyn Museum",
-      "source": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Saint_Peter_Walks_on_the_Sea_(Saint_Pierre_marche_sur_la_mer)_-_James_Tissot_-_overall.jpg",
-      "license": "Public domain",
-      "alt": "James Tissot’s painting of Jesus on the night sea reaching out His hand to Peter, who is sinking and reaching up to Him.",
-      "focus": {
-        "wide": "50% 32%",
-        "standard": "50% 29%"
-      },
-      "height1200": 2106
-    },
-    {
       "slug": "tissot-feed-my-lambs",
       "title": "Feed My Lambs",
       "artist": "James Tissot",
@@ -329,21 +225,6 @@
         "standard": "50% 16%"
       },
       "height1200": 1822
-    },
-    {
-      "slug": "tissot-apostles-rest",
-      "title": "Jesus Commands the Apostles to Rest",
-      "artist": "James Tissot",
-      "year": "1886–94",
-      "institution": "Brooklyn Museum",
-      "source": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Jesus_Commands_the_Apostles_to_Rest_(J%C3%A9sus_engage_les_ap%C3%B4tres_%C3%A0_se_reposer)_-_James_Tissot.jpg",
-      "license": "Public domain",
-      "alt": "James Tissot’s painting of Jesus standing watch among olive trees while His tired Apostles sleep on the grass.",
-      "focus": {
-        "wide": "50% 50%",
-        "standard": "0% 50%"
-      },
-      "height1200": 866
     },
     {
       "slug": "tissot-two-blind-men-jericho",
@@ -376,21 +257,6 @@
       "height1200": 893
     },
     {
-      "slug": "tissot-our-lord",
-      "title": "Our Lord Jesus Christ",
-      "artist": "James Tissot",
-      "year": "1886–94",
-      "institution": "Brooklyn Museum",
-      "source": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Our_Lord_Jesus_Christ_(Notre-Seigneur_J%C3%A9sus-Christ)_-_James_Tissot.jpg",
-      "license": "Public domain",
-      "alt": "James Tissot’s portrait of Jesus standing in a white robe, His hand on His heart.",
-      "focus": {
-        "wide": "50% 11%",
-        "standard": "50% 4%"
-      },
-      "height1200": 2063
-    },
-    {
       "slug": "tissot-teaches-by-the-sea",
       "title": "Jesus Teaches the People by the Sea",
       "artist": "James Tissot",
@@ -421,21 +287,6 @@
       "height1200": 1908
     },
     {
-      "slug": "tissot-lepers-capernaum",
-      "title": "Healing of the Lepers at Capernaum",
-      "artist": "James Tissot",
-      "year": "1886–94",
-      "institution": "Brooklyn Museum",
-      "source": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Healing_of_the_Lepers_at_Capernaum_(Gu%C3%A9rison_des_l%C3%A9preux_%C3%A0_Capernaum)_-_James_Tissot_-_overall.jpg",
-      "license": "Public domain",
-      "alt": "James Tissot’s painting of a leper kneeling in a village street with arms raised toward Jesus.",
-      "focus": {
-        "wide": "50% 43%",
-        "standard": "50% 41%"
-      },
-      "height1200": 2164
-    },
-    {
       "slug": "tissot-zacchaeus",
       "title": "Zacchaeus in the Sycamore Awaiting the Passage of Jesus",
       "artist": "James Tissot",
@@ -449,36 +300,6 @@
         "standard": "0% 50%"
       },
       "height1200": 857
-    },
-    {
-      "slug": "tissot-good-samaritan",
-      "title": "The Good Samaritan",
-      "artist": "James Tissot",
-      "year": "1886–96",
-      "institution": "Brooklyn Museum",
-      "source": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_The_Good_Samaritan_(Le_bon_samaritain)_-_James_Tissot.jpg",
-      "license": "Public domain",
-      "alt": "James Tissot’s painting of the Good Samaritan tending a wounded traveler beside a rocky road.",
-      "focus": {
-        "wide": "50% 68%",
-        "standard": "50% 71%"
-      },
-      "height1200": 2053
-    },
-    {
-      "slug": "tissot-nicodemus",
-      "title": "Interview between Jesus and Nicodemus",
-      "artist": "James Tissot",
-      "year": "1886–94",
-      "institution": "Brooklyn Museum",
-      "source": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Interview_between_Jesus_and_Nicodemus_(Entretien_de_J%C3%A9sus_et_de_Nicod%C3%A8me)_-_James_Tissot.jpg",
-      "license": "Public domain",
-      "alt": "James Tissot’s painting of Jesus and Nicodemus talking together by lamplight at night.",
-      "focus": {
-        "wide": "50% 29%",
-        "standard": "50% 22%"
-      },
-      "height1200": 1580
     },
     {
       "slug": "tissot-stilling-the-tempest",
@@ -553,36 +374,6 @@
       "height1200": 1765
     },
     {
-      "slug": "hunt-light-of-the-world",
-      "title": "The Light of the World",
-      "artist": "William Holman Hunt",
-      "year": "1851–52",
-      "institution": "Keble College, Oxford",
-      "source": "https://commons.wikimedia.org/wiki/File:Hunt-light-of-the-world.jpeg",
-      "license": "Public domain",
-      "alt": "William Holman Hunt’s painting of Jesus holding a lantern and knocking at an overgrown door.",
-      "focus": {
-        "wide": "50% 25%",
-        "standard": "50% 21%"
-      },
-      "height1200": 2381
-    },
-    {
-      "slug": "tissot-disbelief-of-thomas",
-      "title": "The Disbelief of Saint Thomas",
-      "artist": "James Tissot",
-      "year": "1886–94",
-      "institution": "Brooklyn Museum",
-      "source": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_The_Disbelief_of_Saint_Thomas_(Incredulit%C3%A9_de_Saint_Thomas)_-_James_Tissot.jpg",
-      "license": "Public domain",
-      "alt": "James Tissot’s painting of the risen Jesus letting Thomas, kneeling before Him, touch the wound in His side as the disciples look on.",
-      "focus": {
-        "wide": "50% 22%",
-        "standard": "50% 15%"
-      },
-      "height1200": 1767
-    },
-    {
       "slug": "bloch-consolator",
       "title": "Consolator",
       "artist": "Carl Bloch",
@@ -596,29 +387,422 @@
         "standard": "50% 0%"
       },
       "height1200": 1680
+    },
+    {
+      "slug": "angelico-annunciation",
+      "title": "The Annunciation",
+      "artist": "Fra Angelico",
+      "year": "1430–32",
+      "institution": "Museo del Prado",
+      "source": "https://commons.wikimedia.org/wiki/File:La_Anunciaci%C3%B3n,_by_Fra_Angelico,_from_Prado_in_Google_Earth_-_main_panel.jpg",
+      "license": "Public domain",
+      "alt": "Fra Angelico’s painting of the angel Gabriel bowing to Mary beneath a sunlit portico.",
+      "focus": {
+        "wide": "50% 45%",
+        "standard": "50% 45%"
+      },
+      "height1200": 954
+    },
+    {
+      "slug": "angelico-noli-me-tangere",
+      "title": "Noli Me Tangere",
+      "artist": "Fra Angelico",
+      "year": "1439–43",
+      "institution": "Museo di San Marco, Florence",
+      "source": "https://commons.wikimedia.org/wiki/File:Angelico,_noli_me_tangere.jpg",
+      "license": "Public domain",
+      "alt": "Fra Angelico’s painting of the risen Jesus meeting Mary Magdalene in a flowering garden beside the open tomb.",
+      "focus": {
+        "wide": "50% 50%",
+        "standard": "50% 50%"
+      },
+      "height1200": 1569
+    },
+    {
+      "slug": "barocci-rest-on-the-flight",
+      "title": "Rest on the Flight into Egypt",
+      "artist": "Federico Barocci",
+      "year": "1570–73",
+      "institution": "Vatican Museums",
+      "source": "https://commons.wikimedia.org/wiki/File:Federico_Fiori,_detto_il_Barocci_(Urbino_1528-1612),_Rest_on_the_Flight_to_Egypt_-museivaticani.jpg",
+      "license": "Public domain",
+      "alt": "Federico Barocci’s painting of Mary resting under a tree with the young Jesus as Joseph pulls down a branch of cherries for Him.",
+      "focus": {
+        "wide": "50% 35%",
+        "standard": "50% 35%"
+      },
+      "height1200": 1627
+    },
+    {
+      "slug": "bloch-resurrection",
+      "title": "The Resurrection",
+      "artist": "Carl Bloch",
+      "source": "https://commons.wikimedia.org/wiki/File:Carl_Heinrich_Bloch_-_The_Resurrection.jpg",
+      "license": "Public domain",
+      "alt": "Carl Bloch’s painting of the risen Jesus standing in light at the open tomb, arms raised, as two angels kneel beside Him.",
+      "focus": {
+        "wide": "50% 20%",
+        "standard": "50% 18%"
+      },
+      "height1200": 1680
+    },
+    {
+      "slug": "bloch-woman-at-the-well",
+      "title": "Woman at the Well",
+      "artist": "Carl Bloch",
+      "institution": "Frederiksborg Castle",
+      "source": "https://commons.wikimedia.org/wiki/File:Carl_Heinrich_Bloch_-_Woman_at_the_Well.jpg",
+      "license": "Public domain",
+      "alt": "Carl Bloch’s painting of Jesus sitting by a well in the sunshine, talking with a Samaritan woman who holds a water jar.",
+      "focus": {
+        "wide": "50% 30%",
+        "standard": "50% 28%"
+      },
+      "height1200": 1680
+    },
+    {
+      "slug": "bouguereau-song-of-angels",
+      "title": "Song of the Angels",
+      "artist": "William-Adolphe Bouguereau",
+      "year": "1881",
+      "institution": "Forest Lawn Museum",
+      "source": "https://commons.wikimedia.org/wiki/File:William-Adolphe_Bouguereau_(1825-1905)_-_Song_of_the_Angels_(1881).jpg",
+      "license": "Public domain",
+      "alt": "William-Adolphe Bouguereau’s painting of Mary holding the sleeping infant Jesus as three angels play music beside them.",
+      "focus": {
+        "wide": "50% 30%",
+        "standard": "50% 28%"
+      },
+      "height1200": 1754
+    },
+    {
+      "slug": "david-rest-on-the-flight",
+      "title": "The Rest on the Flight into Egypt",
+      "artist": "Gerard David",
+      "year": "c. 1510",
+      "institution": "National Gallery of Art",
+      "source": "https://commons.wikimedia.org/wiki/File:Gerard_David_-_The_rest_on_the_flight_into_Egypt_(National_Gallery_of_Art).jpg",
+      "license": "Public domain",
+      "alt": "Gerard David’s painting of Mary in a blue cloak giving grapes to the infant Jesus in a sunny landscape.",
+      "focus": {
+        "wide": "50% 30%",
+        "standard": "50% 28%"
+      },
+      "height1200": 1217
+    },
+    {
+      "slug": "duccio-calling-peter-andrew",
+      "title": "Calling of Peter and Andrew",
+      "artist": "Duccio di Buoninsegna",
+      "year": "1308–11",
+      "institution": "National Gallery of Art",
+      "source": "https://commons.wikimedia.org/wiki/File:Duccio_di_Buoninsegna_-_Calling_of_Peter_and_Andrew_-_WGA06774.jpg",
+      "license": "Public domain",
+      "alt": "Duccio’s painting of Jesus on the shore calling to Peter and Andrew in their fishing boat.",
+      "focus": {
+        "wide": "50% 35%",
+        "standard": "50% 35%"
+      },
+      "height1200": 1153
+    },
+    {
+      "slug": "giorgione-adoration-shepherds",
+      "title": "The Adoration of the Shepherds",
+      "artist": "Giorgione",
+      "year": "1505–10",
+      "institution": "National Gallery of Art",
+      "source": "https://commons.wikimedia.org/wiki/File:Giorgione_-_Adoration_of_the_Shepherds_-_National_Gallery_of_Art.jpg",
+      "license": "Public domain",
+      "alt": "Giorgione’s painting of two shepherds kneeling before the infant Jesus, with Mary and Joseph, at the mouth of a cave in a daylit landscape.",
+      "focus": {
+        "wide": "50% 60%",
+        "standard": "50% 60%"
+      },
+      "height1200": 981
+    },
+    {
+      "slug": "hofmann-christ-in-temple",
+      "title": "Christ in the Temple",
+      "artist": "Heinrich Hofmann",
+      "year": "1884",
+      "institution": "Hamburger Kunsthalle",
+      "source": "https://commons.wikimedia.org/wiki/File:ChristInTheTemple.jpg",
+      "license": "Public domain",
+      "alt": "Heinrich Hofmann’s painting of the twelve-year-old Jesus standing among the teachers in the temple, answering their questions.",
+      "focus": {
+        "wide": "50% 40%",
+        "standard": "50% 40%"
+      },
+      "height1200": 866
+    },
+    {
+      "slug": "hofmann-christ",
+      "title": "Figure of Christ",
+      "artist": "Heinrich Hofmann",
+      "year": "1884",
+      "source": "https://commons.wikimedia.org/wiki/File:Jesus_Christ_-_Hofmann.jpg",
+      "license": "Public domain",
+      "alt": "Heinrich Hofmann’s portrait of Jesus in a white robe, His hand raised gently, looking out with a kind face.",
+      "focus": {
+        "wide": "50% 22%",
+        "standard": "50% 20%"
+      },
+      "height1200": 1769
+    },
+    {
+      "slug": "hole-healing-the-sick",
+      "title": "Healing the Sick",
+      "artist": "William Hole",
+      "source": "https://commons.wikimedia.org/wiki/File:Healing_the_sick_-_William_Brassey_Hole.jpg",
+      "license": "Public domain",
+      "alt": "William Hole’s painting of people bringing the sick to Jesus in a sunlit village street.",
+      "focus": {
+        "wide": "50% 62%",
+        "standard": "50% 60%"
+      },
+      "height1200": 1612
+    },
+    {
+      "slug": "hole-noli-me-tangere",
+      "title": "Noli Me Tangere",
+      "artist": "William Hole",
+      "source": "https://commons.wikimedia.org/wiki/File:Noli_me_tangere_-_William_Brassey_Hole.jpg",
+      "license": "Public domain",
+      "alt": "William Hole’s painting of the risen Jesus meeting Mary Magdalene on a garden path in the early morning.",
+      "focus": {
+        "wide": "50% 45%",
+        "standard": "50% 45%"
+      },
+      "height1200": 1682
+    },
+    {
+      "slug": "murillo-good-shepherd",
+      "title": "The Good Shepherd",
+      "artist": "Bartolomé Esteban Murillo",
+      "year": "c. 1660",
+      "institution": "Museo del Prado",
+      "source": "https://commons.wikimedia.org/wiki/File:BuenPastorMurillo1660.jpg",
+      "license": "Public domain",
+      "alt": "Murillo’s painting of the child Jesus as a shepherd boy, resting His hand on a lamb.",
+      "focus": {
+        "wide": "50% 25%",
+        "standard": "50% 22%"
+      },
+      "height1200": 1495
+    },
+    {
+      "slug": "murillo-holy-family-bird",
+      "title": "The Holy Family with a Bird",
+      "artist": "Bartolomé Esteban Murillo",
+      "year": "c. 1650",
+      "institution": "Museo del Prado",
+      "source": "https://commons.wikimedia.org/wiki/File:Sagrada_Familia_del_pajarito_(Murillo).jpg",
+      "license": "Public domain",
+      "alt": "Murillo’s painting of Joseph holding up a little bird for the young Jesus as a small dog looks on and Mary watches from her spinning.",
+      "focus": {
+        "wide": "50% 40%",
+        "standard": "50% 40%"
+      },
+      "height1200": 900
+    },
+    {
+      "slug": "piero-baptism",
+      "title": "The Baptism of Christ",
+      "artist": "Piero della Francesca",
+      "year": "after 1451",
+      "institution": "National Gallery, London",
+      "source": "https://commons.wikimedia.org/wiki/File:Piero_della_Francesca_-_Battesimo_di_Cristo_(National_Gallery,_London).jpg",
+      "license": "Public domain",
+      "alt": "Piero della Francesca’s painting of John baptizing Jesus in a clear stream beside a tree, with the dove of the Holy Ghost above.",
+      "focus": {
+        "wide": "50% 35%",
+        "standard": "50% 33%"
+      },
+      "height1200": 1724
+    },
+    {
+      "slug": "plockhorst-victory-over-the-grave",
+      "title": "Victory over the Grave",
+      "artist": "Bernhard Plockhorst",
+      "source": "https://commons.wikimedia.org/wiki/File:Victory_over_the_Grave.jpg",
+      "license": "Public domain",
+      "alt": "Bernhard Plockhorst’s painting of the risen Jesus in a white robe, rising in light with His hand raised, as angels look up from below.",
+      "focus": {
+        "wide": "50% 20%",
+        "standard": "50% 18%"
+      },
+      "height1200": 2013
+    },
+    {
+      "slug": "polenov-return-to-galilee",
+      "title": "Returned to Galilee in the Power of the Spirit",
+      "artist": "Vasily Polenov",
+      "year": "1890",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%BE%D0%BB%D0%B5%D0%BD%D0%BE%D0%B2_%C2%AB%D0%92%D0%BE%D0%B7%D0%B2%D1%80%D0%B0%D1%82%D0%B8%D0%BB%D1%81%D1%8F_%D0%B2_%D0%93%D0%B0%D0%BB%D0%B8%D0%BB%D0%B5%D1%8E_%D0%B2_%D1%81%D0%B8%D0%BB%D0%B5_%D0%B4%D1%83%D1%85%D0%B0%C2%BB.jpg",
+      "license": "Public domain",
+      "alt": "Vasily Polenov’s painting of Jesus walking alone on a sunlit path high above the Sea of Galilee.",
+      "focus": {
+        "wide": "50% 22%",
+        "standard": "50% 20%"
+      },
+      "height1200": 2079
+    },
+    {
+      "slug": "raphael-charge-to-peter",
+      "title": "Christ’s Charge to Peter",
+      "artist": "Raphael",
+      "year": "1515",
+      "institution": "Victoria and Albert Museum",
+      "source": "https://commons.wikimedia.org/wiki/File:V&A_-_Raphael,_Christ's_Charge_to_Peter_(1515).jpg",
+      "license": "Public domain",
+      "alt": "Raphael’s painting of the risen Jesus on a lakeshore pointing to a flock of sheep as Peter kneels before Him with the Apostles.",
+      "focus": {
+        "wide": "50% 40%",
+        "standard": "25% 50%"
+      },
+      "height1200": 764
+    },
+    {
+      "slug": "raphael-draught-of-fishes",
+      "title": "The Miraculous Draft of Fishes",
+      "artist": "Raphael",
+      "year": "c. 1515–16",
+      "institution": "Royal Collection, on loan to the Victoria and Albert Museum",
+      "source": "https://commons.wikimedia.org/wiki/File:Raphael_-_The_Miraculous_Draft_of_Fishes_-_Google_Art_Project.jpg",
+      "license": "Public domain",
+      "alt": "Raphael’s painting of Peter kneeling before Jesus in a boat full of fish on a calm lake.",
+      "focus": {
+        "wide": "50% 45%",
+        "standard": "50% 45%"
+      },
+      "height1200": 968
+    },
+    {
+      "slug": "raphael-madonna-goldfinch",
+      "title": "Madonna of the Goldfinch",
+      "artist": "Raphael",
+      "year": "1505–06",
+      "institution": "Uffizi",
+      "source": "https://commons.wikimedia.org/wiki/File:Raffaello_Sanzio_-_Madonna_del_Cardellino_-_Google_Art_Project.jpg",
+      "license": "Public domain",
+      "alt": "Raphael’s painting of Mary seated in a meadow as the young John the Baptist offers a goldfinch to the child Jesus.",
+      "focus": {
+        "wide": "50% 30%",
+        "standard": "50% 30%"
+      },
+      "height1200": 1677
+    },
+    {
+      "slug": "raphael-madonna-meadow",
+      "title": "Madonna in the Meadow",
+      "artist": "Raphael",
+      "year": "1505–06",
+      "institution": "Kunsthistorisches Museum, Vienna",
+      "source": "https://commons.wikimedia.org/wiki/File:Raphael_-_Madonna_in_the_Meadow_-_Google_Art_Project.jpg",
+      "license": "Public domain",
+      "alt": "Raphael’s painting of Mary in a sunny meadow, steadying the child Jesus as He plays with the young John the Baptist.",
+      "focus": {
+        "wide": "50% 35%",
+        "standard": "50% 35%"
+      },
+      "height1200": 1537
+    },
+    {
+      "slug": "siemiradzki-martha-mary",
+      "title": "Christ in the House of Martha and Mary",
+      "artist": "Henryk Siemiradzki",
+      "year": "1886",
+      "source": "https://commons.wikimedia.org/wiki/File:Semiradsky_Christ_Martha_Maria.jpg",
+      "license": "Public domain",
+      "alt": "Henryk Siemiradzki’s painting of Jesus seated in a sunny courtyard under the vines, teaching Mary at His feet.",
+      "focus": {
+        "wide": "50% 55%",
+        "standard": "55% 50%"
+      },
+      "height1200": 758
+    },
+    {
+      "slug": "tanner-annunciation",
+      "title": "The Annunciation",
+      "artist": "Henry Ossawa Tanner",
+      "year": "1898",
+      "institution": "Philadelphia Museum of Art",
+      "source": "https://commons.wikimedia.org/wiki/File:Henry_Ossawa_Tanner,_American_(active_France)_-_The_Annunciation_-_Google_Art_Project.jpg",
+      "license": "Public domain",
+      "alt": "Henry Ossawa Tanner’s painting of young Mary sitting on her bed, looking up at a column of golden light.",
+      "focus": {
+        "wide": "50% 50%",
+        "standard": "50% 50%"
+      },
+      "height1200": 969
+    },
+    {
+      "slug": "uhde-little-children",
+      "title": "Suffer the Little Children to Come unto Me",
+      "artist": "Fritz von Uhde",
+      "year": "1884",
+      "institution": "Museum der bildenden Künste, Leipzig",
+      "source": "https://commons.wikimedia.org/wiki/File:Fritz_von_Uhde_-_Lasset_die_Kinderlein_zu_mir_kommen,_1884_(Leipzig).jpg",
+      "license": "Public domain",
+      "alt": "Fritz von Uhde’s painting of Jesus seated in a farmhouse room, welcoming shy children who come up to Him.",
+      "focus": {
+        "wide": "50% 50%",
+        "standard": "70% 50%"
+      },
+      "height1200": 778
+    },
+    {
+      "slug": "vermeer-martha-mary",
+      "title": "Christ in the House of Martha and Mary",
+      "artist": "Johannes Vermeer",
+      "year": "c. 1654–55",
+      "institution": "National Gallery of Scotland",
+      "source": "https://commons.wikimedia.org/wiki/File:Johannes_(Jan)_Vermeer_-_Christ_in_the_House_of_Martha_and_Mary_-_Google_Art_Project.jpg",
+      "license": "Public domain",
+      "alt": "Vermeer’s painting of Jesus seated at a table, turning kindly to Mary at His feet as Martha brings bread.",
+      "focus": {
+        "wide": "50% 30%",
+        "standard": "50% 30%"
+      },
+      "height1200": 1388
+    },
+    {
+      "slug": "zund-road-to-emmaus",
+      "title": "The Road to Emmaus",
+      "artist": "Robert Zünd",
+      "year": "1877",
+      "institution": "Kunstmuseum St. Gallen",
+      "source": "https://commons.wikimedia.org/wiki/File:Z%C3%BCnd_Gang_nach_Emmaus_1877.jpg",
+      "license": "Public domain",
+      "alt": "Robert Zünd’s painting of the risen Jesus walking with two disciples along a sunlit road through tall trees.",
+      "focus": {
+        "wide": "50% 60%",
+        "standard": "50% 60%"
+      },
+      "height1200": 860
     }
   ],
   "uses": {
-    "one-by-one": "bloch-gethsemane",
+    "one-by-one": "uhde-little-children",
     "again-and-again": "rembrandt-prodigal-son",
     "christ-at-the-center": "bloch-sermon-on-the-mount",
-    "families-beyond-the-veil": "holbein-noli-me-tangere",
+    "families-beyond-the-veil": "angelico-noli-me-tangere",
     "fear-god-friend": "brown-washing-feet",
     "primary-questions": "hunt-finding-in-temple",
-    "recognizing-the-spirit": "rembrandt-emmaus",
+    "recognizing-the-spirit": "zund-road-to-emmaus",
     "when-faithful-people-suffer": "murillo-bethesda",
-    "connect": "hofmann-gethsemane",
+    "connect": "bloch-woman-at-the-well",
     "character": "hofmann-rich-young-ruler",
-    "explorer": "rembrandt-prophetess-hannah",
+    "explorer": "siemiradzki-martha-mary",
     "journal": "vermeer-lady-writing",
     "home": "bloch-sermon-on-the-mount",
-    "connect:not-my-will": "bloch-gethsemane",
-    "connect:borne-our-griefs": "hofmann-gethsemane",
+    "connect:not-my-will": "hofmann-christ",
+    "connect:borne-our-griefs": "bloch-consolator",
     "connect:receiveth-sinners": "rembrandt-prodigal-son",
     "connect:consider-the-lilies": "bloch-sermon-on-the-mount",
     "connect:dost-thou-wash-my-feet": "brown-washing-feet",
-    "connect:why-weepest-thou": "holbein-noli-me-tangere",
-    "connect:that-he-lives": "rembrandt-emmaus",
+    "connect:why-weepest-thou": "angelico-noli-me-tangere",
+    "connect:that-he-lives": "bloch-resurrection",
     "connect:unto-us-a-child-is-born": "michelangelo-isaiah",
     "connect:he-loveth-his-children": "raphael-sistine-madonna",
     "connect:a-sign-at-his-coming": "burne-jones-star-of-bethlehem",
@@ -626,26 +810,26 @@
     "connect:good-tidings": "flinck-angels-shepherds",
     "connect:let-us-now-go": "honthorst-adoration-shepherds",
     "connect:worshipped-him": "david-adoration-kings",
-    "connect:jesus-wept": "tissot-jesus-wept",
-    "connect:lord-save-me": "tissot-peter-walks-on-the-sea",
+    "connect:jesus-wept": "vermeer-martha-mary",
+    "connect:lord-save-me": "raphael-draught-of-fishes",
     "connect:lovest-thou-me": "tissot-feed-my-lambs",
-    "connect:rest-unto-your-souls": "tissot-apostles-rest",
+    "connect:rest-unto-your-souls": "murillo-good-shepherd",
     "connect:what-will-ye": "tissot-two-blind-men-jericho",
     "connect:a-high-priest-who-understands": "tissot-heals-the-lame",
-    "connect:thy-will-be-done": "tissot-our-lord",
+    "connect:thy-will-be-done": "piero-baptism",
     "connect:we-talk-of-christ": "tissot-teaches-by-the-sea",
     "connect:my-beloved-son": "tissot-baptism",
-    "connect:be-thou-clean": "tissot-lepers-capernaum",
+    "connect:be-thou-clean": "hole-healing-the-sick",
     "connect:to-seek-and-to-save": "tissot-zacchaeus",
-    "connect:go-and-do-thou-likewise": "tissot-good-samaritan",
-    "connect:god-so-loved-the-world": "tissot-nicodemus",
+    "connect:go-and-do-thou-likewise": "raphael-charge-to-peter",
+    "connect:god-so-loved-the-world": "raphael-madonna-meadow",
     "connect:rock-of-our-redeemer": "tissot-stilling-the-tempest",
     "connect:my-peace-i-give": "bloch-consolator",
     "connect:as-little-children": "bloch-christ-and-child",
     "connect:tarry-a-little-longer": "bloch-little-children",
     "connect:come-unto-christ": "plockhorst-good-shepherd",
-    "connect:i-stand-at-the-door": "hunt-light-of-the-world",
+    "connect:i-stand-at-the-door": "hofmann-christ",
     "connect:abide-in-me": "tissot-discourses-disciples",
-    "connect:look-unto-me": "tissot-disbelief-of-thomas"
+    "connect:look-unto-me": "plockhorst-victory-over-the-grave"
   }
 }

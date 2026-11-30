@@ -1,4 +1,4 @@
-import { artFiles } from "@/lib/art";
+import { artFiles } from "@/lib/art-files";
 
 /**
  * /art-files.json: the painting files of this build, exported as a static file for the service worker

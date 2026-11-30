@@ -8,7 +8,8 @@
 import { expect, test, type Request } from "@playwright/test";
 import { completeInvestigation, investigation, pathSteps, readStore, solveStep, startInvestigation, stepArticle } from "./study-helpers";
 import type { StudyProgress } from "@/domain/study/user-data";
-import { artFiles, artFor, connectArtUse } from "@/lib/art";
+import { artFor, connectArtUse } from "@/lib/art";
+import { artFiles } from "@/lib/art-files";
 import { listConnectSessions } from "@/lib/study-content";
 
 test("after the first visit, the study pages open offline and an investigation can be studied", async ({ page, context, browserName }) => {
@@ -68,7 +69,7 @@ test("a Connect moment opened offline shows its painting", async ({ page, contex
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready;
   });
-  // Every painting's 600 file is downloaded ahead, in the painting cache that's kept across deployments.
+  // Every painting in use has its 600 file downloaded ahead, in the painting cache that's kept across deployments.
   const { ahead } = artFiles();
   expect(ahead.length).toBeGreaterThan(0);
   const missing = await page.evaluate(async (urls) => {

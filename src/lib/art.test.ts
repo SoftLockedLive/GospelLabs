@@ -1,7 +1,9 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { ARTWORKS, ART_USES, artSrc, artFiles } from "./art";
+import { ADVENT_ART } from "./advent-art";
+import { ARTWORKS, ART_USES, artSrc } from "./art";
+import { USED_ART_SLUGS, artFiles } from "./art-files";
 
 const publicFile = (url: string) => join(process.cwd(), "public", url);
 
@@ -43,13 +45,20 @@ describe("paintings", () => {
     for (const [use, slug] of Object.entries(ART_USES)) expect(slugs.has(slug), use).toBe(true);
   });
 
-  it("are all listed for the service worker: the 600 files ahead, both sizes kept", () => {
+  it("are named by each Advent door", () => {
+    const slugs = new Set(ARTWORKS.map((artwork) => artwork.slug));
+    for (const [day, slug] of Object.entries(ADVENT_ART)) expect(slugs.has(slug), `December ${day}`).toBe(true);
+  });
+
+  it("are listed for the service worker: the 600 files of those in use ahead, both sizes of all kept", () => {
     const { ahead, all } = artFiles();
     for (const artwork of ARTWORKS) {
-      expect(ahead, artwork.slug).toContain(artSrc(artwork, 600));
+      const used = USED_ART_SLUGS.has(artwork.slug);
+      expect(ahead.includes(artSrc(artwork, 600)), artwork.slug).toBe(used);
       expect(ahead, artwork.slug).not.toContain(artSrc(artwork, 1200));
       expect(all, artwork.slug).toContain(artSrc(artwork, 600));
       expect(all, artwork.slug).toContain(artSrc(artwork, 1200));
     }
+    for (const slug of [...Object.values(ART_USES), ...Object.values(ADVENT_ART)]) expect(USED_ART_SLUGS.has(slug), slug).toBe(true);
   });
 });
