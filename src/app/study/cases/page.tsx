@@ -23,7 +23,7 @@ export default function CaseFilesPage() {
     shape: { evidence: caseFile.evidence, connect: caseFile.connect, conclusion: caseFile.conclusion },
   }));
   return (
-    <PageContainer className="flex max-w-3xl flex-col gap-6">
+    <PageContainer narrow className="flex flex-col gap-6">
       <BackLink href="/study">Study</BackLink>
       <PageHeader title="Case files" description="Read each passage, mark what it says, then decide what the evidence shows." />
       <CaseFileList cases={cases} />

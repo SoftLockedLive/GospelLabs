@@ -25,23 +25,27 @@ export function AppShell({ children }: { children: ReactNode }) {
         Skip to content
       </a>
 
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-line bg-canvas lg:flex">
-        <div className="flex items-center justify-between gap-2 pt-6 pr-3 pb-6 pl-6">
-          <Brand showTagline={false} />
-          <Suspense fallback={<SettingsCornerLink pathname={null} />}>
-            <SidebarSettings />
-          </Suspense>
+      {/* The sidebar is a column of the page, so its edge and background run the page's full height; its contents
+          stay in view (sticky, one screen tall), with the privacy line at the bottom of the screen. */}
+      <aside className="z-30 hidden w-64 shrink-0 border-r border-line bg-canvas lg:block">
+        <div className="sticky top-0 flex h-dvh flex-col">
+          <div className="flex items-center justify-between gap-2 pt-6 pr-3 pb-6 pl-6">
+            <Brand showTagline={false} />
+            <Suspense fallback={<SettingsCornerLink pathname={null} />}>
+              <SidebarSettings />
+            </Suspense>
+          </div>
+          <nav aria-label="Primary" className="scrollbar-none flex-1 overflow-y-auto px-3 pb-3">
+            {/* usePathname suspends on routes whose params are only known at request time. */}
+            <Suspense fallback={<SidebarNavList pathname={null} />}>
+              <SidebarNav />
+            </Suspense>
+          </nav>
+          <p className="px-6 pt-1 pb-5 text-[13px] leading-snug text-subtle">No tracking. Your study stays on this device unless you sign in to sync.</p>
         </div>
-        <nav aria-label="Primary" className="scrollbar-none flex-1 overflow-y-auto px-3 pb-3">
-          {/* usePathname suspends on routes whose params are only known at request time. */}
-          <Suspense fallback={<SidebarNavList pathname={null} />}>
-            <SidebarNav />
-          </Suspense>
-        </nav>
-        <p className="px-6 pt-1 pb-5 text-[13px] leading-snug text-subtle">No tracking. Your study stays on this device unless you sign in to sync.</p>
       </aside>
 
-      <div className="flex min-w-0 flex-1 flex-col lg:pl-64">
+      <div className="flex min-w-0 flex-1 flex-col">
 
         <UpdateNotice />
         <OfflineNotice />
@@ -69,12 +73,25 @@ export function AppShell({ children }: { children: ReactNode }) {
   );
 }
 
-/** Standard page width and padding used by every top-level screen. Phones get a 20px gutter, like a printed page's margin. */
-export function PageContainer({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={cn("mx-auto w-full max-w-6xl px-5 pt-6 pb-8 sm:px-6 sm:py-10 lg:px-10 lg:py-12", className)}>{children}</div>;
+/**
+ * The one content frame (4.9): every page sits in the same centred frame to the right of the sidebar (72rem with
+ * its padding), so pages share their centre and their wide edges. `narrow` pages (reading, games, forms, short
+ * lists) are a 48rem column centred in that frame. `className` styles the column itself, so a page can still make
+ * it a flex column or cap it (an old `max-w-3xl` caps and centres it like `narrow`).
+ */
+export function PageContainer({ children, className = "", narrow = false }: { children: ReactNode; className?: string; narrow?: boolean }) {
+  return (
+    <div className="mx-auto w-full max-w-6xl px-5 pt-6 pb-8 sm:px-6 sm:py-10 lg:px-10 lg:py-12">
+      <div className={cn("mx-auto w-full min-w-0", narrow && "max-w-3xl", className)}>{children}</div>
+    </div>
+  );
 }
 
-/** A narrower column for reading-focused pages (Connect with Christ, a passage, a card). */
+/** The narrow column for reading and game pages (a passage, today's puzzle, a case file), in the shared frame. */
 export function ReadingContainer({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={cn("mx-auto w-full max-w-3xl px-5 pt-6 pb-8 sm:px-6 sm:py-10 lg:py-12", className)}>{children}</div>;
+  return (
+    <PageContainer narrow className={className}>
+      {children}
+    </PageContainer>
+  );
 }

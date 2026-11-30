@@ -11,7 +11,7 @@ interface SettingsPageProps {
 /** One Settings page: a way back to the Settings list, the page's title, and its contents in a reading column. */
 export function SettingsPage({ title, description, children }: SettingsPageProps) {
   return (
-    <PageContainer className="flex max-w-3xl flex-col gap-6">
+    <PageContainer narrow className="flex flex-col gap-6">
       <div>
         <BackLink href="/settings">Settings</BackLink>
         <h1 className="text-title mt-2 text-fg">{title}</h1>

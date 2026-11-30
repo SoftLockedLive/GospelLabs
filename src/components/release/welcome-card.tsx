@@ -14,8 +14,9 @@ import { Button } from "@/components/ui/button";
 import { readWelcome, setWelcome, subscribeToReleaseState } from "@/lib/release-state";
 import { useDailyResults, useStudyProgressList } from "@/persistence/study-hooks";
 import { TourDialog } from "./tour-dialog";
+import { cn } from "@/lib/cn";
 
-export function WelcomeCard() {
+export function WelcomeCard({ className }: { className?: string }) {
   const welcome = useSyncExternalStore(subscribeToReleaseState, readWelcome, () => null);
   const [tour, setTour] = useState(false);
   const daily = useDailyResults();
@@ -40,7 +41,7 @@ export function WelcomeCard() {
   };
 
   return (
-    <section aria-labelledby="welcome-heading" className="motion-reveal flex max-w-xl items-center gap-1 border-y border-line py-1.5">
+    <section aria-labelledby="welcome-heading" className={cn("motion-reveal flex max-w-xl items-center gap-1 border-y border-line py-1.5", className)}>
       <h2 id="welcome-heading" className="min-w-0 flex-1 text-[0.9375rem] font-semibold text-fg">
         Welcome to Gospel Labs
       </h2>

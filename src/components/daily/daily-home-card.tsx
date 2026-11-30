@@ -46,7 +46,7 @@ export function DailyHomeCard({ content }: { content: DailyHomeContent }) {
 
   if (!puzzle) {
     return (
-      <Link href={dailyHref()} className="group flex min-h-16 w-full max-w-xl items-center gap-4 rounded-xl border border-line bg-surface p-4 hover:bg-surface-raised">
+      <Link href={dailyHref()} className="group flex min-h-16 w-full max-w-xl lg:max-w-none items-center gap-4 rounded-xl border border-line bg-surface p-4 hover:bg-surface-raised">
         <Puzzle aria-hidden className="size-6 shrink-0 text-muted" />
         <span className="min-w-0 flex-1">
           <span className="block font-semibold text-fg">Play a past puzzle</span>
@@ -59,7 +59,7 @@ export function DailyHomeCard({ content }: { content: DailyHomeContent }) {
 
   if (done) {
     return (
-      <section aria-label="Today’s puzzle" className="flex w-full max-w-xl flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-line bg-surface p-4">
+      <section aria-label="Today’s puzzle" className="flex w-full max-w-xl lg:max-w-none flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-line bg-surface p-4">
         <Check aria-hidden className="size-5 shrink-0 text-green" />
         <span className="min-w-0 flex-1">
           <span className="block font-semibold text-fg">Today’s puzzle is done</span>
@@ -79,7 +79,7 @@ export function DailyHomeCard({ content }: { content: DailyHomeContent }) {
 
   return (
     // Compact, so on a phone the rest of the top of Home still fits on the first screen.
-    <Link href={dailyHref()} data-puzzle-type={puzzle.type} className="tile group w-full max-w-xl">
+    <Link href={dailyHref()} data-puzzle-type={puzzle.type} className="tile group w-full max-w-xl lg:max-w-none">
       <span className="tile-face gap-3 px-4 py-3 sm:gap-4 sm:p-4">
       <PuzzleTypeMark type={puzzle.type} size="sm" />
       <span className="min-w-0 flex-1">

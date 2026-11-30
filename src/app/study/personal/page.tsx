@@ -29,7 +29,7 @@ export default function PersonalStudyPage() {
   const sortedTopics = [...topics.values()].sort((a, b) => a.label.localeCompare(b.label));
 
   return (
-    <PageContainer className="flex max-w-3xl flex-col gap-8">
+    <PageContainer narrow className="flex flex-col gap-8">
       <BackLink href="/study">Study</BackLink>
       <PageHeader title="Read & reflect" />
       <PersonalStart passages={passages} topics={sortedTopics} />

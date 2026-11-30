@@ -65,7 +65,7 @@ export default async function AttributePage({ params }: AttributePageProps) {
   return (
     <AttributeStudyProvider attribute={attribute} links={links} sources={sources} labels={labels}>
       <PageContainer>
-        <div className="mx-auto flex max-w-4xl flex-col gap-12">
+        <div className="mx-auto flex max-w-3xl flex-col gap-12">
           <header className="flex flex-col gap-4">
             <BackLink href={characterHref()}>Character of Christ</BackLink>
             <div className="flex flex-col gap-2">

@@ -36,7 +36,7 @@ const MODES: readonly StudyLink[] = [
 /** The Study tab: the four ways to study, each with its tools. */
 export default function StudyPage() {
   return (
-    <PageContainer className="flex max-w-3xl flex-col gap-8">
+    <PageContainer className="flex flex-col gap-8">
       <PageHeader title="Study" />
       <section aria-labelledby="study-modes">
         <h2 id="study-modes" className="sr-only">
@@ -60,8 +60,12 @@ export default function StudyPage() {
  */
 function ModeCard({ href, title, detail, tools }: StudyLink) {
   return (
-    <div className="group relative flex h-full min-h-20 flex-col gap-1 rounded-xl border border-line bg-surface p-4 hover:bg-surface-raised sm:p-5">
-      <Link href={href} className="flex items-center justify-between gap-2 font-serif text-xl font-medium text-fg after:absolute after:inset-0 after:rounded-xl">
+    <div className="group relative flex h-full min-h-20 flex-col gap-1 rounded-xl border border-line bg-surface p-4 transition-colors hover:border-line-strong hover:bg-surface-raised sm:p-5">
+      {/* The focus ring goes round the whole card, which is what the link opens. */}
+      <Link
+        href={href}
+        className="flex items-center justify-between gap-2 font-serif text-xl font-medium text-fg outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:after:outline-2 focus-visible:after:outline-solid focus-visible:after:outline-offset-2 focus-visible:after:outline-accent"
+      >
         {title}
         <ChevronRight aria-hidden className="size-5 shrink-0 text-muted transition-transform group-hover:translate-x-0.5" />
       </Link>

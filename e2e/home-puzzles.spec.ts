@@ -80,10 +80,14 @@ test("once today's puzzle is done, More puzzles lists unsolved pack puzzles, a s
     await expect(links.nth(index)).toHaveAttribute("href", `/study/puzzles?pack=${pack.id}&puzzle=${puzzle.id}`);
     await expect(links.nth(index)).toContainText(pack.title);
   }
-  // Home comes after the puzzle: the row sits between it and Connect.
+  // The row sits under the done card: before Connect on phones and tablets, beside it from 1280 px (4.9), and
+  // above the current study either way.
   const rowBox = (await row.boundingBox())!;
   const connectBox = (await main(page).getByRole("heading", { level: 2, name: "Connect with Christ" }).boundingBox())!;
-  expect(rowBox.y).toBeLessThan(connectBox.y);
+  const studyBox = (await main(page).getByRole("region", { name: "Your study" }).boundingBox())!;
+  expect(rowBox.y).toBeLessThan(studyBox.y);
+  if (page.viewportSize()!.width < 1280) expect(rowBox.y).toBeLessThan(connectBox.y);
+  else expect(connectBox.x).toBeGreaterThan(rowBox.x + rowBox.width);
   await expect(row.getByRole("link", { name: /^All puzzles/ })).toHaveAttribute("href", "/study/puzzles");
 
   // Solve one pack puzzle: it leaves the row, and its pack comes first.

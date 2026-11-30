@@ -25,7 +25,7 @@ export function WhatsNewRow() {
         type="button"
         aria-haspopup="dialog"
         onClick={() => setOpen(true)}
-        className="group mt-2 flex min-h-16 w-full max-w-xl items-center gap-4 rounded-lg py-3 text-left hover:bg-surface-raised sm:px-2"
+        className="group mt-2 flex min-h-16 w-full max-w-xl items-center gap-4 rounded-lg py-3 text-left hover:bg-surface-raised sm:px-2 lg:max-w-none"
       >
         <span className="min-w-0 flex-1">
           <span className="block font-semibold text-fg">

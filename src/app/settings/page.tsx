@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Settings" };
 /** The Settings list: one row per page, in a plain list with hairlines, like a phone's own settings. */
 export default function SettingsPage() {
   return (
-    <PageContainer className="flex max-w-3xl flex-col gap-6">
+    <PageContainer narrow className="flex flex-col gap-6">
       <PageHeader title="Settings" />
       <nav aria-label="Settings">
         <ul className="flex flex-col divide-y divide-line border-y border-line">

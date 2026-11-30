@@ -67,38 +67,45 @@ export function StudyDashboard({ content }: { content: DashboardContent }) {
   return (
     <div className="flex flex-col gap-10 sm:gap-14">
       <DashboardHero now={now} name={displayName?.trim() || undefined}>
-        {content.daily && <TodayPuzzle content={content.daily} packs={content.packs ?? []} />}
-        {/* December 1 to January 6 only. */}
-        <AdventHomeRow className="mt-4" />
-      </DashboardHero>
-
-      {storageError && (
-        <div role="alert" className="flex items-start gap-3 rounded-xl border border-danger/30 bg-danger-soft p-4 sm:p-5">
-          <DatabaseZap aria-hidden className="mt-0.5 size-5 shrink-0 text-danger" />
-          <div>
-            <p className="text-sm font-semibold text-fg">Your saved study couldn&rsquo;t be loaded</p>
-            <p className="mt-1 text-sm leading-relaxed text-muted">
-              {storageError.message} You can still open any study below.
-            </p>
+        {/* Phones and tablets: one column (puzzle, welcome, Connect). From xl, today's puzzle and today's Connect
+            moment sit side by side as the two cards of today, the same height; the welcome row spans below them. */}
+        <div className="grid gap-10 sm:gap-14 xl:grid-cols-2 xl:gap-x-6 xl:gap-y-8">
+          <div className="flex min-w-0 flex-col xl:col-start-1 xl:row-start-1">
+            {content.daily && <TodayPuzzle content={content.daily} packs={content.packs ?? []} />}
+            {/* December 1 to January 6 only. */}
+            <AdventHomeRow className="mt-4 lg:max-w-none" />
           </div>
+
+          {storageError && (
+            <div role="alert" className="flex items-start gap-3 rounded-xl border border-danger/30 bg-danger-soft p-4 sm:p-5 xl:col-span-2">
+              <DatabaseZap aria-hidden className="mt-0.5 size-5 shrink-0 text-danger" />
+              <div>
+                <p className="text-sm font-semibold text-fg">Your saved study couldn&rsquo;t be loaded</p>
+                <p className="mt-1 text-sm leading-relaxed text-muted">
+                  {storageError.message} You can still open any study below.
+                </p>
+              </div>
+            </div>
+          )}
+
+          {/* For someone new: after the puzzle, so its Play button stays on a phone's first screen. */}
+          <WelcomeCard className="lg:max-w-none xl:col-span-2" />
+
+          <ConnectCard
+            sessions={content.connectSessions}
+            explorations={connectState.status === "ready" ? connectState.value : []}
+            now={now}
+            headingLevel="h2"
+            hero
+            className="max-w-xl lg:max-w-none xl:col-start-2 xl:row-start-1"
+          />
         </div>
-      )}
-
-      {/* For someone new: after the puzzle, so its Play button stays on a phone's first screen. */}
-      <WelcomeCard />
-
-      <ConnectCard
-        sessions={content.connectSessions}
-        explorations={connectState.status === "ready" ? connectState.value : []}
-        now={now}
-        headingLevel="h2"
-        className="max-w-xl"
-      />
+      </DashboardHero>
 
       <div className="flex flex-col gap-6">
         <CurrentStudy focus={focus} />
         {!loading && othersInProgress.length > 0 && (
-          <DashboardSection id="continue" title={focus.kind === "continue" ? "Also in progress" : "In progress"} className="max-w-xl">
+          <DashboardSection id="continue" title={focus.kind === "continue" ? "Also in progress" : "In progress"} className="max-w-xl lg:max-w-none">
             <ContinueList items={othersInProgress} now={now} />
           </DashboardSection>
         )}

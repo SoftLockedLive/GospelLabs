@@ -30,7 +30,7 @@ export default async function QuestionDetailPage({ params }: PageProps<"/questio
 
   return (
     <PageContainer>
-      <div className="flex max-w-4xl flex-col gap-8">
+      <div className="mx-auto flex max-w-3xl flex-col gap-8">
       <BackLink href="/questions">Question Bank</BackLink>
 
       <header>

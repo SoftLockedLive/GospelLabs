@@ -6,6 +6,7 @@
  * same shapes as the tiles. A physical keyboard works too (see the game).
  */
 import { CornerDownLeft, Delete } from "lucide-react";
+import type { MouseEvent } from "react";
 import type { LetterMark } from "@/domain/daily/verse-wordle";
 import { cn } from "@/lib/cn";
 import { MARK_WORDS } from "./marks";
@@ -31,6 +32,12 @@ const keyMarkClasses: Record<LetterMark, string> = {
   absent: "border-line [--tile-bg:var(--surface-sunken)] text-subtle",
 };
 
+/**
+ * A mouse click on a key doesn't move focus to it, so a physical Enter right after still submits the guess (it
+ * would otherwise press the focused key again). Keyboard users who Tab to a key still focus it as usual.
+ */
+const keepFocus = (event: MouseEvent<HTMLButtonElement>) => event.preventDefault();
+
 export function LetterKeyboard({ marks, onLetter, onEnter, onBackspace, disabled }: LetterKeyboardProps) {
   return (
     <div role="group" aria-label="Keyboard" className="flex w-full max-w-lg flex-col gap-2 self-center">
@@ -39,6 +46,7 @@ export function LetterKeyboard({ marks, onLetter, onEnter, onBackspace, disabled
           {rowIndex === 2 && (
             <button
               type="button"
+              onMouseDown={keepFocus}
               onClick={onEnter}
               disabled={disabled}
               aria-label="Enter guess"
@@ -58,6 +66,7 @@ export function LetterKeyboard({ marks, onLetter, onEnter, onBackspace, disabled
               <button
                 key={letter}
                 type="button"
+                onMouseDown={keepFocus}
                 onClick={() => onLetter(letter)}
                 disabled={disabled}
                 aria-label={mark ? `${letter.toUpperCase()}, ${MARK_WORDS[mark]}` : letter.toUpperCase()}
@@ -68,7 +77,14 @@ export function LetterKeyboard({ marks, onLetter, onEnter, onBackspace, disabled
             );
           })}
           {rowIndex === 2 && (
-            <button type="button" onClick={onBackspace} disabled={disabled} aria-label="Delete letter" className={cn(keyBase, "flex-[1.6]")}>
+            <button
+              type="button"
+              onMouseDown={keepFocus}
+              onClick={onBackspace}
+              disabled={disabled}
+              aria-label="Delete letter"
+              className={cn(keyBase, "flex-[1.6]")}
+            >
               <span className={faceBase}>
                 <Delete aria-hidden className="size-5" />
               </span>

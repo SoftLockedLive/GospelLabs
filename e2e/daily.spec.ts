@@ -165,6 +165,21 @@ test("Missing word: marks every letter with a shape and words, opens a verse per
   await expectNoScoring(page);
 });
 
+test("Missing word: mouse and keyboard together, a real Enter after clicking a key submits the guess, not the key again", async ({ page }) => {
+  const puzzle = puzzleOn<VerseWordlePuzzle>("2026-12-02");
+  await openOn(page, "2026-12-02");
+  const keyboard = main(page).getByRole("group", { name: "Keyboard" });
+  const [first, ...rest] = [...puzzle.answer.word];
+  const key = keyboard.getByRole("button", { name: new RegExp(`^${first.toUpperCase()}(,|$)`) });
+  // The first letter from the screen (the key doesn't keep focus), the rest typed.
+  await key.click();
+  await expect(key).not.toBeFocused();
+  await page.keyboard.type(rest.join(""));
+  await page.keyboard.press("Enter");
+  await expect(main(page)).toContainText("You found it");
+  await expectStored<DailyResult>(page, "dailyResults", (records) => records[0]?.guesses?.join(",") === puzzle.answer.word);
+});
+
 test("the puzzle's date is fixed when it opens, so midnight never swaps it mid-game", async ({ page }) => {
   const puzzle = puzzleOn<WhoAmIPuzzle>("2026-11-29");
   await openOn(page, "2026-11-29", "/daily", "23:59:00");

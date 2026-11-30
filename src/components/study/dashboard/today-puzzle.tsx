@@ -27,7 +27,7 @@ import { isChristmasSeason } from "@/lib/season";
 import { useDailyResults, useExplorations, usePuzzleDraft } from "@/persistence/study-hooks";
 import { keepPlaying, type KeepPlayingItem, type PackSummary } from "./keep-playing";
 
-const CARD = "w-full max-w-xl rounded-xl border bg-surface p-5 sm:p-6";
+const CARD = "w-full max-w-xl rounded-xl border bg-surface p-5 sm:p-6 lg:max-w-none";
 
 export function TodayPuzzle({ content, packs }: { content: DailyHomeContent; packs: readonly PackSummary[] }) {
   const now = useToday();
@@ -58,9 +58,9 @@ export function TodayPuzzle({ content, packs }: { content: DailyHomeContent; pac
       <Link
         href={dailyHref()}
         data-puzzle-type={puzzle.type}
-        className={cn("tile group w-full max-w-xl", season && "[--tile-edge:color-mix(in_srgb,var(--season)_60%,var(--surface))]")}
+        className={cn("tile group w-full max-w-xl lg:max-w-none xl:flex-1", season && "[--tile-edge:color-mix(in_srgb,var(--season)_60%,var(--surface))]")}
       >
-        <span className={cn("tile-face flex-col items-stretch p-5 sm:p-6", season && "border-season/60")}>
+        <span className={cn("tile-face flex-col items-stretch justify-between p-5 sm:p-6", season && "border-season/60")}>
           <span className="flex items-start gap-4">
             <PuzzleTypeMark type={puzzle.type} className="mt-1" />
             <span className="min-w-0 flex-1">
@@ -107,7 +107,7 @@ export function TodayPuzzle({ content, packs }: { content: DailyHomeContent; pac
         </section>
       ) : (
         started && (
-          <Link href={dailyHref()} className="group flex min-h-16 w-full max-w-xl items-center gap-4 rounded-xl border border-line bg-surface p-4 hover:bg-surface-raised">
+          <Link href={dailyHref()} className="group flex min-h-16 w-full max-w-xl items-center gap-4 rounded-xl border border-line bg-surface p-4 hover:bg-surface-raised lg:max-w-none">
             <Puzzle aria-hidden className="size-6 shrink-0 text-muted" />
             <span className="min-w-0 flex-1">
               <span className="flex items-center gap-2 font-semibold text-fg">
@@ -155,7 +155,8 @@ function MorePuzzles({ items }: { items: readonly KeepPlayingItem[] }) {
           <ArrowRight aria-hidden className="size-4" />
         </Link>
       </div>
-      <ul className="flex flex-col divide-y divide-line border-y border-line sm:grid sm:grid-cols-3 sm:gap-3 sm:divide-y-0 sm:border-0">
+      {/* Three across, except beside Connect on wide screens (xl), where they stack under the done card. */}
+      <ul className="flex flex-col divide-y divide-line border-y border-line sm:grid sm:grid-cols-3 sm:gap-3 sm:divide-y-0 sm:border-0 xl:grid-cols-1 xl:gap-2">
         {items.map(({ pack, puzzle }) => (
           <li key={puzzle.id} className="min-w-0">
             <Link

@@ -373,6 +373,14 @@
     outline-offset: 2px;
   }
 
+  /* Tailwind's reset gives buttons the arrow; everything you can press here shows the hand, like a link. */
+  button:not(:disabled):not([aria-disabled="true"]),
+  [role="button"]:not([aria-disabled="true"]),
+  summary,
+  label:has(> input:not(:disabled)) {
+    cursor: pointer;
+  }
+
   /* Native dialogs and sheets share the theme's scrim, and the page behind them doesn't scroll. */
   dialog::backdrop {
     background-color: var(--scrim);

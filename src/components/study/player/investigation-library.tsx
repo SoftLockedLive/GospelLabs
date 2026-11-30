@@ -33,7 +33,7 @@ export function InvestigationLibrary({ items }: { items: readonly InvestigationS
   }
 
   return (
-    <ul className="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-6">
+    <ul className="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-6 xl:grid-cols-3">
       {items.map((item, index) => (
         <li key={item.id}>
           <LibraryCard item={item} status={progress.status === "ready" ? libraryStatus(item, byId.get(item.id)) : null} index={index} />

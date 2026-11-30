@@ -26,7 +26,7 @@ export type StudyFocus =
  */
 export function CurrentStudy({ focus }: { focus: StudyFocus }) {
   return (
-    <section aria-label="Your study" className="w-full max-w-xl min-w-0">
+    <section aria-label="Your study" className="w-full max-w-xl min-w-0 lg:max-w-none">
       {focus.kind === "loading" && <StudySkeleton />}
       {focus.kind === "continue" && <ContinueStudy {...focus} />}
       {focus.kind === "start" && <StartStudy suggestion={focus.suggestion} />}
