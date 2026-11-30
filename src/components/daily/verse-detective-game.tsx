@@ -58,7 +58,7 @@ export function VerseDetectiveGame({ puzzle, onFinish, confirmReveal = false, on
       finish(result.state, "solved");
       return;
     }
-    setMessage(result.feedback ? `Not this one. ${result.feedback}` : "Not this one. Read the words above again.");
+    setMessage(result.feedback ? `Not this one. ${result.feedback}` : "Not this one.");
   }
 
   return (

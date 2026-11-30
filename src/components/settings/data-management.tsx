@@ -117,7 +117,7 @@ export function DataManagement() {
       <div>
         <ul className="flex flex-col divide-y divide-line">
           <DataAction
-            description="Save a copy of everything to a file. Keep it somewhere safe."
+            description="Save everything to a file."
             action={
               <Button variant="secondary" size="md" onClick={exportData} disabled={exporting || unavailable}>
                 <Download aria-hidden />
@@ -146,7 +146,7 @@ export function DataManagement() {
             }
           />
           <DataAction
-            description="Permanently remove your research projects, study progress, Discovery Cards, journal, Map connections, and everything else you’ve saved from this device. Preferences are kept."
+            description="Permanently remove your study progress, Discovery Cards, journal, Map connections, and everything else you’ve saved from this device. Preferences are kept."
             action={
               <Button
                 variant="danger"

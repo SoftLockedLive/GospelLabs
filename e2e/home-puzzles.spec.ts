@@ -28,7 +28,7 @@ async function finishToday(page: Page) {
   await page.goto("/daily");
   await main(page).getByRole("button", { name: "Show me the answer" }).click();
   await main(page).getByRole("group", { name: "Show the answer?" }).getByRole("button", { name: "Show the answer" }).click();
-  await expect(main(page)).toContainText("Here’s the answer");
+  await expect(main(page)).toContainText("Answer shown");
   await page.goto("/");
 }
 

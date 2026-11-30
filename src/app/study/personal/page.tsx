@@ -31,7 +31,7 @@ export default function PersonalStudyPage() {
   return (
     <PageContainer className="flex max-w-3xl flex-col gap-8">
       <BackLink href="/study">Study</BackLink>
-      <PageHeader title="Read & reflect" description="Pick a passage, highlight what stands out, and write." />
+      <PageHeader title="Read & reflect" />
       <PersonalStart passages={passages} topics={sortedTopics} />
       <div className="flex flex-col gap-1 border-t border-line pt-4">
         <p className="text-base text-muted">

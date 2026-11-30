@@ -66,7 +66,7 @@ function PuzzlesHub({ packs, today, daily }: PuzzlesViewProps) {
     <div className="flex flex-col gap-10">
       <div className="flex flex-col gap-6">
         <BackLink href="/study">Study</BackLink>
-        <PageHeader title="Puzzles" description="Read the verses to solve them." />
+        <PageHeader title="Puzzles" />
         <DailyHomeCard content={today} />
       </div>
 

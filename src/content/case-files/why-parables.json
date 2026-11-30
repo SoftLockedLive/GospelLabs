@@ -6,7 +6,7 @@
   "title": "Why parables?",
   "question": "Why did Jesus teach in parables?",
   "hook": "He told stories about seeds, sheep, and lost coins. His own disciples asked Him why.",
-  "briefing": "Read each passage and mark what it says. Then put the evidence together and write the answer the verses support.",
+  "briefing": "Mark each passage, then write what the evidence shows.",
   "evidence": [
     {
       "id": "the-disciples-ask",
@@ -15,7 +15,7 @@
       "activity": {
         "type": "compare",
         "id": "parables-ask",
-        "prompt": "Read Matthew 13:10–13. Mark each statement.",
+        "prompt": "Mark each statement.",
         "sourceIds": [
           "matthew-13-10-13"
         ],
@@ -54,7 +54,7 @@
       "activity": {
         "type": "compare",
         "id": "parables-able",
-        "prompt": "Read Mark 4:33–34. Mark each statement.",
+        "prompt": "Mark each statement.",
         "sourceIds": [
           "mark-4-33-34"
         ],
@@ -92,7 +92,7 @@
       "activity": {
         "type": "compare",
         "id": "parables-sheep",
-        "prompt": "Read Luke 15:1–7. Mark each statement.",
+        "prompt": "Mark each statement.",
         "sourceIds": [
           "luke-15-1-7"
         ],
@@ -131,7 +131,7 @@
       "activity": {
         "type": "compare",
         "id": "parables-came",
-        "prompt": "Read Matthew 13:34–36. Mark each statement.",
+        "prompt": "Mark each statement.",
         "sourceIds": [
           "matthew-13-34-36"
         ],

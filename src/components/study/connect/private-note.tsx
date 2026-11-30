@@ -45,7 +45,7 @@ export function PrivateNote({ sessionId, value, onChange }: PrivateNoteProps) {
         className="w-full resize-y rounded-xl border border-sacred-line bg-surface px-3.5 py-3 font-serif text-base leading-relaxed text-fg transition-colors placeholder:text-subtle hover:border-accent/40 focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/30 focus-visible:outline-none"
       />
       <p id={`${id}-hint`} className="text-xs leading-relaxed text-sacred-muted">
-        Shows up in your journal too.
+        Shows up in your Notebook’s journal too.
       </p>
       <p aria-live="polite" className="min-h-4 text-xs text-sacred-muted">
         {status.state === "saved" && "Saved"}

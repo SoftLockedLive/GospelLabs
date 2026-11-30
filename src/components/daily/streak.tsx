@@ -134,7 +134,7 @@ export function InstallHint() {
   };
   return (
     <div data-daily-streak className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-line pt-4 text-sm text-muted">
-      <p>Add Gospel Labs to your Home Screen to keep your streak safe.</p>
+      <p>Add Gospel Labs to your Home Screen so your streak isn’t lost.</p>
       <button type="button" onClick={dismiss} className="min-h-11 font-semibold text-accent hover:text-accent-strong">
         Got it
       </button>

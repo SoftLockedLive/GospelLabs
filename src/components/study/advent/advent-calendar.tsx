@@ -137,7 +137,10 @@ function DoorGrid({ doors, art }: { doors: AdventDoor<AdventPuzzle>[]; art: Reco
   const [note, setNote] = useState<string | null>(null);
   const [opening, setOpening] = useState<{ day: number; ms: number } | null>(null);
   const byDay = new Map(doors.map((door) => [door.day, door]));
-  const hung = [byDay.get(ADVENT_DAYS)!, ...DOOR_ORDER.map((day) => byDay.get(day)!)];
+  // The doors hang scattered (DOOR_ORDER), but the list is in date order, so screen readers and the keyboard go
+  // December 1, 2, 3…; CSS `order` puts each door in its scattered place (persona pass 2026-11-30).
+  const hungAt = new Map([ADVENT_DAYS, ...DOOR_ORDER].map((day, index) => [day, index]));
+  const byDate = [...byDay.values()].sort((a, b) => a.day - b.day);
 
   function open(event: MouseEvent<HTMLAnchorElement>, door: AdventDoor<AdventPuzzle>, href: string) {
     setNote(null);
@@ -153,8 +156,8 @@ function DoorGrid({ doors, art }: { doors: AdventDoor<AdventPuzzle>[]; art: Reco
   return (
     <div className="flex flex-col gap-3">
       <ul aria-label="Doors" className="grid grid-flow-dense grid-cols-5 gap-2 sm:grid-cols-7 sm:gap-3">
-        {hung.map((door) => (
-          <li key={door.day} className={cn("min-w-0", door.day === ADVENT_DAYS ? BIG_DOOR : "aspect-square")}>
+        {byDate.map((door) => (
+          <li key={door.day} style={{ order: hungAt.get(door.day) }} className={cn("min-w-0", door.day === ADVENT_DAYS ? BIG_DOOR : "aspect-square")}>
             <Door
               door={door}
               art={art[door.day]}

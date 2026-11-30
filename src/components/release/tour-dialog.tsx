@@ -1,11 +1,11 @@
 "use client";
 
 /**
- * A short tour of Gospel Labs: one step per study mode, then privacy. Offered
+ * A short tour of Gospel Labs: the daily puzzle, one step per way to study, then privacy. Offered
  * to new learners from the welcome line (with a last step to choose a look),
  * to returning learners after a major update, and any time from Settings › About.
  */
-import { BookOpenText, Compass, HandHeart, NotebookPen, Palette, ShieldCheck, Sunrise, type LucideIcon } from "lucide-react";
+import { BookOpenText, Compass, NotebookPen, Palette, Puzzle, ShieldCheck, Sunrise, type LucideIcon } from "lucide-react";
 import { useState } from "react";
 import { LookChoice } from "@/components/settings/theme-selector";
 import { Button } from "@/components/ui/button";
@@ -20,22 +20,22 @@ interface TourStep {
 
 export const TOUR_STEPS: readonly TourStep[] = [
   {
+    icon: Puzzle,
+    label: "Daily puzzle",
+    title: "A new puzzle every day",
+    text: "Solve today’s scripture puzzle at the top of Home. Everyone gets the same one.",
+  },
+  {
     icon: Compass,
-    label: "Investigate",
+    label: "Guided studies",
     title: "Start with a real question",
     text: "Take a question people really ask and search the scriptures for answers, one short activity at a time. Hints point you to the verses. Nothing is graded.",
   },
   {
     icon: BookOpenText,
-    label: "Scripture Explorer",
+    label: "More ways in",
     title: "Read closely",
-    text: "Explore a short passage: highlight the words that stand out, see its themes and key words, and compare related scriptures.",
-  },
-  {
-    icon: HandHeart,
-    label: "Character of Christ",
-    title: "Come to know His character",
-    text: "Study attributes of the Savior through scripture, words to know, and accounts from His life.",
+    text: "Highlight a short passage and compare related scriptures in Scripture Explorer, or study the Savior’s attributes in Character of Christ.",
   },
   {
     icon: Sunrise,
@@ -53,7 +53,7 @@ export const TOUR_STEPS: readonly TourStep[] = [
     icon: ShieldCheck,
     label: "Private by design",
     title: "Your study stays with you",
-    text: "There’s no account, tracking, or AI. Everything is saved in this browser on this device, so back it up now and then in Settings. Found a problem? Report it from Settings › Send feedback.",
+    text: "There’s no account or tracking, and nothing you write is sent to an AI or a server. Everything is saved in this browser on this device, so back it up now and then in Settings. Found a problem? Report it from Settings › Send feedback.",
   },
 ];
 

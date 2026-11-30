@@ -24,7 +24,7 @@ async function finishToday(page: Page) {
   await page.goto("/daily");
   await main(page).getByRole("button", { name: "Show me the answer" }).click();
   await main(page).getByRole("group", { name: "Show the answer?" }).getByRole("button", { name: "Show the answer" }).click();
-  await expect(main(page)).toContainText("Here’s the answer");
+  await expect(main(page)).toContainText("Answer shown");
 }
 
 test("on December 10: today's door is marked, past doors open, future doors are locked, played ones are done", async ({ page }) => {
@@ -36,6 +36,17 @@ test("on December 10: today's door is marked, past doors open, future doors are 
   await expect(main(page).getByRole("heading", { level: 1, name: "Advent calendar" })).toBeVisible();
   await expect(main(page).getByTestId("advent-progress")).toHaveText("Day 10 of 25");
   await expect(doors(page).locator("[data-door]")).toHaveCount(25);
+  // Read in date order, though they hang scattered: December 1 is first in the list and 25 last, while on screen
+  // door 1 isn't the top-left one.
+  const days = await doors(page).locator("[data-door]").evaluateAll((els) => els.map((el) => el.getAttribute("data-door")));
+  expect(days).toEqual(Array.from({ length: 25 }, (_, i) => String(i + 1)));
+  const firstIsTopLeft = await doors(page).getByRole("listitem").evaluateAll((els) => {
+    const boxes = els.map((el) => el.getBoundingClientRect());
+    const top = Math.min(...boxes.map((b) => b.top));
+    const left = Math.min(...boxes.filter((b) => Math.abs(b.top - top) < 1).map((b) => b.left));
+    return Math.abs(boxes[0].top - top) < 1 && Math.abs(boxes[0].left - left) < 1;
+  });
+  expect(firstIsTopLeft).toBe(false);
 
   await expect(door(page, 10)).toHaveAttribute("data-state", "today");
   await expect(door(page, 10)).toHaveAccessibleName(`December 10 Today: ${typeOn("2026-12-10")}`);

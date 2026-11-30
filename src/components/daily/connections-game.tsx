@@ -89,7 +89,7 @@ export function ConnectionsGame({ puzzle, onFinish, confirmReveal = false, onMov
             <h2 id="tiles-heading" className="text-heading text-fg">
               Find three groups of three
             </h2>
-            <MistakeMarks used={made} total={MAX_MISTAKES} label={`${made} of ${MAX_MISTAKES} mistakes`} />
+            <MistakeMarks used={made} total={MAX_MISTAKES} label={made === 0 ? `No mistakes yet, ${MAX_MISTAKES} allowed` : `${made} ${made === 1 ? "mistake" : "mistakes"} made, ${MAX_MISTAKES} allowed`} />
           </div>
           <ul aria-label="Tiles" className="grid grid-cols-3 gap-2">
             {tiles.map((tile) => {
@@ -114,7 +114,7 @@ export function ConnectionsGame({ puzzle, onFinish, confirmReveal = false, onMov
             })}
           </ul>
           <p className="text-sm text-muted">
-            {picked.length === 0 ? "Pick three that belong together." : `${picked.length} of 3 picked`}
+            {picked.length === 0 ? "Tap three, then Check." : `${picked.length} of 3 picked`}
           </p>
         </section>
       )}

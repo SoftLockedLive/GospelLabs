@@ -116,7 +116,7 @@ test("Groups of three: picks are pressed buttons, a near miss says so, groups op
   await openToday(page, puzzle!.date);
   await expect(page.getByRole("heading", { level: 1, name: "Groups of three" })).toBeVisible();
   await expect(tiles(page).getByRole("button")).toHaveCount(9);
-  await expect(main(page).getByRole("img", { name: "0 of 3 mistakes" })).toBeVisible();
+  await expect(main(page).getByRole("img", { name: "No mistakes yet, 3 allowed" })).toBeVisible();
 
   // Picking is shown with aria-pressed (and a check), and a tile can be unpicked.
   const tile = tiles(page).getByRole("button", { name: textOf(puzzle!, first.tileIds[0]), exact: true });
@@ -129,7 +129,7 @@ test("Groups of three: picks are pressed buttons, a near miss says so, groups op
   // Two of one group and one of another: a near miss.
   await pick(page, puzzle!, [first.tileIds[0], first.tileIds[1], second.tileIds[0]]);
   await expect(main(page)).toContainText("Not a group, but two of them go together. 2 mistakes left.");
-  await expect(main(page).getByRole("img", { name: "1 of 3 mistakes" })).toBeVisible();
+  await expect(main(page).getByRole("img", { name: "1 mistake made, 3 allowed" })).toBeVisible();
 
   await pick(page, puzzle!, first.tileIds);
   await expect(main(page)).toContainText(`Found: ${first.label}.`);
@@ -137,7 +137,7 @@ test("Groups of three: picks are pressed buttons, a near miss says so, groups op
   await expect(tiles(page).getByRole("button")).toHaveCount(6);
 
   await pick(page, puzzle!, second.tileIds);
-  await expect(main(page)).toContainText("You found it");
+  await expect(main(page)).toContainText("You found all three");
   await expect(main(page).getByText("1 mistake", { exact: true })).toBeVisible();
   for (const group of [first, second, third]) await expect(main(page).getByRole("region", { name: "The groups and their verses" })).toContainText(group.label);
   await expectNoScoring(page);
@@ -167,7 +167,7 @@ test("Groups of three in a pack: the third mistake shows the groups, from the ke
     await main(page).getByRole("button", { name: "Check", exact: true }).focus();
     await page.keyboard.press("Enter");
   }
-  await expect(main(page)).toContainText("Here’s the answer");
+  await expect(main(page)).toContainText("Answer shown");
   await expect(main(page).getByText("Answer shown after 3 mistakes", { exact: true })).toBeVisible();
   await expect(main(page).locator("#result-heading")).toBeFocused();
   // None was found, so every group says it was shown.

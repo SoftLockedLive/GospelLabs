@@ -6,7 +6,7 @@
   "title": "How did they know?",
   "question": "How did people know He was coming?",
   "hook": "Long before Bethlehem, people were watching for Him. Some even knew the night.",
-  "briefing": "Read each passage and mark what it says. Then put the evidence together and write the answer the verses support.",
+  "briefing": "Mark each passage, then write what the evidence shows.",
   "evidence": [
     {
       "id": "written-by-the-prophet",
@@ -15,7 +15,7 @@
       "activity": {
         "type": "compare",
         "id": "know-written",
-        "prompt": "Read Matthew 2:1–6. Mark each statement.",
+        "prompt": "Mark each statement.",
         "sourceIds": [
           "matthew-2-1-6"
         ],
@@ -54,7 +54,7 @@
       "activity": {
         "type": "compare",
         "id": "know-sign",
-        "prompt": "Read Helaman 14:2–5. Mark each statement.",
+        "prompt": "Mark each statement.",
         "sourceIds": [
           "helaman-14-2-5"
         ],
@@ -93,7 +93,7 @@
       "activity": {
         "type": "compare",
         "id": "know-fulfilled",
-        "prompt": "Read 3 Nephi 1:15–17. Mark each statement.",
+        "prompt": "Mark each statement.",
         "sourceIds": [
           "3-nephi-1-15-17"
         ],
@@ -132,7 +132,7 @@
       "activity": {
         "type": "compare",
         "id": "know-revealed",
-        "prompt": "Read Luke 2:25–30. Mark each statement.",
+        "prompt": "Mark each statement.",
         "sourceIds": [
           "luke-2-25-30"
         ],

@@ -28,13 +28,14 @@ const KINDS = Object.keys(STORES) as Kind[];
 /** The per-kind summary in Settings › Your data. */
 const savedData = (page: Page) => page.getByRole("list", { name: "Saved on this device" }).getByRole("listitem");
 
-const NOTHING_SAVED = ["0 research projects", "0 guided studies", "0 Discovery Cards", "0 Map connections", "0 explored passages and attributes", "0 journal entries", "0 daily puzzle results"];
+const NOTHING_SAVED = ["0 guided studies", "0 Discovery Cards", "0 Map connections", "0 explored passages and attributes", "0 journal entries", "0 daily puzzle results"];
 const FIXTURE_SAVED = ["1 research project", "1 guided study", "1 Discovery Card", "1 Map connection", "2 explored passages and attributes", "0 journal entries", "0 daily puzzle results"];
 
 /** Opens Settings and waits until the app has opened (and upgraded) its database. */
 async function openSettings(page: Page) {
   await page.goto("/settings/data");
-  await expect(savedData(page)).toHaveCount(7);
+  // Six kinds, plus research projects only when some are left from before 4.2.
+  await expect(savedData(page).filter({ hasText: /guided stud/ })).toHaveCount(1);
 }
 
 /** Writes records straight into one of the app's IndexedDB stores, exactly as given. */
@@ -204,7 +205,7 @@ test("replacing with a 1.1 backup lists the study data it will delete first", as
   await dialog.getByRole("checkbox", { name: /I understand/ }).check();
   await dialog.getByRole("button", { name: "Replace all data" }).click();
   await expect(page.getByText("Replaced your data with 1 research project from the backup.")).toBeVisible();
-  await expect(savedData(page)).toHaveText(["1 research project", ...NOTHING_SAVED.slice(1)]);
+  await expect(savedData(page)).toHaveText(["1 research project", ...NOTHING_SAVED]);
   for (const kind of KINDS) expect(await getAllRaw(page, STORES[kind])).toEqual([]);
 });
 

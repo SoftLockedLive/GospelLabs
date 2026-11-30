@@ -25,9 +25,9 @@ async function readStorageInfo(): Promise<StorageInfo | null> {
 }
 
 /**
- * How many records of each kind are saved on this device: research
- * investigations and every kind of study data. Counts include damaged
- * records, since deleting everything removes them too.
+ * How many records of each kind are saved on this device: every kind of study data, and research projects
+ * only where some are left from before My research was retired (4.2), since they're still in backups.
+ * Counts include damaged records, since deleting everything removes them too.
  */
 export function SavedDataSummary({ counts }: { counts: DataCounts }) {
   const headingId = useId();
@@ -37,7 +37,7 @@ export function SavedDataSummary({ counts }: { counts: DataCounts }) {
         Saved on this device
       </p>
       <ul aria-labelledby={headingId} className="mt-2 grid grid-cols-1 gap-x-6 gap-y-1 text-sm text-muted sm:grid-cols-2">
-        {DATA_KINDS.map((kind) => (
+        {DATA_KINDS.filter((kind) => kind !== "investigations" || counts[kind] > 0).map((kind) => (
           <li key={kind}>
             <span className="font-semibold tabular-nums text-fg">{counts[kind]}</span>{" "}
             {counts[kind] === 1 ? DATA_KIND_LABELS[kind].one : DATA_KIND_LABELS[kind].many}

@@ -67,14 +67,18 @@ export function ResultView({ puzzle, detail, number, mode, today, results, hasPu
   return (
     <div className="flex flex-col gap-8">
       <section aria-labelledby="result-heading" className="flex flex-col gap-4">
-        <p className="kicker text-muted">{mode === "practice" ? "Practice" : solved ? "You found it" : "Here’s the answer"}</p>
+        {/* Revealed: no kicker, since the marks below already say "Answer shown…" (persona pass 2026-11-30). Groups of
+            three say it in the heading instead. */}
+        {(mode === "practice" || (solved && puzzle.type !== "connections")) && (
+          <p className="kicker text-muted">{mode === "practice" ? "Practice" : "You found it"}</p>
+        )}
         <h2 id="result-heading" ref={heading} tabIndex={-1} className="motion-success outline-none font-serif text-[2.25rem] leading-[2.625rem] font-medium tracking-[-0.01em] text-balance text-fg">
           {puzzle.type === "verse-wordle" ? (
             <span className="uppercase tracking-wide">{puzzle.answer.word}</span>
           ) : puzzle.type === "verse-detective" ? (
             `“${answerPhrase(puzzle).phrase}”`
           ) : puzzle.type === "connections" ? (
-            "The three groups"
+            solved ? "You found all three" : "The three groups"
           ) : (
             answer
           )}
@@ -198,9 +202,9 @@ function StreakHero({ results, today, hasPuzzle }: { results: readonly DailyResu
   if (days === 0) return <StreakLine results={results} today={today} hasPuzzle={hasPuzzle} />;
   return (
     <div data-daily-streak className="flex flex-wrap items-center gap-x-6 gap-y-3">
-      <p className="flex items-baseline gap-2 text-fg">
-        <span className="font-serif text-[2.5rem] leading-none font-medium tabular-nums">{days}</span>{" "}
-        <span className="text-base font-semibold">day streak</span>
+      <p className="flex items-baseline gap-0.5 text-fg">
+        <span className="font-serif text-[2.5rem] leading-none font-medium tabular-nums">{days}</span>
+        <span className="text-base font-semibold">-day streak</span>
       </p>
       <WeekLights results={results} today={today} hasPuzzle={hasPuzzle} />
     </div>

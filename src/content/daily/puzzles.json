@@ -236,8 +236,8 @@
       "answer": {
         "phraseId": "mother"
       },
-      "context": "King Benjamin gathered his people at the temple near the end of his life. He shared what an angel had told him about the Savior.",
-      "explanation": "Long before Jesus was born, an angel told King Benjamin what the Savior would be called, and even His mother’s name.",
+      "context": "King Benjamin gathered his people at the temple near the end of his life.",
+      "explanation": "Long before Jesus was born, an angel had told him what the Savior would be called, and even His mother’s name.",
       "references": [
         "daily-mosiah-3-7-8"
       ],
@@ -514,7 +514,7 @@
           }
         ]
       },
-      "context": "Isaiah wrote in the Old Testament. Samuel the Lamanite taught in the Book of Mormon, five years before the Savior was born.",
+      "context": "Isaiah wrote in the Old Testament. In the Book of Mormon, Samuel the Lamanite taught, five years before the Savior was born.",
       "explanation": "Prophets on both sides of the world knew He was coming. Isaiah gave Him names. Samuel told the signs to watch for.",
       "references": [
         "daily-isa-9-6",

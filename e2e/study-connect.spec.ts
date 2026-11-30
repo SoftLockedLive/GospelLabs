@@ -181,8 +181,8 @@ test("a moment shows the phrases, witness and questions its session names, with 
 
   // The first phrase to stay with is focused; every phrase and question the moment shows is there.
   // (A phrase can also be marked in the passage, so look in the phrase sections.)
-  const staying = article.getByRole("region", { name: "A phrase to stay with" });
-  await expect(staying).toHaveCount(moment.reflections.length);
+  const staying = article.getByRole("region", { name: moment.reflections.length === 1 ? "A phrase to stay with" : "Phrases to stay with" });
+  await expect(staying).toHaveCount(1);
   await expect(staying.getByText(moment.reflection!.phrase, { exact: true })).toBeFocused();
   for (const reflection of moment.reflections) {
     await expect(staying.getByText(reflection.phrase, { exact: true })).toBeVisible();

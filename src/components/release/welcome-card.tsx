@@ -5,18 +5,26 @@
  * one line with "Take a tour" (audit 2026-11-30: it was a card with a theme picker between the puzzle and
  * Connect). The choice of look is the tour's last step, and is always in Settings › Appearance.
  * Returning learners never see it; they get What's new instead (see whats-new.tsx, which decides who is new).
+ * It also steps aside, without being dismissed, once this device has any daily puzzle result or guided-study
+ * progress (persona pass 2026-11-30: a day-10 learner who never tapped × still had it).
  */
 import { X } from "lucide-react";
 import { useState, useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/button";
 import { readWelcome, setWelcome, subscribeToReleaseState } from "@/lib/release-state";
+import { useDailyResults, useStudyProgressList } from "@/persistence/study-hooks";
 import { TourDialog } from "./tour-dialog";
 
 export function WelcomeCard() {
   const welcome = useSyncExternalStore(subscribeToReleaseState, readWelcome, () => null);
   const [tour, setTour] = useState(false);
+  const daily = useDailyResults();
+  const progress = useStudyProgressList();
+  // Shown only once both are known to be empty, so it never flashes up for someone returning.
+  const started =
+    daily.status !== "ready" || progress.status !== "ready" || daily.value.records.length > 0 || progress.value.records.length > 0;
 
-  if (welcome !== "pending") return null;
+  if (welcome !== "pending" || started) return null;
 
   const done = () => {
     setWelcome("done");

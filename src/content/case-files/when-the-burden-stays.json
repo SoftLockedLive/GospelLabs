@@ -6,7 +6,7 @@
   "title": "When the burden stays",
   "question": "When we ask God to take a hard thing away, what does He do?",
   "hook": "Alma’s people, Paul, and the Savior Himself each asked for relief. Look at what happened.",
-  "briefing": "Read each passage and mark what it says. Then put the evidence together and write the answer the verses support.",
+  "briefing": "Mark each passage, then write what the evidence shows.",
   "evidence": [
     {
       "id": "burdens-made-light",
@@ -15,7 +15,7 @@
       "activity": {
         "type": "compare",
         "id": "burden-light",
-        "prompt": "Read Mosiah 24:12–15. Mark each statement.",
+        "prompt": "Mark each statement.",
         "sourceIds": [
           "mosiah-24-12-15"
         ],
@@ -53,7 +53,7 @@
       "activity": {
         "type": "compare",
         "id": "burden-delivered",
-        "prompt": "Read Mosiah 24:16–17. Mark each statement.",
+        "prompt": "Mark each statement.",
         "sourceIds": [
           "mosiah-24-16-17"
         ],
@@ -91,7 +91,7 @@
       "activity": {
         "type": "compare",
         "id": "burden-thorn",
-        "prompt": "Read 2 Corinthians 12:7–10. Mark each statement.",
+        "prompt": "Mark each statement.",
         "sourceIds": [
           "2-corinthians-12-7-10"
         ],
@@ -130,7 +130,7 @@
       "activity": {
         "type": "compare",
         "id": "burden-gethsemane",
-        "prompt": "Read Luke 22:39–44. Mark each statement.",
+        "prompt": "Mark each statement.",
         "sourceIds": [
           "luke-22-39-44"
         ],

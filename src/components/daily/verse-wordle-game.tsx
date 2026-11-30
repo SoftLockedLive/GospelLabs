@@ -84,7 +84,7 @@ export function VerseWordleGame({ puzzle, onFinish, confirmReveal = false, onMov
     setSaid(`${describeMarks(result.state.guesses[result.state.guesses.length - 1], result.marks)}.`);
     if (result.correct) setMessage("You found it.");
     else if (result.state.outcome) setMessage("That was the last guess.");
-    else setMessage(left - 1 === 1 ? "Not yet. Another verse is open, and one guess is left." : "Not yet. Another verse is open.");
+    else setMessage(left - 1 === 1 ? "Not yet. Here’s the next verse to help, and one guess is left." : "Not yet. Here’s the next verse to help.");
     if (result.state.outcome) finish(result.state);
   }, [finish, left, onMove, puzzle, state, typed]);
 

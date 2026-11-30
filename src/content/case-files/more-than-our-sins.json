@@ -6,7 +6,7 @@
   "title": "More than our sins",
   "question": "Why did Jesus take on our pains, and not just our sins?",
   "hook": "Alma says He took upon Him pains, sicknesses, and infirmities too. Why would He?",
-  "briefing": "Read each passage and mark what it says. Then put the evidence together and write the answer the verses support.",
+  "briefing": "Mark each passage, then write what the evidence shows.",
   "evidence": [
     {
       "id": "alma-7",
@@ -15,7 +15,7 @@
       "activity": {
         "type": "compare",
         "id": "pains-alma",
-        "prompt": "Read Alma 7:11–13. Mark each statement.",
+        "prompt": "Mark each statement.",
         "sourceIds": [
           "alma-7-11-13"
         ],
@@ -60,7 +60,7 @@
       "activity": {
         "type": "compare",
         "id": "pains-isaiah",
-        "prompt": "Read Isaiah 53:3–5. Mark each statement.",
+        "prompt": "Mark each statement.",
         "sourceIds": [
           "isaiah-53-3-5"
         ],
@@ -98,7 +98,7 @@
       "activity": {
         "type": "compare",
         "id": "pains-hebrews-2",
-        "prompt": "Read Hebrews 2:17–18. Mark each statement.",
+        "prompt": "Mark each statement.",
         "sourceIds": [
           "hebrews-2-17-18"
         ],
@@ -136,7 +136,7 @@
       "activity": {
         "type": "compare",
         "id": "pains-hebrews-4",
-        "prompt": "Read Hebrews 4:14–16. Mark each statement.",
+        "prompt": "Mark each statement.",
         "sourceIds": [
           "hebrews-4-14-16"
         ],

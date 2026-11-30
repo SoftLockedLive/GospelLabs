@@ -82,7 +82,7 @@ test("Who am I?: clues open one at a time, a wrong guess opens the next, and the
   await expect(main(page)).toContainText(puzzle.reflection!);
   await expect(main(page).getByRole("link", { name: /Jesus Wept/ })).toHaveAttribute("href", "/connect?session=jesus-wept");
   // The win: the streak as a big number, with this week (Sunday to Saturday) as lights under day letters.
-  await expect(main(page).locator("[data-daily-streak] p").first()).toHaveText("1 day streak");
+  await expect(main(page).locator("[data-daily-streak] p").first()).toHaveText("1-day streak");
   await expect(main(page).getByRole("img", { name: "Played 1 day this week" })).toBeVisible();
   await expectNoScoring(page);
   // The next step comes right under the answer, before the verses.
@@ -129,7 +129,7 @@ test("Missing word: marks every letter with a shape and words, opens a verse per
   await page.keyboard.type("stair");
   await page.keyboard.press("Enter");
   // On screen, a short line; screen readers also hear the marks, in a few words (the tiles show them on screen).
-  await expect(main(page).getByText("Not yet. Another verse is open.", { exact: true })).toBeVisible();
+  await expect(main(page).getByText("Not yet. Here’s the next verse to help.", { exact: true })).toBeVisible();
   await expect(main(page).getByText("S no, T elsewhere, A no, I elsewhere, R no.")).toHaveClass(/sr-only/);
   // Only the rows used and the one being typed are drawn, so the keyboard stays on a phone's screen.
   await expect(main(page).getByRole("list", { name: "Your guesses" }).getByRole("listitem")).toHaveCount(2);
@@ -273,7 +273,7 @@ test("on today's puzzle, Show me the answer asks once more before ending it", as
 
   await main(page).getByRole("button", { name: "Show me the answer" }).click();
   await main(page).getByRole("group", { name: "Show the answer?" }).getByRole("button", { name: "Show the answer" }).click();
-  await expect(main(page)).toContainText("Here’s the answer");
+  await expect(main(page)).toContainText("Answer shown");
   await expectStored<DailyResult>(page, "dailyResults", (records) => records[0]?.outcome === "revealed");
 });
 

@@ -46,7 +46,7 @@ test("a 1.0 backup imports, and every 1.1 field survives export and import", asy
   await deleteDialog.getByRole("button", { name: "Delete everything" }).click();
   await expect(
     page.getByRole("list", { name: "Saved on this device" }).getByRole("listitem").first(),
-  ).toHaveText("0 research projects");
+  ).toHaveText("0 guided studies");
   await importBackup(page, testInfo.outputPath("first.json"));
   const second = await exportBackup(page, testInfo.outputPath("second.json"));
   expect(byId(second.investigations)).toEqual(byId(first.investigations));

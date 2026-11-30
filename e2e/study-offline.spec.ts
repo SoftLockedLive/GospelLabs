@@ -140,7 +140,7 @@ test("a full study session makes no requests to any other site, and nothing is l
   await page.goto("/connect");
   await page.getByRole("button", { name: "Continue", exact: true }).click();
   await page.goto("/settings/privacy");
-  await expect(page.getByText("No AI.", { exact: false })).toBeVisible();
+  await expect(page.getByText("Nothing you write is sent to an AI or a server.")).toBeVisible();
 
   context.off("request", record);
   expect(requests.length).toBeGreaterThan(10);

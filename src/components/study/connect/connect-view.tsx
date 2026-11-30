@@ -113,7 +113,7 @@ export function ConnectView({ sessions, sources }: ConnectViewProps) {
         <>
           <FormatPicker value={lane ?? session.format} today={today} onChange={chooseLane} available={available} series={series} />
           <p aria-live="polite" className="sr-only">
-            {chosen ? `Now showing ${session.title}.` : ""}
+            {chosen ? `Now showing ${session.title}${/[.!?…][”’"]?$/.test(session.title) ? "" : "."}` : ""}
           </p>
           <ConnectSessionView
             key={session.id}

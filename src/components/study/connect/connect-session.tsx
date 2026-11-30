@@ -138,14 +138,16 @@ export function ConnectSessionView({
 
       {reflecting && (
         <div className="motion-reveal">
-          {source &&
-            moment.reflections.map((reflection, index) => (
-              <section key={`${reflection.verse}-${reflection.phrase}`} aria-labelledby={`${reflectionId}-heading-${index}`}>
+          {source && moment.reflections.length > 0 && (
+            <section aria-labelledby={`${reflectionId}-heading`}>
+              {/* One region for every phrase (persona pass 2026-11-30: VoiceOver heard four regions with one name). */}
+              <h3 id={`${reflectionId}-heading`} className="sr-only">
+                {moment.reflections.length === 1 ? "A phrase to stay with" : "Phrases to stay with"}
+              </h3>
+              {moment.reflections.map((reflection, index) => (
+              <div key={`${reflection.verse}-${reflection.phrase}`}>
                 <Rest />
                 <div className="text-center">
-                  <h3 id={`${reflectionId}-heading-${index}`} className="sr-only">
-                    A phrase to stay with
-                  </h3>
                   {/* A one-verse passage needs no reference on the phrase. */}
                   {(source.verses?.length ?? 0) > 1 && (
                     <p className="mb-3 scripture-caps text-sacred-accent">{verseReference(source.label, reflection.verse)}</p>
@@ -159,8 +161,10 @@ export function ConnectSessionView({
                   </p>
                   <p className="mx-auto mt-4 max-w-sm font-serif text-lg leading-relaxed text-pretty text-sacred-muted italic">{reflection.prompt}</p>
                 </div>
-              </section>
-            ))}
+              </div>
+              ))}
+            </section>
+          )}
 
           {moment.witness && witness && (
             <>
@@ -239,8 +243,7 @@ export function ConnectSessionView({
 
           <Rest />
           <footer className="text-center">
-            <p className="font-serif text-lg text-pretty text-sacred-muted">Carry these verses with you today.</p>
-            <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <div className="flex flex-wrap justify-center gap-3">
               <ButtonLink href="/" variant="secondary" size="lg">
                 Close<span className="sr-only"> and return Home</span>
               </ButtonLink>
@@ -279,6 +282,7 @@ function GoDeeper({
 }) {
   const { notices, insights, phrases, questions } = moment.deeper;
   const multiVerse = (source?.verses?.length ?? 0) > 1;
+  const othersShown = insights.length > 0 || notices.length > 0 || (phrases.length > 0 && !!source) || (!!moment.deeper.witness && !!witness);
   return (
     <div className="flex flex-col gap-10 pt-6 text-left">
       {(insights.length > 0 || notices.length > 0) && (
@@ -355,11 +359,14 @@ function GoDeeper({
       {moment.deeper.witness && witness && <AnotherWitness id={`${session.id}-witness`} note={moment.deeper.witness.note} source={witness} />}
 
       {questions.length > 0 && (
-        <section aria-labelledby={`${session.id}-more-ponder`}>
-          <h3 id={`${session.id}-more-ponder`} className="text-center font-serif text-xl font-medium">
-            More to ponder
-          </h3>
-          <ul className="mt-6 flex flex-col gap-5">
+        <section aria-labelledby={othersShown ? `${session.id}-more-ponder` : undefined}>
+          {/* Only a heading when Go deeper holds more than these questions; alone, "Go deeper" already says it. */}
+          {othersShown && (
+            <h3 id={`${session.id}-more-ponder`} className="mb-6 text-center font-serif text-xl font-medium">
+              More to ponder
+            </h3>
+          )}
+          <ul className="flex flex-col gap-5">
             {questions.map((question) => (
               <li key={question} className="text-center font-serif text-lg leading-relaxed text-pretty italic">
                 {question}
