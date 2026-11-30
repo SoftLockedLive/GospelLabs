@@ -2,9 +2,9 @@
 
 /**
  * The top of Home (4.5): today's puzzle, big, with Home's one primary button (Play, or "Continue · 2 guesses"
- * when it's half played, 4.6). Once it's done, that button
- * becomes "Keep playing" (the first pack puzzle not yet solved), and "More puzzles" lists a few of them; with no
- * new puzzle today the list shows too. From December 1 to January 6 the card wears a small star in the warm
+ * when it's half played, 4.6). Once it's done, the card is a quiet "done" line and "More puzzles" lists a few pack
+ * puzzles not yet solved (no button of its own: it would open the first row); with no new puzzle today the list
+ * shows too. From December 1 to January 6 the card wears a small star in the warm
  * `season` colour; nothing moves, so it's the same with reduced motion.
  */
 import { ArrowRight, Check, ChevronRight, Puzzle, Star } from "lucide-react";
@@ -13,7 +13,7 @@ import type { DailyHomeContent } from "@/components/daily/daily-home-card";
 import { StreakLine, streakWords } from "@/components/daily/streak";
 import { useToday } from "@/components/daily/use-today";
 import { PuzzleTypeMark } from "@/components/daily/puzzle-type";
-import { ButtonLink, buttonClasses } from "@/components/ui/button";
+import { buttonClasses } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { daysBetween, localDateKey } from "@/domain/daily/date";
 import { dailyDraftId, draftProgressWords } from "@/domain/daily/drafts";
@@ -96,12 +96,6 @@ export function TodayPuzzle({ content, packs }: { content: DailyHomeContent; pac
             {season && <SeasonStar />}
           </p>
           {streak && <span className="block">{streak}</span>}
-          {more[0] && (
-            <ButtonLink href={puzzlesHref({ pack: more[0].pack.id, puzzle: more[0].puzzle.id })} size="lg" className="mt-4 w-full border-b-4 border-accent-strong">
-              Keep playing
-              <ArrowRight aria-hidden />
-            </ButtonLink>
-          )}
           <span className="mt-1 flex flex-wrap gap-x-5">
             <Link href={dailyHref()} className="inline-flex min-h-11 items-center text-sm font-semibold text-accent hover:text-accent-strong">
               See it again
@@ -147,7 +141,7 @@ function PuzzleSkeleton() {
   );
 }
 
-/** Pack puzzles not yet solved (the first is the one "Keep playing" opens). */
+/** Pack puzzles not yet solved, started packs first. */
 function MorePuzzles({ items }: { items: readonly KeepPlayingItem[] }) {
   if (items.length === 0) return null;
   return (

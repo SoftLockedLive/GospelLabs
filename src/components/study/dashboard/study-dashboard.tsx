@@ -25,8 +25,8 @@ const SUGGESTION_COUNT = 3;
 
 /**
  * Home (4.5: puzzles first). Content summaries come from the page; everything personal (progress, discoveries,
- * the name) is read live from this device. The greeting, today's puzzle, big, and once it's done "Keep playing"
- * (one primary button, then more pack puzzles); then today's Connect moment, the current study and Recommended (smaller), recent
+ * the name) is read live from this device. The greeting, today's puzzle, big (one primary button), and once it's done
+ * more pack puzzles; then today's Connect moment, the current study and Recommended (smaller), recent
  * discoveries (once there are any), and what's new. Every other way to study is on the Study tab.
  */
 export function StudyDashboard({ content }: { content: DashboardContent }) {
