@@ -1,7 +1,7 @@
 /**
  * The little git the hosted editor needs: which branch it is on, the last commit, whether the working tree is
- * clean, and committing the one file a save changed. Runs the git binary (node:child_process), never pushes.
- * Local mode never calls any of this.
+ * clean, and committing the one file a save changed; and, for both modes, reading files as they were at the
+ * commit that is live (deployed.ts). Runs the git binary with execFile (never a shell), never pushes.
  */
 import { execFile } from "node:child_process";
 
@@ -73,4 +73,36 @@ export async function commitFiles(root: string, files: string[], message: string
 /** Puts `files` back to what the last commit has (index and working tree). */
 export async function restoreFiles(root: string, files: string[]): Promise<void> {
   await git(root, ["restore", "--source=HEAD", "--staged", "--worktree", "--", ...files]);
+}
+
+/**
+ * The full hash of `ref` when it names a commit in HEAD's history, else null. `ref` must be a plain hex hash
+ * (4 to 40 characters), so nothing from outside can reach git as an option or a revision expression.
+ */
+export async function commitInHistory(root: string, ref: string): Promise<string | null> {
+  if (!/^[0-9a-f]{4,40}$/i.test(ref)) return null;
+  const full = (await git(root, ["rev-parse", "--verify", "--quiet", "--end-of-options", `${ref}^{commit}`]).catch(() => "")).trim();
+  if (!/^[0-9a-f]{40,64}$/.test(full)) return null;
+  const inHistory = await git(root, ["merge-base", "--is-ancestor", full, "HEAD"]).then(
+    () => true,
+    () => false,
+  );
+  return inHistory ? full : null;
+}
+
+/** Files under `paths` that differ between `commit` and the working tree (tracked files; untracked ones aren't listed). */
+export async function filesChangedSince(root: string, commit: string, paths: string[]): Promise<Set<string>> {
+  const out = await git(root, ["diff", "--name-only", "-z", "--no-renames", commit, "--", ...paths]);
+  return new Set(out.split("\0").filter(Boolean));
+}
+
+/** Every file under `paths` at `commit`. */
+export async function filesAt(root: string, commit: string, paths: string[]): Promise<Set<string>> {
+  const out = await git(root, ["ls-tree", "-r", "-z", "--name-only", commit, "--", ...paths]);
+  return new Set(out.split("\0").filter(Boolean));
+}
+
+/** A file's text at `commit`, or null when it didn't exist there. */
+export async function fileAt(root: string, commit: string, file: string): Promise<string | null> {
+  return git(root, ["show", `${commit}:${file}`]).catch(() => null);
 }

@@ -4,6 +4,7 @@
  *
  *   npm run editor                      # http://127.0.0.1:4100
  *   npm run editor -- --port 4200 --app http://localhost:3000
+ *   npm run editor -- --live-url https://gospellabs-test.softlockedlive.com/version.json
  *
  * Local only by default: it listens on 127.0.0.1, answers only requests addressed to that host, and is not
  * part of the app (nothing under src/ imports it, and `npm run build` checks out/ has none of it; see
@@ -40,15 +41,18 @@ const fail = (message) => {
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const env = process.env;
 const hosted = process.argv.includes("--hosted") || env.EDITOR_MODE === "hosted";
+// Both modes: the live app's /version.json, for which content is live (scripts/editor/deployed.ts).
+const liveUrl = String(arg("live-url", env.EDITOR_LIVE_URL || editor.DEFAULT_LIVE_URL)).trim();
+if (!/^https?:\/\/[^\s]+$/.test(liveUrl)) fail(`--live-url must be an http(s) URL (got "${liveUrl}")`);
 
 if (!hosted) {
   for (const flag of ["host", "listen", "branch"]) if (process.argv.includes(`--${flag}`)) fail(`--${flag} is for hosted mode only (add --hosted; see scripts/editor/HOSTING.md)`);
   const port = Number(arg("port", env.EDITOR_PORT ?? 4100));
   const appUrl = String(arg("app", env.EDITOR_APP_URL ?? "http://localhost:3000")).replace(/\/$/, "");
-  const server = createServer(editor.createEditorHandler({ mode: "local", root, port, appUrl }));
+  const server = createServer(editor.createEditorHandler({ mode: "local", root, port, appUrl, liveUrl }));
   server.listen(port, editor.LOCAL_HOST, () => {
     console.log(`Gospel Labs content editor: http://${editor.LOCAL_HOST}:${port}`);
-    console.log(`Preview links open ${appUrl} (start it with npm run dev). Ctrl+C to stop.`);
+    console.log(`Preview links open ${appUrl} (start it with npm run dev). Live content is checked against ${liveUrl}. Ctrl+C to stop.`);
   });
 } else {
   const options = {
@@ -59,6 +63,7 @@ if (!hosted) {
     appUrl: String(arg("app", env.EDITOR_APP_URL ?? editor.DEFAULT_HOSTED_APP_URL)).replace(/\/$/, ""),
     author: { name: env.EDITOR_GIT_NAME || editor.DEFAULT_AUTHOR.name, email: env.EDITOR_GIT_EMAIL || editor.DEFAULT_AUTHOR.email },
     branch: String(arg("branch", env.EDITOR_BRANCH || editor.DEFAULT_BRANCH)),
+    liveUrl,
   };
   let listen;
   try {
@@ -78,7 +83,7 @@ if (!hosted) {
   const where = listen.kind === "unix" ? `unix:${listen.path}` : `${listen.host}:${listen.port}`;
   console.log(`Gospel Labs content editor (hosted) for https://${options.host}, listening on ${where}`);
   console.log(`Signed-in users allowed: ${options.users.join(", ")}. Saves commit to "${options.branch}" as ${options.author.name} <${options.author.email}>; never pushes.`);
-  console.log(`Preview links open ${options.appUrl}. Only Caddy may reach ${where}.`);
+  console.log(`Preview links open ${options.appUrl}. Live content is checked against ${liveUrl}. Only Caddy may reach ${where}.`);
 
   // Clean exit: stop accepting, drop open connections, remove the socket file.
   const stop = () => {

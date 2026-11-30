@@ -7,90 +7,213 @@
 <meta name="robots" content="noindex">
 <title>Content editor · Gospel Labs</title>
 <style>
-  :root { --ink: #1b1f24; --muted: #4c555f; --line: #d9dde2; --soft: #f4f5f7; --accent: #1f4e8c; --ok: #1d6b3a; --bad: #a3261b; --draft: #7a4f00; color-scheme: light dark; }
-  @media (prefers-color-scheme: dark) { :root { --ink: #e7e9ec; --muted: #9aa3ad; --line: #353b42; --soft: #1e2227; --accent: #8fb6ee; --ok: #6cc58e; --bad: #f08a7e; --draft: #e0b45c; } body { background: #15181c; } }
+  /* Gospel Labs' look (DESIGN.md): Daylight when the device is light, Evening when it is dark. No web fonts. */
+  :root {
+    color-scheme: light;
+    --canvas: #ffffff; --surface: #ffffff; --raised: #f6f6f3; --sunken: #f3f3f0;
+    --line: #e3e3df; --line-strong: #94948f;
+    --fg: #1c1c1c; --muted: #4b4b4b; --subtle: #5e5e5e;
+    --accent: #1f4e9c; --accent-strong: #173b78; --accent-fg: #ffffff; --accent-soft: rgb(31 78 156 / 0.08);
+    --green: #0f6145; --green-soft: rgb(31 158 112 / 0.12);
+    --amber: #7a5108; --amber-soft: rgb(196 138 32 / 0.14);
+    --danger: #9a2d24; --danger-soft: rgb(180 56 45 / 0.1);
+    --elevation-1: 0 1px 2px rgb(28 28 28 / 0.06);
+    --elevation-2: 0 18px 44px -14px rgb(28 28 28 / 0.24), 0 2px 6px rgb(28 28 28 / 0.06);
+    --sans: "Source Sans 3", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --serif: Literata, ui-serif, Georgia, "Times New Roman", serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --canvas: #0e1124; --surface: #161a33; --raised: #1d2240; --sunken: #0b0d1d;
+      --line: rgb(180 186 230 / 0.13); --line-strong: rgb(180 186 230 / 0.5);
+      --fg: #eef0fa; --muted: #b2b7d4; --subtle: #979cc0;
+      --accent: #e8c46f; --accent-strong: #f2d690; --accent-fg: #191530; --accent-soft: rgb(232 196 111 / 0.13);
+      --green: #82d6ae; --green-soft: rgb(130 214 174 / 0.13);
+      --amber: #f3a774; --amber-soft: rgb(243 167 116 / 0.13);
+      --danger: #f59c9c; --danger-soft: rgb(245 156 156 / 0.13);
+      --elevation-1: 0 1px 0 0 rgb(255 255 255 / 0.03) inset, 0 1px 2px rgb(0 0 0 / 0.28);
+      --elevation-2: 0 1px 0 0 rgb(255 255 255 / 0.04) inset, 0 16px 40px -12px rgb(0 0 0 / 0.62);
+    }
+  }
   * { box-sizing: border-box; }
-  body { margin: 0; font: 15px/1.45 system-ui, sans-serif; color: var(--ink); background: #fff; }
-  main { max-width: 1000px; margin: 0 auto; padding: 16px; }
-  h1 { font-size: 18px; margin: 4px 0 12px; }
-  .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
-  .bar .views button[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
-  @media (prefers-color-scheme: dark) { .bar .views button[aria-pressed="true"] { color: #15181c; } }
-  button, select, input[type=search] { font: inherit; padding: 5px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--soft); color: var(--ink); }
-  button { cursor: pointer; }
-  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-  @media (prefers-color-scheme: dark) { button.primary { color: #15181c; } }
-  button:disabled { opacity: .55; cursor: default; }
-  input[type=search] { flex: 1 1 180px; min-width: 0; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { margin: 0; font: 16px/1.5 var(--sans); color: var(--fg); background: var(--canvas); -webkit-tap-highlight-color: transparent; }
+  ::selection { background: var(--accent-soft); color: var(--fg); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  [hidden] { display: none !important; }
+  main { max-width: 1040px; margin: 0 auto; padding: 24px 24px 64px; }
+
+  /* Header: the page's name, who is signed in where, and what's live. */
+  .top { padding-bottom: 16px; border-bottom: 1px solid var(--line); margin-bottom: 16px; }
+  .kicker { margin: 0; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--muted); }
+  h1 { margin: 2px 0 0; font: 500 28px/34px var(--serif); letter-spacing: -0.01em; }
+  .session { margin: 8px 0 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+  .session b { color: var(--fg); font-weight: 600; }
+  .live { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: var(--sunken); font-size: 15px; }
+  .live .build { font-weight: 600; }
+  .live .build code { font: inherit; font-weight: 400; color: var(--muted); }
+  .live .pending { color: var(--amber); font-weight: 600; }
+  .live .settled { color: var(--green); font-weight: 600; }
+  .live .why { flex-basis: 100%; font-size: 14px; color: var(--muted); }
+
+  /* Controls */
+  button, select, input[type=search] { font: inherit; font-size: 15px; min-height: 36px; border-radius: 8px; color: var(--fg); }
+  button { cursor: pointer; padding: 0 14px; border: 1px solid var(--line-strong); background: var(--surface); font-weight: 600; white-space: nowrap; }
+  button:hover { background: var(--raised); }
+  button:active { transform: translateY(1px); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+  button.primary:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
+  button:disabled { opacity: .6; cursor: default; transform: none; }
+  select, input[type=search] { padding: 0 10px; border: 1px solid var(--line-strong); background: var(--sunken); }
+  input[type=search]::placeholder { color: var(--subtle); opacity: 1; }
+  .link { color: var(--accent); font-weight: 600; text-decoration: none; padding: 6px 4px; border-radius: 8px; }
+  .link:hover { text-decoration: underline; }
+
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 12px; }
+  .segmented { display: inline-flex; padding: 3px; gap: 2px; border-radius: 10px; background: var(--sunken); border: 1px solid var(--line); }
+  .segmented button { border: 0; background: transparent; color: var(--muted); min-height: 32px; border-radius: 7px; }
+  .segmented button:hover { color: var(--fg); background: transparent; }
+  .segmented button[aria-pressed="true"] { background: var(--surface); color: var(--fg); box-shadow: var(--elevation-1); }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; flex: 1 1 420px; justify-content: flex-end; }
+  .filters input[type=search] { flex: 1 1 180px; min-width: 0; }
+  .toggle[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--fg); }
+  .toggle .check { margin-right: 6px; color: var(--accent); }
+  .toggle .check:empty { display: none; }
+  .count { color: var(--subtle); font-size: 14px; margin: 0 0 6px; }
+
+  /* The list: hairline rows, no boxes. */
   ul.items { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
   li.row { border-bottom: 1px solid var(--line); }
-  .head { display: flex; gap: 10px; align-items: center; padding: 8px 2px; flex-wrap: wrap; }
-  .head .title { flex: 1 1 260px; min-width: 0; }
-  .head .title b { font-weight: 600; }
-  .meta { color: var(--muted); font-size: 13px; }
-  .tag { font-size: 12px; padding: 1px 7px; border-radius: 10px; border: 1px solid var(--line); white-space: nowrap; }
-  .tag.ai-draft { color: var(--draft); border-color: currentColor; }
-  .tag.ceo-reviewed, .tag.leader-reviewed { color: var(--ok); border-color: currentColor; }
-  .actions { display: flex; gap: 6px; align-items: center; }
-  a { color: var(--accent); }
-  .editor { padding: 4px 2px 16px; }
-  .editor .tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; position: sticky; top: 0; background: inherit; padding: 8px 0; z-index: 1; }
-  body .editor .tools { background: #fff; }
-  @media (prefers-color-scheme: dark) { body .editor .tools { background: #15181c; } }
-  details { border: 1px solid var(--line); border-radius: 6px; margin: 6px 0; }
-  summary { cursor: pointer; padding: 6px 10px; font-weight: 600; }
-  .fields { padding: 4px 10px 10px; }
-  label.field { display: block; margin: 8px 0; }
-  label.field span { display: block; font-size: 12px; color: var(--muted); font-family: ui-monospace, monospace; }
-  textarea { width: 100%; font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: inherit; resize: vertical; overflow: hidden; }
-  textarea.scripture { font-family: Georgia, serif; }
-  textarea[readonly] { background: var(--soft); color: var(--muted); }
-  textarea.changed { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-  .errors { border: 1px solid var(--bad); color: var(--bad); border-radius: 6px; padding: 8px 12px; margin: 8px 0; white-space: pre-wrap; }
-  .errors ul { margin: 4px 0 0; padding-left: 18px; }
-  .notice { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--soft); padding: 8px 14px; border-radius: 6px; max-width: calc(100% - 32px); }
-  .empty { color: var(--muted); padding: 24px 2px; }
-  .lock { display: inline-flex; gap: 6px; align-items: center; }
-  .session { margin: -6px 0 12px; overflow-wrap: anywhere; }
-  /* Phones (hosted mode is used on one): bigger touch targets, no zoom on focus, rows stack. */
-  @media (max-width: 600px) {
-    main { padding: 12px; }
-    button, select, input[type=search] { min-height: 40px; font-size: 16px; }
-    textarea { font-size: 16px; }
-    .bar select, .bar input[type=search] { flex: 1 1 100%; }
-    .bar .views { display: flex; width: 100%; gap: 8px; }
-    .bar .views button { flex: 1 1 0; }
-    .head .title { flex-basis: 100%; }
+  .head { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 6px 16px; align-items: center; padding: 12px 4px; }
+  .title { min-width: 0; }
+  .title b { display: block; font-weight: 600; overflow-wrap: anywhere; }
+  .meta { color: var(--subtle); font-size: 14px; overflow-wrap: anywhere; }
+  .meta .when { color: var(--muted); font-weight: 600; }
+  .meta .when.due { color: var(--amber); }
+  .badges { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .tag { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; line-height: 18px; font-weight: 600; padding: 2px 9px; border-radius: 9999px; white-space: nowrap; color: var(--muted); background: var(--sunken); }
+  .tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex: none; }
+  .tag.ai-draft { color: var(--amber); background: var(--amber-soft); }
+  .tag.ceo-reviewed, .tag.leader-reviewed { color: var(--green); background: var(--green-soft); }
+  .tag.is-live { color: var(--muted); background: transparent; box-shadow: inset 0 0 0 1px var(--line); }
+  .tag.is-live::before { background: var(--green); }
+  .tag.not-live { color: var(--fg); background: transparent; box-shadow: inset 0 0 0 1px var(--line-strong); }
+  .tag.not-live::before { background: transparent; box-shadow: inset 0 0 0 2px var(--amber); }
+  .actions { display: flex; gap: 8px; align-items: center; justify-content: flex-end; }
+  .empty { color: var(--muted); padding: 32px 4px; text-align: center; }
+  .empty b { display: block; font: 500 20px/28px var(--serif); color: var(--fg); margin-bottom: 4px; }
+
+  /* The edit form */
+  .editor { padding: 0 4px 24px; }
+  .editor .tools { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; position: sticky; top: 0; z-index: 1; background: var(--canvas); padding: 10px 0; margin-bottom: 4px; border-bottom: 1px solid var(--line); }
+  .editor .tools .file { color: var(--subtle); font-size: 13px; overflow-wrap: anywhere; margin-left: auto; }
+  .lock { display: inline-flex; gap: 8px; align-items: center; font-size: 14px; color: var(--muted); }
+  .lock input { width: 18px; height: 18px; accent-color: var(--accent); margin: 0; }
+  details { border-bottom: 1px solid var(--line); }
+  details:last-child { border-bottom: 0; }
+  summary { cursor: pointer; padding: 12px 0; font-weight: 600; list-style-position: inside; }
+  summary .n { color: var(--subtle); font-weight: 400; }
+  .fields { padding: 0 0 12px; }
+  label.field { display: block; margin: 0 0 14px; }
+  label.field > span { display: block; margin-bottom: 4px; font-size: 14px; font-weight: 600; color: var(--muted); }
+  textarea { display: block; width: 100%; font: inherit; line-height: 1.55; padding: 8px 10px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--sunken); color: var(--fg); resize: vertical; overflow: hidden; }
+  textarea.scripture { font-family: var(--serif); font-size: 17px; line-height: 1.7; }
+  textarea[readonly] { background: transparent; border-style: dashed; color: var(--muted); }
+  textarea.changed { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); background: var(--surface); }
+  .loading { color: var(--muted); padding: 12px 0; }
+  .errors { border-radius: 8px; padding: 10px 14px; margin: 8px 0; color: var(--danger); background: var(--danger-soft); font-weight: 600; white-space: pre-wrap; }
+  .errors ul { margin: 4px 0 0; padding-left: 18px; font-weight: 400; color: var(--fg); }
+  .notice { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: var(--fg); color: var(--canvas); padding: 10px 16px; border-radius: 8px; max-width: calc(100% - 32px); box-shadow: var(--elevation-2); font-size: 15px; }
+
+  /* Phones (hosted mode is used on one): 44px touch targets, 16px text so focus doesn't zoom, rows stack. */
+  @media (max-width: 640px) {
+    main { padding: 16px 16px 48px; }
+    h1 { font-size: 24px; line-height: 30px; }
+    button, select, input[type=search] { min-height: 44px; font-size: 16px; }
+    .segmented { display: flex; width: 100%; }
+    .segmented button { flex: 1 1 0; min-height: 38px; }
+    .filters { flex-basis: 100%; justify-content: stretch; }
+    .filters select { flex: 1 1 calc(50% - 4px); min-width: 0; }
+    .filters input[type=search] { flex: 1 1 100%; }
+    .filters .toggle { flex: 1 1 calc(50% - 4px); padding: 0 8px; }
+    .head { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .badges, .actions { justify-content: flex-start; }
     .actions { flex-wrap: wrap; }
-    .actions a { padding: 8px 4px; }
-    .editor .tools { gap: 6px; }
-    .lock { flex: 1 1 100%; font-size: 14px; }
-    .lock input { width: 20px; height: 20px; }
-    .fields { padding: 4px 8px 8px; }
+    .actions .link { padding: 11px 8px; }
+    .editor .tools { gap: 8px; }
+    .editor .tools .primary { flex: 1 1 auto; }
+    .editor .tools select { flex: 1 1 auto; }
+    .editor .tools .file { margin-left: 0; flex-basis: 100%; }
+    .lock { flex: 1 1 100%; min-height: 44px; }
+    .lock input { width: 22px; height: 22px; }
+    textarea { font-size: 16px; }
   }
+  @media (prefers-reduced-motion: reduce) { button:active { transform: none; } }
 </style>
 </head>
 <body>
 <main>
-  <h1>Content editor</h1>
-  <p class="session meta" id="session" hidden></p>
-  <div class="bar">
-    <span class="views" role="group" aria-label="View">
+  <header class="top">
+    <p class="kicker">Gospel Labs</p>
+    <h1>Content editor</h1>
+    <p class="session" id="session" hidden></p>
+    <div class="live" id="live" role="status">Checking what's live…</div>
+  </header>
+  <div class="toolbar">
+    <div class="segmented" role="group" aria-label="View">
       <button type="button" id="view-queue" aria-pressed="true">Review queue</button>
       <button type="button" id="view-all" aria-pressed="false">All content</button>
-    </span>
-    <select id="type" aria-label="Type"><option value="">All types</option></select>
-    <select id="status" aria-label="Review status"><option value="">Any review status</option></select>
-    <input type="search" id="search" placeholder="Search titles" aria-label="Search titles">
+    </div>
+    <div class="filters">
+      <select id="type" aria-label="Type"><option value="">All types</option></select>
+      <select id="status" aria-label="Review status"><option value="">Any status</option></select>
+      <input type="search" id="search" placeholder="Search titles" aria-label="Search titles">
+      <button type="button" class="toggle" id="due" aria-pressed="false">Due this week</button>
+      <button type="button" class="toggle" id="not-live" aria-pressed="false" hidden>Not live yet</button>
+    </div>
   </div>
   <div id="load-error"></div>
+  <p class="count" id="count" aria-live="polite"></p>
   <ul class="items" id="items"></ul>
 </main>
 <div class="notice" id="notice" role="status" hidden></div>
 <script>
 "use strict";
 const $ = (id) => document.getElementById(id);
-const state = { config: null, items: [], view: "queue", open: new Map() };
+const state = { config: null, items: [], view: "queue", open: new Map(), live: null, notLive: new Set(), onlyNotLive: false, onlyDue: false };
+
+/** Dates are learners' local dates (YYYY-MM-DD), as daily puzzles open; "today" is this device's. */
+const localDate = (offset = 0) => {
+  const day = new Date();
+  day.setDate(day.getDate() + offset);
+  return `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, "0")}-${String(day.getDate()).padStart(2, "0")}`;
+};
+const shortDate = (date) => {
+  const [y, m, d] = date.split("-").map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+};
+/** Still an AI draft, and goes live today or in the six days after. */
+const isDue = (item) => item.reviewStatus === "ai-draft" && item.goLive != null && item.goLive >= localDate() && item.goLive <= localDate(6);
+/**
+ * The queue's order: dated items from today on, soonest first; then dated items already live (most recent
+ * first, since they're out unreviewed); then everything undated, in the usual order.
+ */
+function queueOrder(items) {
+  const today = localDate();
+  const rank = (item) => (item.goLive == null ? 2 : item.goLive >= today ? 0 : 1);
+  return items
+    .map((item, index) => ({ item, index }))
+    .sort((a, b) => {
+      const ra = rank(a.item), rb = rank(b.item);
+      if (ra !== rb) return ra - rb;
+      if (ra === 0) return a.item.goLive.localeCompare(b.item.goLive) || a.index - b.index;
+      if (ra === 1) return b.item.goLive.localeCompare(a.item.goLive) || a.index - b.index;
+      return a.index - b.index;
+    })
+    .map(({ item }) => item);
+}
 const STATUS_LABELS = { "ai-draft": "AI draft", "ceo-reviewed": "Reviewed", "leader-reviewed": "Leader reviewed" };
 const key = (item) => `${item.type}/${item.id}`;
 const el = (tag, props = {}, ...children) => {
@@ -106,6 +229,14 @@ function notice(text) {
   box.hidden = false;
   clearTimeout(noticeTimer);
   noticeTimer = setTimeout(() => (box.hidden = true), 3500);
+}
+
+/** "Live" or "Not live yet" for an item, once the live build is known; null until then. */
+function liveTag(item) {
+  if (!state.live?.known) return null;
+  return state.notLive.has(key(item))
+    ? el("span", { className: "tag not-live", textContent: "Not live yet", title: "Changed since the live build" })
+    : el("span", { className: "tag is-live", textContent: "Live", title: "Unchanged since the live build" });
 }
 
 function errorBox(errors) {
@@ -149,13 +280,23 @@ async function markReviewed(item, row) {
   }
   notice(`Marked reviewed: ${item.title}`);
   render();
+  loadLive();
 }
 
 function visibleItems() {
   const type = $("type").value;
   const status = state.view === "queue" ? "ai-draft" : $("status").value;
   const query = $("search").value.trim().toLowerCase();
-  return state.items.filter((item) => (!type || item.type === type) && (!status || item.reviewStatus === status) && (!query || `${item.title} ${item.id}`.toLowerCase().includes(query)));
+  const onlyNotLive = state.onlyNotLive && state.live?.known;
+  const shown = state.items.filter(
+    (item) =>
+      (!state.onlyDue || isDue(item)) &&
+      (!type || item.type === type) &&
+      (!status || item.reviewStatus === status) &&
+      (!onlyNotLive || state.notLive.has(key(item))) &&
+      (!query || `${item.title} ${item.id}`.toLowerCase().includes(query)),
+  );
+  return state.view === "queue" || state.onlyDue ? queueOrder(shown) : shown;
 }
 
 function render() {
@@ -164,18 +305,34 @@ function render() {
   $("view-queue").setAttribute("aria-pressed", String(state.view === "queue"));
   $("view-all").setAttribute("aria-pressed", String(state.view === "all"));
   $("status").hidden = state.view === "queue";
+  const known = Boolean(state.live?.known);
+  $("not-live").hidden = !known;
+  $("not-live").setAttribute("aria-pressed", String(state.onlyNotLive && known));
+  $("not-live").replaceChildren(el("span", { className: "check", textContent: state.onlyNotLive && known ? "✓" : "", ariaHidden: "true" }), `Not live yet (${state.notLive.size})`);
+  $("due").setAttribute("aria-pressed", String(state.onlyDue));
+  $("due").replaceChildren(el("span", { className: "check", textContent: state.onlyDue ? "✓" : "", ariaHidden: "true" }), `Due this week (${state.items.filter(isDue).length})`);
   const list = $("items");
   const items = visibleItems();
+  $("count").textContent = items.length ? `${items.length} ${items.length === 1 ? "item" : "items"}` : "";
   // Keep open editors (and their unsaved text) across re-renders.
   const keep = new Map([...list.children].map((row) => [row.dataset.key, row]));
   list.replaceChildren();
   if (!items.length) {
-    list.append(el("li", { className: "empty", textContent: state.view === "queue" ? "Nothing waiting: every item has been reviewed." : "No items match." }));
+    const filtered = $("type").value || $("search").value.trim() || (state.view === "all" && $("status").value) || (state.onlyNotLive && known) || state.onlyDue;
+    list.append(
+      filtered
+        ? el("li", { className: "empty" }, el("b", { textContent: "No items match" }), "Try another type, status, or search.")
+        : state.view === "queue"
+          ? el("li", { className: "empty" }, el("b", { textContent: "Nothing waiting" }), "Every item has been reviewed.")
+          : el("li", { className: "empty" }, el("b", { textContent: "No content yet" })),
+    );
     return;
   }
   for (const item of items) {
     const existing = keep.get(key(item));
     if (existing && state.open.has(key(item)) && existing.dataset.hash === item.hash) {
+      // An open editor keeps its text; only its live badges follow the latest check.
+      for (const slot of existing.querySelectorAll(".live-slot")) slot.replaceChildren(...[liveTag(item)].filter(Boolean));
       list.append(existing);
       continue;
     }
@@ -187,7 +344,11 @@ function renderRow(item) {
   const row = el("li", { className: "row" });
   row.dataset.key = key(item);
   row.dataset.hash = item.hash;
-  const title = el("div", { className: "title" }, el("b", { textContent: item.title }), " ", el("span", { className: "meta", textContent: `${item.typeLabel} · ${item.id}${item.status === "draft" ? " · hidden draft" : ""}` }));
+  const when = item.goLive
+    ? el("span", { className: `when${isDue(item) ? " due" : ""}`, title: item.goLive < localDate() ? `Went live ${item.goLive}` : `Goes live ${item.goLive}` }, [shortDate(item.goLive), item.kind].filter(Boolean).join(" · "))
+    : null;
+  const meta = el("span", { className: "meta" }, when, when ? " · " : null, `${item.typeLabel} · ${item.id}${item.status === "draft" ? " · hidden draft" : ""}`);
+  const title = el("div", { className: "title" }, el("b", { textContent: item.title }), meta);
   const actions = el("div", { className: "actions" });
   if (item.reviewStatus === "ai-draft") {
     const mark = el("button", { type: "button", className: "primary", textContent: "Mark reviewed" });
@@ -202,8 +363,9 @@ function renderRow(item) {
   edit.setAttribute("aria-expanded", String(state.open.has(key(item))));
   edit.onclick = () => toggleEditor(item, row, edit);
   actions.append(edit);
-  if (item.preview) actions.append(el("a", { href: state.config.appUrl + item.preview, target: "_blank", rel: "noreferrer", textContent: "Preview" }));
-  row.append(el("div", { className: "head" }, title, el("span", { className: `tag ${item.reviewStatus}`, textContent: STATUS_LABELS[item.reviewStatus] || item.reviewStatus }), actions), el("div", { className: "row-errors" }));
+  if (item.preview) actions.append(el("a", { className: "link", href: state.config.appUrl + item.preview, target: "_blank", rel: "noreferrer", textContent: "Preview" }));
+  const badges = el("div", { className: "badges" }, el("span", { className: `tag ${item.reviewStatus}`, textContent: STATUS_LABELS[item.reviewStatus] || item.reviewStatus }), el("span", { className: "live-slot" }, liveTag(item)));
+  row.append(el("div", { className: "head" }, title, badges, actions), el("div", { className: "row-errors" }));
   if (state.open.has(key(item))) openEditor(item, row);
   return row;
 }
@@ -231,7 +393,7 @@ function autosize(area) {
 }
 
 async function openEditor(item, row) {
-  const box = el("div", { className: "editor", textContent: "Loading…" });
+  const box = el("div", { className: "editor" }, el("p", { className: "loading", textContent: "Loading…" }));
   row.querySelector(".editor")?.remove();
   row.append(box);
   let detail;
@@ -272,7 +434,7 @@ async function openEditor(item, row) {
     }
     const onlyScripture = fields.every((field) => field.kind === "scripture");
     // Short groups with wording to read start open (a moment's phrases and questions); long ones and scripture start closed.
-    const details = el("details", { open: name === "basics" || (!onlyScripture && fields.length <= 12) }, el("summary", { textContent: `${name} (${fields.length})${onlyScripture ? " · scripture" : ""}` }), wrap);
+    const details = el("details", { open: name === "basics" || (!onlyScripture && fields.length <= 12) }, el("summary", {}, `${name} `, el("span", { className: "n", textContent: `${fields.length} ${fields.length === 1 ? "field" : "fields"}${onlyScripture ? " · scripture" : ""}` })), wrap);
     details.ontoggle = () => details.open && wrap.querySelectorAll("textarea").forEach(autosize);
     sections.push(details);
   }
@@ -302,6 +464,7 @@ async function openEditor(item, row) {
       } else notice(`Saved ${result.item.file}. Review it with git diff.`);
       state.open.set(key(item), true);
       render();
+      loadLive();
     } catch (error) {
       errors.replaceChildren(errorBox([error.message]));
     } finally {
@@ -316,7 +479,15 @@ async function openEditor(item, row) {
     }
   });
 
-  const tools = el("div", { className: "tools" }, saveButton, status, el("label", { className: "lock" }, unlock, "Unlock scripture (checked against the originals before saving)"), el("span", { className: "meta", textContent: detail.file }));
+  const tools = el(
+    "div",
+    { className: "tools" },
+    saveButton,
+    status,
+    el("span", { className: "live-slot" }, liveTag(item)),
+    el("label", { className: "lock" }, unlock, "Unlock scripture (checked against the originals before saving)"),
+    el("span", { className: "file", textContent: detail.file }),
+  );
   box.replaceChildren(tools, errors, ...sections);
   box.querySelectorAll("details[open] textarea").forEach(autosize);
   box.querySelector("textarea:not([readonly])")?.focus({ preventScroll: true });
@@ -326,9 +497,44 @@ async function openEditor(item, row) {
 function showSession() {
   const { hosted, user, branch, lastCommit } = state.config;
   if (!hosted) return;
-  const commit = lastCommit ? `last commit ${lastCommit.hash} “${lastCommit.subject}”` : "no commits yet";
-  $("session").textContent = `Signed in as ${user} · branch ${branch ?? "(detached)"} · ${commit}`;
+  const commit = lastCommit ? [`last commit ${lastCommit.hash} `, `“${lastCommit.subject}”`] : ["no commits yet"];
+  $("session").replaceChildren("Signed in as ", el("b", { textContent: user }), " · branch ", el("b", { textContent: branch ?? "(detached)" }), " · ", ...commit);
   $("session").hidden = false;
+}
+
+/** What's live: the public build, and how many items have changed since it (scripts/editor/deployed.ts). */
+function showLive() {
+  const live = state.live;
+  const box = $("live");
+  if (!live) return box.replaceChildren("Checking what's live…");
+  const build = live.live && el("span", { className: "build" }, `Live: ${live.live.release ?? "unknown release"}`, live.live.commit ? el("code", { textContent: ` (${live.live.commit})` }) : null);
+  if (!live.known) {
+    box.replaceChildren(build ?? el("span", { className: "build", textContent: "Live: not reachable" }), el("span", { textContent: "Live version unknown here" }), el("span", { className: "why", textContent: live.problem ? `Why: ${live.problem}.` : "" }));
+    return;
+  }
+  const n = live.notLive.length;
+  box.replaceChildren(
+    build,
+    n
+      ? el("span", { className: "pending", textContent: `${n} ${n === 1 ? "item" : "items"} edited since then — not live yet` })
+      : el("span", { className: "settled", textContent: "Everything here is live" }),
+  );
+}
+
+let liveRequest = 0;
+async function loadLive() {
+  const ticket = ++liveRequest;
+  let report;
+  try {
+    report = await api("/api/live");
+  } catch (error) {
+    report = { known: false, live: null, notLive: [], problem: error.message };
+  }
+  if (ticket !== liveRequest) return; // a newer check (after another save) wins
+  state.live = report;
+  state.notLive = new Set(report.notLive ?? []);
+  showLive();
+  if (state.items.length) render();
 }
 
 async function load() {
@@ -337,6 +543,7 @@ async function load() {
     showSession();
     for (const type of state.config.types) $("type").append(el("option", { value: type.id, textContent: type.label }));
     for (const value of state.config.reviewStatuses) $("status").append(el("option", { value, textContent: STATUS_LABELS[value] || value }));
+    loadLive();
     state.items = await api("/api/items");
   } catch (error) {
     $("load-error").replaceChildren(errorBox([`Couldn't load content: ${error.message}`]));
@@ -347,6 +554,8 @@ async function load() {
 
 $("view-queue").onclick = () => ((state.view = "queue"), render());
 $("view-all").onclick = () => ((state.view = "all"), render());
+$("due").onclick = () => ((state.onlyDue = !state.onlyDue), render());
+$("not-live").onclick = () => ((state.onlyNotLive = !state.onlyNotLive), render());
 for (const id of ["type", "status", "search"]) $(id).addEventListener("input", render);
 window.addEventListener("beforeunload", (event) => {
   if (document.querySelector("textarea.changed")) event.preventDefault();

@@ -8,7 +8,7 @@
  */
 import type { z } from "zod";
 import { puzzlePackSchema } from "../../src/domain/daily/packs";
-import { dailyPuzzleSchema } from "../../src/domain/daily/schema";
+import { DAILY_TYPE_LABELS, dailyPuzzleSchema } from "../../src/domain/daily/schema";
 import { curatedQuestionSchema } from "../../src/domain/question-bank";
 import { attributeSchema, caseFileSchema, connectSessionSchema, investigationContentSchema, passageSchema } from "../../src/domain/study/content-schema";
 
@@ -28,6 +28,10 @@ interface BaseType {
   crossCheck: CrossCheck;
   /** True when items declare `sources` that quotations must come from (study content). */
   hasSources: boolean;
+  /** The day the item goes live (YYYY-MM-DD, the learner's local date), for items that have one. */
+  goLive?: (item: Record<string, unknown>) => string | null;
+  /** A short name for what kind of item it is within its type ("Missing word"). */
+  kind?: (item: Record<string, unknown>) => string | null;
 }
 
 /** One item per JSON file in a folder; the file name is the item's id. */
@@ -57,6 +61,9 @@ export const CONTENT_TYPES: readonly ContentType[] = [
     preview: (item) => `/daily?puzzle=${encodeURIComponent(item.id)}`,
     crossCheck: "daily",
     hasSources: true,
+    // Each daily puzzle opens on its date (src/domain/daily/rotation.ts); the queue puts the soonest first.
+    goLive: (item) => (typeof item.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(item.date) ? item.date : null),
+    kind: (item) => DAILY_TYPE_LABELS[item.type as keyof typeof DAILY_TYPE_LABELS] ?? null,
   },
   {
     // 4.4: one pack per file. Each puzzle has its own reviewStatus (a status field); Mark reviewed on the pack sets them all.

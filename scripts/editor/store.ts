@@ -51,6 +51,10 @@ export interface ItemSummary {
   status: string | null;
   reviewStatus: ReviewStatus;
   preview: string | null;
+  /** The day it goes live (YYYY-MM-DD, learners' local date) for dated items (daily puzzles), else null. */
+  goLive: string | null;
+  /** What kind of item within its type ("Missing word"), or null. */
+  kind: string | null;
   /** Fingerprint of the item as read; a save sends it back so it never overwrites a newer edit. */
   hash: string;
 }
@@ -76,7 +80,8 @@ export interface SaveRequest {
 
 export type SaveResult = { ok: true; written: boolean; item: ItemSummary } | { ok: false; errors: string[] };
 
-const itemHash = (item: unknown) => createHash("sha256").update(JSON.stringify(item)).digest("hex").slice(0, 16);
+/** An item's fingerprint: the same JSON gives the same hash (deployed.ts compares items at the live commit with it). */
+export const itemHash = (item: unknown) => createHash("sha256").update(JSON.stringify(item)).digest("hex").slice(0, 16);
 
 interface Located {
   type: ContentType;
@@ -143,6 +148,8 @@ function summarize({ type, file, item }: Located): ItemSummary {
     status: typeof item.status === "string" ? item.status : null,
     reviewStatus: item.reviewStatus as ReviewStatus,
     preview: type.preview(item),
+    goLive: type.goLive?.(item) ?? null,
+    kind: type.kind?.(item) ?? null,
     hash: itemHash(item),
   };
 }

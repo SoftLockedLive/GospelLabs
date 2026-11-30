@@ -75,6 +75,20 @@ describe("listing", () => {
     }
   });
 
+  it("gives daily puzzles their go-live date and puzzle type, and nothing else a date", async () => {
+    const items = await listItems(root);
+    const puzzles = JSON.parse(await readFile(path.join(root, "src/content/daily/puzzles.json"), "utf8")).puzzles as { id: string; date: string }[];
+    for (const item of items) {
+      if (item.type === "daily") {
+        expect(item.goLive).toBe(puzzles.find((puzzle) => puzzle.id === item.id)!.date);
+        expect(["Who am I?", "Missing word", "Verse detective", "Groups of three"]).toContain(item.kind);
+      } else {
+        expect(item.goLive).toBeNull();
+        expect(item.kind).toBeNull();
+      }
+    }
+  });
+
   it("shows text fields and scripture fields, and hides ids and references", async () => {
     const detail = await getItem(root, "investigations", "one-by-one");
     const kinds = new Set(detail!.fields.map((field) => field.kind));

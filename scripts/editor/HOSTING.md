@@ -24,6 +24,7 @@ Node 22.18+ and git are the only requirements (`npm ci` for the schemas' zod; no
 | `--branch <name>` | `EDITOR_BRANCH` | `content` | The branch saves are committed to. The editor won't start, or save, on any other. |
 | | `EDITOR_GIT_NAME` / `EDITOR_GIT_EMAIL` | `SoftLocked Live Editor` / `editor@softlockedlive.com` | Author and committer of the editor's commits. |
 | `--app <url>` | `EDITOR_APP_URL` | `https://gospellabs-test.softlockedlive.com` | Where Preview links open. |
+| `--live-url <url>` | `EDITOR_LIVE_URL` | `https://gospellabs.softlockedlive.com/version.json` | The live app's version file, for what's live (both modes). |
 
 ## What hosted mode checks
 
@@ -36,6 +37,21 @@ Node 22.18+ and git are the only requirements (`npm ci` for the schemas' zod; no
 - **Quotation and scripture checks** still fetch the originals from the Church's site (and BYU Speeches),
   so the container needs outbound HTTPS to them. If they can't be reached, the save is refused with a clear
   error and nothing is written.
+
+## What's live
+
+The header shows the live build ("Live: 4.5.0.0 (abc1234)") and how many items have changed since it; each
+row and the edit form say **Live** or **Not live yet**, and a "Not live yet" filter lists the rest. The editor
+fetches `--live-url` on the server (the page itself may only talk to the editor), reads the `commit` the
+build names (from 4.5; next.config.ts records `git rev-parse --short HEAD`, and deploy.sh refuses a dirty
+tree), and compares each item now with the same item at that commit (deployed.ts, git through git.ts).
+Committing doesn't make an item live; deploying does. If the commit isn't in this clone's history (the
+desktop deployed work `content` hasn't pulled yet, or a build from before 4.5), the header says "Live
+version unknown here" and shows no badges. So the container also needs outbound HTTPS to the live site.
+
+The review queue lists dated items (daily puzzles) by the day they go live, soonest first from today, then
+dated items already out, then everything undated; "Due this week" lists AI drafts going live in the next
+seven days (by the viewing device's date, as learners' puzzles open by theirs).
 
 ## The port must never be published
 

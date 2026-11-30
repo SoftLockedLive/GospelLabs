@@ -14,6 +14,7 @@ import { chmod, chown, lstat, readFile, unlink } from "node:fs/promises";
 import type { IncomingMessage, Server, ServerResponse } from "node:http";
 import { REVIEW_STATUSES } from "../../src/domain/review-status";
 import { commitFiles, currentBranch, lastCommit, restoreFiles, uncommittedFiles, type GitAuthor } from "./git";
+import { DEFAULT_LIVE_URL, liveReport, type Fetcher } from "./deployed";
 import { CONTENT_TYPES } from "./registry";
 import { getItem, listItems, saveItem, type SaveRequest, type Verifier } from "./store";
 
@@ -27,6 +28,10 @@ interface CommonOptions {
   /** Tests pass an offline verifier; the default checks the Church's and BYU's pages. */
   verifier?: Verifier;
   log?: (line: string) => void;
+  /** The live app's /version.json, for "what's live" (deployed.ts). Defaults to the public site. */
+  liveUrl?: string;
+  /** Tests pass a stand-in; the default is the global fetch. */
+  fetchLive?: Fetcher;
 }
 
 export interface LocalOptions extends CommonOptions {
@@ -52,6 +57,7 @@ export const LOCAL_HOST = "127.0.0.1";
 export const DEFAULT_AUTHOR: GitAuthor = { name: "SoftLocked Live Editor", email: "editor@softlockedlive.com" };
 export const DEFAULT_HOSTED_APP_URL = "https://gospellabs-test.softlockedlive.com";
 export const DEFAULT_BRANCH = "content";
+export { DEFAULT_LIVE_URL } from "./deployed";
 
 const PAGE_URL = new URL("./page.html", import.meta.url);
 const CSP = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'";
@@ -182,6 +188,9 @@ export function createEditorHandler(options: EditorOptions): Handler {
         const config = { appUrl: options.appUrl, types: CONTENT_TYPES.map(({ id, label }) => ({ id, label })), reviewStatuses: REVIEW_STATUSES };
         if (!hosted) return send(res, 200, config);
         return send(res, 200, { ...config, hosted: true, user, branch: await currentBranch(hosted.root), lastCommit: await lastCommit(hosted.root) });
+      }
+      if (req.method === "GET" && url.pathname === "/api/live") {
+        return send(res, 200, await liveReport(options.root, options.liveUrl ?? DEFAULT_LIVE_URL, options.fetchLive ?? (fetch as Fetcher)));
       }
       if (req.method === "GET" && url.pathname === "/api/items") return send(res, 200, await listItems(options.root));
       if (req.method === "GET" && url.pathname === "/api/item") {
