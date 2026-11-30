@@ -7,12 +7,13 @@
  * (`file` + `itemsKey`).
  */
 import type { z } from "zod";
+import { puzzlePackSchema } from "../../src/domain/daily/packs";
 import { dailyPuzzleSchema } from "../../src/domain/daily/schema";
 import { curatedQuestionSchema } from "../../src/domain/question-bank";
-import { attributeSchema, connectSessionSchema, investigationContentSchema, passageSchema } from "../../src/domain/study/content-schema";
+import { attributeSchema, caseFileSchema, connectSessionSchema, investigationContentSchema, passageSchema } from "../../src/domain/study/content-schema";
 
 /** Checks that span files (unique ids, references between items, phrases in verses). See save.ts. */
-export type CrossCheck = "study" | "question-bank" | "daily" | "none";
+export type CrossCheck = "study" | "question-bank" | "daily" | "puzzle-packs" | "none";
 
 interface BaseType {
   id: string;
@@ -58,6 +59,17 @@ export const CONTENT_TYPES: readonly ContentType[] = [
     hasSources: true,
   },
   {
+    // 4.4: one pack per file; each puzzle in it has its own reviewStatus, set field by field.
+    id: "puzzle-packs",
+    label: "Puzzle packs",
+    dir: "src/content/puzzle-packs",
+    schema: puzzlePackSchema,
+    titleField: "title",
+    preview: (item) => `/study/puzzles?pack=${encodeURIComponent(item.id)}`,
+    crossCheck: "puzzle-packs",
+    hasSources: true,
+  },
+  {
     id: "connect",
     label: "Connect sessions",
     file: "src/content/connect/sessions.json",
@@ -95,6 +107,16 @@ export const CONTENT_TYPES: readonly ContentType[] = [
     schema: passageSchema,
     titleField: "title",
     preview: (item) => `/explore/${item.id}`,
+    crossCheck: "study",
+    hasSources: true,
+  },
+  {
+    id: "case-files",
+    label: "Case files",
+    dir: "src/content/case-files",
+    schema: caseFileSchema,
+    titleField: "title",
+    preview: (item) => `/study/cases/${item.id}`,
     crossCheck: "study",
     hasSources: true,
   },

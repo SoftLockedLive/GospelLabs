@@ -1,0 +1,672 @@
+{
+  "id": "miracles-of-jesus",
+  "status": "ready",
+  "reviewStatus": "ai-draft",
+  "title": "Miracles of Jesus",
+  "description": "What He did, and what it shows about Him.",
+  "puzzles": [
+    {
+      "type": "who-am-i",
+      "id": "water-into-wine",
+      "difficulty": "easy",
+      "title": "His first miracle",
+      "content": {
+        "category": "event",
+        "prompt": "What happened?",
+        "clues": [
+          {
+            "id": "clue-1",
+            "sourceId": "pack-john-2-5",
+            "lead": "At a wedding, a mother tells the servants:"
+          },
+          {
+            "id": "clue-2",
+            "sourceId": "pack-john-2-7",
+            "lead": "Then He tells them:"
+          },
+          {
+            "id": "clue-3",
+            "sourceId": "pack-john-2-9",
+            "lead": "Then:"
+          }
+        ],
+        "options": [
+          {
+            "id": "water-into-wine",
+            "text": "He turns water into wine"
+          },
+          {
+            "id": "walks-on-water",
+            "text": "He walks on the water",
+            "feedback": "That happened at sea, at night. These clues are at a wedding."
+          },
+          {
+            "id": "widows-son",
+            "text": "He raises a widow’s son",
+            "feedback": "That happened at a funeral. These clues are at a wedding."
+          },
+          {
+            "id": "heals-a-servant",
+            "text": "He heals a servant from far away",
+            "feedback": "Here the servants are filling waterpots. Read what they draw out."
+          }
+        ]
+      },
+      "answer": {
+        "optionId": "water-into-wine",
+        "names": [
+          "water into wine"
+        ]
+      },
+      "context": "Jesus, His mother, and His disciples were at a wedding in Cana of Galilee. The wine ran out.",
+      "explanation": "John calls this the beginning of His miracles. Jesus cared about a family’s wedding day, and His disciples believed on Him.",
+      "references": [
+        "pack-john-2-1-11"
+      ],
+      "reflection": "Jesus helped when a party ran out of wine. What small thing could you ask Him for help with?",
+      "concepts": [
+        "jesus-christ",
+        "faith"
+      ],
+      "sources": [
+        {
+          "id": "pack-john-2-5",
+          "kind": "scripture",
+          "label": "John 2:5",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/john/2?lang=eng&id=p5#p5",
+          "verses": [
+            {
+              "number": 5,
+              "text": "His mother saith unto the servants, Whatsoever he saith unto you, do it."
+            }
+          ]
+        },
+        {
+          "id": "pack-john-2-7",
+          "kind": "scripture",
+          "label": "John 2:7",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/john/2?lang=eng&id=p7#p7",
+          "verses": [
+            {
+              "number": 7,
+              "text": "Jesus saith unto them, Fill the waterpots with water. And they filled them up to the brim."
+            }
+          ]
+        },
+        {
+          "id": "pack-john-2-9",
+          "kind": "scripture",
+          "label": "John 2:9",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/john/2?lang=eng&id=p9#p9",
+          "verses": [
+            {
+              "number": 9,
+              "text": "When the ruler of the feast had tasted the water that was made wine, and knew not whence it was: (but the servants which drew the water knew;) the governor of the feast called the bridegroom,"
+            }
+          ]
+        },
+        {
+          "id": "pack-john-2-1-11",
+          "kind": "scripture",
+          "label": "John 2:1–11",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/john/2?lang=eng&id=p1-p11#p1",
+          "verses": [
+            {
+              "number": 1,
+              "text": "And the third day there was a marriage in Cana of Galilee; and the mother of Jesus was there:"
+            },
+            {
+              "number": 2,
+              "text": "And both Jesus was called, and his disciples, to the marriage."
+            },
+            {
+              "number": 3,
+              "text": "And when they wanted wine, the mother of Jesus saith unto him, They have no wine."
+            },
+            {
+              "number": 4,
+              "text": "Jesus saith unto her, Woman, what have I to do with thee? mine hour is not yet come."
+            },
+            {
+              "number": 5,
+              "text": "His mother saith unto the servants, Whatsoever he saith unto you, do it."
+            },
+            {
+              "number": 6,
+              "text": "And there were set there six waterpots of stone, after the manner of the purifying of the Jews, containing two or three firkins apiece."
+            },
+            {
+              "number": 7,
+              "text": "Jesus saith unto them, Fill the waterpots with water. And they filled them up to the brim."
+            },
+            {
+              "number": 8,
+              "text": "And he saith unto them, Draw out now, and bear unto the governor of the feast. And they bare it."
+            },
+            {
+              "number": 9,
+              "text": "When the ruler of the feast had tasted the water that was made wine, and knew not whence it was: (but the servants which drew the water knew;) the governor of the feast called the bridegroom,"
+            },
+            {
+              "number": 10,
+              "text": "And saith unto him, Every man at the beginning doth set forth good wine; and when men have well drunk, then that which is worse: but thou hast kept the good wine until now."
+            },
+            {
+              "number": 11,
+              "text": "This beginning of miracles did Jesus in Cana of Galilee, and manifested forth his glory; and his disciples believed on him."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": []
+      }
+    },
+    {
+      "type": "who-am-i",
+      "id": "lazarus",
+      "difficulty": "medium",
+      "title": "A friend of Jesus",
+      "content": {
+        "category": "person",
+        "prompt": "Who is it?",
+        "clues": [
+          {
+            "id": "clue-1",
+            "sourceId": "pack-john-11-3",
+            "lead": "Two sisters send word to Jesus:"
+          },
+          {
+            "id": "clue-2",
+            "sourceId": "pack-john-11-39",
+            "lead": "At the grave, one of the sisters says:"
+          },
+          {
+            "id": "clue-3",
+            "sourceId": "pack-john-11-44",
+            "lead": "Then Jesus calls him, and:"
+          }
+        ],
+        "options": [
+          {
+            "id": "lazarus",
+            "text": "Lazarus"
+          },
+          {
+            "id": "bartimaeus",
+            "text": "Bartimaeus",
+            "feedback": "Bartimaeus was blind, and Jesus healed him by the road. This man was sick, and then he died."
+          },
+          {
+            "id": "nicodemus",
+            "text": "Nicodemus",
+            "feedback": "Nicodemus came to Jesus at night with questions. Read the clue about the grave."
+          },
+          {
+            "id": "jairus",
+            "text": "Jairus",
+            "feedback": "Jairus asked Jesus to heal his daughter. Here, two sisters send for Jesus."
+          }
+        ]
+      },
+      "answer": {
+        "optionId": "lazarus",
+        "names": [
+          "Lazarus"
+        ]
+      },
+      "context": "Lazarus lived in Bethany with his sisters, Mary and Martha. Jesus loved all three of them.",
+      "explanation": "Jesus wept with His friends before He raised Lazarus. He has power over death, and He also feels sorrow with the people He loves.",
+      "references": [
+        "pack-john-11-1-5",
+        "pack-john-11-38-44"
+      ],
+      "reflection": "Jesus wept even though He knew He would raise Lazarus. What does that tell you about Him?",
+      "related": {
+        "kind": "connect",
+        "id": "jesus-wept"
+      },
+      "concepts": [
+        "jesus-christ",
+        "resurrection"
+      ],
+      "sources": [
+        {
+          "id": "pack-john-11-3",
+          "kind": "scripture",
+          "label": "John 11:3",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/john/11?lang=eng&id=p3#p3",
+          "verses": [
+            {
+              "number": 3,
+              "text": "Therefore his sisters sent unto him, saying, Lord, behold, he whom thou lovest is sick."
+            }
+          ]
+        },
+        {
+          "id": "pack-john-11-39",
+          "kind": "scripture",
+          "label": "John 11:39",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/john/11?lang=eng&id=p39#p39",
+          "verses": [
+            {
+              "number": 39,
+              "text": "Jesus said, Take ye away the stone. Martha, the sister of him that was dead, saith unto him, Lord, by this time he stinketh: for he hath been dead four days."
+            }
+          ]
+        },
+        {
+          "id": "pack-john-11-44",
+          "kind": "scripture",
+          "label": "John 11:44",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/john/11?lang=eng&id=p44#p44",
+          "verses": [
+            {
+              "number": 44,
+              "text": "And he that was dead came forth, bound hand and foot with graveclothes: and his face was bound about with a napkin. Jesus saith unto them, Loose him, and let him go."
+            }
+          ]
+        },
+        {
+          "id": "pack-john-11-1-5",
+          "kind": "scripture",
+          "label": "John 11:1–5",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/john/11?lang=eng&id=p1-p5#p1",
+          "verses": [
+            {
+              "number": 1,
+              "text": "Now a certain man was sick, named Lazarus, of Bethany, the town of Mary and her sister Martha."
+            },
+            {
+              "number": 2,
+              "text": "(It was that Mary which anointed the Lord with ointment, and wiped his feet with her hair, whose brother Lazarus was sick.)"
+            },
+            {
+              "number": 3,
+              "text": "Therefore his sisters sent unto him, saying, Lord, behold, he whom thou lovest is sick."
+            },
+            {
+              "number": 4,
+              "text": "When Jesus heard that, he said, This sickness is not unto death, but for the glory of God, that the Son of God might be glorified thereby."
+            },
+            {
+              "number": 5,
+              "text": "Now Jesus loved Martha, and her sister, and Lazarus."
+            }
+          ]
+        },
+        {
+          "id": "pack-john-11-38-44",
+          "kind": "scripture",
+          "label": "John 11:38–44",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/john/11?lang=eng&id=p38-p44#p38",
+          "verses": [
+            {
+              "number": 38,
+              "text": "Jesus therefore again groaning in himself cometh to the grave. It was a cave, and a stone lay upon it."
+            },
+            {
+              "number": 39,
+              "text": "Jesus said, Take ye away the stone. Martha, the sister of him that was dead, saith unto him, Lord, by this time he stinketh: for he hath been dead four days."
+            },
+            {
+              "number": 40,
+              "text": "Jesus saith unto her, Said I not unto thee, that, if thou wouldest believe, thou shouldest see the glory of God?"
+            },
+            {
+              "number": 41,
+              "text": "Then they took away the stone from the place where the dead was laid. And Jesus lifted up his eyes, and said, Father, I thank thee that thou hast heard me."
+            },
+            {
+              "number": 42,
+              "text": "And I knew that thou hearest me always: but because of the people which stand by I said it, that they may believe that thou hast sent me."
+            },
+            {
+              "number": 43,
+              "text": "And when he thus had spoken, he cried with a loud voice, Lazarus, come forth."
+            },
+            {
+              "number": 44,
+              "text": "And he that was dead came forth, bound hand and foot with graveclothes: and his face was bound about with a napkin. Jesus saith unto them, Loose him, and let him go."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": []
+      }
+    },
+    {
+      "type": "verse-wordle",
+      "id": "mark-10-52",
+      "difficulty": "medium",
+      "title": "From the Gospel of Mark",
+      "content": {
+        "sourceId": "pack-mark-10-46-52",
+        "verse": 52,
+        "reveal": [
+          51,
+          49,
+          50,
+          47,
+          48
+        ]
+      },
+      "answer": {
+        "word": "faith"
+      },
+      "context": "A blind man named Bartimaeus sat by the road, begging. When he heard Jesus was passing by, he cried out for mercy.",
+      "explanation": "The crowd told Bartimaeus to be quiet, but Jesus stopped for him. Bartimaeus asked to see, and once he could, he followed Jesus.",
+      "references": [
+        "pack-mark-10-46-52"
+      ],
+      "reflection": "Bartimaeus kept calling when people told him to stop. What would you ask Jesus for?",
+      "concepts": [
+        "faith",
+        "prayer"
+      ],
+      "sources": [
+        {
+          "id": "pack-mark-10-46-52",
+          "kind": "scripture",
+          "label": "Mark 10:46–52",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/mark/10?lang=eng&id=p46-p52#p46",
+          "verses": [
+            {
+              "number": 46,
+              "text": "¶ And they came to Jericho: and as he went out of Jericho with his disciples and a great number of people, blind Bartimæus, the son of Timæus, sat by the highway side begging."
+            },
+            {
+              "number": 47,
+              "text": "And when he heard that it was Jesus of Nazareth, he began to cry out, and say, Jesus, thou Son of David, have mercy on me."
+            },
+            {
+              "number": 48,
+              "text": "And many charged him that he should hold his peace: but he cried the more a great deal, Thou Son of David, have mercy on me."
+            },
+            {
+              "number": 49,
+              "text": "And Jesus stood still, and commanded him to be called. And they call the blind man, saying unto him, Be of good comfort, rise; he calleth thee."
+            },
+            {
+              "number": 50,
+              "text": "And he, casting away his garment, rose, and came to Jesus."
+            },
+            {
+              "number": 51,
+              "text": "And Jesus answered and said unto him, What wilt thou that I should do unto thee? The blind man said unto him, Lord, that I might receive my sight."
+            },
+            {
+              "number": 52,
+              "text": "And Jesus said unto him, Go thy way; thy faith hath made thee whole. And immediately he received his sight, and followed Jesus in the way."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": []
+      }
+    },
+    {
+      "type": "verse-wordle",
+      "id": "matthew-14-27",
+      "difficulty": "easy",
+      "title": "From the Gospel of Matthew",
+      "content": {
+        "sourceId": "pack-matthew-14-22-33",
+        "verse": 27,
+        "reveal": [
+          26,
+          28,
+          25,
+          30,
+          31
+        ]
+      },
+      "answer": {
+        "word": "cheer"
+      },
+      "context": "The disciples were in a ship at night, tossed by the waves. Jesus came to them, walking on the sea.",
+      "explanation": "The disciples were afraid, and the first thing Jesus did was speak to them. When Peter began to sink, Jesus reached out and caught him right away.",
+      "references": [
+        "pack-matthew-14-22-33"
+      ],
+      "reflection": "When Peter cried out, Jesus caught him. When could you call on Him like that?",
+      "related": {
+        "kind": "connect",
+        "id": "lord-save-me"
+      },
+      "concepts": [
+        "faith",
+        "discipleship"
+      ],
+      "sources": [
+        {
+          "id": "pack-matthew-14-22-33",
+          "kind": "scripture",
+          "label": "Matthew 14:22–33",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/14?lang=eng&id=p22-p33#p22",
+          "verses": [
+            {
+              "number": 22,
+              "text": "¶ And straightway Jesus constrained his disciples to get into a ship, and to go before him unto the other side, while he sent the multitudes away."
+            },
+            {
+              "number": 23,
+              "text": "And when he had sent the multitudes away, he went up into a mountain apart to pray: and when the evening was come, he was there alone."
+            },
+            {
+              "number": 24,
+              "text": "But the ship was now in the midst of the sea, tossed with waves: for the wind was contrary."
+            },
+            {
+              "number": 25,
+              "text": "And in the fourth watch of the night Jesus went unto them, walking on the sea."
+            },
+            {
+              "number": 26,
+              "text": "And when the disciples saw him walking on the sea, they were troubled, saying, It is a spirit; and they cried out for fear."
+            },
+            {
+              "number": 27,
+              "text": "But straightway Jesus spake unto them, saying, Be of good cheer; it is I; be not afraid."
+            },
+            {
+              "number": 28,
+              "text": "And Peter answered him and said, Lord, if it be thou, bid me come unto thee on the water."
+            },
+            {
+              "number": 29,
+              "text": "And he said, Come. And when Peter was come down out of the ship, he walked on the water, to go to Jesus."
+            },
+            {
+              "number": 30,
+              "text": "But when he saw the wind boisterous, he was afraid; and beginning to sink, he cried, saying, Lord, save me."
+            },
+            {
+              "number": 31,
+              "text": "And immediately Jesus stretched forth his hand, and caught him, and said unto him, O thou of little faith, wherefore didst thou doubt?"
+            },
+            {
+              "number": 32,
+              "text": "And when they were come into the ship, the wind ceased."
+            },
+            {
+              "number": 33,
+              "text": "Then they that were in the ship came and worshipped him, saying, Of a truth thou art the Son of God."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": []
+      }
+    },
+    {
+      "type": "who-am-i",
+      "id": "through-the-roof",
+      "difficulty": "hard",
+      "title": "A miracle in Capernaum",
+      "content": {
+        "category": "event",
+        "prompt": "What happened?",
+        "clues": [
+          {
+            "id": "clue-1",
+            "sourceId": "pack-mark-2-12",
+            "lead": "A crowd is amazed:"
+          },
+          {
+            "id": "clue-2",
+            "sourceId": "pack-mark-2-5",
+            "lead": "Before that, Jesus says to a sick man:"
+          },
+          {
+            "id": "clue-3",
+            "sourceId": "pack-mark-2-4",
+            "lead": "How the man got there:"
+          }
+        ],
+        "options": [
+          {
+            "id": "through-the-roof",
+            "text": "Friends lower a man through a roof"
+          },
+          {
+            "id": "ten-lepers",
+            "text": "Ten lepers are healed",
+            "feedback": "Ten lepers were healed on a road. Here, one man is carried to Jesus."
+          },
+          {
+            "id": "pool",
+            "text": "A man is healed at a pool",
+            "feedback": "The man at the pool had no one to help him. This man had friends who carried him."
+          },
+          {
+            "id": "born-blind",
+            "text": "A man born blind is healed",
+            "feedback": "That man washed in a pool and came back seeing. This man was carried on a bed."
+          }
+        ]
+      },
+      "answer": {
+        "optionId": "through-the-roof",
+        "names": [
+          "through a roof"
+        ]
+      },
+      "context": "Jesus was teaching in a house in Capernaum. So many people came that no one else could get near the door.",
+      "explanation": "Four people carried a man to Jesus and didn’t give up. Jesus forgave his sins first, then healed him, so everyone would know He has power to forgive.",
+      "references": [
+        "pack-mark-2-1-12"
+      ],
+      "reflection": "These friends carried someone to Jesus. Who could you help bring closer to Him?",
+      "concepts": [
+        "forgiveness-of-sins",
+        "faith"
+      ],
+      "sources": [
+        {
+          "id": "pack-mark-2-12",
+          "kind": "scripture",
+          "label": "Mark 2:12",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/mark/2?lang=eng&id=p12#p12",
+          "verses": [
+            {
+              "number": 12,
+              "text": "And immediately he arose, took up the bed, and went forth before them all; insomuch that they were all amazed, and glorified God, saying, We never saw it on this fashion."
+            }
+          ]
+        },
+        {
+          "id": "pack-mark-2-5",
+          "kind": "scripture",
+          "label": "Mark 2:5",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/mark/2?lang=eng&id=p5#p5",
+          "verses": [
+            {
+              "number": 5,
+              "text": "When Jesus saw their faith, he said unto the sick of the palsy, Son, thy sins be forgiven thee."
+            }
+          ]
+        },
+        {
+          "id": "pack-mark-2-4",
+          "kind": "scripture",
+          "label": "Mark 2:4",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/mark/2?lang=eng&id=p4#p4",
+          "verses": [
+            {
+              "number": 4,
+              "text": "And when they could not come nigh unto him for the press, they uncovered the roof where he was: and when they had broken it up, they let down the bed wherein the sick of the palsy lay."
+            }
+          ]
+        },
+        {
+          "id": "pack-mark-2-1-12",
+          "kind": "scripture",
+          "label": "Mark 2:1–12",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/mark/2?lang=eng&id=p1-p12#p1",
+          "verses": [
+            {
+              "number": 1,
+              "text": "And again he entered into Capernaum after some days; and it was noised that he was in the house."
+            },
+            {
+              "number": 2,
+              "text": "And straightway many were gathered together, insomuch that there was no room to receive them, no, not so much as about the door: and he preached the word unto them."
+            },
+            {
+              "number": 3,
+              "text": "And they come unto him, bringing one sick of the palsy, which was borne of four."
+            },
+            {
+              "number": 4,
+              "text": "And when they could not come nigh unto him for the press, they uncovered the roof where he was: and when they had broken it up, they let down the bed wherein the sick of the palsy lay."
+            },
+            {
+              "number": 5,
+              "text": "When Jesus saw their faith, he said unto the sick of the palsy, Son, thy sins be forgiven thee."
+            },
+            {
+              "number": 6,
+              "text": "But there were certain of the scribes sitting there, and reasoning in their hearts,"
+            },
+            {
+              "number": 7,
+              "text": "Why doth this man thus speak blasphemies? who can forgive sins but God only?"
+            },
+            {
+              "number": 8,
+              "text": "And immediately when Jesus perceived in his spirit that they so reasoned within themselves, he said unto them, Why reason ye these things in your hearts?"
+            },
+            {
+              "number": 9,
+              "text": "Whether is it easier to say to the sick of the palsy, Thy sins be forgiven thee; or to say, Arise, and take up thy bed, and walk?"
+            },
+            {
+              "number": 10,
+              "text": "But that ye may know that the Son of man hath power on earth to forgive sins, (he saith to the sick of the palsy,)"
+            },
+            {
+              "number": 11,
+              "text": "I say unto thee, Arise, and take up thy bed, and go thy way into thine house."
+            },
+            {
+              "number": 12,
+              "text": "And immediately he arose, took up the bed, and went forth before them all; insomuch that they were all amazed, and glorified God, saying, We never saw it on this fashion."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": []
+      }
+    }
+  ]
+}

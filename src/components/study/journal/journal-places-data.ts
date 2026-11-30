@@ -1,6 +1,6 @@
 /** Builds the Journal's place titles from the content registry. Server pages only: it reads all study content. */
 import { stepKey } from "@/domain/study/user-data";
-import { listAttributes, listConnectSessions, listInvestigations, listPassages } from "@/lib/study-content";
+import { listAttributes, listCaseFiles, listConnectSessions, listInvestigations, listPassages } from "@/lib/study-content";
 import type { JournalPlacesData } from "./journal-places";
 
 export function journalPlacesData(): JournalPlacesData {
@@ -13,6 +13,8 @@ export function journalPlacesData(): JournalPlacesData {
       connect: Object.fromEntries(listConnectSessions().map(({ id, title }) => [id, title])),
       // A daily puzzle's card names it (its title would give the answer away before it's played).
       daily: {},
+      "pack-puzzle": {},
+      "case-file": Object.fromEntries(listCaseFiles().map(({ id, title }) => [id, title])),
     },
     steps: Object.fromEntries(
       investigations.map((investigation) => [

@@ -1,0 +1,422 @@
+{
+  "id": "more-than-our-sins",
+  "status": "ready",
+  "reviewStatus": "ai-draft",
+  "contentVersion": 1,
+  "title": "More than our sins",
+  "question": "Why did Jesus take on our pains, and not just our sins?",
+  "hook": "Alma says He took upon Him pains, sicknesses, and infirmities too. Why would He?",
+  "briefing": "Read each passage and mark what it says. Then put the evidence together and write the answer the verses support.",
+  "evidence": [
+    {
+      "id": "alma-7",
+      "sourceId": "alma-7-11-13",
+      "title": "What Alma says He took",
+      "activity": {
+        "type": "compare",
+        "id": "pains-alma",
+        "prompt": "Read Alma 7:11–13. Mark each statement.",
+        "sourceIds": [
+          "alma-7-11-13"
+        ],
+        "hints": [
+          "Make a list of everything verses 11–13 say He would take upon Him.",
+          "Verse 12 gives a reason that starts “that he may know.”",
+          "Does Alma say how it works, or only what and why?"
+        ],
+        "explanation": "Alma lists pains, afflictions, temptations, sicknesses, death, and infirmities, as well as sins (verse 13). Verse 12 gives a reason: “that he may know according to the flesh how to succor his people.” To succor is to help.",
+        "perspectives": [
+          {
+            "id": "pains",
+            "text": "He took upon Him the pains and sicknesses of His people.",
+            "verdict": "supported",
+            "rationale": "Verse 11: “he will take upon him the pains and the sicknesses of his people.”"
+          },
+          {
+            "id": "only-sins",
+            "text": "The Savior suffered only for our sins.",
+            "verdict": "contradicted",
+            "rationale": "Sins are in verse 13, but verses 11–12 also name pains, sicknesses, death, and infirmities."
+          },
+          {
+            "id": "to-know",
+            "text": "Alma says He did it so He would know how to help His people.",
+            "verdict": "supported",
+            "rationale": "Verse 12: “that he may know according to the flesh how to succor his people according to their infirmities.”"
+          },
+          {
+            "id": "how",
+            "text": "Alma explains exactly how His suffering reaches each person.",
+            "verdict": "beyond",
+            "rationale": "Alma says what He would take upon Him and why, but not how it reaches each person. The verses leave that open."
+          }
+        ]
+      }
+    },
+    {
+      "id": "isaiah-53",
+      "sourceId": "isaiah-53-3-5",
+      "title": "A man of sorrows",
+      "activity": {
+        "type": "compare",
+        "id": "pains-isaiah",
+        "prompt": "Read Isaiah 53:3–5. Mark each statement.",
+        "sourceIds": [
+          "isaiah-53-3-5"
+        ],
+        "hints": [
+          "Verse 4 names two things He carried.",
+          "Verse 4 also says what people thought when they saw Him suffer."
+        ],
+        "explanation": "Isaiah says He “hath borne our griefs, and carried our sorrows.” People who saw Him suffer thought He was “smitten of God,” but Isaiah says He was wounded for our transgressions, not His own.",
+        "perspectives": [
+          {
+            "id": "griefs",
+            "text": "He carried our griefs and sorrows.",
+            "verdict": "supported",
+            "rationale": "Verse 4: “Surely he hath borne our griefs, and carried our sorrows.”"
+          },
+          {
+            "id": "understood",
+            "text": "The people who saw Him suffer understood why.",
+            "verdict": "contradicted",
+            "rationale": "Verse 3: “we esteemed him not.” Verse 4: they thought Him “smitten of God.”"
+          },
+          {
+            "id": "proof",
+            "text": "If someone is suffering, it proves they did something wrong.",
+            "verdict": "contradicted",
+            "rationale": "Isaiah describes this mistake: they thought He was “smitten of God,” but “he was wounded for our transgressions.”"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hebrews-2",
+      "sourceId": "hebrews-2-17-18",
+      "title": "Made like His brethren",
+      "activity": {
+        "type": "compare",
+        "id": "pains-hebrews-2",
+        "prompt": "Read Hebrews 2:17–18. Mark each statement.",
+        "sourceIds": [
+          "hebrews-2-17-18"
+        ],
+        "hints": [
+          "Verse 18 starts with what He went through, then says what He can do because of it.",
+          "To succour is to help."
+        ],
+        "explanation": "Because “he himself hath suffered being tempted, he is able to succour them that are tempted.” He was made like His brethren “in all things.”",
+        "perspectives": [
+          {
+            "id": "able",
+            "text": "Because He was tempted, He is able to help people who are tempted.",
+            "verdict": "supported",
+            "rationale": "Verse 18: “he is able to succour them that are tempted.”"
+          },
+          {
+            "id": "like-us",
+            "text": "He was made like His brothers and sisters in all things.",
+            "verdict": "supported",
+            "rationale": "Verse 17: “in all things it behoved him to be made like unto his brethren.”"
+          },
+          {
+            "id": "far-above",
+            "text": "He is too far above us to know what temptation is like.",
+            "verdict": "contradicted",
+            "rationale": "Verse 18: “he himself hath suffered being tempted.”"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hebrews-4",
+      "sourceId": "hebrews-4-14-16",
+      "title": "Come boldly",
+      "activity": {
+        "type": "compare",
+        "id": "pains-hebrews-4",
+        "prompt": "Read Hebrews 4:14–16. Mark each statement.",
+        "sourceIds": [
+          "hebrews-4-14-16"
+        ],
+        "hints": [
+          "Verse 15 says two things about His temptations. Both matter.",
+          "Verse 16 says when to come to Him: “in time of need.”"
+        ],
+        "explanation": "He “was in all points tempted like as we are, yet without sin.” So He can be “touched with the feeling of our infirmities,” and we’re invited to come boldly when we need help, not after.",
+        "perspectives": [
+          {
+            "id": "tempted",
+            "text": "He was tempted in all points like we are, yet He didn’t sin.",
+            "verdict": "supported",
+            "rationale": "Verse 15: “in all points tempted like as we are, yet without sin.”"
+          },
+          {
+            "id": "cant-understand",
+            "text": "Because He never sinned, He can’t understand people who struggle.",
+            "verdict": "contradicted",
+            "rationale": "Verse 15: we have not an high priest “which cannot be touched with the feeling of our infirmities.”"
+          },
+          {
+            "id": "wait",
+            "text": "I should wait until I’ve stopped struggling before I come to Him.",
+            "verdict": "contradicted",
+            "rationale": "Verse 16: “come boldly unto the throne of grace, that we may obtain mercy, and find grace to help in time of need.”"
+          }
+        ]
+      }
+    }
+  ],
+  "connect": {
+    "type": "evidence-connect",
+    "id": "pains-connect",
+    "prompt": "Put it together: match each finding with the passage it comes from.",
+    "sourceIds": [
+      "alma-7-11-13",
+      "isaiah-53-3-5",
+      "hebrews-2-17-18",
+      "hebrews-4-14-16"
+    ],
+    "hints": [
+      "Each finding comes from a different passage.",
+      "‘Griefs and sorrows’ is Isaiah. ‘Come boldly’ is Hebrews 4."
+    ],
+    "explanation": "Alma and Isaiah say what He carried. Hebrews says what that means for us: He can help, and He invites us to come.",
+    "left": {
+      "label": "Finding",
+      "items": [
+        {
+          "id": "pains",
+          "text": "He took our pains and sicknesses so He would know how to help."
+        },
+        {
+          "id": "griefs",
+          "text": "He carried our griefs and sorrows."
+        },
+        {
+          "id": "able",
+          "text": "He was tempted, so He is able to help the tempted."
+        },
+        {
+          "id": "boldly",
+          "text": "We can come to Him boldly when we need help."
+        }
+      ]
+    },
+    "right": {
+      "label": "Passage",
+      "items": [
+        {
+          "id": "alma",
+          "text": "Alma 7:11–13",
+          "sourceId": "alma-7-11-13"
+        },
+        {
+          "id": "isaiah",
+          "text": "Isaiah 53:3–5",
+          "sourceId": "isaiah-53-3-5"
+        },
+        {
+          "id": "heb2",
+          "text": "Hebrews 2:17–18",
+          "sourceId": "hebrews-2-17-18"
+        },
+        {
+          "id": "heb4",
+          "text": "Hebrews 4:14–16",
+          "sourceId": "hebrews-4-14-16"
+        }
+      ]
+    },
+    "pairs": [
+      {
+        "left": "pains",
+        "right": "alma",
+        "because": "Alma 7:11–12: He would take upon Him their pains and sicknesses “that he may know … how to succor his people.”",
+        "clue": "Which passage says ‘that he may know’?"
+      },
+      {
+        "left": "griefs",
+        "right": "isaiah",
+        "because": "Isaiah 53:4: “Surely he hath borne our griefs, and carried our sorrows.”",
+        "clue": "Which passage calls Him ‘a man of sorrows’?"
+      },
+      {
+        "left": "able",
+        "right": "heb2",
+        "because": "Hebrews 2:18: “he is able to succour them that are tempted.”",
+        "clue": "Which passage says He is ‘able to succour’?"
+      },
+      {
+        "left": "boldly",
+        "right": "heb4",
+        "because": "Hebrews 4:16: “Let us therefore come boldly unto the throne of grace.”",
+        "clue": "Which passage uses the word ‘boldly’?"
+      }
+    ]
+  },
+  "conclusion": {
+    "type": "build-principle",
+    "id": "pains-conclusion",
+    "prompt": "Your conclusion: build the answer these passages support. Some pieces say more than the verses do.",
+    "sourceIds": [
+      "alma-7-11-13",
+      "isaiah-53-3-5",
+      "hebrews-2-17-18",
+      "hebrews-4-14-16"
+    ],
+    "hints": [
+      "Start with what He took upon Him (Alma 7:11).",
+      "Then add why (Alma 7:12) and what He invites us to do (Hebrews 4:16).",
+      "Leave out pieces saying we’ll never feel pain, that we must stop struggling first, or that suffering proves sin."
+    ],
+    "explanation": "Alma 7:11–12 says He took upon Him pains and infirmities “that he may know … how to succor his people.” Hebrews 4:16 invites us to “come boldly” for “grace to help in time of need.” The passages don’t promise we will never feel pain.",
+    "fragments": [
+      {
+        "id": "took",
+        "text": "The Savior took upon Him our pains, not only our sins,"
+      },
+      {
+        "id": "know",
+        "text": "so that He would know how to help us,"
+      },
+      {
+        "id": "come",
+        "text": "and He invites us to come to Him boldly"
+      },
+      {
+        "id": "need",
+        "text": "when we need help."
+      },
+      {
+        "id": "never",
+        "text": "so that we would never feel pain,"
+      },
+      {
+        "id": "after",
+        "text": "only after we stop struggling,"
+      },
+      {
+        "id": "proof",
+        "text": "because suffering proves we did wrong."
+      }
+    ],
+    "solution": [
+      "took",
+      "know",
+      "come",
+      "need"
+    ],
+    "statement": "The Savior took upon Him our pains, not only our sins, so that He would know how to help us, and He invites us to come to Him boldly when we need help."
+  },
+  "concepts": [
+    "atonement",
+    "succor",
+    "grace"
+  ],
+  "discovery": {
+    "summary": "Alma says the Savior would take upon Him “the pains and the sicknesses of his people,” and gives a reason: “that he may know according to the flesh how to succor his people” (Alma 7:11–12). Isaiah says He “hath borne our griefs” (Isaiah 53:4). Hebrews says that because He suffered being tempted, “he is able to succour them that are tempted,” and invites us to “come boldly” in time of need (Hebrews 2:18; 4:16).",
+    "keyIdeas": [
+      "He took upon Him our pains, sicknesses, and infirmities, as well as our sins.",
+      "Alma gives the reason: so He would know how to succor, or help, His people.",
+      "Suffering doesn’t prove someone did wrong.",
+      "We’re invited to come to Him in time of need, not after."
+    ],
+    "christConnection": "Jesus doesn’t only forgive. He knows from His own experience what pain and temptation are like, so He knows how to help you in yours.",
+    "openQuestions": [
+      "These passages don’t say how His suffering reaches each person. What do you hope to understand better?"
+    ]
+  },
+  "sources": [
+    {
+      "id": "alma-7-11-13",
+      "kind": "scripture",
+      "label": "Alma 7:11–13",
+      "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/alma/7?lang=eng&id=p11-p13#p11",
+      "verses": [
+        {
+          "number": 11,
+          "text": "And he shall go forth, suffering pains and afflictions and temptations of every kind; and this that the word might be fulfilled which saith he will take upon him the pains and the sicknesses of his people."
+        },
+        {
+          "number": 12,
+          "text": "And he will take upon him death, that he may loose the bands of death which bind his people; and he will take upon him their infirmities, that his bowels may be filled with mercy, according to the flesh, that he may know according to the flesh how to succor his people according to their infirmities."
+        },
+        {
+          "number": 13,
+          "text": "Now the Spirit knoweth all things; nevertheless the Son of God suffereth according to the flesh that he might take upon him the sins of his people, that he might blot out their transgressions according to the power of his deliverance; and now behold, this is the testimony which is in me."
+        }
+      ]
+    },
+    {
+      "id": "isaiah-53-3-5",
+      "kind": "scripture",
+      "label": "Isaiah 53:3–5",
+      "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/isa/53?lang=eng&id=p3-p5#p3",
+      "verses": [
+        {
+          "number": 3,
+          "text": "He is despised and rejected of men; a man of sorrows, and acquainted with grief: and we hid as it were our faces from him; he was despised, and we esteemed him not."
+        },
+        {
+          "number": 4,
+          "text": "¶ Surely he hath borne our griefs, and carried our sorrows: yet we did esteem him stricken, smitten of God, and afflicted."
+        },
+        {
+          "number": 5,
+          "text": "But he was wounded for our transgressions, he was bruised for our iniquities: the chastisement of our peace was upon him; and with his stripes we are healed."
+        }
+      ]
+    },
+    {
+      "id": "hebrews-2-17-18",
+      "kind": "scripture",
+      "label": "Hebrews 2:17–18",
+      "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/heb/2?lang=eng&id=p17-p18#p17",
+      "verses": [
+        {
+          "number": 17,
+          "text": "Wherefore in all things it behoved him to be made like unto his brethren, that he might be a merciful and faithful high priest in things pertaining to God, to make reconciliation for the sins of the people."
+        },
+        {
+          "number": 18,
+          "text": "For in that he himself hath suffered being tempted, he is able to succour them that are tempted."
+        }
+      ]
+    },
+    {
+      "id": "hebrews-4-14-16",
+      "kind": "scripture",
+      "label": "Hebrews 4:14–16",
+      "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/heb/4?lang=eng&id=p14-p16#p14",
+      "verses": [
+        {
+          "number": 14,
+          "text": "Seeing then that we have a great high priest, that is passed into the heavens, Jesus the Son of God, let us hold fast our profession."
+        },
+        {
+          "number": 15,
+          "text": "For we have not an high priest which cannot be touched with the feeling of our infirmities; but was in all points tempted like as we are, yet without sin."
+        },
+        {
+          "number": 16,
+          "text": "Let us therefore come boldly unto the throne of grace, that we may obtain mercy, and find grace to help in time of need."
+        }
+      ]
+    }
+  ],
+  "review": {
+    "status": "verified",
+    "notes": [
+      {
+        "where": "evidence (Isaiah 53)",
+        "note": "The ‘suffering proves wrongdoing’ statement is marked contradicted on the strength of Isaiah 53:4–5, as in the retired One by one step ‘What He took upon Him’."
+      },
+      {
+        "where": "discovery.openQuestions",
+        "note": "States plainly that scripture doesn’t say how the Atonement reaches each person (content guide rule 5)."
+      }
+    ]
+  }
+}

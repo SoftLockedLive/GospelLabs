@@ -1,0 +1,582 @@
+{
+  "id": "book-of-mormon-prophets",
+  "status": "ready",
+  "reviewStatus": "ai-draft",
+  "title": "Book of Mormon prophets",
+  "description": "Who they were, in their own words.",
+  "puzzles": [
+    {
+      "type": "who-am-i",
+      "id": "lehi",
+      "difficulty": "easy",
+      "title": "A Book of Mormon prophet",
+      "content": {
+        "category": "person",
+        "prompt": "Who is it?",
+        "clues": [
+          {
+            "id": "clue-1",
+            "sourceId": "pack-1-nephi-2-15",
+            "lead": "His son writes about him:"
+          },
+          {
+            "id": "clue-2",
+            "sourceId": "pack-1-nephi-2-4",
+            "lead": "The Lord had told him in a dream to leave Jerusalem, so:"
+          },
+          {
+            "id": "clue-3",
+            "sourceId": "pack-1-nephi-8-12",
+            "lead": "Later, in a dream of a tree, he says:"
+          }
+        ],
+        "options": [
+          {
+            "id": "lehi",
+            "text": "Lehi"
+          },
+          {
+            "id": "nephi",
+            "text": "Nephi",
+            "feedback": "Nephi is the son writing about his father here. Read the clue about the dream."
+          },
+          {
+            "id": "ishmael",
+            "text": "Ishmael",
+            "feedback": "Ishmael’s family joined them later. This man left his house first."
+          },
+          {
+            "id": "jacob",
+            "text": "Jacob",
+            "feedback": "Jacob was born in the wilderness. This man left his home in Jerusalem."
+          }
+        ]
+      },
+      "answer": {
+        "optionId": "lehi",
+        "names": [
+          "Lehi"
+        ]
+      },
+      "context": "Lehi was a prophet in Jerusalem. The Lord warned him in a dream to take his family into the wilderness.",
+      "explanation": "Lehi left his house, his gold, and his silver, and took his family. In his dream, the first thing he wanted after tasting the fruit was for his family to have it too.",
+      "references": [
+        "pack-1-nephi-2-1-4",
+        "pack-1-nephi-8-10-12"
+      ],
+      "reflection": "Lehi wanted his family to have what made him happy. Who would you want to share that with?",
+      "concepts": [
+        "discipleship",
+        "eternal-families"
+      ],
+      "sources": [
+        {
+          "id": "pack-1-nephi-2-15",
+          "kind": "scripture",
+          "label": "1 Nephi 2:15",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/1-ne/2?lang=eng&id=p15#p15",
+          "verses": [
+            {
+              "number": 15,
+              "text": "And my father dwelt in a tent."
+            }
+          ]
+        },
+        {
+          "id": "pack-1-nephi-2-4",
+          "kind": "scripture",
+          "label": "1 Nephi 2:4",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/1-ne/2?lang=eng&id=p4#p4",
+          "verses": [
+            {
+              "number": 4,
+              "text": "And it came to pass that he departed into the wilderness. And he left his house, and the land of his inheritance, and his gold, and his silver, and his precious things, and took nothing with him, save it were his family, and provisions, and tents, and departed into the wilderness."
+            }
+          ]
+        },
+        {
+          "id": "pack-1-nephi-8-12",
+          "kind": "scripture",
+          "label": "1 Nephi 8:12",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/1-ne/8?lang=eng&id=p12#p12",
+          "verses": [
+            {
+              "number": 12,
+              "text": "And as I partook of the fruit thereof it filled my soul with exceedingly great joy; wherefore, I began to be desirous that my family should partake of it also; for I knew that it was desirable above all other fruit."
+            }
+          ]
+        },
+        {
+          "id": "pack-1-nephi-2-1-4",
+          "kind": "scripture",
+          "label": "1 Nephi 2:1–4",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/1-ne/2?lang=eng&id=p1-p4#p1",
+          "verses": [
+            {
+              "number": 1,
+              "text": "For behold, it came to pass that the Lord spake unto my father, yea, even in a dream, and said unto him: Blessed art thou Lehi, because of the things which thou hast done; and because thou hast been faithful and declared unto this people the things which I commanded thee, behold, they seek to take away thy life."
+            },
+            {
+              "number": 2,
+              "text": "And it came to pass that the Lord commanded my father, even in a dream, that he should take his family and depart into the wilderness."
+            },
+            {
+              "number": 3,
+              "text": "And it came to pass that he was obedient unto the word of the Lord, wherefore he did as the Lord commanded him."
+            },
+            {
+              "number": 4,
+              "text": "And it came to pass that he departed into the wilderness. And he left his house, and the land of his inheritance, and his gold, and his silver, and his precious things, and took nothing with him, save it were his family, and provisions, and tents, and departed into the wilderness."
+            }
+          ]
+        },
+        {
+          "id": "pack-1-nephi-8-10-12",
+          "kind": "scripture",
+          "label": "1 Nephi 8:10–12",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/1-ne/8?lang=eng&id=p10-p12#p10",
+          "verses": [
+            {
+              "number": 10,
+              "text": "And it came to pass that I beheld a tree, whose fruit was desirable to make one happy."
+            },
+            {
+              "number": 11,
+              "text": "And it came to pass that I did go forth and partake of the fruit thereof; and I beheld that it was most sweet, above all that I ever before tasted. Yea, and I beheld that the fruit thereof was white, to exceed all the whiteness that I had ever seen."
+            },
+            {
+              "number": 12,
+              "text": "And as I partook of the fruit thereof it filled my soul with exceedingly great joy; wherefore, I began to be desirous that my family should partake of it also; for I knew that it was desirable above all other fruit."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": []
+      }
+    },
+    {
+      "type": "who-am-i",
+      "id": "abinadi",
+      "difficulty": "medium",
+      "title": "A Book of Mormon prophet",
+      "content": {
+        "category": "person",
+        "prompt": "Who is it?",
+        "clues": [
+          {
+            "id": "clue-1",
+            "sourceId": "pack-mosiah-17-10",
+            "lead": "Told to take back his words or die, a prophet says:"
+          },
+          {
+            "id": "clue-2",
+            "sourceId": "pack-mosiah-13-3",
+            "lead": "Earlier, when priests tried to grab him, he said:"
+          },
+          {
+            "id": "clue-3",
+            "sourceId": "pack-mosiah-12-3",
+            "lead": "He warns a wicked king:"
+          }
+        ],
+        "options": [
+          {
+            "id": "abinadi",
+            "text": "Abinadi"
+          },
+          {
+            "id": "samuel",
+            "text": "Samuel the Lamanite",
+            "feedback": "Samuel preached from a city wall. This prophet stood before a king."
+          },
+          {
+            "id": "ammon",
+            "text": "Ammon",
+            "feedback": "Ammon served a Lamanite king and kept his flocks. Read the clue that names the king."
+          },
+          {
+            "id": "lehi",
+            "text": "Lehi",
+            "feedback": "Lehi warned the people of Jerusalem. The king in these clues is named Noah."
+          }
+        ]
+      },
+      "answer": {
+        "optionId": "abinadi",
+        "names": [
+          "Abinadi"
+        ]
+      },
+      "context": "Abinadi was a prophet sent to king Noah and his people, who had turned away from the Lord.",
+      "explanation": "Abinadi would not take back the words the Lord gave him, even to save his life. While he spoke, his face shone, and no one could lay a hand on him.",
+      "references": [
+        "pack-mosiah-13-3-5",
+        "pack-mosiah-17-9-10"
+      ],
+      "reflection": "Abinadi stood by what the Lord told him to say. What is one thing you know is true?",
+      "concepts": [
+        "testimony",
+        "discipleship"
+      ],
+      "sources": [
+        {
+          "id": "pack-mosiah-17-10",
+          "kind": "scripture",
+          "label": "Mosiah 17:10",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/17?lang=eng&id=p10#p10",
+          "verses": [
+            {
+              "number": 10,
+              "text": "Yea, and I will suffer even until death, and I will not recall my words, and they shall stand as a testimony against you. And if ye slay me ye will shed innocent blood, and this shall also stand as a testimony against you at the last day."
+            }
+          ]
+        },
+        {
+          "id": "pack-mosiah-13-3",
+          "kind": "scripture",
+          "label": "Mosiah 13:3",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/13?lang=eng&id=p3#p3",
+          "verses": [
+            {
+              "number": 3,
+              "text": "Touch me not, for God shall smite you if ye lay your hands upon me, for I have not delivered the message which the Lord sent me to deliver; neither have I told you that which ye requested that I should tell; therefore, God will not suffer that I shall be destroyed at this time."
+            }
+          ]
+        },
+        {
+          "id": "pack-mosiah-12-3",
+          "kind": "scripture",
+          "label": "Mosiah 12:3",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/12?lang=eng&id=p3#p3",
+          "verses": [
+            {
+              "number": 3,
+              "text": "And it shall come to pass that the life of king Noah shall be valued even as a garment in a hot furnace; for he shall know that I am the Lord."
+            }
+          ]
+        },
+        {
+          "id": "pack-mosiah-13-3-5",
+          "kind": "scripture",
+          "label": "Mosiah 13:3–5",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/13?lang=eng&id=p3-p5#p3",
+          "verses": [
+            {
+              "number": 3,
+              "text": "Touch me not, for God shall smite you if ye lay your hands upon me, for I have not delivered the message which the Lord sent me to deliver; neither have I told you that which ye requested that I should tell; therefore, God will not suffer that I shall be destroyed at this time."
+            },
+            {
+              "number": 4,
+              "text": "But I must fulfil the commandments wherewith God has commanded me; and because I have told you the truth ye are angry with me. And again, because I have spoken the word of God ye have judged me that I am mad."
+            },
+            {
+              "number": 5,
+              "text": "Now it came to pass after Abinadi had spoken these words that the people of king Noah durst not lay their hands on him, for the Spirit of the Lord was upon him; and his face shone with exceeding luster, even as Moses’ did while in the mount of Sinai, while speaking with the Lord."
+            }
+          ]
+        },
+        {
+          "id": "pack-mosiah-17-9-10",
+          "kind": "scripture",
+          "label": "Mosiah 17:9–10",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/17?lang=eng&id=p9-p10#p9",
+          "verses": [
+            {
+              "number": 9,
+              "text": "Now Abinadi said unto him: I say unto you, I will not recall the words which I have spoken unto you concerning this people, for they are true; and that ye may know of their surety I have suffered myself that I have fallen into your hands."
+            },
+            {
+              "number": 10,
+              "text": "Yea, and I will suffer even until death, and I will not recall my words, and they shall stand as a testimony against you. And if ye slay me ye will shed innocent blood, and this shall also stand as a testimony against you at the last day."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": []
+      }
+    },
+    {
+      "type": "who-am-i",
+      "id": "samuel-the-lamanite",
+      "difficulty": "medium",
+      "title": "A Book of Mormon prophet",
+      "content": {
+        "category": "person",
+        "prompt": "Who is it?",
+        "clues": [
+          {
+            "id": "clue-1",
+            "sourceId": "pack-helaman-14-2",
+            "lead": "A prophet tells the people:"
+          },
+          {
+            "id": "clue-2",
+            "sourceId": "pack-helaman-14-3",
+            "lead": "He tells them of a sign:"
+          },
+          {
+            "id": "clue-3",
+            "sourceId": "pack-helaman-13-4",
+            "lead": "Kept out of the city, he:"
+          }
+        ],
+        "options": [
+          {
+            "id": "samuel",
+            "text": "Samuel the Lamanite"
+          },
+          {
+            "id": "abinadi",
+            "text": "Abinadi",
+            "feedback": "Abinadi spoke to king Noah in his court. This prophet stood on a city wall."
+          },
+          {
+            "id": "nephi",
+            "text": "Nephi, son of Helaman",
+            "feedback": "Nephi lived in Zarahemla at this time. This prophet wasn’t let into the city."
+          },
+          {
+            "id": "ammon",
+            "text": "Ammon",
+            "feedback": "Ammon went to teach in another land. This prophet preached from a wall."
+          }
+        ]
+      },
+      "answer": {
+        "optionId": "samuel",
+        "names": [
+          "Samuel",
+          "Lamanite"
+        ]
+      },
+      "context": "Samuel came to the land of Zarahemla to preach repentance. The people cast him out, but the Lord told him to go back.",
+      "explanation": "The people would not let Samuel into the city, so he got up on the wall and taught anyway. He gave them signs of Jesus Christ’s birth, and when they shot arrows at him, they could not hit him.",
+      "references": [
+        "pack-helaman-13-2-4",
+        "pack-helaman-16-1-3"
+      ],
+      "reflection": "Samuel taught even when people didn’t want to hear. When is it hard for you to stand up for what you believe?",
+      "concepts": [
+        "testimony",
+        "jesus-christ"
+      ],
+      "sources": [
+        {
+          "id": "pack-helaman-14-2",
+          "kind": "scripture",
+          "label": "Helaman 14:2",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/hel/14?lang=eng&id=p2#p2",
+          "verses": [
+            {
+              "number": 2,
+              "text": "And behold, he said unto them: Behold, I give unto you a sign; for five years more cometh, and behold, then cometh the Son of God to redeem all those who shall believe on his name."
+            }
+          ]
+        },
+        {
+          "id": "pack-helaman-14-3",
+          "kind": "scripture",
+          "label": "Helaman 14:3",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/hel/14?lang=eng&id=p3#p3",
+          "verses": [
+            {
+              "number": 3,
+              "text": "And behold, this will I give unto you for a sign at the time of his coming; for behold, there shall be great lights in heaven, insomuch that in the night before he cometh there shall be no darkness, insomuch that it shall appear unto man as if it was day."
+            }
+          ]
+        },
+        {
+          "id": "pack-helaman-13-4",
+          "kind": "scripture",
+          "label": "Helaman 13:4",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/hel/13?lang=eng&id=p4#p4",
+          "verses": [
+            {
+              "number": 4,
+              "text": "And it came to pass that they would not suffer that he should enter into the city; therefore he went and got upon the wall thereof, and stretched forth his hand and cried with a loud voice, and prophesied unto the people whatsoever things the Lord put into his heart."
+            }
+          ]
+        },
+        {
+          "id": "pack-helaman-13-2-4",
+          "kind": "scripture",
+          "label": "Helaman 13:2–4",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/hel/13?lang=eng&id=p2-p4#p2",
+          "verses": [
+            {
+              "number": 2,
+              "text": "And it came to pass that in this year there was one Samuel, a Lamanite, came into the land of Zarahemla, and began to preach unto the people. And it came to pass that he did preach, many days, repentance unto the people, and they did cast him out, and he was about to return to his own land."
+            },
+            {
+              "number": 3,
+              "text": "But behold, the voice of the Lord came unto him, that he should return again, and prophesy unto the people whatsoever things should come into his heart."
+            },
+            {
+              "number": 4,
+              "text": "And it came to pass that they would not suffer that he should enter into the city; therefore he went and got upon the wall thereof, and stretched forth his hand and cried with a loud voice, and prophesied unto the people whatsoever things the Lord put into his heart."
+            }
+          ]
+        },
+        {
+          "id": "pack-helaman-16-1-3",
+          "kind": "scripture",
+          "label": "Helaman 16:1–3",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/hel/16?lang=eng&id=p1-p3#p1",
+          "verses": [
+            {
+              "number": 1,
+              "text": "And now, it came to pass that there were many who heard the words of Samuel, the Lamanite, which he spake upon the walls of the city. And as many as believed on his word went forth and sought for Nephi; and when they had come forth and found him they confessed unto him their sins and denied not, desiring that they might be baptized unto the Lord."
+            },
+            {
+              "number": 2,
+              "text": "But as many as there were who did not believe in the words of Samuel were angry with him; and they cast stones at him upon the wall, and also many shot arrows at him as he stood upon the wall; but the Spirit of the Lord was with him, insomuch that they could not hit him with their stones neither with their arrows."
+            },
+            {
+              "number": 3,
+              "text": "Now when they saw that they could not hit him, there were many more who did believe on his words, insomuch that they went away unto Nephi to be baptized."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": []
+      }
+    },
+    {
+      "type": "verse-wordle",
+      "id": "2-nephi-32-3",
+      "difficulty": "medium",
+      "title": "From the Book of Mormon",
+      "content": {
+        "sourceId": "pack-2-nephi-32-1-6",
+        "verse": 3,
+        "reveal": [
+          2,
+          5,
+          4,
+          1,
+          6
+        ]
+      },
+      "answer": {
+        "word": "feast"
+      },
+      "context": "Nephi’s people wondered what they should do after they had entered in by the way. He answered them.",
+      "explanation": "To feast is more than a taste. Nephi promises that the words of Christ will tell you all things you should do, and verse 5 says the Holy Ghost will show you too.",
+      "references": [
+        "pack-2-nephi-32-1-6"
+      ],
+      "reflection": "Where do you usually find the words of Christ? What would make your next time with them more like a feast?",
+      "concepts": [
+        "scriptures",
+        "holy-ghost"
+      ],
+      "sources": [
+        {
+          "id": "pack-2-nephi-32-1-6",
+          "kind": "scripture",
+          "label": "2 Nephi 32:1–6",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/2-ne/32?lang=eng&id=p1-p6#p1",
+          "verses": [
+            {
+              "number": 1,
+              "text": "And now, behold, my beloved brethren, I suppose that ye ponder somewhat in your hearts concerning that which ye should do after ye have entered in by the way. But, behold, why do ye ponder these things in your hearts?"
+            },
+            {
+              "number": 2,
+              "text": "Do ye not remember that I said unto you that after ye had received the Holy Ghost ye could speak with the tongue of angels? And now, how could ye speak with the tongue of angels save it were by the Holy Ghost?"
+            },
+            {
+              "number": 3,
+              "text": "Angels speak by the power of the Holy Ghost; wherefore, they speak the words of Christ. Wherefore, I said unto you, feast upon the words of Christ; for behold, the words of Christ will tell you all things what ye should do."
+            },
+            {
+              "number": 4,
+              "text": "Wherefore, now after I have spoken these words, if ye cannot understand them it will be because ye ask not, neither do ye knock; wherefore, ye are not brought into the light, but must perish in the dark."
+            },
+            {
+              "number": 5,
+              "text": "For behold, again I say unto you that if ye will enter in by the way, and receive the Holy Ghost, it will show unto you all things what ye should do."
+            },
+            {
+              "number": 6,
+              "text": "Behold, this is the doctrine of Christ, and there will be no more doctrine given until after he shall manifest himself unto you in the flesh. And when he shall manifest himself unto you in the flesh, the things which he shall say unto you shall ye observe to do."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": []
+      }
+    },
+    {
+      "type": "verse-wordle",
+      "id": "moroni-10-4",
+      "difficulty": "hard",
+      "title": "From the last book of the Book of Mormon",
+      "content": {
+        "sourceId": "pack-moroni-10-3-7",
+        "verse": 4,
+        "reveal": [
+          5,
+          6,
+          7
+        ]
+      },
+      "answer": {
+        "word": "heart"
+      },
+      "context": "Moroni wrote these words at the very end of the Book of Mormon, to whoever would read it.",
+      "explanation": "Moroni’s promise asks for more than reading. Ask God with real intent, having faith in Christ, and He will show you the truth by the power of the Holy Ghost.",
+      "references": [
+        "pack-moroni-10-3-7"
+      ],
+      "reflection": "What would it look like to ask God with real intent?",
+      "concepts": [
+        "testimony",
+        "holy-ghost",
+        "prayer"
+      ],
+      "sources": [
+        {
+          "id": "pack-moroni-10-3-7",
+          "kind": "scripture",
+          "label": "Moroni 10:3–7",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/moro/10?lang=eng&id=p3-p7#p3",
+          "verses": [
+            {
+              "number": 3,
+              "text": "Behold, I would exhort you that when ye shall read these things, if it be wisdom in God that ye should read them, that ye would remember how merciful the Lord hath been unto the children of men, from the creation of Adam even down until the time that ye shall receive these things, and ponder it in your hearts."
+            },
+            {
+              "number": 4,
+              "text": "And when ye shall receive these things, I would exhort you that ye would ask God, the Eternal Father, in the name of Christ, if these things are not true; and if ye shall ask with a sincere heart, with real intent, having faith in Christ, he will manifest the truth of it unto you, by the power of the Holy Ghost."
+            },
+            {
+              "number": 5,
+              "text": "And by the power of the Holy Ghost ye may know the truth of all things."
+            },
+            {
+              "number": 6,
+              "text": "And whatsoever thing is good is just and true; wherefore, nothing that is good denieth the Christ, but acknowledgeth that he is."
+            },
+            {
+              "number": 7,
+              "text": "And ye may know that he is, by the power of the Holy Ghost; wherefore I would exhort you that ye deny not the power of God; for he worketh by power, according to the faith of the children of men, the same today and tomorrow, and forever."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": []
+      }
+    }
+  ]
+}

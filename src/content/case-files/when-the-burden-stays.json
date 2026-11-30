@@ -1,0 +1,444 @@
+{
+  "id": "when-the-burden-stays",
+  "status": "ready",
+  "reviewStatus": "ai-draft",
+  "contentVersion": 1,
+  "title": "When the burden stays",
+  "question": "When we ask God to take a hard thing away, what does He do?",
+  "hook": "Alma’s people, Paul, and the Savior Himself each asked for relief. Look at what happened.",
+  "briefing": "Read each passage and mark what it says. Then put the evidence together and write the answer the verses support.",
+  "evidence": [
+    {
+      "id": "burdens-made-light",
+      "sourceId": "mosiah-24-12-15",
+      "title": "Alma’s people in bondage",
+      "activity": {
+        "type": "compare",
+        "id": "burden-light",
+        "prompt": "Read Mosiah 24:12–15. Mark each statement.",
+        "sourceIds": [
+          "mosiah-24-12-15"
+        ],
+        "hints": [
+          "Verse 12 says how they prayed, and verse 13 says what happened next.",
+          "Verse 14 says when their burdens would be eased: “even while you are in bondage.”"
+        ],
+        "explanation": "Alma’s people prayed in their hearts, and the Lord answered them. He didn’t end their bondage that day. He made their burdens light so they could bear them “with ease.”",
+        "perspectives": [
+          {
+            "id": "light",
+            "text": "The Lord made their burdens light while they were still in bondage.",
+            "verdict": "supported",
+            "rationale": "Verse 14: “that even you cannot feel them upon your backs, even while you are in bondage.”"
+          },
+          {
+            "id": "silent",
+            "text": "God didn’t hear them, because they couldn’t pray out loud.",
+            "verdict": "contradicted",
+            "rationale": "Verse 12: “he did know the thoughts of their hearts,” and in verse 13 “the voice of the Lord came to them.”"
+          },
+          {
+            "id": "gone",
+            "text": "Their bondage ended the moment they prayed.",
+            "verdict": "contradicted",
+            "rationale": "Verse 14 says the Lord would ease their burdens “even while you are in bondage.”"
+          }
+        ]
+      }
+    },
+    {
+      "id": "delivered",
+      "sourceId": "mosiah-24-16-17",
+      "title": "On the morrow",
+      "activity": {
+        "type": "compare",
+        "id": "burden-delivered",
+        "prompt": "Read Mosiah 24:16–17. Mark each statement.",
+        "sourceIds": [
+          "mosiah-24-16-17"
+        ],
+        "hints": [
+          "Verse 16 says what the Lord promised next.",
+          "Verse 17 says who would go with Alma."
+        ],
+        "explanation": "After a time of strength, the Lord did deliver them, and He promised to go with Alma. Being strengthened didn’t mean they would stay in bondage forever.",
+        "perspectives": [
+          {
+            "id": "delivered",
+            "text": "Later, the Lord promised to deliver them out of bondage.",
+            "verdict": "supported",
+            "rationale": "Verse 16: “on the morrow I will deliver you out of bondage.”"
+          },
+          {
+            "id": "forever",
+            "text": "Because God strengthened them, they had to stay in bondage forever.",
+            "verdict": "contradicted",
+            "rationale": "Verse 16: “on the morrow I will deliver you out of bondage.”"
+          },
+          {
+            "id": "with-thee",
+            "text": "The Lord said He would go with Alma.",
+            "verdict": "supported",
+            "rationale": "Verse 17: “I will go with thee.”"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a-thorn",
+      "sourceId": "2-corinthians-12-7-10",
+      "title": "Paul’s thorn",
+      "activity": {
+        "type": "compare",
+        "id": "burden-thorn",
+        "prompt": "Read 2 Corinthians 12:7–10. Mark each statement.",
+        "sourceIds": [
+          "2-corinthians-12-7-10"
+        ],
+        "hints": [
+          "Verse 8 says how many times Paul asked.",
+          "Verse 9 is the Lord’s answer.",
+          "Look for anything about the Lord being angry. Is it there?"
+        ],
+        "explanation": "Paul asked three times for his thorn in the flesh to be taken away. The Lord answered, “My grace is sufficient for thee: for my strength is made perfect in weakness.” The verses don’t say the Lord was upset that he asked.",
+        "perspectives": [
+          {
+            "id": "thrice",
+            "text": "Paul asked the Lord three times to take his thorn away.",
+            "verdict": "supported",
+            "rationale": "Verse 8: “For this thing I besought the Lord thrice, that it might depart from me.”"
+          },
+          {
+            "id": "grace",
+            "text": "The Lord told Paul His grace was enough for him.",
+            "verdict": "supported",
+            "rationale": "Verse 9: “My grace is sufficient for thee.”"
+          },
+          {
+            "id": "angry",
+            "text": "The Lord was angry that Paul kept asking.",
+            "verdict": "beyond",
+            "rationale": "The verses give the Lord’s answer, but they never say He was angry."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gethsemane",
+      "sourceId": "luke-22-39-44",
+      "title": "In Gethsemane",
+      "activity": {
+        "type": "compare",
+        "id": "burden-gethsemane",
+        "prompt": "Read Luke 22:39–44. Mark each statement.",
+        "sourceIds": [
+          "luke-22-39-44"
+        ],
+        "hints": [
+          "Verse 42 is His prayer. Verse 43 is what happened next.",
+          "Read verse 44 before you decide about the last statement."
+        ],
+        "explanation": "The Savior asked, “remove this cup from me,” and then, “not my will, but thine, be done.” An angel came “strengthening him.” Even then, “being in an agony he prayed more earnestly.”",
+        "perspectives": [
+          {
+            "id": "asked",
+            "text": "Jesus asked His Father to take the cup away.",
+            "verdict": "supported",
+            "rationale": "Verse 42: “Father, if thou be willing, remove this cup from me.”"
+          },
+          {
+            "id": "angel",
+            "text": "An angel came and strengthened Him.",
+            "verdict": "supported",
+            "rationale": "Verse 43: “there appeared an angel unto him from heaven, strengthening him.”"
+          },
+          {
+            "id": "stopped",
+            "text": "After the angel came, it stopped hurting.",
+            "verdict": "contradicted",
+            "rationale": "Verse 44: “being in an agony he prayed more earnestly.”"
+          }
+        ]
+      }
+    }
+  ],
+  "connect": {
+    "type": "evidence-connect",
+    "id": "burden-connect",
+    "prompt": "Put it together: match each person with what they received.",
+    "sourceIds": [
+      "mosiah-24-12-15",
+      "mosiah-24-16-17",
+      "2-corinthians-12-7-10",
+      "luke-22-39-44"
+    ],
+    "hints": [
+      "One answer on the right isn’t in any of the passages.",
+      "Alma’s people got two things: first strength, then deliverance."
+    ],
+    "explanation": "Each one asked. Each received strength, and Alma’s people were later delivered too. In none of these passages did the hard thing vanish the moment they asked.",
+    "left": {
+      "label": "Who asked",
+      "items": [
+        {
+          "id": "alma-first",
+          "text": "Alma’s people, in bondage",
+          "sourceId": "mosiah-24-12-15"
+        },
+        {
+          "id": "alma-later",
+          "text": "Alma’s people, later",
+          "sourceId": "mosiah-24-16-17"
+        },
+        {
+          "id": "paul",
+          "text": "Paul, with his thorn in the flesh",
+          "sourceId": "2-corinthians-12-7-10"
+        },
+        {
+          "id": "jesus",
+          "text": "Jesus in Gethsemane",
+          "sourceId": "luke-22-39-44"
+        }
+      ]
+    },
+    "right": {
+      "label": "What they received",
+      "items": [
+        {
+          "id": "light",
+          "text": "Burdens made light"
+        },
+        {
+          "id": "freed",
+          "text": "Delivered out of bondage"
+        },
+        {
+          "id": "grace",
+          "text": "“My grace is sufficient for thee”"
+        },
+        {
+          "id": "angel",
+          "text": "An angel, strengthening Him"
+        },
+        {
+          "id": "vanished",
+          "text": "The trial gone the moment they asked"
+        }
+      ]
+    },
+    "pairs": [
+      {
+        "left": "alma-first",
+        "right": "light",
+        "because": "Mosiah 24:15: “the burdens which were laid upon Alma and his brethren were made light.”",
+        "clue": "What happened to their burdens in Mosiah 24:15?"
+      },
+      {
+        "left": "alma-later",
+        "right": "freed",
+        "because": "Mosiah 24:16: “on the morrow I will deliver you out of bondage.”",
+        "clue": "What did the Lord promise in Mosiah 24:16?"
+      },
+      {
+        "left": "paul",
+        "right": "grace",
+        "because": "2 Corinthians 12:9: “My grace is sufficient for thee.”",
+        "clue": "What did the Lord say to Paul in verse 9?"
+      },
+      {
+        "left": "jesus",
+        "right": "angel",
+        "because": "Luke 22:43: “there appeared an angel unto him from heaven, strengthening him.”",
+        "clue": "Read the verse right after His prayer."
+      }
+    ]
+  },
+  "conclusion": {
+    "type": "build-principle",
+    "id": "burden-conclusion",
+    "prompt": "Your conclusion: build the answer these passages support. Some pieces promise more than the verses do, and some promise less.",
+    "sourceIds": [
+      "mosiah-24-12-15",
+      "mosiah-24-16-17",
+      "2-corinthians-12-7-10",
+      "luke-22-39-44"
+    ],
+    "hints": [
+      "Begin with what each person did, then what didn’t happen right away.",
+      "Mosiah 24:17 adds “I will go with thee.” Include His being with us as well as His strength.",
+      "Leave out pieces saying God doesn’t hear, that we should stop asking, or that faith always removes trials."
+    ],
+    "explanation": "In each passage someone asked, the hard thing wasn’t removed right away, and strength came: burdens made light, grace that was sufficient, an angel strengthening. The passages don’t say God never removes trials (Alma’s people were delivered), and they don’t say asking is wrong.",
+    "fragments": [
+      {
+        "id": "ask",
+        "text": "When we ask God to take a hard thing away,"
+      },
+      {
+        "id": "not-yet",
+        "text": "He may not remove it right away,"
+      },
+      {
+        "id": "strengthen",
+        "text": "but He can strengthen us to bear it"
+      },
+      {
+        "id": "with-us",
+        "text": "and be with us in it,"
+      },
+      {
+        "id": "examples",
+        "text": "as He was with Alma’s people, with Paul, and with His own Son."
+      },
+      {
+        "id": "unheard",
+        "text": "because He doesn’t hear prayers like that,"
+      },
+      {
+        "id": "stop",
+        "text": "so we should stop asking,"
+      },
+      {
+        "id": "faith-removes",
+        "text": "and He always removes it once our faith is strong enough."
+      }
+    ],
+    "solution": [
+      "ask",
+      "not-yet",
+      "strengthen",
+      "with-us",
+      "examples"
+    ],
+    "statement": "When we ask God to take a hard thing away, He may not remove it right away, but He can strengthen us to bear it and be with us in it, as He was with Alma’s people, with Paul, and with His own Son."
+  },
+  "concepts": [
+    "adversity",
+    "prayer",
+    "grace"
+  ],
+  "discovery": {
+    "summary": "In each passage someone asked God for relief: Alma’s people in bondage, Paul with his “thorn in the flesh,” and the Savior in Gethsemane. The hard thing wasn’t taken away the moment they asked. Each was strengthened: burdens “made light,” grace that was “sufficient,” an angel “strengthening him.” Alma’s people were later delivered (Mosiah 24:16). These passages don’t say why relief comes sooner for some than for others.",
+    "keyIdeas": [
+      "Asking God to take a trial away is right; Paul and the Savior both did.",
+      "God may not remove a trial right away, but He strengthens His people to bear it.",
+      "Being strengthened isn’t the same as being left alone: “I will go with thee.”"
+    ],
+    "christConnection": "The Savior asked His Father to remove the cup, and it wasn’t removed. He knows what it is to ask and to keep going, and He was strengthened too.",
+    "openQuestions": [
+      "Why does relief come sooner for some people than for others? These passages don’t say."
+    ]
+  },
+  "sources": [
+    {
+      "id": "mosiah-24-12-15",
+      "kind": "scripture",
+      "label": "Mosiah 24:12–15",
+      "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/24?lang=eng&id=p12-p15#p12",
+      "verses": [
+        {
+          "number": 12,
+          "text": "And Alma and his people did not raise their voices to the Lord their God, but did pour out their hearts to him; and he did know the thoughts of their hearts."
+        },
+        {
+          "number": 13,
+          "text": "And it came to pass that the voice of the Lord came to them in their afflictions, saying: Lift up your heads and be of good comfort, for I know of the covenant which ye have made unto me; and I will covenant with my people and deliver them out of bondage."
+        },
+        {
+          "number": 14,
+          "text": "And I will also ease the burdens which are put upon your shoulders, that even you cannot feel them upon your backs, even while you are in bondage; and this will I do that ye may stand as witnesses for me hereafter, and that ye may know of a surety that I, the Lord God, do visit my people in their afflictions."
+        },
+        {
+          "number": 15,
+          "text": "And now it came to pass that the burdens which were laid upon Alma and his brethren were made light; yea, the Lord did strengthen them that they could bear up their burdens with ease, and they did submit cheerfully and with patience to all the will of the Lord."
+        }
+      ]
+    },
+    {
+      "id": "mosiah-24-16-17",
+      "kind": "scripture",
+      "label": "Mosiah 24:16–17",
+      "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/mosiah/24?lang=eng&id=p16-p17#p16",
+      "verses": [
+        {
+          "number": 16,
+          "text": "And it came to pass that so great was their faith and their patience that the voice of the Lord came unto them again, saying: Be of good comfort, for on the morrow I will deliver you out of bondage."
+        },
+        {
+          "number": 17,
+          "text": "And he said unto Alma: Thou shalt go before this people, and I will go with thee and deliver this people out of bondage."
+        }
+      ]
+    },
+    {
+      "id": "2-corinthians-12-7-10",
+      "kind": "scripture",
+      "label": "2 Corinthians 12:7–10",
+      "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/2-cor/12?lang=eng&id=p7-p10#p7",
+      "verses": [
+        {
+          "number": 7,
+          "text": "And lest I should be exalted above measure through the abundance of the revelations, there was given to me a thorn in the flesh, the messenger of Satan to buffet me, lest I should be exalted above measure."
+        },
+        {
+          "number": 8,
+          "text": "For this thing I besought the Lord thrice, that it might depart from me."
+        },
+        {
+          "number": 9,
+          "text": "And he said unto me, My grace is sufficient for thee: for my strength is made perfect in weakness. Most gladly therefore will I rather glory in my infirmities, that the power of Christ may rest upon me."
+        },
+        {
+          "number": 10,
+          "text": "Therefore I take pleasure in infirmities, in reproaches, in necessities, in persecutions, in distresses for Christ’s sake: for when I am weak, then am I strong."
+        }
+      ]
+    },
+    {
+      "id": "luke-22-39-44",
+      "kind": "scripture",
+      "label": "Luke 22:39–44",
+      "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/22?lang=eng&id=p39-p44#p39",
+      "verses": [
+        {
+          "number": 39,
+          "text": "¶ And he came out, and went, as he was wont, to the mount of Olives; and his disciples also followed him."
+        },
+        {
+          "number": 40,
+          "text": "And when he was at the place, he said unto them, Pray that ye enter not into temptation."
+        },
+        {
+          "number": 41,
+          "text": "And he was withdrawn from them about a stone’s cast, and kneeled down, and prayed,"
+        },
+        {
+          "number": 42,
+          "text": "Saying, Father, if thou be willing, remove this cup from me: nevertheless not my will, but thine, be done."
+        },
+        {
+          "number": 43,
+          "text": "And there appeared an angel unto him from heaven, strengthening him."
+        },
+        {
+          "number": 44,
+          "text": "And being in an agony he prayed more earnestly: and his sweat was as it were great drops of blood falling down to the ground."
+        }
+      ]
+    }
+  ],
+  "review": {
+    "status": "verified",
+    "notes": [
+      {
+        "where": "whole case file",
+        "note": "Built from the retired When faithful people suffer step ‘Strength to bear it’, with Mosiah 24:16–17 added so the case shows that deliverance also comes."
+      },
+      {
+        "where": "discovery.openQuestions",
+        "note": "Says plainly that these passages don’t explain why relief comes sooner for some than for others."
+      }
+    ]
+  }
+}

@@ -2,9 +2,9 @@
  * Where a Discovery Card came from, and how to get back there. Shared by the
  * Notebook and the Discovery Map.
  */
-import { BookOpenText, Compass, HandHeart, Puzzle, Sunrise, type LucideIcon } from "lucide-react";
+import { BookOpenText, Compass, FileSearch, HandHeart, Puzzle, Sunrise, type LucideIcon } from "lucide-react";
 import type { DiscoveryOrigin } from "@/domain/study/user-data";
-import { characterHref, connectHref, dailyHref, explorerHref, studyInvestigationHref } from "@/lib/routes";
+import { caseFileHref, characterHref, connectHref, dailyHref, explorerHref, puzzlesHref, studyInvestigationHref } from "@/lib/routes";
 
 export const ORIGIN_ICONS: Record<DiscoveryOrigin, LucideIcon> = {
   investigation: Compass,
@@ -12,6 +12,8 @@ export const ORIGIN_ICONS: Record<DiscoveryOrigin, LucideIcon> = {
   attribute: HandHeart,
   connect: Sunrise,
   daily: Puzzle,
+  "pack-puzzle": Puzzle,
+  "case-file": FileSearch,
 };
 
 /** The page the card's study happened on. */
@@ -27,6 +29,10 @@ export function originHref(origin: { kind: DiscoveryOrigin; contentId: string })
       return connectHref(origin.contentId);
     case "daily":
       return dailyHref({ puzzle: origin.contentId });
+    case "pack-puzzle":
+      return puzzlesHref({ puzzle: origin.contentId });
+    case "case-file":
+      return caseFileHref(origin.contentId);
   }
 }
 
@@ -36,4 +42,6 @@ export const ORIGIN_LINK_LABELS: Record<DiscoveryOrigin, string> = {
   attribute: "Open in Character of Christ",
   connect: "Open Connect with Christ",
   daily: "Open the puzzle",
+  "pack-puzzle": "Open the puzzle",
+  "case-file": "Open the case file",
 };

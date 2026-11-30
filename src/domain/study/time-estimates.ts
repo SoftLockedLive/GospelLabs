@@ -186,6 +186,48 @@ export function investigationMinutes(investigation: EstimatedInvestigation): num
   return Math.max(STUDY_MINUTES_ROUNDING, Math.round(minutes / STUDY_MINUTES_ROUNDING) * STUDY_MINUTES_ROUNDING);
 }
 
+// --- Case files (4.4) -------------------------------------------------------------------
+
+/** A case file should take about 10–15 minutes: its unrounded estimate stays within this range (a content check). */
+export const CASE_FILE_MINUTES_RANGE: readonly [number, number] = [9, 16];
+
+/** The fields of a case file the estimate reads. */
+export interface EstimatedCaseFile {
+  question: string;
+  hook: string;
+  briefing: string;
+  sources: readonly (VerseSource & { id: string })[];
+  evidence: readonly { title: string; activity: EstimatedActivity }[];
+  connect: EstimatedActivity;
+  conclusion: EstimatedActivity;
+  discovery: { keyIdeas: readonly string[] };
+}
+
+/**
+ * One walk through a case file, counted like an investigation's path: the board's question, hook and briefing, each
+ * passage once (open above its activity), each activity, then Put it together and the conclusion.
+ */
+export function estimateCaseFile(caseFile: EstimatedCaseFile): InvestigationEstimate {
+  return estimateInvestigation({
+    question: caseFile.question,
+    hook: caseFile.hook,
+    intro: caseFile.briefing,
+    sources: caseFile.sources,
+    steps: [
+      ...caseFile.evidence.map((item) => ({ title: item.title, activity: item.activity })),
+      { activity: caseFile.connect },
+      { activity: caseFile.conclusion },
+    ],
+    discovery: caseFile.discovery,
+  });
+}
+
+/** The minutes shown on a case file ("About 10 min"), rounded to five. */
+export function caseFileMinutes(caseFile: EstimatedCaseFile): number {
+  const { minutes } = estimateCaseFile(caseFile);
+  return Math.max(STUDY_MINUTES_ROUNDING, Math.round(minutes / STUDY_MINUTES_ROUNDING) * STUDY_MINUTES_ROUNDING);
+}
+
 // --- Connect with Christ ----------------------------------------------------------------
 
 export type EstimatedConnectSession = Pick<

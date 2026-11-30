@@ -62,6 +62,8 @@ import { investigationSchema, RECORD_DATA_VERSION, type Investigation } from "@/
 import { journalEntrySchema, type JournalEntry } from "@/domain/study/journal";
 import {
   DISCOVERY_DATA_VERSION,
+  EXPLORATION_DATA_VERSION,
+  explorationDataVersion,
   discoveryCardSchema,
   discoveryDataVersion,
   explorationSchema,
@@ -175,7 +177,8 @@ export const RECORD_RULES: Record<DataKind, { schema: z.ZodType; dataVersion: nu
   // Cards from a daily puzzle are stamped 2 (see discoveryDataVersion); this version reads both.
   discoveries: { schema: discoveryCardSchema, dataVersion: DISCOVERY_DATA_VERSION, stamp: discoveryDataVersion as (record: never) => number },
   personalConnections: { schema: personalConnectionSchema, dataVersion: STUDY_DATA_VERSION },
-  explorations: { schema: explorationSchema, dataVersion: STUDY_DATA_VERSION },
+  // Puzzle-pack and case-file explorations are stamped 2 (see explorationDataVersion); this version reads both.
+  explorations: { schema: explorationSchema, dataVersion: EXPLORATION_DATA_VERSION, stamp: explorationDataVersion as (record: never) => number },
   journal: { schema: journalEntrySchema, dataVersion: STUDY_DATA_VERSION },
   daily: { schema: dailyResultSchema, dataVersion: DAILY_DATA_VERSION, merge: "first" },
 };

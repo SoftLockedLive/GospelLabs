@@ -238,6 +238,9 @@ Things on the page are flat: hairlines, no shadow. Depth exists only for things 
 - **List row:** the default for collections: a thumbnail or icon, a bold title, one line of detail, and a chevron. Rows are separated by hairlines.
 - **Empty state:** a sunken panel with a quiet line icon, a serif title, and one action.
 
+### Case board (4.4)
+The look of a case file, inside the rules above. The question is the page's `text-title`, with `scripture-caps` above it ("CASE FILE · 4 PASSAGES · ABOUT 15 MIN"). The evidence sits on a **board**: a `surface-sunken` well (12 px radius, no border, no shadow) with each passage pinned on it as one tappable **slip**, a white card with a hairline border: its number and reference in `scripture-caps`, its short title in Literata, and its status in words with an icon (Start here, Marked, Skipped, Answer shown). The next slip to open has an ink border, since it's what you can tap next; locked slips (Put it together, Your conclusion) have a dashed `line-strong` border on the bare well. No colour codes the verdicts; the board shows what's marked, never a score. The Study tab's four modes are cards too (each one tappable object); the case-file list reuses the board.
+
 ### Navigation
 - **PageHeader:** the page's `text-title` `<h1>`, an optional kicker above it, and a short description.
 - **Tabs:** underlined. Use them for two or three views of one place, such as Notebook › Discoveries / Journal.

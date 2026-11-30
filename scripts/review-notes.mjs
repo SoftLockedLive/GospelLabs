@@ -12,6 +12,7 @@ const root = new URL("../src/content/", import.meta.url);
 const groups = [
   ["investigations/", "Investigations", (d) => `${d.title} — “${d.question}”`],
   ["attributes/", "Character of Christ attributes", (d) => d.name],
+  ["case-files/", "Case files (4.4)", (d) => `${d.title} — “${d.question}”`],
   ["passages/", "Scripture Explorer passages", (d) => d.title],
 ];
 

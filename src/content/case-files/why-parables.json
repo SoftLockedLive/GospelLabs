@@ -1,0 +1,440 @@
+{
+  "id": "why-parables",
+  "status": "ready",
+  "reviewStatus": "ai-draft",
+  "contentVersion": 1,
+  "title": "Why parables?",
+  "question": "Why did Jesus teach in parables?",
+  "hook": "He told stories about seeds, sheep, and lost coins. His own disciples asked Him why.",
+  "briefing": "Read each passage and mark what it says. Then put the evidence together and write the answer the verses support.",
+  "evidence": [
+    {
+      "id": "the-disciples-ask",
+      "sourceId": "matthew-13-10-13",
+      "title": "The disciples ask",
+      "activity": {
+        "type": "compare",
+        "id": "parables-ask",
+        "prompt": "Read Matthew 13:10–13. Mark each statement.",
+        "sourceIds": [
+          "matthew-13-10-13"
+        ],
+        "hints": [
+          "Verse 10 tells you who asked the question.",
+          "Verse 13 says what happened when some people heard: “neither do they understand.”",
+          "The verses never say anything about stories being fun."
+        ],
+        "explanation": "The disciples asked the same question you’re asking (verse 10). Jesus said some people heard but didn’t understand (verse 13). These verses don’t say parables were chosen because stories are fun.",
+        "perspectives": [
+          {
+            "id": "asked",
+            "text": "Jesus’ own disciples wondered why He taught in parables.",
+            "verdict": "supported",
+            "rationale": "Verse 10: “Why speakest thou unto them in parables?”"
+          },
+          {
+            "id": "all-understood",
+            "text": "Everyone who heard the parables understood them.",
+            "verdict": "contradicted",
+            "rationale": "Verse 13 says some were “hearing they hear not, neither do they understand.”"
+          },
+          {
+            "id": "fun",
+            "text": "Jesus used parables because stories are more fun.",
+            "verdict": "beyond",
+            "rationale": "Stories can be fun, but these verses don’t give that as His reason."
+          }
+        ]
+      }
+    },
+    {
+      "id": "as-they-were-able",
+      "sourceId": "mark-4-33-34",
+      "title": "As they were able",
+      "activity": {
+        "type": "compare",
+        "id": "parables-able",
+        "prompt": "Read Mark 4:33–34. Mark each statement.",
+        "sourceIds": [
+          "mark-4-33-34"
+        ],
+        "hints": [
+          "Look for how much He taught them in verse 33.",
+          "Verse 34 says what He did when He was alone with His disciples."
+        ],
+        "explanation": "Jesus taught “as they were able to hear it,” and He explained everything to His disciples when they were alone. So the parables weren’t the end of His teaching.",
+        "perspectives": [
+          {
+            "id": "able",
+            "text": "Jesus taught people as much as they were able to hear.",
+            "verdict": "supported",
+            "rationale": "Verse 33: “as they were able to hear it.”"
+          },
+          {
+            "id": "expounded",
+            "text": "When He was alone with His disciples, He explained everything.",
+            "verdict": "supported",
+            "rationale": "Verse 34: “he expounded all things to his disciples.”"
+          },
+          {
+            "id": "never-explained",
+            "text": "Jesus never explained what His parables meant.",
+            "verdict": "contradicted",
+            "rationale": "Verse 34 says He “expounded all things” to His disciples."
+          }
+        ]
+      }
+    },
+    {
+      "id": "the-lost-sheep",
+      "sourceId": "luke-15-1-7",
+      "title": "A parable for His critics",
+      "activity": {
+        "type": "compare",
+        "id": "parables-sheep",
+        "prompt": "Read Luke 15:1–7. Mark each statement.",
+        "sourceIds": [
+          "luke-15-1-7"
+        ],
+        "hints": [
+          "Verse 2 says what some people were complaining about.",
+          "Verses 4–5 say who goes looking for the lost sheep.",
+          "Verse 7 tells you what the parable is about."
+        ],
+        "explanation": "Jesus told this parable right after some people complained that He “receiveth sinners.” In it the shepherd goes after the lost sheep himself, and verse 7 says there is joy in heaven over one sinner that repents.",
+        "perspectives": [
+          {
+            "id": "critics",
+            "text": "He told this parable right after some people complained about Him.",
+            "verdict": "supported",
+            "rationale": "Verse 2: “This man receiveth sinners, and eateth with them.” Verse 3: “he spake this parable unto them.”"
+          },
+          {
+            "id": "own-way",
+            "text": "In the parable, the lost sheep has to find its own way home.",
+            "verdict": "contradicted",
+            "rationale": "Verses 4–5: the shepherd will “go after that which is lost, until he find it,” and carries it home on his shoulders."
+          },
+          {
+            "id": "joy",
+            "text": "The parable is about joy in heaven over one sinner who repents.",
+            "verdict": "supported",
+            "rationale": "Verse 7: “joy shall be in heaven over one sinner that repenteth.”"
+          }
+        ]
+      }
+    },
+    {
+      "id": "they-came-and-asked",
+      "sourceId": "matthew-13-34-36",
+      "title": "They came and asked",
+      "activity": {
+        "type": "compare",
+        "id": "parables-came",
+        "prompt": "Read Matthew 13:34–36. Mark each statement.",
+        "sourceIds": [
+          "matthew-13-34-36"
+        ],
+        "hints": [
+          "Verse 34 says how He taught the multitude.",
+          "Verse 36 says what the disciples did after the crowd left.",
+          "Nothing in these verses tells anyone to forget what they heard."
+        ],
+        "explanation": "Jesus taught the crowd in parables, as a prophet had said He would (verse 35). Afterward His disciples came to Him and asked what a parable meant (verse 36).",
+        "perspectives": [
+          {
+            "id": "only-parables",
+            "text": "Jesus taught the multitude in parables.",
+            "verdict": "supported",
+            "rationale": "Verse 34: “without a parable spake he not unto them.”"
+          },
+          {
+            "id": "disciples-asked",
+            "text": "After the crowd left, His disciples came and asked Him what a parable meant.",
+            "verdict": "supported",
+            "rationale": "Verse 36: “Declare unto us the parable of the tares of the field.”"
+          },
+          {
+            "id": "forget",
+            "text": "Jesus wanted the crowd to forget His parables.",
+            "verdict": "beyond",
+            "rationale": "He “sent the multitude away” (verse 36), but the verses don’t say He wanted them to forget anything."
+          }
+        ]
+      }
+    }
+  ],
+  "connect": {
+    "type": "evidence-connect",
+    "id": "parables-connect",
+    "prompt": "Put it together: match each finding with the passage it comes from.",
+    "sourceIds": [
+      "matthew-13-10-13",
+      "mark-4-33-34",
+      "luke-15-1-7",
+      "matthew-13-34-36"
+    ],
+    "hints": [
+      "Each finding comes from a different passage.",
+      "“As they were able” is Mark 4. The complaint about sinners is Luke 15."
+    ],
+    "explanation": "Every passage adds a piece: some didn’t understand, He taught as people were able to hear, He answered His critics with a story about God’s joy, and those who came and asked learned more.",
+    "left": {
+      "label": "Finding",
+      "items": [
+        {
+          "id": "not-all",
+          "text": "Not everyone who heard understood."
+        },
+        {
+          "id": "able",
+          "text": "He taught as much as people could hear."
+        },
+        {
+          "id": "critics",
+          "text": "He answered people who complained with a parable."
+        },
+        {
+          "id": "asked",
+          "text": "Those who came and asked were taught more."
+        }
+      ]
+    },
+    "right": {
+      "label": "Passage",
+      "items": [
+        {
+          "id": "m1",
+          "text": "Matthew 13:10–13",
+          "sourceId": "matthew-13-10-13"
+        },
+        {
+          "id": "mk",
+          "text": "Mark 4:33–34",
+          "sourceId": "mark-4-33-34"
+        },
+        {
+          "id": "lk",
+          "text": "Luke 15:1–7",
+          "sourceId": "luke-15-1-7"
+        },
+        {
+          "id": "m2",
+          "text": "Matthew 13:34–36",
+          "sourceId": "matthew-13-34-36"
+        }
+      ]
+    },
+    "pairs": [
+      {
+        "left": "not-all",
+        "right": "m1",
+        "because": "Matthew 13:13: “hearing they hear not, neither do they understand.”",
+        "clue": "Which passage has the disciples’ question in it?"
+      },
+      {
+        "left": "able",
+        "right": "mk",
+        "because": "Mark 4:33: “as they were able to hear it.”",
+        "clue": "Which passage uses the words ‘able to hear’?"
+      },
+      {
+        "left": "critics",
+        "right": "lk",
+        "because": "Luke 15:2–3: some murmured, and “he spake this parable unto them.”",
+        "clue": "Where do people complain about Him eating with sinners?"
+      },
+      {
+        "left": "asked",
+        "right": "m2",
+        "because": "Matthew 13:36: His disciples came to Him and asked Him to declare the parable.",
+        "clue": "Where do the disciples come to Him after the crowd leaves?"
+      }
+    ]
+  },
+  "conclusion": {
+    "type": "build-principle",
+    "id": "parables-conclusion",
+    "prompt": "Your conclusion: build the answer these passages support. Some pieces say more than the verses do.",
+    "sourceIds": [
+      "matthew-13-10-13",
+      "mark-4-33-34",
+      "luke-15-1-7",
+      "matthew-13-34-36"
+    ],
+    "hints": [
+      "Start with how He taught (Mark 4:33).",
+      "Then add what happened when people came and asked (Mark 4:34; Matthew 13:36).",
+      "Leave out pieces about hiding the truth from everyone, stories being only for children, or no one needing to ask."
+    ],
+    "explanation": "Mark 4:33 says He taught “as they were able to hear it,” and Mark 4:34 and Matthew 13:36 show that people who came to Him were taught more. The passages don’t say parables were for children, or that He meant to hide the truth from everyone.",
+    "fragments": [
+      {
+        "id": "taught",
+        "text": "Jesus taught in parables"
+      },
+      {
+        "id": "able",
+        "text": "so people could hear as much as they were able to,"
+      },
+      {
+        "id": "ask",
+        "text": "and when people came to Him and asked,"
+      },
+      {
+        "id": "more",
+        "text": "He taught them more."
+      },
+      {
+        "id": "hide",
+        "text": "to hide the truth from everyone,"
+      },
+      {
+        "id": "children",
+        "text": "because stories are only for children,"
+      },
+      {
+        "id": "no-need",
+        "text": "so no one would ever need to ask Him."
+      }
+    ],
+    "solution": [
+      "taught",
+      "able",
+      "ask",
+      "more"
+    ],
+    "statement": "Jesus taught in parables so people could hear as much as they were able to, and when people came to Him and asked, He taught them more."
+  },
+  "concepts": [
+    "jesus-christ",
+    "revelation",
+    "discipleship"
+  ],
+  "discovery": {
+    "summary": "These passages suggest that Jesus taught in parables “as they were able to hear it” (Mark 4:33). Not everyone who heard understood (Matthew 13:13), but His disciples came and asked, and He explained (Mark 4:34; Matthew 13:36). He also used a parable to answer people who complained that He spent time with sinners (Luke 15:1–7).",
+    "keyIdeas": [
+      "Jesus taught people as they were able to hear.",
+      "People who came to Him and asked were taught more.",
+      "The parable of the lost sheep answers critics with a story of God’s joy over one sinner who repents."
+    ],
+    "christConnection": "When people complained that Jesus welcomed sinners, He answered with a story of a shepherd who goes after the one lost sheep until he finds it, and carries it home rejoicing.",
+    "openQuestions": [
+      "In Matthew 13:14–15 Jesus goes on to quote Isaiah. What does that add?",
+      "Which parable would you like to ask Him about?"
+    ]
+  },
+  "sources": [
+    {
+      "id": "matthew-13-10-13",
+      "kind": "scripture",
+      "label": "Matthew 13:10–13",
+      "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/13?lang=eng&id=p10-p13#p10",
+      "verses": [
+        {
+          "number": 10,
+          "text": "And the disciples came, and said unto him, Why speakest thou unto them in parables?"
+        },
+        {
+          "number": 11,
+          "text": "He answered and said unto them, Because it is given unto you to know the mysteries of the kingdom of heaven, but to them it is not given."
+        },
+        {
+          "number": 12,
+          "text": "For whosoever hath, to him shall be given, and he shall have more abundance: but whosoever hath not, from him shall be taken away even that he hath."
+        },
+        {
+          "number": 13,
+          "text": "Therefore speak I to them in parables: because they seeing see not; and hearing they hear not, neither do they understand."
+        }
+      ]
+    },
+    {
+      "id": "mark-4-33-34",
+      "kind": "scripture",
+      "label": "Mark 4:33–34",
+      "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/mark/4?lang=eng&id=p33-p34#p33",
+      "verses": [
+        {
+          "number": 33,
+          "text": "And with many such parables spake he the word unto them, as they were able to hear it."
+        },
+        {
+          "number": 34,
+          "text": "But without a parable spake he not unto them: and when they were alone, he expounded all things to his disciples."
+        }
+      ]
+    },
+    {
+      "id": "luke-15-1-7",
+      "kind": "scripture",
+      "label": "Luke 15:1–7",
+      "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/15?lang=eng&id=p1-p7#p1",
+      "verses": [
+        {
+          "number": 1,
+          "text": "Then drew near unto him all the publicans and sinners for to hear him."
+        },
+        {
+          "number": 2,
+          "text": "And the Pharisees and scribes murmured, saying, This man receiveth sinners, and eateth with them."
+        },
+        {
+          "number": 3,
+          "text": "¶ And he spake this parable unto them, saying,"
+        },
+        {
+          "number": 4,
+          "text": "What man of you, having an hundred sheep, if he lose one of them, doth not leave the ninety and nine in the wilderness, and go after that which is lost, until he find it?"
+        },
+        {
+          "number": 5,
+          "text": "And when he hath found it, he layeth it on his shoulders, rejoicing."
+        },
+        {
+          "number": 6,
+          "text": "And when he cometh home, he calleth together his friends and neighbours, saying unto them, Rejoice with me; for I have found my sheep which was lost."
+        },
+        {
+          "number": 7,
+          "text": "I say unto you, that likewise joy shall be in heaven over one sinner that repenteth, more than over ninety and nine just persons, which need no repentance."
+        }
+      ]
+    },
+    {
+      "id": "matthew-13-34-36",
+      "kind": "scripture",
+      "label": "Matthew 13:34–36",
+      "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/13?lang=eng&id=p34-p36#p34",
+      "verses": [
+        {
+          "number": 34,
+          "text": "All these things spake Jesus unto the multitude in parables; and without a parable spake he not unto them:"
+        },
+        {
+          "number": 35,
+          "text": "That it might be fulfilled which was spoken by the prophet, saying, I will open my mouth in parables; I will utter things which have been kept secret from the foundation of the world."
+        },
+        {
+          "number": 36,
+          "text": "Then Jesus sent the multitude away, and went into the house: and his disciples came unto him, saying, Declare unto us the parable of the tares of the field."
+        }
+      ]
+    }
+  ],
+  "review": {
+    "status": "verified",
+    "notes": [
+      {
+        "where": "christConnection",
+        "note": "Describes the setting and the story only. It doesn’t say the shepherd stands for Jesus; Luke 15 doesn’t say so outright.",
+        "resolution": "Worded to what Luke 15:1–7 says."
+      },
+      {
+        "where": "evidence",
+        "note": "Matthew 13:14–15 (Jesus quoting Isaiah) is left out: it is easily misread as Jesus not wanting people to be healed. Listed as an open question instead.",
+        "resolution": "Withheld from the evidence; the owner may add it with a careful explanation."
+      }
+    ]
+  }
+}

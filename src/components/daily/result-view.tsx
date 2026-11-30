@@ -11,12 +11,12 @@ import Link from "next/link";
 import { useState } from "react";
 import { ProvenanceLabel } from "@/components/study/shared/provenance";
 import { SourceCard } from "@/components/study/shared/source-card";
-import { Button } from "@/components/ui/button";
-import { findDailyCard, puzzleAnswerLabel, referenceSources } from "@/domain/daily/card";
+import { Button, ButtonLink } from "@/components/ui/button";
+import { findDailyCard, puzzleAnswerLabel, referenceSources, type PuzzleCardOrigin } from "@/domain/daily/card";
 import type { DateKey } from "@/domain/daily/date";
 import type { StepSummary } from "@/domain/daily/keep-going";
 import type { DailyResult } from "@/domain/daily/results";
-import type { DailyPuzzle } from "@/domain/daily/schema";
+import type { Puzzle } from "@/domain/daily/schema";
 import { shareText } from "@/domain/daily/share";
 import type { Milestone } from "@/domain/daily/streak";
 import { decodeMarks } from "@/domain/daily/verse-wordle";
@@ -31,20 +31,25 @@ import { InstallHint, MilestoneNote, StreakLine } from "./streak";
 export type ResultDetail = Pick<DailyResult, "outcome" | "cluesUsed" | "clueCount" | "guesses" | "marks">;
 
 interface ResultViewProps {
-  puzzle: DailyPuzzle;
+  puzzle: Puzzle;
   detail: ResultDetail;
   number: number | null;
-  /** today: the day's own result (shareable, with the streak); practice: a past puzzle played again. */
-  mode: "today" | "practice";
+  /**
+   * today: the day's own result (shareable, with the streak); practice: a past puzzle played again; pack: a
+   * puzzle from a puzzle pack (4.4), never shared and never part of the streak.
+   */
+  mode: "today" | "practice" | "pack";
   today: DateKey;
   results: readonly DailyResult[];
   showStreak: boolean;
   milestone: Milestone | null;
   next?: StepSummary;
   onPlayAgain?: () => void;
+  /** Pack mode: the next puzzle in the pack, or the way back to it. Shown in place of Past puzzles. */
+  packLinks?: readonly { href: string; label: string; primary?: boolean }[];
 }
 
-export function ResultView({ puzzle, detail, number, mode, today, results, showStreak, milestone, next, onPlayAgain }: ResultViewProps) {
+export function ResultView({ puzzle, detail, number, mode, today, results, showStreak, milestone, next, onPlayAgain, packLinks }: ResultViewProps) {
   const solved = detail.outcome === "solved";
   const answer = puzzleAnswerLabel(puzzle);
   return (
@@ -86,7 +91,7 @@ export function ResultView({ puzzle, detail, number, mode, today, results, showS
       )}
 
       <div className="flex flex-wrap items-center gap-3">
-        <SaveCard puzzle={puzzle} />
+        <SaveCard puzzle={puzzle} origin={mode === "pack" ? "pack-puzzle" : "daily"} />
         {mode === "today" && <ShareResult puzzle={puzzle} detail={detail} number={number} date={today} />}
         {onPlayAgain && (
           <Button variant="ghost" onClick={onPlayAgain}>
@@ -118,14 +123,24 @@ export function ResultView({ puzzle, detail, number, mode, today, results, showS
 
       {mode === "today" && showStreak && <InstallHint />}
 
-      <Link href={dailyHistoryHref()} className="inline-flex min-h-11 w-fit items-center text-[0.9375rem] font-semibold text-accent hover:text-accent-strong">
-        Past puzzles
-      </Link>
+      {packLinks ? (
+        <div className="flex flex-wrap items-center gap-3">
+          {packLinks.map((link) => (
+            <ButtonLink key={link.href} href={link.href} variant={link.primary ? "primary" : "link"} className={link.primary ? undefined : "px-0"}>
+              {link.label}
+            </ButtonLink>
+          ))}
+        </div>
+      ) : (
+        <Link href={dailyHistoryHref()} className="inline-flex min-h-11 w-fit items-center text-[0.9375rem] font-semibold text-accent hover:text-accent-strong">
+          Past puzzles
+        </Link>
+      )}
     </div>
   );
 }
 
-function ResultMarks({ puzzle, detail }: { puzzle: DailyPuzzle; detail: ResultDetail }) {
+function ResultMarks({ puzzle, detail }: { puzzle: Puzzle; detail: ResultDetail }) {
   if (puzzle.type === "who-am-i" && detail.cluesUsed && detail.clueCount) {
     const label =
       detail.outcome === "solved"
@@ -146,10 +161,10 @@ function ResultMarks({ puzzle, detail }: { puzzle: DailyPuzzle; detail: ResultDe
   return null;
 }
 
-function SaveCard({ puzzle }: { puzzle: DailyPuzzle }) {
+function SaveCard({ puzzle, origin }: { puzzle: Puzzle; origin: PuzzleCardOrigin }) {
   const cards = useDiscoveryCards();
   const [state, setState] = useState<{ kind: "idle" | "saving" } | { kind: "error"; message: string }>({ kind: "idle" });
-  const saved = cards.status === "ready" ? findDailyCard(cards.value.records, puzzle.id) : undefined;
+  const saved = cards.status === "ready" ? findDailyCard(cards.value.records, puzzle.id, origin) : undefined;
   if (saved) {
     return (
       <p className="inline-flex min-h-11 flex-wrap items-center gap-x-2 text-sm text-fg">
@@ -168,7 +183,7 @@ function SaveCard({ puzzle }: { puzzle: DailyPuzzle }) {
         disabled={cards.status !== "ready" || state.kind === "saving"}
         onClick={() => {
           setState({ kind: "saving" });
-          saveDailyCard(puzzle).then(
+          saveDailyCard(puzzle, origin).then(
             () => setState({ kind: "idle" }),
             (error: unknown) => setState({ kind: "error", message: toStorageError(error).message }),
           );
@@ -186,7 +201,7 @@ function SaveCard({ puzzle }: { puzzle: DailyPuzzle }) {
   );
 }
 
-function ShareResult({ puzzle, detail, number, date }: { puzzle: DailyPuzzle; detail: ResultDetail; number: number | null; date: DateKey }) {
+function ShareResult({ puzzle, detail, number, date }: { puzzle: Puzzle; detail: ResultDetail; number: number | null; date: DateKey }) {
   const [status, setStatus] = useState("");
   async function share() {
     const text = shareText({

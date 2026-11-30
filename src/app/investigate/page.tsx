@@ -6,7 +6,7 @@ import { PageHeader } from "@/components/ui/page-header";
 import { listInvestigations, STUDY_CONTENT } from "@/lib/study-content";
 
 export const metadata: Metadata = {
-  title: "Guided investigations",
+  title: "Guided studies",
   description: "Start with a real question, look closely at the evidence, and save what you discover.",
 };
 
@@ -17,7 +17,7 @@ export default function InvestigatePage() {
     <PageContainer>
       <div className="flex flex-col gap-8">
         {/* Each card gives its own time, and a step says "Your place is saved" when it's finished. */}
-        <PageHeader title="Guided investigations" description="Real questions, looked at through the scriptures and prophets." />
+        <PageHeader title="Guided studies" description="Real questions, looked at through the scriptures and prophets." />
         <InvestigationLibrary items={items} />
       </div>
     </PageContainer>

@@ -664,3 +664,63 @@ export const connectSessionSchema = z.strictObject({
   sources: z.array(sourceSchema).min(1),
 });
 export type ConnectSession = z.infer<typeof connectSessionSchema>;
+
+// --- Case files (4.4) ---------------------------------------------------------
+
+/**
+ * A case file: one question, three to five evidence passages the learner reads and marks (a Compare Perspectives
+ * activity on each: the sources support it / don't say it / contradict it), then "Put it together" (Evidence
+ * Connections: each finding with its passage) and the conclusion the learner builds (Build the Principle). It ends
+ * on a Discovery Card. About 10–15 minutes, worked out from the content like an investigation's.
+ */
+export const caseEvidenceSchema = z.strictObject({
+  id: contentIdSchema,
+  /** A scripture source with verses, declared in the file's `sources`. Shown open above its activity. */
+  sourceId: contentIdSchema,
+  /** A short name for the passage on the case board ("The disciples ask"). */
+  title: text(60),
+  /** Mark what this passage says. Its `sourceIds` must be exactly this evidence's source. */
+  activity: compareSchema,
+});
+export type CaseEvidence = z.infer<typeof caseEvidenceSchema>;
+
+export const caseFileSchema = z.strictObject({
+  id: contentIdSchema,
+  status: z.enum(CONTENT_STATUSES),
+  reviewStatus,
+  /** Raise when the evidence or activities change in a way that should reset saved progress. */
+  contentVersion: z.number().int().positive(),
+  /** A short name for the case ("Why parables?"). */
+  title: text(60),
+  /** The question the case answers. */
+  question: text(200),
+  /** One line under the question. */
+  hook: text(240),
+  /** What to do, in a sentence or two. */
+  briefing: text(400),
+  evidence: z.array(caseEvidenceSchema).min(3).max(5),
+  /** "Put it together": match each finding with the passage it comes from. */
+  connect: evidenceConnectSchema,
+  /** "Your conclusion": build the answer the evidence supports. */
+  conclusion: buildPrincipleSchema,
+  /** Concepts (concepts.json ids) the case works with, for the Discovery Card and the Map. */
+  concepts: z.array(contentIdSchema).max(6).default([]),
+  discovery: z.strictObject({
+    /** What the evidence shows. On the Discovery Card, labeled as suggested by Gospel Labs. */
+    summary: text(1200),
+    keyIdeas: z.array(text(300)).min(2).max(6),
+    /** How the case points to Jesus Christ. */
+    christConnection: text(700),
+    openQuestions: z.array(text(240)).max(4).default([]),
+  }),
+  sources: z.array(sourceSchema).min(3),
+  review: reviewSchema,
+});
+export type CaseFile = z.infer<typeof caseFileSchema>;
+
+/** The case file's activities in the order they're worked: each evidence, then Put it together, then the conclusion. */
+export const caseFileActivities = (caseFile: Pick<CaseFile, "evidence" | "connect" | "conclusion">): Activity[] => [
+  ...caseFile.evidence.map((item) => item.activity),
+  caseFile.connect,
+  caseFile.conclusion,
+];

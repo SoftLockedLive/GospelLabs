@@ -20,6 +20,8 @@ import {
   DISCOVERY_DATA_VERSION,
   discoveryCardSchema,
   discoveryDataVersion,
+  EXPLORATION_DATA_VERSION,
+  explorationDataVersion,
   explorationSchema,
   isFromNewerStudyVersion,
   personalConnectionSchema,
@@ -155,7 +157,10 @@ export function createStudyRepository(db: GospelLabsDatabase) {
     stamp: discoveryDataVersion,
   });
   const personalConnections = createStore(db.personalConnections, personalConnectionSchema as z.ZodType<PersonalConnection>);
-  const explorations = createStore(db.explorations, explorationSchema as z.ZodType<Exploration>);
+  const explorations = createStore(db.explorations, explorationSchema as z.ZodType<Exploration>, {
+    current: EXPLORATION_DATA_VERSION,
+    stamp: explorationDataVersion,
+  });
   const journal = createStore(db.journal, journalEntrySchema as z.ZodType<JournalEntry>);
   const daily = createStore(db.dailyResults, dailyResultSchema as z.ZodType<DailyResult>);
   const tables = [db.studyProgress, db.discoveries, db.personalConnections, db.explorations, db.journal, db.dailyResults];

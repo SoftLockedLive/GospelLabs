@@ -1,7 +1,7 @@
 /**
  * Builds the validated registry of all study content: investigations,
  * Character of Christ attributes, Scripture Explorer passages, Connect with
- * Christ sessions, sources, and concepts. Pure: the loader in
+ * Christ sessions, case files (4.4), sources, and concepts. Pure: the loader in
  * src/lib/study-content.ts passes in the raw JSON, and tests do the same.
  *
  * Beyond each file's own schema, this checks everything that spans files:
@@ -13,12 +13,15 @@
 import { z } from "zod";
 import {
   attributeSchema,
+  caseFileActivities,
+  caseFileSchema,
   conceptSchema,
   connectSessionSchema,
   investigationSchema,
   passageSchema,
   sourceSchema,
   type Activity,
+  type CaseFile,
   type ChristAttribute,
   type Concept,
   type ConnectionDef,
@@ -52,6 +55,8 @@ export interface RawStudyContent {
   attributes: Record<string, unknown>;
   passages: Record<string, unknown>;
   connect: unknown;
+  /** Case files (4.4), one per file in src/content/case-files/. Optional, so fixtures without any still build. */
+  caseFiles?: Record<string, unknown>;
 }
 
 export interface ContentIssue {
@@ -64,6 +69,7 @@ export interface StudyContentRegistry {
   attributes: ChristAttribute[];
   passages: ExplorerPassage[];
   connectSessions: ConnectSession[];
+  caseFiles: CaseFile[];
   sources: Map<string, Source>;
   concepts: Map<string, Concept>;
   /** Vocabulary defined by attributes, keyed by vocabulary id. */
@@ -195,6 +201,7 @@ export function buildContentRegistry(raw: RawStudyContent): { registry: StudyCon
   const investigations = parseAll("investigations", raw.investigations, investigationSchema);
   const attributes = parseAll("attributes", raw.attributes, attributeSchema);
   const passages = parseAll("passages", raw.passages, passageSchema);
+  const caseFiles = parseAll("case-files", raw.caseFiles ?? {}, caseFileSchema);
 
   let connectSessions: ConnectSession[] = [];
   if (isPlaceholder(raw.connect)) placeholders.push("connect/sessions.json");
@@ -211,6 +218,7 @@ export function buildContentRegistry(raw: RawStudyContent): { registry: StudyCon
   for (const attribute of attributes) addSources(`attributes/${attribute.id}.json`, attribute.sources);
   for (const passage of passages) addSources(`passages/${passage.id}.json`, passage.sources);
   for (const session of connectSessions) addSources("connect/sessions.json", session.sources);
+  for (const caseFile of caseFiles) addSources(`case-files/${caseFile.id}.json`, caseFile.sources);
 
   const attributeIds = new Set(attributes.map((attribute) => attribute.id));
   const attributeVocabulary = new Map<string, { attributeId: string; term: string; meaning: string }>();
@@ -437,12 +445,39 @@ export function buildContentRegistry(raw: RawStudyContent): { registry: StudyCon
     }
   }
 
+  for (const caseFile of caseFiles) {
+    const file = `case-files/${caseFile.id}.json`;
+    if (investigationIds.has(caseFile.id)) report(file, `id "${caseFile.id}" is also an investigation id`);
+    const declared = new Set(caseFile.sources.map((source) => source.id));
+    const evidenceSources = new Set(caseFile.evidence.map((item) => item.sourceId));
+    if (new Set(caseFile.evidence.map((item) => item.id)).size !== caseFile.evidence.length) report(file, "duplicate evidence id");
+    if (evidenceSources.size !== caseFile.evidence.length) report(file, "each piece of evidence needs its own passage");
+    caseFile.evidence.forEach((item, i) => {
+      const where = `evidence[${i}]`;
+      if (!declared.has(item.sourceId)) report(file, `${where}: source "${item.sourceId}" isn't declared in this file`);
+      if (!sources.get(item.sourceId)?.verses?.length || sources.get(item.sourceId)?.kind !== "scripture") {
+        report(file, `${where}: "${item.sourceId}" must be a scripture source with verses`);
+      }
+      const ids = item.activity.sourceIds;
+      if (ids.length !== 1 || ids[0] !== item.sourceId) report(file, `${where}: its activity's sourceIds must be just ["${item.sourceId}"]`);
+    });
+    for (const [where, activity] of [["connect", caseFile.connect], ["conclusion", caseFile.conclusion]] as const) {
+      for (const id of activitySourceIds(activity)) {
+        if (!evidenceSources.has(id)) report(file, `${where} (${activity.id}): source "${id}" isn't one of the case's evidence`);
+      }
+    }
+    const activityIds = caseFileActivities(caseFile).map((activity) => activity.id);
+    if (new Set(activityIds).size !== activityIds.length) report(file, "duplicate activity id");
+    caseFileActivities(caseFile).forEach((activity, i) => checkActivity(file, `activities[${i}]`, activity));
+    for (const id of caseFile.concepts) if (!concepts.has(id)) report(file, `concepts: unknown concept "${id}"`);
+  }
+
   for (const [id, concept] of concepts) {
     for (const sourceId of concept.sourceIds) checkSource("concepts", `concept "${id}"`, sourceId);
   }
 
   return {
-    registry: { investigations, attributes, passages, connectSessions, sources, concepts, attributeVocabulary, placeholders },
+    registry: { investigations, attributes, passages, connectSessions, caseFiles, sources, concepts, attributeVocabulary, placeholders },
     issues,
   };
 }

@@ -15,6 +15,7 @@ import { readdir, readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type { z } from "zod";
 import { checkDailyContent } from "../../src/domain/daily/content-checks";
+import { checkPuzzlePacks } from "../../src/domain/daily/packs";
 import { formatQuestionBankIssues, parseQuestionBank } from "../../src/domain/question-bank";
 import { REVIEW_STATUSES, type ReviewStatus } from "../../src/domain/review-status";
 import { buildContentRegistry, isPlaceholder } from "../../src/domain/study/content-registry";
@@ -176,7 +177,7 @@ async function crossCheckIssues(root: string, type: ContentType, override?: { fi
     const { issues } = parseQuestionBank(await read(type.file));
     return issues.length ? formatQuestionBankIssues(issues).split("\n").map((line) => line.replace(/^\s*•\s*/, "")) : [];
   }
-  if (type.crossCheck !== "study" && type.crossCheck !== "daily") return [];
+  if (type.crossCheck !== "study" && type.crossCheck !== "daily" && type.crossCheck !== "puzzle-packs") return [];
   const group = async (dir: string) => {
     const files: Record<string, unknown> = {};
     for (const file of await jsonFiles(root, dir)) files[path.basename(file, ".json")] = await read(file);
@@ -188,17 +189,21 @@ async function crossCheckIssues(root: string, type: ContentType, override?: { fi
     attributes: await group("src/content/attributes"),
     passages: await group("src/content/passages"),
     connect: await read("src/content/connect/sessions.json"),
+    caseFiles: await group("src/content/case-files"),
   });
   if (type.crossCheck === "study") return issues.map((issue) => `${issue.file}: ${issue.message}`);
   // Daily puzzles: the build's whole-file checks (src/lib/daily-content.ts), against what learners can open.
   const ready = (items: readonly { id: string; status: string }[]) => new Set(items.filter((item) => item.status === "ready").map((item) => item.id));
-  const daily = checkDailyContent(await read("src/content/daily/puzzles.json"), await read("src/content/daily/schedule.json"), {
+  const context = {
     passages: ready(registry.passages),
     sessions: ready(registry.connectSessions),
     concepts: new Set(registry.concepts.keys()),
     sources: registry.sources,
-  });
-  return daily.issues;
+  };
+  const daily = checkDailyContent(await read("src/content/daily/puzzles.json"), await read("src/content/daily/schedule.json"), context);
+  if (type.crossCheck === "daily") return daily.issues;
+  // Puzzle packs (4.4): the build's checks (src/lib/puzzle-packs.ts), against the daily puzzles as they are on disk.
+  return checkPuzzlePacks(await group("src/content/puzzle-packs"), daily.content?.puzzles ?? [], context).issues;
 }
 
 /** Sources the item's quotations may come from: every source declared in its file (as `verify:study` does). */

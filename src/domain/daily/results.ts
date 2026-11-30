@@ -12,7 +12,7 @@
 import { z } from "zod";
 import { STUDY_DATA_VERSION } from "../study/user-data";
 import type { DateKey } from "./date";
-import { dateKeySchema, DAILY_TYPES, type DailyPuzzle, type DailyType } from "./schema";
+import { dateKeySchema, DAILY_TYPES, type DailyType, type Puzzle } from "./schema";
 import { encodeMarks, markGuess } from "./verse-wordle";
 import type { PuzzleOutcome, WhoAmIState } from "./who-am-i";
 import type { WordleState } from "./verse-wordle";
@@ -51,7 +51,7 @@ export type DailyResult = z.infer<typeof dailyResultSchema>;
 export const isKnownType = (type: string): type is DailyType => (DAILY_TYPES as readonly string[]).includes(type);
 
 interface ResultInput {
-  puzzle: DailyPuzzle;
+  puzzle: Puzzle;
   /** The date the puzzle was opened on (fixed when it opened, so midnight never changes it). */
   date: DateKey;
   startedAt: Date;

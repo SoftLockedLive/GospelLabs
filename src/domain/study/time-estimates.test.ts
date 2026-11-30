@@ -9,6 +9,9 @@ import { describe, expect, it } from "vitest";
 import { STUDY_CONTENT } from "@/lib/study-content";
 import {
   ACTIVITY_SECONDS,
+  CASE_FILE_MINUTES_RANGE,
+  caseFileMinutes,
+  estimateCaseFile,
   CONNECT_READING_WPM,
   CONNECT_SECONDS,
   estimateConnectMoment,
@@ -80,6 +83,18 @@ describe("estimateConnectMoment", () => {
   });
 });
 
+describe("case files", () => {
+  it.each(STUDY_CONTENT.caseFiles.map((caseFile) => [caseFile.id, caseFile] as const))("%s takes about 10–15 minutes", (_, caseFile) => {
+    const { minutes } = estimateCaseFile(caseFile);
+    expect(minutes).toBeGreaterThanOrEqual(CASE_FILE_MINUTES_RANGE[0]);
+    expect(minutes).toBeLessThanOrEqual(CASE_FILE_MINUTES_RANGE[1]);
+  });
+
+  it("there are case files to check", () => {
+    expect(STUDY_CONTENT.caseFiles.length).toBeGreaterThanOrEqual(3);
+  });
+});
+
 /** "4:30" */
 const clock = (minutes: number) => {
   const seconds = Math.round(minutes * 60);
@@ -107,6 +122,11 @@ describe.runIf(process.env.TIMES)("npm run times", () => {
     for (const session of STUDY_CONTENT.connectSessions) {
       const estimate = estimateConnectMoment(session, STUDY_CONTENT.sources);
       lines.push(`  ${session.id} (${session.format})`.padEnd(48) + clock(estimate.minutes).padEnd(8) + `${String(estimate.words).padEnd(7)}${session.reviewStatus}`);
+    }
+    lines.push("", "Case files".padEnd(34) + "Time".padEnd(8) + "Shown".padEnd(10) + "Words");
+    for (const caseFile of STUDY_CONTENT.caseFiles) {
+      const estimate = estimateCaseFile(caseFile);
+      lines.push(`  ${caseFile.id}`.padEnd(34) + clock(estimate.minutes).padEnd(8) + `${caseFileMinutes(caseFile)} min`.padEnd(10) + estimate.words);
     }
     process.stdout.write(`${lines.join("\n")}\n\n`);
     expect(lines.length).toBeGreaterThan(4);

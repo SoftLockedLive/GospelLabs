@@ -115,6 +115,28 @@ after changing steps.
 Saved progress on it picks up there, and a note written on it keeps that title in the
 Journal. Move any `branchIds` it offered to a step that stays. Leave its `review` notes.
 
+## Puzzle packs (4.4)
+
+`src/content/puzzle-packs/<id>.json`: `id`, `status`, `reviewStatus`, `title`, a one-line `description`, and 3–12
+`puzzles`. Each puzzle is written exactly like a daily puzzle (`src/content/daily/puzzles.json`) but without a `date`,
+and its source ids start with `pack-`. The build refuses a pack puzzle whose answer (the option, its names, or the
+missing word) is any daily puzzle's answer, and a puzzle id a daily puzzle or another pack uses. Copy every verse with
+`node scripts/scripture.mjs verses`. A clue's reference is shown while it's played, so a clue from a book named after
+the answer (2 Nephi for Nephi) gives it away.
+
+## Case files (4.4)
+
+`src/content/case-files/<id>.json`: a `question`, a one-line `hook`, a `briefing`, 3–5 `evidence` items, `connect`,
+`conclusion`, `concepts`, `discovery` (like an investigation's), `sources`, and `review`.
+
+- Each evidence item is one scripture passage (`sourceId`, declared in the file's `sources`), a short `title` for the
+  board, and a `compare` activity whose `sourceIds` is exactly that passage. Write 3–4 statements a careful reader can
+  decide from the verses alone. Across the case, use all three verdicts, so “The sources don’t say it” is practiced.
+- `connect` is an `evidence-connect` (each finding with its passage); `conclusion` is a `build-principle` whose
+  distractors promise more, or less, than the passages do. Both cite only the evidence passages.
+- Reuse a passage already in study content by copying its source exactly (shared sources must be identical).
+- A case should take 10–15 minutes (`npm run times`; a test keeps each within `CASE_FILE_MINUTES_RANGE`).
+
 Use methods of learning (Corbridge) where they fit: `academic` for close reading,
 `analytical` for weighing evidence, `scientific` for "try it" invitations (e.g.
 Alma 32), `divine` for prayerful reflection. Not every investigation needs all four.

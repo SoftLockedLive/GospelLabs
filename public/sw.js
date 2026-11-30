@@ -32,6 +32,8 @@ const SHELL_PAGES = [
   "/connect",
   "/study",
   "/study/personal",
+  "/study/puzzles",
+  "/study/cases",
   "/daily",
   "/daily/history",
   "/notebook",
@@ -53,13 +55,14 @@ const SHELL_PAGES = [
 
 /**
  * Content detail pages are found in their list page's links and cached too:
- * /questions/<id>, /investigate/<id>, /explore/<id>, /character/<id>.
+ * /questions/<id>, /investigate/<id>, /explore/<id>, /character/<id>, /study/cases/<id> (4.4).
  */
 const DETAIL_PAGES = [
   { list: "/questions", prefix: "/questions/" },
   { list: "/investigate", prefix: "/investigate/" },
   { list: "/explore", prefix: "/explore/" },
   { list: "/character", prefix: "/character/" },
+  { list: "/study/cases", prefix: "/study/cases/" },
 ];
 const SHELL_FILES = ["/manifest.webmanifest", "/icon.svg", "/apple-icon.png", "/icons/icon-192.png", "/icons/icon-512.png"];
 const NETWORK_TIMEOUT_MS = 4000;

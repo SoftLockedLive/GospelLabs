@@ -6,7 +6,9 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { RECORD_DATA_VERSION, type Investigation } from "@/domain/investigation";
 import { z } from "zod";
-import { discoveryCardSchema, STUDY_DATA_VERSION } from "@/domain/study/user-data";
+import { discoveryCardSchema, explorationSchema, STUDY_DATA_VERSION } from "@/domain/study/user-data";
+import { withSolvedPuzzle } from "@/domain/daily/packs";
+import { newCaseExploration } from "@/domain/study/case-files";
 import { createStudyRepository } from "./study-repository";
 import { richInvestigation } from "@/domain/test-fixtures";
 import { describeStored, parseBackup, planRecords, RECORD_RULES, serializeBackup, STUDY_KINDS, type ParsedBackup, type StudyData, type StudyKind } from "./backup";
@@ -559,6 +561,76 @@ describe("Discovery Cards from a daily puzzle", () => {
     const { repository } = createTestRepository();
     await repository.importBackup({ investigations: [], study: { discoveries: [stored] } }, "replace");
     expect((await repository.exportBackup(EXPORTED_AT)).backup.study.discoveries).toEqual([stored]);
+  });
+});
+
+describe("4.4 records: puzzle packs and case files", () => {
+  // As 4.3 defines them: explorations without the "puzzle-pack" and "case-file" kinds, cards without their origins.
+  const explorationSchemaIn43 = explorationSchema.safeExtend({ kind: z.enum(["attribute", "passage", "connect"]) });
+  const discoveryCardSchemaIn43 = discoveryCardSchema.safeExtend({
+    origin: discoveryCardSchema.shape.origin.safeExtend({ kind: z.enum(["investigation", "passage", "attribute", "connect", "daily"]) }),
+  });
+  const VERSION_IN_43 = { explorations: 1, discoveries: 2 };
+  const at = "2026-12-01T10:00:00.000Z";
+  const pack = withSolvedPuzzle(undefined, "miracles-of-jesus", "lazarus", at);
+  const caseFile = { ...newCaseExploration("why-parables", at), completedActivities: ["parables-ask"], activityStates: { "parables-ask": { attempts: 1, hintsShown: 0, revealed: false, completed: true } } };
+  const caseCard = () => ({ ...structuredClone(STUDY_FROM_2_0.discoveries[0]), id: "case-card", origin: { kind: "case-file", contentId: "why-parables", contentVersion: 1 } });
+  const packCard = () => ({ ...structuredClone(STUDY_FROM_2_0.discoveries[0]), id: "pack-card", origin: { kind: "pack-puzzle", contentId: "lazarus" } });
+
+  it("are saved stamped 2; other explorations and cards keep their stamps", async () => {
+    const { db } = createTestRepository();
+    const study = createStudyRepository(db);
+    await study.explorations.put(pack);
+    await study.explorations.put(caseFile as never);
+    await study.explorations.put(structuredClone(STUDY_FROM_2_0.explorations[0]) as never);
+    await study.discoveries.put(caseCard() as never);
+    await study.discoveries.put(packCard() as never);
+    expect((await db.explorations.get(pack.id))?.dataVersion).toBe(2);
+    expect((await db.explorations.get(caseFile.id))?.dataVersion).toBe(2);
+    expect((await db.explorations.get(STUDY_FROM_2_0.explorations[0].id))?.dataVersion).toBe(1);
+    expect((await db.discoveries.get("case-card"))?.dataVersion).toBe(2);
+    expect((await db.discoveries.get("pack-card"))?.dataVersion).toBe(2);
+    // A case file's activity states survive a read and a save (the loose schema keeps them).
+    const read = (await study.explorations.get(caseFile.id))!;
+    expect((read as { activityStates?: unknown }).activityStates).toEqual(caseFile.activityStates);
+    await study.explorations.put({ ...read, updatedAt: "2026-12-02T10:00:00.000Z" });
+    expect(((await db.explorations.get(caseFile.id)) as { activityStates?: unknown }).activityStates).toEqual(caseFile.activityStates);
+  });
+
+  it("are, to a 4.3 tab, from a newer version: exported as stored and never overwritten", async () => {
+    const { db } = createTestRepository();
+    const study = createStudyRepository(db);
+    await study.explorations.put(pack);
+    await study.discoveries.put(caseCard() as never);
+    const [storedPack] = await db.explorations.toArray();
+    const [storedCard] = await db.discoveries.toArray();
+    expect(explorationSchemaIn43.safeParse(storedPack).success).toBe(false);
+    expect(discoveryCardSchemaIn43.safeParse(storedCard).success).toBe(false);
+    expect(describeStored(storedPack, false, VERSION_IN_43.explorations)).toMatchObject({ readable: false, newer: true });
+    // A 4.3 discovery stamp of 2 is current there, so a 4.3 card store treats it as damaged-but-kept, never replaced.
+    const plan = planRecords([describeStored(storedPack, false, VERSION_IN_43.explorations)], [{ ...storedPack, updatedAt: "2030-01-01T00:00:00.000Z" }], "merge");
+    expect(plan).toMatchObject({ toWrite: [], kept: 1 });
+  });
+
+  it("round-trip through a backup, and a 4.3 backup (format 5) still imports with none of them", async () => {
+    const { repository } = createTestRepository();
+    await repository.importBackup({ investigations: [], study: { explorations: [pack, caseFile], discoveries: [caseCard(), packCard()] } }, "replace");
+    const { backup } = await repository.exportBackup(EXPORTED_AT);
+    expect(backup.version).toBe(5);
+    expect(backup.study.explorations.map((record) => [record.id, record.dataVersion]).sort()).toEqual([
+      ["case-file:why-parables", 2],
+      ["puzzle-pack:miracles-of-jesus", 2],
+    ]);
+    const round = parseBackup(serializeBackup(backup));
+    expect(round.ok && round.backup.study.explorations).toHaveLength(2);
+    expect(round.ok && round.backup.study.discoveries).toHaveLength(2);
+
+    const fresh = createTestRepository().repository;
+    const from43 = parseBackup(BACKUP_FROM_4_0);
+    if (!from43.ok) throw new Error(from43.error.message);
+    await fresh.importBackup(from43.backup, "replace");
+    const exported = (await fresh.exportBackup(EXPORTED_AT)).backup.study.explorations;
+    expect(exported.every((record) => record.kind !== "puzzle-pack" && record.kind !== "case-file")).toBe(true);
   });
 });
 

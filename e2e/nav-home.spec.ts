@@ -7,14 +7,16 @@ import { expect, test } from "@playwright/test";
 import changelog from "@/content/changelog.json";
 
 test("the Study tab links every way to study, and each opens its page", async ({ page }) => {
+  // 4.4: the four modes, named by what you do, then the tools.
   const links: [RegExp, RegExp][] = [
-    [/^Guided investigations/, /\/investigate$/],
+    [/^Puzzles/, /\/study\/puzzles$/],
+    [/^Guided studies/, /\/investigate$/],
+    [/^Case files/, /\/study\/cases$/],
+    [/^Read & reflect/, /\/study\/personal$/],
     [/^Scripture Explorer/, /\/explore$/],
     [/^Question Bank/, /\/questions$/],
     [/^Discovery Map/, /\/map$/],
-    [/^Personal Study/, /\/study\/personal$/],
     [/^Character of Christ/, /\/character$/],
-    [/^Past puzzles$/, /\/daily\/history$/],
   ];
   for (const [name, url] of links) {
     await page.goto("/study");

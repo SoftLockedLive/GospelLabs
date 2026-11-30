@@ -33,7 +33,7 @@ export default function PersonalStudyPage() {
   return (
     <PageContainer className="flex max-w-3xl flex-col gap-8">
       <BackLink href="/study">Study</BackLink>
-      <PageHeader title="Personal Study" />
+      <PageHeader eyebrow="Read & reflect" title="Personal Study" />
       <ol aria-label="How it works" className="-mt-4 flex flex-col gap-2">
         {STEPS.map((step, index) => (
           <li key={step} className="flex gap-3 text-base text-fg">

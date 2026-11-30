@@ -29,6 +29,9 @@ test("after the first visit, the study pages open offline and an investigation c
     { path: "/settings/about", heading: "About Gospel Labs" },
     { path: "/map", heading: "Discovery Map" },
     { path: "/investigate/families-beyond-the-veil", heading: "Loved Ones Beyond the Veil" },
+    // 4.4: Puzzles (a pack puzzle comes from the same cached page) and a case file.
+    { path: "/study/puzzles?puzzle=lazarus", heading: "Who am I?" },
+    { path: "/study/cases/why-parables", heading: "Why did Jesus teach in parables?" },
   ];
   for (const { path, heading } of pages) {
     await page.goto(path);

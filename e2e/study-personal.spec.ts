@@ -1,5 +1,5 @@
 /**
- * Personal Study (4.2): the Study tab's "Your own study" opens a start page; a topic narrows the passages,
+ * Personal Study (4.2): the Study tab's "Read & reflect" (4.4) opens a start page; a topic narrows the passages,
  * a passage opens in Scripture Explorer, and a highlight with a note, the saved passage, and a journal
  * entry all land in the Notebook.
  */
@@ -22,7 +22,7 @@ const word = (page: Page, verse: number, text: string) =>
 
 test("Personal Study starts from a topic and a passage, and everything lands in the Notebook", async ({ page }) => {
   await page.goto("/study");
-  await page.locator("main").getByRole("link", { name: /^Personal Study/ }).click();
+  await page.locator("main").getByRole("link", { name: /^Read & reflect/ }).click();
   await expect(page).toHaveURL("/study/personal");
   await expect(page.getByRole("heading", { level: 1, name: "Personal Study" })).toBeVisible();
 

@@ -9,16 +9,16 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import type { DailyResult } from "@/domain/daily/results";
-import type { DailyPuzzle, VerseWordlePuzzle, WhoAmIPuzzle } from "@/domain/daily/schema";
+import type { Puzzle, VerseWordlePuzzle, WhoAmIPuzzle } from "@/domain/daily/schema";
 import type { DiscoveryCard } from "@/domain/study/user-data";
 import { DAILY_CONTENT } from "@/lib/daily-content";
 import { BACKUP_FROM_3_0 } from "@/persistence/legacy-fixtures";
 import { expectNoScoring, expectStored, readStore } from "./study-helpers";
 
-const puzzleOn = <T extends DailyPuzzle>(date: string) => {
+const puzzleOn = <T extends Puzzle>(date: string) => {
   const puzzle = DAILY_CONTENT.puzzles.find((item) => item.date === date);
   if (!puzzle) throw new Error(`No puzzle on ${date}`);
-  return puzzle as T;
+  return puzzle as unknown as T;
 };
 
 /** Noon UTC on a date (the tests run in UTC; see playwright.config.ts). */

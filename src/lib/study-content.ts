@@ -8,11 +8,12 @@
  * "use client" files.
  */
 import { ATTRIBUTE_FILES } from "@/content/attributes";
+import { CASE_FILES } from "@/content/case-files";
 import rawConcepts from "@/content/concepts.json";
 import rawConnect from "@/content/connect/sessions.json";
 import { INVESTIGATION_FILES } from "@/content/investigations";
 import { PASSAGE_FILES } from "@/content/passages";
-import type { ChristAttribute, ConnectSession, ExplorerPassage, Source, StudyInvestigation } from "@/domain/study/content-schema";
+import type { CaseFile, ChristAttribute, ConnectSession, ExplorerPassage, Source, StudyInvestigation } from "@/domain/study/content-schema";
 import {
   buildContentRegistry,
   formatContentIssues,
@@ -28,6 +29,7 @@ export const RAW_STUDY_CONTENT: RawStudyContent = {
   attributes: ATTRIBUTE_FILES,
   passages: PASSAGE_FILES,
   connect: rawConnect,
+  caseFiles: CASE_FILES,
 };
 
 function loadStudyContent(): StudyContentRegistry {
@@ -54,6 +56,9 @@ export const listPassages = (): ExplorerPassage[] => visible(STUDY_CONTENT.passa
 export const getPassage = (id: string) => listPassages().find((item) => item.id === id);
 
 export const listConnectSessions = (): ConnectSession[] => visible(STUDY_CONTENT.connectSessions);
+
+export const listCaseFiles = (): CaseFile[] => visible(STUDY_CONTENT.caseFiles);
+export const getCaseFile = (id: string) => listCaseFiles().find((item) => item.id === id);
 
 export const getSource = (id: string): Source | undefined => STUDY_CONTENT.sources.get(id);
 

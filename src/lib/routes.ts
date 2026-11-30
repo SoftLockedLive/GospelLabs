@@ -50,3 +50,23 @@ export const journalHref = () => "/notebook?view=journal";
 export function mapHref(nodeRef?: string): string {
   return nodeRef ? `/map?node=${encodeURIComponent(nodeRef)}` : "/map";
 }
+
+// --- 4.4: Study modes ---------------------------------------------------------
+
+/**
+ * Study › Puzzles: puzzle packs and past daily puzzles. A pack, and a puzzle in it, open by query parameter on the
+ * same static page (like the daily puzzle), so every puzzle works offline. A puzzle id is enough: ids are unique.
+ */
+export function puzzlesHref(options: { pack?: string; puzzle?: string } = {}): string {
+  const params = new URLSearchParams();
+  if (options.pack) params.set("pack", options.pack);
+  if (options.puzzle) params.set("puzzle", options.puzzle);
+  const query = params.toString();
+  return query ? `/study/puzzles?${query}` : "/study/puzzles";
+}
+
+/** Study › Case files. */
+export const caseFilesHref = () => "/study/cases";
+
+/** One case file (one static page per case file; progress loads in the browser). */
+export const caseFileHref = (id: string) => `/study/cases/${encodeURIComponent(id)}`;

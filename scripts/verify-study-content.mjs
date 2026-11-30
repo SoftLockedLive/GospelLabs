@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Verifies Gospel Labs 2.0 study content (src/content/), including the daily
- * puzzles (src/content/daily/), against original sources.
+ * puzzles (src/content/daily/), puzzle packs and case files (4.4), against original sources.
  *
  * For every source:
  *   - Church links (https://www.churchofjesuschrist.org/study/…) must resolve
@@ -49,9 +49,11 @@ const files = [
   ...(await readJsonDir("passages/")),
   ...(await readJsonDir("connect/")),
   ...(await readJsonDir("daily/")),
+  ...(await readJsonDir("puzzle-packs/")),
+  ...(await readJsonDir("case-files/")),
 ].filter(({ file, data }) => !data.placeholder && (!only || file.includes(only)));
 
-/** Sources declared in a content file (Connect sessions and daily puzzles declare them per item). */
+/** Sources declared in a content file (Connect sessions, daily puzzles and puzzle packs declare them per item). */
 const fileSources = ({ data }) =>
   Array.isArray(data.sessions)
     ? data.sessions.flatMap((s) => s.sources ?? [])

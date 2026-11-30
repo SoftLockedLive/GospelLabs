@@ -44,7 +44,10 @@ export const isFromNewerStudyVersion = (record: { dataVersion?: number }, curren
  * versions go on reading and editing it. This version reads cards up to 2.
  */
 export const DISCOVERY_DATA_VERSION = 2;
-export const discoveryDataVersion = (card: { origin?: { kind?: string } }) => (card.origin?.kind === "daily" ? DISCOVERY_DATA_VERSION : STUDY_DATA_VERSION);
+/** Origins older versions don't know, so their cards are stamped 2: "daily" (4.0), "pack-puzzle" and "case-file" (4.4). */
+const NEWER_ORIGINS: readonly string[] = ["daily", "pack-puzzle", "case-file"];
+export const discoveryDataVersion = (card: { origin?: { kind?: string } }) =>
+  NEWER_ORIGINS.includes(card.origin?.kind ?? "") ? DISCOVERY_DATA_VERSION : STUDY_DATA_VERSION;
 
 const idSchema = z.string().min(1);
 const timestampSchema = z.iso.datetime();
@@ -110,8 +113,8 @@ export type StudyProgress = z.infer<typeof studyProgressSchema>;
 
 // --- Discovery Cards ----------------------------------------------------------
 
-/** "daily": saved from a daily puzzle's answer (4.0). */
-export const DISCOVERY_ORIGINS = ["investigation", "passage", "attribute", "connect", "daily"] as const;
+/** "daily": saved from a daily puzzle's answer (4.0). "pack-puzzle" (a puzzle pack's puzzle) and "case-file" (4.4). */
+export const DISCOVERY_ORIGINS = ["investigation", "passage", "attribute", "connect", "daily", "pack-puzzle", "case-file"] as const;
 export type DiscoveryOrigin = (typeof DISCOVERY_ORIGINS)[number];
 
 export const labeledNodeSchema = z.object({ ref: nodeRefSchema, label: z.string().min(1) });
@@ -205,8 +208,20 @@ export type PersonalConnection = z.infer<typeof personalConnectionSchema>;
 
 // --- Explorations --------------------------------------------------------------
 
-export const EXPLORATION_KINDS = ["attribute", "passage", "connect"] as const;
+/** "puzzle-pack": the pack puzzles solved; "case-file": a case file's marked evidence and conclusion (4.4). */
+export const EXPLORATION_KINDS = ["attribute", "passage", "connect", "puzzle-pack", "case-file"] as const;
 export type ExplorationKind = (typeof EXPLORATION_KINDS)[number];
+
+/**
+ * Explorations of the kinds added in 4.4 (puzzle packs, case files) are stamped 2, like Discovery Cards from a daily
+ * puzzle: versions before 4.4 don't know these kinds and would read such a record as damaged, leaving it out of their
+ * exports. Stamped 2, they keep it as stored, export it exactly as stored, and never overwrite it. Every other
+ * exploration is still stamped 1. This version reads explorations up to 2.
+ */
+export const EXPLORATION_DATA_VERSION = 2;
+const NEWER_EXPLORATION_KINDS: readonly string[] = ["puzzle-pack", "case-file"];
+export const explorationDataVersion = (record: { kind?: string }) =>
+  NEWER_EXPLORATION_KINDS.includes(record.kind ?? "") ? EXPLORATION_DATA_VERSION : STUDY_DATA_VERSION;
 
 export const explorationId = (kind: ExplorationKind, contentId: string) => `${kind}:${contentId}`;
 

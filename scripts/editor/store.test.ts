@@ -67,7 +67,7 @@ async function firstDraft() {
 describe("listing", () => {
   it("lists every content type with its review status and a preview path", async () => {
     const items = await listItems(root);
-    expect(new Set(items.map((item) => item.type))).toEqual(new Set(["daily", "connect", "investigations", "attributes", "passages", "questions"]));
+    expect(new Set(items.map((item) => item.type))).toEqual(new Set(["daily", "puzzle-packs", "connect", "investigations", "attributes", "passages", "case-files", "questions"]));
     for (const item of items) {
       expect(["ai-draft", "ceo-reviewed", "leader-reviewed"]).toContain(item.reviewStatus);
       expect(item.title.length).toBeGreaterThan(0);
@@ -324,6 +324,42 @@ describe("daily puzzles", () => {
     const passing = offlineVerifier(null);
     expect(await saveItem(root, request, passing)).toMatchObject({ ok: true, written: true });
     expect(passing.verifySource).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("puzzle packs (4.4)", () => {
+  const FILE = "src/content/puzzle-packs/miracles-of-jesus.json";
+
+  it("save a text edit to one pack puzzle", async () => {
+    const item = (await getItem(root, "puzzle-packs", "miracles-of-jesus"))!;
+    expect(item.reviewStatus).toBe("ai-draft");
+    const field = item.fields.find((candidate) => candidate.path.join(".") === "puzzles.0.reflection")!;
+    const before = await read(FILE);
+    const result = await saveItem(root, { type: "puzzle-packs", id: "miracles-of-jesus", hash: item.hash, changes: [{ path: field.path, value: "What small thing could you ask Him about?" }] }, offlineVerifier());
+    expect(result).toMatchObject({ ok: true, written: true });
+    expect(changedLines(before, await read(FILE))).toHaveLength(1);
+  });
+
+  it("refuse an edit that makes a clue name the answer", async () => {
+    const item = (await getItem(root, "puzzle-packs", "miracles-of-jesus"))!;
+    const lead = item.fields.find((field) => field.path.join(".") === "puzzles.1.content.clues.0.lead")!;
+    const result = await saveItem(root, { type: "puzzle-packs", id: "miracles-of-jesus", hash: item.hash, changes: [{ path: lead.path, value: "Martha and Mary send word about Lazarus:" }] }, offlineVerifier());
+    expect(result).toMatchObject({ ok: false, errors: [expect.stringContaining("gives the answer away")] });
+  });
+});
+
+describe("case files (4.4)", () => {
+  it("save a text edit, checked with the rest of the study content", async () => {
+    const item = (await getItem(root, "case-files", "why-parables"))!;
+    expect(item.reviewStatus).toBe("ai-draft");
+    const result = await saveItem(root, { type: "case-files", id: "why-parables", hash: item.hash, changes: [{ path: ["hook"], value: "He told stories about seeds and sheep. His disciples asked Him why." }] }, offlineVerifier());
+    expect(result).toMatchObject({ ok: true, written: true });
+  });
+
+  it("refuse a quotation that isn't in the case's passages", async () => {
+    const item = (await getItem(root, "case-files", "why-parables"))!;
+    const result = await saveItem(root, { type: "case-files", id: "why-parables", hash: item.hash, changes: [{ path: ["hook"], value: "Jesus said “parables are for everyone.”" }] }, offlineVerifier());
+    expect(result).toMatchObject({ ok: false });
   });
 });
 

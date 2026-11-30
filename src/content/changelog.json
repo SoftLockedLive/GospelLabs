@@ -2,6 +2,17 @@
   "note": "What changed in each release, newest first, in plain words for learners. Drives the What's new card, the update notice, and Settings › About. Version numbers are MAJOR.MINOR.CONTENT.PATCH (docs/VERSIONING.md; three parts before 2.2.0.1); patches are listed only in Settings › About. The newest entry must match package.json (checked by tests).",
   "releases": [
     {
+      "version": "4.4.0.0",
+      "date": "2026-11-29",
+      "kind": "minor",
+      "title": "Four ways to study",
+      "highlights": [
+        "Study has four ways in now: Puzzles, Guided studies, Case files, and Read & reflect.",
+        "New: puzzle packs. Miracles of Jesus, Book of Mormon prophets, and Christmas. Play any time; your streak doesn’t change.",
+        "New: case files. Read a few passages, mark what each one says, then decide what the evidence shows."
+      ]
+    },
+    {
       "version": "4.3.0.0",
       "date": "2026-11-29",
       "kind": "minor",

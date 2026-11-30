@@ -10,7 +10,7 @@ Gospel Labs stores everything only in the browser's IndexedDB, on the device whe
 | `study.progress` | Progress in each guided investigation: difficulty, position, every step's state (attempts, hints, answers, reflections), side questions visited, and the Discovery Card it created | IndexedDB `studyProgress` |
 | `study.discoveries` | Discovery Cards: what was discovered, its sources, concepts, connections (demonstrated or suggested), highlights, and your notes | IndexedDB `discoveries` |
 | `study.personalConnections` | Connections you added to your Discovery Map, with your note | IndexedDB `personalConnections` |
-| `study.explorations` | What you explored in Scripture Explorer, Character of Christ, and Connect with Christ (never a score) | IndexedDB `explorations` |
+| `study.explorations` | What you explored in Scripture Explorer, Character of Christ, and Connect with Christ, and (4.4) which puzzle-pack puzzles you solved and where you are in each case file (never a score) | IndexedDB `explorations` |
 | `study.journal` | Journal entries in the Notebook: what you wrote, its kind (a thought, a tender mercy, a question), and where it came up, if you linked it | IndexedDB `journal` |
 | `preferences` | Theme, motion, default difficulty, and activity options (a study length from before 4.3 is ignored) | localStorage (`gospel-labs:theme`, `gospel-labs:preferences`) |
 
@@ -98,6 +98,8 @@ Curated content (questions, investigations, passages, attributes) is part of the
   }
 }
 ```
+
+**Puzzle packs and case files (4.4)** are kept in `study.explorations`, so the file format stays version 5: one record per pack (`"id": "puzzle-pack:miracles-of-jesus"`, `"kind": "puzzle-pack"`, the solved puzzle ids in `completedActivities`) and one per case file (`"kind": "case-file"`, finished activities in `completedActivities` and each activity's last answer in `activityStates`). These records, and Discovery Cards from a pack puzzle (`"origin": { "kind": "pack-puzzle" }`) or a case file (`"kind": "case-file"`), are stamped `"dataVersion": 2`. Versions before 4.4 don't know these kinds, so for them a record stamped 2 is "saved by a newer version": kept and exported exactly as stored, skipped on import (and listed as such), and never overwritten. Every other exploration is still stamped 1.
 
 A daily puzzle result (4.0) is one record per date, keyed by the date, saved when that day's puzzle is finished on the day and never changed afterwards (practice isn't stored). Merging keeps the copy completed first, not the one updated last. `marks` holds one letter per tile: `c` right spot, `p` in the word elsewhere, `a` not in the word. The streak, milestones and bests aren't stored: they're worked out from these records.
 

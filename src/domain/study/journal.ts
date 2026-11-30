@@ -397,6 +397,8 @@ export function compileJournal(input: CompileJournalInput): JournalItem[] {
 
   // Private notes and highlight notes from Character of Christ, Scripture Explorer, and Connect with Christ.
   for (const exploration of explorations) {
+    // Puzzle packs and case files (4.4) hold no notes: only what was solved or marked.
+    if (exploration.kind === "puzzle-pack" || exploration.kind === "case-file") continue;
     const { kind, contentId } = exploration;
     const title = titleOf(kind, contentId);
     const link: JournalLink = { kind, contentId, label: placeLabel(kind, title) };

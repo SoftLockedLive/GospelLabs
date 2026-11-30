@@ -1,0 +1,689 @@
+{
+  "id": "christmas",
+  "status": "ready",
+  "reviewStatus": "ai-draft",
+  "title": "Christmas",
+  "description": "The Savior’s birth, from both sides of the world.",
+  "puzzles": [
+    {
+      "type": "who-am-i",
+      "id": "mary",
+      "difficulty": "easy",
+      "title": "A woman in the Christmas story",
+      "content": {
+        "category": "person",
+        "prompt": "Who is it?",
+        "clues": [
+          {
+            "id": "clue-1",
+            "sourceId": "pack-luke-1-47",
+            "lead": "A young woman says:"
+          },
+          {
+            "id": "clue-2",
+            "sourceId": "pack-luke-1-28",
+            "lead": "Earlier, an angel greeted her:"
+          },
+          {
+            "id": "clue-3",
+            "sourceId": "pack-1-nephi-11-18",
+            "lead": "Long before, an angel showed Nephi a virgin in a vision and said:"
+          },
+          {
+            "id": "clue-4",
+            "sourceId": "pack-luke-2-7",
+            "lead": "In Bethlehem:"
+          }
+        ],
+        "options": [
+          {
+            "id": "mary",
+            "text": "Mary"
+          },
+          {
+            "id": "elisabeth",
+            "text": "Elisabeth",
+            "feedback": "Elisabeth was the mother of John the Baptist. Read the clue from Bethlehem."
+          },
+          {
+            "id": "anna",
+            "text": "Anna",
+            "feedback": "Anna was a prophetess at the temple. Read the clue from Bethlehem."
+          },
+          {
+            "id": "hannah",
+            "text": "Hannah",
+            "feedback": "Hannah lived in the Old Testament, long before this. Read the clue from Bethlehem."
+          }
+        ]
+      },
+      "answer": {
+        "optionId": "mary",
+        "names": [
+          "Mary"
+        ]
+      },
+      "context": "An angel told Mary she would have a son, the Son of God, and that she would call His name Jesus.",
+      "explanation": "Mary didn’t know how it could happen, but she told the angel, be it unto me according to thy word. Nephi had seen her in a vision long before.",
+      "references": [
+        "pack-luke-1-30-38",
+        "pack-luke-2-4-7"
+      ],
+      "reflection": "Mary trusted the Lord before she understood everything. What helps you trust Him?",
+      "concepts": [
+        "faith",
+        "jesus-christ"
+      ],
+      "sources": [
+        {
+          "id": "pack-luke-1-47",
+          "kind": "scripture",
+          "label": "Luke 1:47",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/1?lang=eng&id=p47#p47",
+          "verses": [
+            {
+              "number": 47,
+              "text": "And my spirit hath rejoiced in God my Saviour."
+            }
+          ]
+        },
+        {
+          "id": "pack-luke-1-28",
+          "kind": "scripture",
+          "label": "Luke 1:28",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/1?lang=eng&id=p28#p28",
+          "verses": [
+            {
+              "number": 28,
+              "text": "And the angel came in unto her, and said, Hail, thou that art highly favoured, the Lord is with thee: blessed art thou among women."
+            }
+          ]
+        },
+        {
+          "id": "pack-1-nephi-11-18",
+          "kind": "scripture",
+          "label": "1 Nephi 11:18",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/1-ne/11?lang=eng&id=p18#p18",
+          "verses": [
+            {
+              "number": 18,
+              "text": "And he said unto me: Behold, the virgin whom thou seest is the mother of the Son of God, after the manner of the flesh."
+            }
+          ]
+        },
+        {
+          "id": "pack-luke-2-7",
+          "kind": "scripture",
+          "label": "Luke 2:7",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/2?lang=eng&id=p7#p7",
+          "verses": [
+            {
+              "number": 7,
+              "text": "And she brought forth her firstborn son, and wrapped him in swaddling clothes, and laid him in a manger; because there was no room for them in the inn."
+            }
+          ]
+        },
+        {
+          "id": "pack-luke-1-30-38",
+          "kind": "scripture",
+          "label": "Luke 1:30–38",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/1?lang=eng&id=p30-p38#p30",
+          "verses": [
+            {
+              "number": 30,
+              "text": "And the angel said unto her, Fear not, Mary: for thou hast found favour with God."
+            },
+            {
+              "number": 31,
+              "text": "And, behold, thou shalt conceive in thy womb, and bring forth a son, and shalt call his name Jesus."
+            },
+            {
+              "number": 32,
+              "text": "He shall be great, and shall be called the Son of the Highest: and the Lord God shall give unto him the throne of his father David:"
+            },
+            {
+              "number": 33,
+              "text": "And he shall reign over the house of Jacob for ever; and of his kingdom there shall be no end."
+            },
+            {
+              "number": 34,
+              "text": "Then said Mary unto the angel, How shall this be, seeing I know not a man?"
+            },
+            {
+              "number": 35,
+              "text": "And the angel answered and said unto her, The Holy Ghost shall come upon thee, and the power of the Highest shall overshadow thee: therefore also that holy thing which shall be born of thee shall be called the Son of God."
+            },
+            {
+              "number": 36,
+              "text": "And, behold, thy cousin Elisabeth, she hath also conceived a son in her old age: and this is the sixth month with her, who was called barren."
+            },
+            {
+              "number": 37,
+              "text": "For with God nothing shall be impossible."
+            },
+            {
+              "number": 38,
+              "text": "And Mary said, Behold the handmaid of the Lord; be it unto me according to thy word. And the angel departed from her."
+            }
+          ]
+        },
+        {
+          "id": "pack-luke-2-4-7",
+          "kind": "scripture",
+          "label": "Luke 2:4–7",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/2?lang=eng&id=p4-p7#p4",
+          "verses": [
+            {
+              "number": 4,
+              "text": "And Joseph also went up from Galilee, out of the city of Nazareth, into Judæa, unto the city of David, which is called Bethlehem; (because he was of the house and lineage of David:)"
+            },
+            {
+              "number": 5,
+              "text": "To be taxed with Mary his espoused wife, being great with child."
+            },
+            {
+              "number": 6,
+              "text": "And so it was, that, while they were there, the days were accomplished that she should be delivered."
+            },
+            {
+              "number": 7,
+              "text": "And she brought forth her firstborn son, and wrapped him in swaddling clothes, and laid him in a manger; because there was no room for them in the inn."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": []
+      }
+    },
+    {
+      "type": "who-am-i",
+      "id": "simeon",
+      "difficulty": "medium",
+      "title": "A man in the Christmas story",
+      "content": {
+        "category": "person",
+        "prompt": "Who is it?",
+        "clues": [
+          {
+            "id": "clue-1",
+            "sourceId": "pack-luke-2-29-30",
+            "lead": "A man at the temple holds a baby and says:"
+          },
+          {
+            "id": "clue-2",
+            "sourceId": "pack-luke-2-26",
+            "lead": "The Holy Ghost had told him:"
+          },
+          {
+            "id": "clue-3",
+            "sourceId": "pack-luke-2-27-28",
+            "lead": "That day:"
+          }
+        ],
+        "options": [
+          {
+            "id": "simeon",
+            "text": "Simeon"
+          },
+          {
+            "id": "zacharias",
+            "text": "Zacharias",
+            "feedback": "Zacharias was the father of John the Baptist. Read what the Holy Ghost told this man."
+          },
+          {
+            "id": "herod",
+            "text": "King Herod",
+            "feedback": "Herod wanted to find the child and destroy Him. This man blessed God."
+          },
+          {
+            "id": "shepherd",
+            "text": "A shepherd",
+            "feedback": "The shepherds found the baby in a manger. This man was at the temple."
+          }
+        ]
+      },
+      "answer": {
+        "optionId": "simeon",
+        "names": [
+          "Simeon"
+        ]
+      },
+      "context": "When Jesus was a baby, His parents brought Him to the temple. A man named Simeon was there.",
+      "explanation": "The Holy Ghost had promised Simeon he would see the Lord’s Christ before he died. When he held the baby Jesus, he knew who He was and blessed God.",
+      "references": [
+        "pack-luke-2-25-32"
+      ],
+      "reflection": "Simeon knew who Jesus was because of the Holy Ghost. How do you come to know who Jesus is?",
+      "concepts": [
+        "holy-ghost",
+        "revelation"
+      ],
+      "sources": [
+        {
+          "id": "pack-luke-2-29-30",
+          "kind": "scripture",
+          "label": "Luke 2:29–30",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/2?lang=eng&id=p29-p30#p29",
+          "verses": [
+            {
+              "number": 29,
+              "text": "Lord, now lettest thou thy servant depart in peace, according to thy word:"
+            },
+            {
+              "number": 30,
+              "text": "For mine eyes have seen thy salvation,"
+            }
+          ]
+        },
+        {
+          "id": "pack-luke-2-26",
+          "kind": "scripture",
+          "label": "Luke 2:26",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/2?lang=eng&id=p26#p26",
+          "verses": [
+            {
+              "number": 26,
+              "text": "And it was revealed unto him by the Holy Ghost, that he should not see death, before he had seen the Lord’s Christ."
+            }
+          ]
+        },
+        {
+          "id": "pack-luke-2-27-28",
+          "kind": "scripture",
+          "label": "Luke 2:27–28",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/2?lang=eng&id=p27-p28#p27",
+          "verses": [
+            {
+              "number": 27,
+              "text": "And he came by the Spirit into the temple: and when the parents brought in the child Jesus, to do for him after the custom of the law,"
+            },
+            {
+              "number": 28,
+              "text": "Then took he him up in his arms, and blessed God, and said,"
+            }
+          ]
+        },
+        {
+          "id": "pack-luke-2-25-32",
+          "kind": "scripture",
+          "label": "Luke 2:25–32",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/2?lang=eng&id=p25-p32#p25",
+          "verses": [
+            {
+              "number": 25,
+              "text": "And, behold, there was a man in Jerusalem, whose name was Simeon; and the same man was just and devout, waiting for the consolation of Israel: and the Holy Ghost was upon him."
+            },
+            {
+              "number": 26,
+              "text": "And it was revealed unto him by the Holy Ghost, that he should not see death, before he had seen the Lord’s Christ."
+            },
+            {
+              "number": 27,
+              "text": "And he came by the Spirit into the temple: and when the parents brought in the child Jesus, to do for him after the custom of the law,"
+            },
+            {
+              "number": 28,
+              "text": "Then took he him up in his arms, and blessed God, and said,"
+            },
+            {
+              "number": 29,
+              "text": "Lord, now lettest thou thy servant depart in peace, according to thy word:"
+            },
+            {
+              "number": 30,
+              "text": "For mine eyes have seen thy salvation,"
+            },
+            {
+              "number": 31,
+              "text": "Which thou hast prepared before the face of all people;"
+            },
+            {
+              "number": 32,
+              "text": "A light to lighten the Gentiles, and the glory of thy people Israel."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": []
+      }
+    },
+    {
+      "type": "who-am-i",
+      "id": "night-without-darkness",
+      "difficulty": "medium",
+      "title": "A sign in the Book of Mormon",
+      "content": {
+        "category": "event",
+        "prompt": "What happened?",
+        "clues": [
+          {
+            "id": "clue-1",
+            "sourceId": "pack-3-nephi-1-13",
+            "lead": "The night before, the Lord tells a prophet:"
+          },
+          {
+            "id": "clue-2",
+            "sourceId": "pack-helaman-14-3",
+            "lead": "Years earlier, a prophet had promised:"
+          },
+          {
+            "id": "clue-3",
+            "sourceId": "pack-3-nephi-1-19"
+          },
+          {
+            "id": "clue-4",
+            "sourceId": "pack-3-nephi-1-21"
+          }
+        ],
+        "options": [
+          {
+            "id": "stayed-light",
+            "text": "A night that stayed light"
+          },
+          {
+            "id": "three-days-dark",
+            "text": "Three days of darkness",
+            "feedback": "That came at the time of His death. These clues are about His birth."
+          },
+          {
+            "id": "earthquake",
+            "text": "A great earthquake",
+            "feedback": "Read the clue about the night. What didn’t happen when the sun went down?"
+          },
+          {
+            "id": "angels",
+            "text": "Angels sing to shepherds",
+            "feedback": "That happened in Bethlehem, in the Bible. These verses are from the Book of Mormon."
+          }
+        ]
+      },
+      "answer": {
+        "optionId": "stayed-light",
+        "names": [
+          "stayed light"
+        ]
+      },
+      "context": "Unbelievers set a day to put to death everyone who believed the prophets’ words, unless the sign came first. Nephi prayed all day.",
+      "explanation": "The night Jesus was born, the sun went down but it didn’t get dark. Prophets had testified He would come, and He came, just as they said.",
+      "references": [
+        "pack-3-nephi-1-9-13",
+        "pack-3-nephi-1-15-21"
+      ],
+      "reflection": "The people watched for the sign. What helps you notice the Lord in your life?",
+      "concepts": [
+        "jesus-christ",
+        "testimony"
+      ],
+      "sources": [
+        {
+          "id": "pack-3-nephi-1-13",
+          "kind": "scripture",
+          "label": "3 Nephi 1:13",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/3-ne/1?lang=eng&id=p13#p13",
+          "verses": [
+            {
+              "number": 13,
+              "text": "Lift up your head and be of good cheer; for behold, the time is at hand, and on this night shall the sign be given, and on the morrow come I into the world, to show unto the world that I will fulfil all that which I have caused to be spoken by the mouth of my holy prophets."
+            }
+          ]
+        },
+        {
+          "id": "pack-helaman-14-3",
+          "kind": "scripture",
+          "label": "Helaman 14:3",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/hel/14?lang=eng&id=p3#p3",
+          "verses": [
+            {
+              "number": 3,
+              "text": "And behold, this will I give unto you for a sign at the time of his coming; for behold, there shall be great lights in heaven, insomuch that in the night before he cometh there shall be no darkness, insomuch that it shall appear unto man as if it was day."
+            }
+          ]
+        },
+        {
+          "id": "pack-3-nephi-1-19",
+          "kind": "scripture",
+          "label": "3 Nephi 1:19",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/3-ne/1?lang=eng&id=p19#p19",
+          "verses": [
+            {
+              "number": 19,
+              "text": "And it came to pass that there was no darkness in all that night, but it was as light as though it was mid-day. And it came to pass that the sun did rise in the morning again, according to its proper order; and they knew that it was the day that the Lord should be born, because of the sign which had been given."
+            }
+          ]
+        },
+        {
+          "id": "pack-3-nephi-1-21",
+          "kind": "scripture",
+          "label": "3 Nephi 1:21",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/3-ne/1?lang=eng&id=p21#p21",
+          "verses": [
+            {
+              "number": 21,
+              "text": "And it came to pass also that a new star did appear, according to the word."
+            }
+          ]
+        },
+        {
+          "id": "pack-3-nephi-1-9-13",
+          "kind": "scripture",
+          "label": "3 Nephi 1:9–13",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/3-ne/1?lang=eng&id=p9-p13#p9",
+          "verses": [
+            {
+              "number": 9,
+              "text": "Now it came to pass that there was a day set apart by the unbelievers, that all those who believed in those traditions should be put to death except the sign should come to pass, which had been given by Samuel the prophet."
+            },
+            {
+              "number": 10,
+              "text": "Now it came to pass that when Nephi, the son of Nephi, saw this wickedness of his people, his heart was exceedingly sorrowful."
+            },
+            {
+              "number": 11,
+              "text": "And it came to pass that he went out and bowed himself down upon the earth, and cried mightily to his God in behalf of his people, yea, those who were about to be destroyed because of their faith in the tradition of their fathers."
+            },
+            {
+              "number": 12,
+              "text": "And it came to pass that he cried mightily unto the Lord all that day; and behold, the voice of the Lord came unto him, saying:"
+            },
+            {
+              "number": 13,
+              "text": "Lift up your head and be of good cheer; for behold, the time is at hand, and on this night shall the sign be given, and on the morrow come I into the world, to show unto the world that I will fulfil all that which I have caused to be spoken by the mouth of my holy prophets."
+            }
+          ]
+        },
+        {
+          "id": "pack-3-nephi-1-15-21",
+          "kind": "scripture",
+          "label": "3 Nephi 1:15–21",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/3-ne/1?lang=eng&id=p15-p21#p15",
+          "verses": [
+            {
+              "number": 15,
+              "text": "And it came to pass that the words which came unto Nephi were fulfilled, according as they had been spoken; for behold, at the going down of the sun there was no darkness; and the people began to be astonished because there was no darkness when the night came."
+            },
+            {
+              "number": 16,
+              "text": "And there were many, who had not believed the words of the prophets, who fell to the earth and became as if they were dead, for they knew that the great plan of destruction which they had laid for those who believed in the words of the prophets had been frustrated; for the sign which had been given was already at hand."
+            },
+            {
+              "number": 17,
+              "text": "And they began to know that the Son of God must shortly appear; yea, in fine, all the people upon the face of the whole earth from the west to the east, both in the land north and in the land south, were so exceedingly astonished that they fell to the earth."
+            },
+            {
+              "number": 18,
+              "text": "For they knew that the prophets had testified of these things for many years, and that the sign which had been given was already at hand; and they began to fear because of their iniquity and their unbelief."
+            },
+            {
+              "number": 19,
+              "text": "And it came to pass that there was no darkness in all that night, but it was as light as though it was mid-day. And it came to pass that the sun did rise in the morning again, according to its proper order; and they knew that it was the day that the Lord should be born, because of the sign which had been given."
+            },
+            {
+              "number": 20,
+              "text": "And it had come to pass, yea, all things, every whit, according to the words of the prophets."
+            },
+            {
+              "number": 21,
+              "text": "And it came to pass also that a new star did appear, according to the word."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": [
+          "Uses Helaman 14:3, also a clue in the Book of Mormon prophets pack (Samuel the Lamanite)."
+        ]
+      }
+    },
+    {
+      "type": "verse-wordle",
+      "id": "isaiah-9-6",
+      "difficulty": "medium",
+      "title": "From the book of Isaiah",
+      "content": {
+        "sourceId": "pack-isaiah-9-2-7",
+        "verse": 6,
+        "reveal": [
+          7,
+          2,
+          5,
+          3,
+          4
+        ]
+      },
+      "answer": {
+        "word": "child"
+      },
+      "context": "Isaiah was an Old Testament prophet. He wrote of a people who walked in darkness and saw a great light.",
+      "explanation": "Isaiah gives this child names: Wonderful, Counsellor, The mighty God, The everlasting Father, The Prince of Peace. Latter-day Saints, like many Christians, read it as a prophecy of Jesus Christ.",
+      "references": [
+        "pack-isaiah-9-2-7"
+      ],
+      "reflection": "Which of Isaiah’s names for Him means the most to you right now?",
+      "concepts": [
+        "jesus-christ",
+        "hope"
+      ],
+      "sources": [
+        {
+          "id": "pack-isaiah-9-2-7",
+          "kind": "scripture",
+          "label": "Isaiah 9:2–7",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/isa/9?lang=eng&id=p2-p7#p2",
+          "verses": [
+            {
+              "number": 2,
+              "text": "The people that walked in darkness have seen a great light: they that dwell in the land of the shadow of death, upon them hath the light shined."
+            },
+            {
+              "number": 3,
+              "text": "Thou hast multiplied the nation, and not increased the joy: they joy before thee according to the joy in harvest, and as men rejoice when they divide the spoil."
+            },
+            {
+              "number": 4,
+              "text": "For thou hast broken the yoke of his burden, and the staff of his shoulder, the rod of his oppressor, as in the day of Midian."
+            },
+            {
+              "number": 5,
+              "text": "For every battle of the warrior is with confused noise, and garments rolled in blood; but this shall be with burning and fuel of fire."
+            },
+            {
+              "number": 6,
+              "text": "For unto us a child is born, unto us a son is given: and the government shall be upon his shoulder: and his name shall be called Wonderful, Counsellor, The mighty God, The everlasting Father, The Prince of Peace."
+            },
+            {
+              "number": 7,
+              "text": "Of the increase of his government and peace there shall be no end, upon the throne of David, and upon his kingdom, to order it, and to establish it with judgment and with justice from henceforth even for ever. The zeal of the Lord of hosts will perform this."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": [
+          "The explanation says Latter-day Saints and many Christians read Isaiah 9:6 as a prophecy of Christ: a general statement, not quoted from a source. Owner to confirm the wording."
+        ]
+      }
+    },
+    {
+      "type": "verse-wordle",
+      "id": "matthew-1-21",
+      "difficulty": "easy",
+      "title": "From the Gospel of Matthew",
+      "content": {
+        "sourceId": "pack-matthew-1-18-25",
+        "verse": 21,
+        "reveal": [
+          20,
+          23,
+          19,
+          22,
+          24
+        ]
+      },
+      "answer": {
+        "word": "jesus"
+      },
+      "context": "An angel came to Joseph in a dream. Mary was espoused to him, and he didn’t know what to do.",
+      "explanation": "His name was given before He was born, and it tells what He came to do: save His people from their sins. Verse 23 gives another name, Emmanuel: God with us.",
+      "references": [
+        "pack-matthew-1-18-25"
+      ],
+      "reflection": "He came to save His people from their sins. What does that promise mean for you?",
+      "concepts": [
+        "jesus-christ",
+        "atonement"
+      ],
+      "sources": [
+        {
+          "id": "pack-matthew-1-18-25",
+          "kind": "scripture",
+          "label": "Matthew 1:18–25",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/1?lang=eng&id=p18-p25#p18",
+          "verses": [
+            {
+              "number": 18,
+              "text": "¶ Now the birth of Jesus Christ was on this wise: When as his mother Mary was espoused to Joseph, before they came together, she was found with child of the Holy Ghost."
+            },
+            {
+              "number": 19,
+              "text": "Then Joseph her husband, being a just man, and not willing to make her a publick example, was minded to put her away privily."
+            },
+            {
+              "number": 20,
+              "text": "But while he thought on these things, behold, the angel of the Lord appeared unto him in a dream, saying, Joseph, thou son of David, fear not to take unto thee Mary thy wife: for that which is conceived in her is of the Holy Ghost."
+            },
+            {
+              "number": 21,
+              "text": "And she shall bring forth a son, and thou shalt call his name Jesus: for he shall save his people from their sins."
+            },
+            {
+              "number": 22,
+              "text": "Now all this was done, that it might be fulfilled which was spoken of the Lord by the prophet, saying,"
+            },
+            {
+              "number": 23,
+              "text": "Behold, a virgin shall be with child, and shall bring forth a son, and they shall call his name Emmanuel, which being interpreted is, God with us."
+            },
+            {
+              "number": 24,
+              "text": "Then Joseph being raised from sleep did as the angel of the Lord had bidden him, and took unto him his wife:"
+            },
+            {
+              "number": 25,
+              "text": "And knew her not till she had brought forth her firstborn son: and he called his name Jesus."
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "ai-draft",
+      "review": {
+        "notes": []
+      }
+    }
+  ]
+}

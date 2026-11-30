@@ -77,7 +77,7 @@ export function StartScreen({ investigation, progress, preferences, blocked = nu
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-8">
       <BackLink href={investigateHref()} className="-mb-4">
-        Guided investigations
+        Guided studies
       </BackLink>
 
       {/* The painting is a cover, credited like a museum label. */}

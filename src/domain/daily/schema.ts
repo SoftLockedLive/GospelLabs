@@ -40,11 +40,9 @@ export const dateKeySchema = z.string().refine(isDateKey, { error: 'Must be a da
 
 const text = (max: number) => z.string().trim().min(1, { error: "Must not be empty" }).max(max);
 
-/** The fields every puzzle has. */
+/** The fields every puzzle has, daily or in a puzzle pack (4.4). A daily puzzle adds its `date`. */
 const frame = {
   id: contentIdSchema,
-  /** The local calendar date it is today's puzzle on. */
-  date: dateKeySchema,
   difficulty: z.enum(DAILY_DIFFICULTIES),
   /** A short line for the Home card and history that doesn't give the answer away, e.g. "A New Testament person". */
   title: text(60),
@@ -78,7 +76,7 @@ const optionSchema = z.strictObject({
 });
 
 /** Who am I?: clues from hardest to easiest, each a verse to read, then pick who (or what) it is. */
-export const whoAmISchema = z.strictObject({
+export const whoAmIPuzzleSchema = z.strictObject({
   type: z.literal("who-am-i"),
   ...frame,
   content: z.strictObject({
@@ -107,7 +105,7 @@ export const whoAmISchema = z.strictObject({
 });
 
 /** Missing word: a real verse with one five-letter word hidden; each wrong guess opens one more verse around it. */
-export const verseWordleSchema = z.strictObject({
+export const verseWordlePuzzleSchema = z.strictObject({
   type: z.literal("verse-wordle"),
   ...frame,
   content: z.strictObject({
@@ -123,12 +121,20 @@ export const verseWordleSchema = z.strictObject({
   }),
 });
 
-const puzzleUnion = z.discriminatedUnion("type", [whoAmISchema, verseWordleSchema]);
+/** A daily puzzle is a puzzle on a date: the local calendar date it is today's puzzle on. */
+const dated = { date: dateKeySchema };
+export const whoAmISchema = whoAmIPuzzleSchema.extend(dated);
+export const verseWordleSchema = verseWordlePuzzleSchema.extend(dated);
 
-export type WhoAmIPuzzle = z.infer<typeof whoAmISchema>;
-export type VerseWordlePuzzle = z.infer<typeof verseWordleSchema>;
+const puzzleUnion = z.discriminatedUnion("type", [whoAmISchema, verseWordleSchema]);
+const undatedPuzzleUnion = z.discriminatedUnion("type", [whoAmIPuzzleSchema, verseWordlePuzzleSchema]);
+
+/** A puzzle of either type, without a date: what the games, the result screen and puzzle packs need. */
+export type WhoAmIPuzzle = z.infer<typeof whoAmIPuzzleSchema>;
+export type VerseWordlePuzzle = z.infer<typeof verseWordlePuzzleSchema>;
+export type Puzzle = WhoAmIPuzzle | VerseWordlePuzzle;
+/** A daily puzzle: a puzzle with its date. */
 export type DailyPuzzle = z.infer<typeof puzzleUnion>;
-export type DailyPuzzleOf<T extends DailyType> = Extract<DailyPuzzle, { type: T }>;
 
 type Issue = { path: (string | number)[]; message: string };
 
@@ -184,12 +190,12 @@ function wordleIssues(puzzle: VerseWordlePuzzle, sources: Map<string, Source>): 
   return issues;
 }
 
-/** One schema for every daily puzzle, with checks across its fields. */
-export const dailyPuzzleSchema = puzzleUnion.superRefine((puzzle, ctx) => {
+/** The checks across a puzzle's fields, shared by daily puzzles and puzzle packs; `prefix` starts every source id. */
+const puzzleChecks = (prefix: string) => (puzzle: Puzzle, ctx: z.RefinementCtx) => {
   const sources = new Map(puzzle.sources.map((source) => [source.id, source]));
   if (sources.size !== puzzle.sources.length) ctx.addIssue({ code: "custom", path: ["sources"], message: "Source ids must be unique" });
   puzzle.sources.forEach((source, index) => {
-    if (!source.id.startsWith("daily-")) ctx.addIssue({ code: "custom", path: ["sources", index, "id"], message: 'Daily puzzle source ids start with "daily-"' });
+    if (!source.id.startsWith(prefix)) ctx.addIssue({ code: "custom", path: ["sources", index, "id"], message: `Source ids here start with "${prefix}"` });
   });
   const used = [
     ...puzzle.references.map((id, index) => ({ id, path: ["references", index] })),
@@ -202,7 +208,13 @@ export const dailyPuzzleSchema = puzzleUnion.superRefine((puzzle, ctx) => {
   }
   const issues = puzzle.type === "who-am-i" ? whoAmIIssues(puzzle, sources) : wordleIssues(puzzle, sources);
   for (const issue of issues) ctx.addIssue({ code: "custom", ...issue });
-});
+};
+
+/** One schema for every daily puzzle, with checks across its fields. Daily source ids start with "daily-". */
+export const dailyPuzzleSchema = puzzleUnion.superRefine(puzzleChecks("daily-"));
+
+/** A puzzle in a puzzle pack (4.4): a daily puzzle without a date. Its source ids start with "pack-". */
+export const packPuzzleSchema = undatedPuzzleUnion.superRefine(puzzleChecks("pack-"));
 
 /** The weekly rotation: weekday → type, with per-date overrides. Kept in src/content/daily/schedule.json. */
 export const dailyScheduleSchema = z.strictObject({

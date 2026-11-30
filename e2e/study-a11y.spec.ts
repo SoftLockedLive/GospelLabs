@@ -52,6 +52,11 @@ const PAGES = [
   "/settings/about",
   "/library",
   "/study/personal",
+  "/study/puzzles",
+  "/study/puzzles?pack=miracles-of-jesus",
+  "/study/puzzles?puzzle=lazarus",
+  "/study/cases",
+  "/study/cases/why-parables",
   "/questions",
 ];
 

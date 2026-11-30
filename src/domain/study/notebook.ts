@@ -13,6 +13,8 @@ export const ORIGIN_LABELS: Record<DiscoveryOrigin, string> = {
   attribute: "Character of Christ",
   connect: "Connect with Christ",
   daily: "Daily puzzle",
+  "pack-puzzle": "Puzzle pack",
+  "case-file": "Case file",
 };
 
 export type NotebookSort = "newest" | "oldest";

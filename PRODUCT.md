@@ -38,9 +38,10 @@ The learner does the discovering. Gospel Labs never supplies the conclusion, nev
 - All data stays in the browser (IndexedDB + localStorage); export/import backups as versioned JSON. No accounts, analytics, ads, tracking, cookies, AI or cloud services. The app makes no requests to other sites.
 - Optional AI boundary exists in code but ships as a local, non-AI helper; no AI service is included.
 - Four difficulty levels, eight guided investigations, 13 curated research questions, nine Christlike attributes, eight Explorer passages (counts per README.md; re-check before quoting).
-- Versioning is MAJOR.MINOR.CONTENT.PATCH; current release 4.3.0.0 "One length" (2026-11-29).
+- Versioning is MAJOR.MINOR.CONTENT.PATCH; current release 4.4.0.0 "Four ways to study" (2026-11-29).
 - **Terminology (binding):**
-  - "Personal Study" for studying on your own (`/study/personal`); the button into it is "Start Personal Study".
+  - "Personal Study" for studying on your own (`/study/personal`); the button into it is "Start Personal Study". On the Study tab (4.4) its mode is called "Read & reflect".
+  - Study's four modes (4.4), named by what you do: "Puzzles", "Guided studies" (the investigations), "Case files", "Read & reflect".
   - "My research" is retired (4.2): use the name only on its old pages ("My research was retired") and for the export ("Export your old research", "Your old research is still saved here."). Never offer to start or open a research project. Settings › Backup and data still counts "research projects", since backups hold them.
   - "Show me the answer"; "Skip this step", and a skipped step is "skipped".
   - Compare verdicts: "The sources support it / don't say it / contradict it".
