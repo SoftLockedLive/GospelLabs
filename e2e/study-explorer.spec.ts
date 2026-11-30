@@ -139,7 +139,7 @@ test("an activity resumes where it was left, and finishing it is counted on its 
   await expect(section.getByRole("group", { name: item.text, exact: true }).getByRole("radio", { name: category.label, exact: true })).toBeChecked();
 
   await solveActivity(page, page.getByRole("tabpanel", { name: /^Activities/ }), activity);
-  await expect(page.getByRole("tab", { name: /^Activities/ })).toHaveAccessibleName("Activities 1 completed");
+  await expect(page.getByRole("tab", { name: /^Activities/ })).toHaveAccessibleName("Activities 1 done");
   await page.reload();
   await page.getByRole("tab", { name: /^Activities/ }).click();
   await expect(fitsTheEvidence(section)).toBeVisible();

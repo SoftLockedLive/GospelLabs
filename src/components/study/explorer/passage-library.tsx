@@ -11,7 +11,7 @@ import { summarizeExploration } from "@/domain/study/explorer";
 import type { NodeRef } from "@/domain/study/vocabulary";
 import { explorerHref } from "@/lib/routes";
 import { useExplorations } from "@/persistence/study-hooks";
-import { ThemeChip } from "./theme-chip";
+import { ThemeLine } from "./theme-chip";
 
 export interface PassageListItem {
   id: string;
@@ -43,11 +43,7 @@ export function PassageLibrary({ passages }: { passages: readonly PassageListIte
               </span>
               <span className="mt-2 text-base font-semibold tracking-tight text-fg">{passage.title}</span>
               {passage.speaker && <span className="mt-1 text-sm text-muted">{passage.speaker}</span>}
-              <span className="mt-3 flex flex-wrap gap-1.5">
-                {passage.themes.slice(0, 2).map((theme) => (
-                  <ThemeChip key={theme.ref} label={theme.label} themeRef={theme.ref} />
-                ))}
-              </span>
+              <ThemeLine labels={passage.themes.slice(0, 2).map((theme) => theme.label)} className="mt-2" />
               <span className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-5 text-xs text-muted">
                 {explorations.status === "loading" ? (
                   <SkeletonText lines={1} className="w-28" />

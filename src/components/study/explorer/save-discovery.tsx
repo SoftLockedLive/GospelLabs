@@ -9,7 +9,6 @@ import { BookmarkPlus, Check, Map as MapIcon, NotebookPen, RefreshCw } from "luc
 import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { ProvenanceLabel } from "@/components/study/shared/provenance";
 import { buildPassageCard, findPassageCard } from "@/domain/study/cards/passage";
 import { labelsLookup } from "@/domain/study/engine/bundle";
 import type { PassageBundle } from "@/domain/study/explorer";
@@ -74,28 +73,21 @@ export function SaveDiscovery({ bundle, exploration, explorationReady, beforeSav
   }
 
   return (
-    <section aria-labelledby="save-heading" className="rounded-2xl border border-line bg-surface p-5 sm:p-7">
-      <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between lg:gap-10">
+    <section aria-labelledby="save-heading" className="border-t border-line pt-6">
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between lg:gap-10">
         <div className="max-w-xl">
-          <h2 id="save-heading" className="flex items-center gap-2 text-base font-semibold tracking-tight text-fg">
-            <NotebookPen aria-hidden className="size-4 text-accent" />
+          <h2 id="save-heading" className="text-heading text-fg">
             Keep what you’ve studied
           </h2>
-          <ul className="mt-4 grid grid-cols-1 gap-2 text-sm sm:grid-cols-3">
-            <SaveStat value={preview.highlights.length} label={preview.highlights.length === 1 ? "highlight" : "highlights"} />
-            <SaveStat
-              value={discovered ? `${discovered} of ${preview.concepts.length}` : preview.concepts.length}
-              label={discovered ? "themes you’ve worked with" : preview.concepts.length === 1 ? "theme in this passage" : "themes in this passage"}
-            />
-            <SaveStat
-              value={connectionsFound ? `${connectionsFound} of ${preview.connections.length}` : preview.connections.length}
-              label={
-                connectionsFound ? "connections you’ve found" : preview.connections.length === 1 ? "connection in this passage" : "connections in this passage"
-              }
-            />
-          </ul>
-          <p className="mt-3 text-xs leading-relaxed text-subtle">
-            Themes you tag or work out in activities are marked <ProvenanceLabel provenance="demonstrated" className="align-middle" />.
+          {/* One line, not a row of stat tiles: what the Discovery Card will hold. */}
+          <p className="mt-1 text-base text-muted tabular-nums">
+            {[
+              countOf(preview.highlights.length, "highlight", "highlights"),
+              discovered ? `${discovered} of ${preview.concepts.length} themes` : countOf(preview.concepts.length, "theme", "themes"),
+              connectionsFound
+                ? `${connectionsFound} of ${preview.connections.length} connections`
+                : countOf(preview.connections.length, "connection", "connections"),
+            ].join(" · ")}
           </p>
         </div>
 
@@ -147,11 +139,4 @@ export function SaveDiscovery({ bundle, exploration, explorationReady, beforeSav
   );
 }
 
-function SaveStat({ value, label }: { value: number | string; label: string }) {
-  return (
-    <li className="rounded-lg border border-line bg-surface-sunken px-3 py-2">
-      <span className="block font-semibold tabular-nums text-base text-fg tabular-nums">{value}</span>
-      <span className="text-xs text-muted">{label}</span>
-    </li>
-  );
-}
+const countOf = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;

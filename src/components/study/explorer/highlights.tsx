@@ -13,7 +13,7 @@ import { chapterLabel, type ExplorerTheme } from "@/domain/study/explorer";
 import type { PassageHighlight } from "@/domain/study/user-data";
 import { cn } from "@/lib/cn";
 import { useUnsavedDraft } from "@/lib/unsaved-work";
-import { ThemeChip, themeTone } from "./theme-chip";
+import { THEME_SELECTED, ThemeLine } from "./theme-chip";
 
 export interface HighlightDraft {
   conceptId?: string;
@@ -39,11 +39,7 @@ function HighlightFields({ themes, value, onChange }: { themes: readonly Explore
                 key={option.conceptId ?? "none"}
                 className={cn(
                   "relative inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border px-3.5 text-sm transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent sm:min-h-9",
-                  checked
-                    ? "ref" in option && option.ref
-                      ? cn(themeTone(option.ref), "font-medium")
-                      : "border-line-strong bg-surface-raised font-medium text-fg"
-                    : "border-line text-muted hover:border-line-strong hover:text-fg",
+                  checked ? cn(THEME_SELECTED, "font-medium") : "border-line text-muted hover:border-line-strong hover:text-fg",
                 )}
               >
                 <input
@@ -197,7 +193,7 @@ function HighlightItem({
           {verseRef}
           <span className="sr-only">: show in the passage</span>
         </button>
-        {theme && mode !== "edit" && <ThemeChip label={theme.label} themeRef={theme.ref} />}
+        {theme && mode !== "edit" && <ThemeLine labels={[theme.label]} />}
       </div>
       <p className="mt-1.5 prose-scripture text-fg">
         <mark className="rounded-sm bg-highlight px-0.5 text-highlight-fg [box-decoration-break:clone]">{text}</mark>

@@ -47,10 +47,11 @@ import { ContextPanel, KeyPhrasesPanel, ThemesPanel } from "./panels";
 import { PassageText } from "./passage-text";
 import { CompareView, RelatedPanel } from "./related-panel";
 import { SaveDiscovery } from "./save-discovery";
-import { ThemeChip } from "./theme-chip";
+import { ThemeLine } from "./theme-chip";
 import { usePassageExploration } from "./use-passage-exploration";
 
-type PanelId = "themes" | "words" | "related" | "context" | "activities";
+// Context (the setting) sits under Related since 4.4, so the tabs fit one row on a phone.
+type PanelId = "themes" | "words" | "related" | "activities";
 
 const toStored = (state: ActivityState): StoredActivityState => ({
   attempts: state.attempts,
@@ -240,13 +241,10 @@ export function PassageExplorer({ bundle }: { bundle: PassageBundle }) {
             </>
           )}
         </p>
-        <ul aria-label="Themes" className="mt-3 flex flex-wrap gap-1.5">
-          {passage.themes.map((t) => themes[t.conceptId] && (
-            <li key={t.conceptId} className="max-w-full min-w-0">
-              <ThemeChip label={themes[t.conceptId].label} themeRef={themes[t.conceptId].ref} />
-            </li>
-          ))}
-        </ul>
+        <p className="mt-2">
+          <span className="sr-only">Themes: </span>
+          <ThemeLine labels={passage.themes.flatMap((t) => (themes[t.conceptId] ? [themes[t.conceptId].label] : []))} />
+        </p>
       </header>
 
       {loadError && <LoadErrorNotice message={loadError} onRetry={reload} />}
@@ -262,7 +260,7 @@ export function PassageExplorer({ bundle }: { bundle: PassageBundle }) {
               </h2>
               <SaveStatusText status={status} />
             </div>
-            <p className="mb-4 text-[0.9375rem] leading-relaxed text-muted">
+            <p className="mb-4 text-base leading-relaxed text-muted">
               Tap words to highlight them.
             </p>
             <div ref={textRef}>
@@ -390,13 +388,17 @@ export function PassageExplorer({ bundle }: { bundle: PassageBundle }) {
               {
                 value: "related",
                 label: "Related",
-                panel: <RelatedPanel passage={passage} sources={sources} comparing={comparing} onCompare={setComparing} />,
+                panel: (
+                  <div className="flex flex-col gap-8">
+                    <RelatedPanel passage={passage} sources={sources} comparing={comparing} onCompare={setComparing} />
+                    <ContextPanel passage={passage} sources={sources} />
+                  </div>
+                ),
               },
-              { value: "context", label: "Context", panel: <ContextPanel passage={passage} sources={sources} /> },
               {
                 value: "activities",
                 label: "Activities",
-                badge: activitiesCompleted > 0 ? `${activitiesCompleted} completed` : undefined,
+                badge: activitiesCompleted > 0 ? `${activitiesCompleted} done` : undefined,
                 // Activities mount once saved progress has loaded, so they can restore it.
                 panel: loadError && !ready ? (
                   <p className="text-sm text-muted">Activities open once your saved work on this passage can be read.</p>

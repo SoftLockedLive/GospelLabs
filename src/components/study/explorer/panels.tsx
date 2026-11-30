@@ -16,7 +16,6 @@ import { chapterLabel, formatVerseList, type ExplorerTheme } from "@/domain/stud
 import { parseNodeRef } from "@/domain/study/vocabulary";
 import { cn } from "@/lib/cn";
 import { characterHref } from "@/lib/routes";
-import { ThemeChip } from "./theme-chip";
 
 type Sources = Readonly<Record<string, Source>>;
 
@@ -55,7 +54,7 @@ export function ThemesPanel({ passage, themes, active, onSelect, tagged }: Theme
                 className="flex min-h-12 w-full flex-wrap items-center justify-between gap-2 rounded-xl px-4 py-3 text-left hover:bg-surface-raised"
               >
                 <span className="flex min-w-0 flex-wrap items-center gap-2">
-                  <ThemeChip label={theme.label} themeRef={theme.ref} className="text-sm" />
+                  <span className="text-base font-semibold text-fg">{theme.label}</span>
                   {count > 0 && (
                     <span className="text-xs text-subtle">
                       {count} highlight{count === 1 ? "" : "s"} tagged
@@ -128,7 +127,7 @@ export function KeyPhrasesPanel({ passage, sources, active, onShow, onHighlight 
                 summary={
                   <span className="flex flex-col gap-0.5">
                     <span className="prose-scripture text-[1rem] leading-snug text-fg">{phrase.phrase}</span>
-                    <span className="font-semibold tabular-nums text-[11px] font-normal tracking-wide text-subtle">
+                    <span className="text-xs tabular-nums tracking-wide text-subtle">
                       {reference}:{phrase.verse}
                     </span>
                   </span>
@@ -172,7 +171,7 @@ export function ContextPanel({ passage, sources }: { passage: ExplorerPassage; s
   const source = sources[passage.sourceId];
   return (
     <div className="flex flex-col gap-5">
-      <section aria-labelledby="context-heading" className="rounded-xl border border-line bg-surface p-4 sm:p-5">
+      <section aria-labelledby="context-heading" className="border-t border-line pt-5">
         <h3 id="context-heading" className="text-sm font-semibold text-fg">
           Setting
         </h3>
