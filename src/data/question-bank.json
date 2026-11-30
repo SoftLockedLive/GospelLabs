@@ -4,7 +4,7 @@
   "questions": [
     {
       "id": "faith-and-works",
-      "reviewStatus": "ceo-reviewed",
+      "reviewStatus": "ai-draft",
       "question": "How do faith and works relate to each other in the plan of salvation?",
       "category": "Doctrine of Christ",
       "difficulty": "intermediate",
@@ -39,7 +39,7 @@
     },
     {
       "id": "born-again",
-      "reviewStatus": "ceo-reviewed",
+      "reviewStatus": "ai-draft",
       "question": "What does it mean to be “born again,” and how does it happen?",
       "category": "Doctrine of Christ",
       "difficulty": "introductory",
@@ -68,7 +68,7 @@
     },
     {
       "id": "repentance-day-to-day",
-      "reviewStatus": "ceo-reviewed",
+      "reviewStatus": "ai-draft",
       "question": "What does sincere repentance look like in everyday life?",
       "category": "Doctrine of Christ",
       "difficulty": "introductory",
@@ -102,7 +102,7 @@
     },
     {
       "id": "personal-revelation",
-      "reviewStatus": "ceo-reviewed",
+      "reviewStatus": "ai-draft",
       "question": "How can I recognize personal revelation in my own life?",
       "category": "Revelation",
       "difficulty": "intermediate",
@@ -136,7 +136,7 @@
     },
     {
       "id": "scriptures-and-guidance",
-      "reviewStatus": "ceo-reviewed",
+      "reviewStatus": "ai-draft",
       "question": "Why are the scriptures important for receiving guidance from God?",
       "category": "Revelation",
       "difficulty": "introductory",
@@ -165,7 +165,7 @@
     },
     {
       "id": "covenants-and-god",
-      "reviewStatus": "ceo-reviewed",
+      "reviewStatus": "ai-draft",
       "question": "What role do covenants play in drawing closer to God?",
       "category": "Covenants",
       "difficulty": "advanced",
@@ -194,7 +194,7 @@
     },
     {
       "id": "meaning-of-the-sabbath",
-      "reviewStatus": "ceo-reviewed",
+      "reviewStatus": "ai-draft",
       "question": "Why is the Sabbath day significant, and how can I keep it more meaningfully?",
       "category": "Worship",
       "difficulty": "introductory",
@@ -228,7 +228,7 @@
     },
     {
       "id": "meaningful-prayer",
-      "reviewStatus": "ceo-reviewed",
+      "reviewStatus": "ai-draft",
       "question": "What makes prayer meaningful rather than routine?",
       "category": "Worship",
       "difficulty": "introductory",
@@ -262,7 +262,7 @@
     },
     {
       "id": "atonement-and-struggles",
-      "reviewStatus": "ceo-reviewed",
+      "reviewStatus": "ai-draft",
       "question": "How does the Atonement of Jesus Christ apply to everyday struggles, not only sin?",
       "category": "Jesus Christ",
       "difficulty": "intermediate",
@@ -291,7 +291,7 @@
     },
     {
       "id": "nature-of-the-godhead",
-      "reviewStatus": "ceo-reviewed",
+      "reviewStatus": "ai-draft",
       "question": "What do the scriptures teach about the nature of the Godhead?",
       "category": "Godhead",
       "difficulty": "advanced",
@@ -330,7 +330,7 @@
     },
     {
       "id": "purpose-of-trials",
-      "reviewStatus": "ceo-reviewed",
+      "reviewStatus": "ai-draft",
       "question": "Why does God allow us to experience trials and opposition?",
       "category": "Plan of Salvation",
       "difficulty": "intermediate",
@@ -360,7 +360,7 @@
     },
     {
       "id": "purpose-of-mortal-life",
-      "reviewStatus": "ceo-reviewed",
+      "reviewStatus": "ai-draft",
       "question": "According to the plan of salvation, why did we come to earth?",
       "category": "Plan of Salvation",
       "difficulty": "introductory",
@@ -394,7 +394,7 @@
     },
     {
       "id": "forgiveness-before-the-atonement",
-      "reviewStatus": "ceo-reviewed",
+      "reviewStatus": "ai-draft",
       "question": "How could Jesus Christ forgive sins before the Atonement?",
       "category": "Jesus Christ",
       "difficulty": "advanced",
