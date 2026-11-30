@@ -97,7 +97,7 @@ export function ResultView({ puzzle, detail, number, mode, today, results, hasPu
         {primary ? (
           <ButtonLink href={primary.href}>{primary.label}</ButtonLink>
         ) : mode === "today" ? (
-          <ButtonLink href={todayMomentHref(next?.kind === "connect" ? next.id : undefined)} className="min-w-32">
+          <ButtonLink href={todayMomentHref(next?.kind === "connect" ? next.id : undefined)} className="min-w-32 border-b-4 border-accent-strong">
             Next<span className="sr-only">: today’s Connect moment</span>
             <ArrowRight aria-hidden />
           </ButtonLink>
