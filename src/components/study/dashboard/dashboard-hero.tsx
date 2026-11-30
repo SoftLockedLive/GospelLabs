@@ -71,7 +71,7 @@ export function DashboardHero({ now, length, onLengthChange, focus, daily }: Das
         <h1 id="dashboard-title" className="text-title mt-1 max-w-xl text-fg">
           Search the scriptures. Know&nbsp;Him.
         </h1>
-        {daily && <div className="mt-4 sm:mt-5">{daily}</div>}
+        {daily && <div className="mt-3 sm:mt-5">{daily}</div>}
       </div>
 
       <FocusCard focus={focus} length={length} />

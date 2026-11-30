@@ -68,15 +68,16 @@ export function DailyHomeCard({ content, now }: { content: DailyHomeContent; now
   }
 
   return (
-    <Link href={dailyHref()} className="group flex w-full max-w-xl items-center gap-4 rounded-xl border border-line-strong bg-surface p-4 hover:bg-surface-raised">
-      <Puzzle aria-hidden className="size-6 shrink-0 text-fg" />
+    // Compact, so on a phone the rest of the top of Home still fits on the first screen.
+    <Link href={dailyHref()} className="group flex w-full max-w-xl items-center gap-3 rounded-xl border border-line-strong bg-surface px-4 py-3 hover:bg-surface-raised sm:gap-4 sm:p-4">
+      <Puzzle aria-hidden className="hidden size-6 shrink-0 text-fg sm:block" />
       <span className="min-w-0 flex-1">
         <span className="kicker block text-muted">Today’s puzzle{number && ` · #${number}`}</span>
-        <span className="block font-semibold text-fg">
-          {DAILY_TYPE_LABELS[puzzle.type]} <span className="font-normal text-muted">· {puzzle.title}</span>
-        </span>
-        <span className="mt-0.5 flex flex-wrap items-center gap-x-3 text-sm text-muted">
-          <span>About {DAILY_TYPE_MINUTES[puzzle.type]} min</span>
+        <span className="block font-semibold text-fg">{DAILY_TYPE_LABELS[puzzle.type]}</span>
+        <span className="flex flex-wrap items-center gap-x-3 text-sm text-muted">
+          <span>
+            {puzzle.title} · About {DAILY_TYPE_MINUTES[puzzle.type]} min
+          </span>
           {!hideStreak && <StreakLine results={records} today={today} className="font-normal text-muted" />}
         </span>
       </span>
