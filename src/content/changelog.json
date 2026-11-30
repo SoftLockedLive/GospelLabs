@@ -2,6 +2,19 @@
   "note": "What changed in each release, newest first, in plain words for learners. Drives the What's new card, the update notice, and Settings › About. Version numbers are MAJOR.MINOR.CONTENT.PATCH (docs/VERSIONING.md; three parts before 2.2.0.1); patches are listed only in Settings › About. The newest entry must match package.json (checked by tests).",
   "releases": [
     {
+      "version": "4.5.0.0",
+      "date": "2026-11-30",
+      "kind": "minor",
+      "title": "Christmas update",
+      "highlights": [
+        "Advent puzzles every day from December 1, building to Christmas Day.",
+        "Two new puzzle types: Verse detective and Groups of three.",
+        "Christmas in Connect: seven moments on His birth, and a case file, How did they know?",
+        "More puzzle packs: Parables, Old Testament heroes, Women of the scriptures, and The Restoration.",
+        "Home puts today’s puzzle first, and a cleaner look across the app."
+      ]
+    },
+    {
       "version": "4.4.0.0",
       "date": "2026-11-29",
       "kind": "minor",
