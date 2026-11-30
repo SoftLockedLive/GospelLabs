@@ -1,5 +1,7 @@
 # Research challenges
 
+> **Retired.** My research and its challenge list were removed (the list file and its code are gone). Responses users wrote are still kept on their saved investigations and in backups; the record format below still applies.
+
 Research challenges are short, optional prompts in the Research section that suggest a way to look closer: observe a detail, connect two passages, compare sources, record a new question, or name a principle to live. They work with every investigation, whether it started from the question bank or from the user's own question.
 
 Challenges are never graded, scored, or required. A response is the user's own writing and is saved with the investigation like every other note.

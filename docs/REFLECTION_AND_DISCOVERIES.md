@@ -27,7 +27,7 @@ Answers are stored in the investigation's `christReflection` object, keyed by pr
 }
 ```
 
-The prompts and their ids are defined in [`src/domain/reflection.ts`](../src/domain/reflection.ts).
+The prompts (ids `learned-about-christ`, `follow-him`, …) lived in `src/domain/reflection.ts`, removed with My research; saved answers keep their ids.
 
 - A prompt's wording can be refined without touching saved answers.
 - **Never change or reuse a prompt id.**

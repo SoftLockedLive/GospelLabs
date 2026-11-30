@@ -1,6 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { RECORD_DATA_VERSION, type Investigation } from "@/domain/investigation";
-import { investigationReducer } from "@/domain/investigation-reducer";
 import { blankInvestigation, challengeSnapshot, richInvestigation, T1, T2 } from "@/domain/test-fixtures";
 import {
   RECORD_BEFORE_CONNECTIONS,
@@ -18,7 +17,7 @@ import { createTestRepository } from "./test-utils";
 afterEach(() => vi.restoreAllMocks());
 
 const edit = (investigation: Investigation, value: string, now = T2): Investigation =>
-  investigationReducer(investigation, { type: "setText", field: "analysisNotes", value, now });
+  ({ ...investigation, analysisNotes: value, updatedAt: now });
 
 describe("saving and loading", () => {
   it("round-trips a fully populated investigation unchanged", async () => {
@@ -30,7 +29,7 @@ describe("saving and loading", () => {
 
   it("restores the last active section", async () => {
     const { repository } = createTestRepository();
-    const investigation = investigationReducer(blankInvestigation(), { type: "setSection", section: "research" });
+    const investigation = { ...blankInvestigation(), currentSection: "research" as const };
     await repository.save(investigation, null);
     const loaded = await repository.get(investigation.id);
     expect(loaded.status === "found" && loaded.investigation.currentSection).toBe("research");
@@ -74,13 +73,11 @@ describe("records from earlier versions", () => {
     const loaded = await repository.get(RECORD_FROM_1_0.id);
     if (loaded.status !== "found") throw new Error("not loaded");
 
-    const edited = investigationReducer(loaded.investigation, {
-      type: "respondToChallenge",
-      id: "cr-1",
-      challenge: challengeSnapshot(),
-      response: "“Daily” stands out.",
-      now: T2,
-    });
+    const edited: Investigation = {
+      ...loaded.investigation,
+      challengeResponses: [{ ...challengeSnapshot(), id: "cr-1", response: "“Daily” stands out.", createdAt: T2, updatedAt: T2 }],
+      updatedAt: T2,
+    };
     expect(await repository.save(edited, RECORD_FROM_1_0.updatedAt)).toEqual({ ok: true });
 
     expect(await db.investigations.get(RECORD_FROM_1_0.id)).toEqual({
@@ -98,13 +95,13 @@ describe("records from earlier versions", () => {
     if (loaded.status !== "found") throw new Error("not loaded");
     expect(loaded.investigation).toEqual(RECORD_BEFORE_TRAILS_AS_READ);
 
-    const edited = investigationReducer(loaded.investigation, {
-      type: "recordTrailDiscoveries",
-      trailId: "forgiveness-before-the-atonement",
-      step: { stepId: "mark-2", title: "Sins forgiven", question: "What does Jesus say?" },
-      discoveries: "Verse 10 links the healing to the power to forgive.",
-      now: T2,
-    });
+    const step = { stepId: "mark-2", title: "Sins forgiven", question: "What does Jesus say?" };
+    const discoveries = "Verse 10 links the healing to the power to forgive.";
+    const edited: Investigation = {
+      ...loaded.investigation,
+      trailProgress: [{ trailId: "forgiveness-before-the-atonement", currentStepId: "mark-2", steps: [{ ...step, discoveries, explored: false, updatedAt: T2 }] }],
+      updatedAt: T2,
+    };
     expect(await repository.save(edited, RECORD_BEFORE_TRAILS.updatedAt)).toEqual({ ok: true });
 
     const stored = (await db.investigations.get(RECORD_BEFORE_TRAILS.id))!;
@@ -119,12 +116,13 @@ describe("records from earlier versions", () => {
     if (loaded.status !== "found") throw new Error("not loaded");
     expect(loaded.investigation).toEqual(RECORD_BEFORE_CONNECTIONS_AS_READ);
 
-    const edited = investigationReducer(loaded.investigation, {
-      type: "addConnection",
-      id: "conn-1",
-      input: { fromEvidenceId: "ev-legacy", toEvidenceId: "ev-second", relationship: "supports", explanation: "" },
-      now: T2,
-    });
+    const edited: Investigation = {
+      ...loaded.investigation,
+      evidenceConnections: [
+        { id: "conn-1", fromEvidenceId: "ev-legacy", toEvidenceId: "ev-second", relationship: "supports", explanation: "", createdAt: T2, updatedAt: T2 },
+      ],
+      updatedAt: T2,
+    };
     expect(await repository.save(edited, RECORD_BEFORE_CONNECTIONS.updatedAt)).toEqual({ ok: true });
 
     const stored = (await db.investigations.get(RECORD_BEFORE_CONNECTIONS.id))!;
@@ -144,18 +142,14 @@ describe("records from earlier versions", () => {
     if (loaded.status !== "found") throw new Error("not loaded");
     expect(loaded.investigation).toEqual(RECORD_BEFORE_REFLECTION_AS_READ);
 
-    let edited = investigationReducer(loaded.investigation, {
-      type: "setReflection",
-      promptId: "learned-about-christ",
-      value: "He asks for daily discipleship.",
-      now: T1,
-    });
-    edited = investigationReducer(edited, {
-      type: "addHighlight",
-      id: "hl-1",
-      input: { title: "Daily", insight: "Both passages stress daily choice.", evidenceIds: ["ev-legacy", "ev-second"] },
-      now: T2,
-    });
+    const edited: Investigation = {
+      ...loaded.investigation,
+      christReflection: { "learned-about-christ": "He asks for daily discipleship." },
+      discoveryHighlights: [
+        { id: "hl-1", title: "Daily", insight: "Both passages stress daily choice.", evidenceIds: ["ev-legacy", "ev-second"], createdAt: T2, updatedAt: T2 },
+      ],
+      updatedAt: T2,
+    };
     expect(await repository.save(edited, RECORD_BEFORE_REFLECTION.updatedAt)).toEqual({ ok: true });
 
     expect(await db.investigations.get(RECORD_BEFORE_REFLECTION.id)).toEqual({

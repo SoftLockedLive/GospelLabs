@@ -1,9 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { formatForDay } from "./connect";
 import {
-  adjacentSession,
   explorationWithNote,
-  hasAnotherSession,
   lastOpenedBySession,
   openedExploration,
   sessionForToday,
@@ -95,24 +93,6 @@ describe("sessionForToday", () => {
 
   it("works for every format", () => {
     for (const f of CONNECT_FORMATS) expect(sessionForToday(SESSIONS, { date, format: f })?.format).toBe(f);
-  });
-});
-
-describe("adjacentSession", () => {
-  it("steps to the next and previous moment in the same format, going round at the ends", () => {
-    const [a, b, c] = SESSIONS;
-    expect(adjacentSession(SESSIONS, a, 1)?.id).toBe("see-b");
-    expect(adjacentSession(SESSIONS, b, -1)?.id).toBe("see-a");
-    expect(adjacentSession(SESSIONS, c, 1)?.id).toBe("see-a");
-    expect(adjacentSession(SESSIONS, a, -1)?.id).toBe("see-c");
-    expect(adjacentSession(SESSIONS, SESSIONS[4], 1)?.id).toBe("understand-a");
-  });
-
-  it("offers nothing when the format has only one moment", () => {
-    const only = SESSIONS.find((s) => s.format === "reflect")!;
-    expect(hasAnotherSession(SESSIONS, only)).toBe(false);
-    expect(adjacentSession(SESSIONS, only, 1)).toBeUndefined();
-    expect(adjacentSession(SESSIONS, only, -1)).toBeUndefined();
   });
 });
 

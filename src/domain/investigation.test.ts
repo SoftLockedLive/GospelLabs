@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import { findIntegrityIssues, investigationSchema, type Investigation } from "./investigation";
-import { investigationReducer } from "./investigation-reducer";
 import {
   blankInvestigation,
   challengeSnapshot,
@@ -12,7 +11,7 @@ import {
 } from "./test-fixtures";
 
 function withEvidence(): Investigation {
-  return investigationReducer(blankInvestigation(), { type: "addEvidence", id: "ev-1", input: evidenceInput(), now: T1 });
+  return { ...blankInvestigation(), evidence: [{ ...evidenceInput(), id: "ev-1", createdAt: T1, updatedAt: T1 }], updatedAt: T1 };
 }
 
 describe("investigationSchema", () => {
@@ -46,11 +45,9 @@ describe("investigationSchema", () => {
 
 describe("evidence connections", () => {
   const twoCards = () =>
-    investigationReducer(withEvidence(), {
-      type: "addEvidence",
-      id: "ev-2",
-      input: evidenceInput({ sourceTitle: "Ether 12:6" }),
-      now: T1,
+    ({
+      ...withEvidence(),
+      evidence: [...withEvidence().evidence, { ...evidenceInput({ sourceTitle: "Ether 12:6" }), id: "ev-2", createdAt: T1, updatedAt: T1 }],
     });
   const connection = (overrides: Record<string, unknown> = {}) => ({
     id: "conn-1",

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { createInvestigation } from "../investigation-factory";
 import type { Investigation } from "../investigation";
+import { blankInvestigation } from "../test-fixtures";
 import {
   cardSearchText,
   conceptOptions,
@@ -154,7 +154,7 @@ describe("grouping and contents", () => {
 
 describe("researchDiscoveries", () => {
   function research(id: string, title: string, highlights: Array<{ id: string; title: string; insight: string; createdAt: string }>): Investigation {
-    const base = createInvestigation({ id, now: "2026-09-01T00:00:00.000Z" });
+    const base = { ...blankInvestigation(id), createdAt: "2026-09-01T00:00:00.000Z", updatedAt: "2026-09-01T00:00:00.000Z" };
     return {
       ...base,
       title,

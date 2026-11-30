@@ -131,7 +131,7 @@ All curated content is JSON validated by Zod at build time; no code changes are 
 - **Puzzle packs and case files (4.4):** `src/content/puzzle-packs/` and `src/content/case-files/` (one file per item, listed in each folder's `index.ts`); see [docs/2.0/CONTENT_GUIDE.md](docs/2.0/CONTENT_GUIDE.md).
 - **Investigations, attributes, passages, Connect sessions:** `src/content/` (one file per item, listed in each folder's `index.ts`). Follow [docs/2.0/CONTENT_GUIDE.md](docs/2.0/CONTENT_GUIDE.md): copy scripture with `node scripts/scripture.mjs`, never from memory, and run `npm run verify:study` and `npm test`. Mark anything interpretive in the file's `review` notes.
 - **Shared concepts** (Discovery Map nodes): `src/content/concepts.json`.
-- **1.x questions, research challenges, and discovery trails:** [`src/data/`](src/data/); see [docs/QUESTION_BANK.md](docs/QUESTION_BANK.md), [docs/RESEARCH_CHALLENGES.md](docs/RESEARCH_CHALLENGES.md), and [docs/DISCOVERY_TRAILS.md](docs/DISCOVERY_TRAILS.md).
+- **1.x questions and discovery trails:** [`src/data/`](src/data/); see [docs/QUESTION_BANK.md](docs/QUESTION_BANK.md) and [docs/DISCOVERY_TRAILS.md](docs/DISCOVERY_TRAILS.md).
 
 ## Feedback
 
@@ -184,7 +184,6 @@ See [docs/2.0/ARCHITECTURE.md](docs/2.0/ARCHITECTURE.md) for the full design. In
 - **The engine is pure.** Progression, difficulty, hints, and branching are a deterministic reducer (`src/domain/study/engine/`); answer checking is pure per activity type (`src/domain/study/activities/`). Both are unit-tested against all real content.
 - **1.x research notebook (My research, retired in 4.2; the data layer is kept so saved research stays readable, exportable, and importable):**
   - **Data model:** one self-contained IndexedDB record per investigation; evidence cards, claims, evidence connections, discoveries, challenge responses, trail notes, and reflections inside it reference each other by id. New data is added as new fields with defaults, so older records load without a migration, and fields added by newer versions are preserved rather than dropped. Zod schemas in `src/domain/investigation.ts` define the types and validate records on every read, write, and import.
-  - **State:** the pure reducer (`src/domain/investigation-reducer.ts`) that drove the editor is still unit-tested, though no screen uses it since 4.2.
   - **Persistence:** `src/persistence/investigation-repository.ts` validates data, maps browser storage failures to clear messages, refuses to overwrite changes made elsewhere, and runs multi-record operations in a single transaction. Safety copies the retired editor left in `localStorage` are saved into the database on the next visit by `src/persistence/recovery.ts` (a copy that conflicts becomes a separate "… (recovered)" project), and Delete all data and Replace clear them.
 
 ## Testing

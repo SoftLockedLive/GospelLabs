@@ -10,7 +10,9 @@
  * joins.
  */
 import { z } from "zod";
-import { CHALLENGE_TYPES } from "./research-challenges";
+
+/** Research challenge types (the 1.x challenges, retired in 4.0; responses are kept on old records). */
+const CHALLENGE_TYPES = ["observe", "connect", "compare", "question", "apply"] as const;
 
 export const INVESTIGATION_STATUSES = ["investigating", "partially-understood", "concluded"] as const;
 export type InvestigationStatus = (typeof INVESTIGATION_STATUSES)[number];
@@ -23,10 +25,6 @@ export const STATUS_LABELS: Record<InvestigationStatus, string> = {
 
 export const SECTION_IDS = ["question", "hypothesis", "research", "analysis", "conclusion"] as const;
 export type SectionId = (typeof SECTION_IDS)[number];
-
-export function isSectionId(value: unknown): value is SectionId {
-  return SECTION_IDS.includes(value as SectionId);
-}
 
 /** Sections in which the user can write claims backed by evidence. */
 export const CLAIM_SECTIONS = ["analysis", "conclusion"] as const;
@@ -41,15 +39,6 @@ export const EVIDENCE_SOURCE_TYPES = [
   "other",
 ] as const;
 export type EvidenceSourceType = (typeof EVIDENCE_SOURCE_TYPES)[number];
-
-export const SOURCE_TYPE_LABELS: Record<EvidenceSourceType, string> = {
-  scripture: "Scripture",
-  "conference-talk": "Conference talk",
-  "church-manual": "Church manual",
-  "church-website": "Church website",
-  "personal-experience": "Personal experience",
-  other: "Other",
-};
 
 /**
  * The stored-record format this version of the app writes. Every save stamps
@@ -106,23 +95,6 @@ export const evidenceCardSchema = z.object({
 export const CONNECTION_RELATIONSHIPS = ["supports", "challenges", "connects-to", "raises-question"] as const;
 export type ConnectionRelationship = (typeof CONNECTION_RELATIONSHIPS)[number];
 
-export const RELATIONSHIP_LABELS: Record<ConnectionRelationship, string> = {
-  supports: "Supports",
-  challenges: "Challenges",
-  "connects-to": "Connects to",
-  "raises-question": "Raises a question",
-};
-
-/** The relationship as it reads between two cards: "E1 raises a question about E3". */
-export const RELATIONSHIP_PHRASES: Record<ConnectionRelationship, string> = {
-  supports: "supports",
-  challenges: "challenges",
-  "connects-to": "connects to",
-  "raises-question": "raises a question about",
-};
-
-export const isDirectional = (relationship: ConnectionRelationship) => relationship !== "connects-to";
-
 /**
  * A relationship between two evidence cards in the same investigation, made
  * and explained by the user. At most one connection per pair of cards.
@@ -158,7 +130,7 @@ export const claimSchema = z.object({
  */
 export const challengeResponseSchema = z.object({
   id: idSchema,
-  /** The challenge in src/data/research-challenges.json. At most one response per challenge. */
+  /** The 1.x research challenge it answers. At most one response per challenge. */
   challengeId: idSchema,
   type: z.enum(CHALLENGE_TYPES),
   title: z.string(),
@@ -244,8 +216,8 @@ const investigationObjectSchema = z.object({
   remainingQuestions: z.string(),
   reflectionNotes: z.string(),
   /**
-   * Answers to the "Come unto Christ" prompts, keyed by prompt id (see
-   * src/domain/reflection.ts). Unanswered prompts have no key. Keys this
+   * Answers to the 1.x "Come unto Christ" prompts, keyed by prompt id.
+   * Unanswered prompts have no key. Keys this
    * version doesn't know are kept. Added in Gospel Labs 1.1.
    */
   christReflection: z.record(z.string(), z.string()).default(() => ({})),
@@ -359,18 +331,3 @@ export type Investigation = InvestigationShape;
 export function projectTitle(investigation: Pick<Investigation, "title" | "question">): string {
   return investigation.title.trim() || investigation.question.trim() || "Untitled project";
 }
-
-/** The challenge wording copied into a response when it is first written. */
-export type ChallengeSnapshot = Pick<ChallengeResponse, "challengeId" | "type" | "title" | "prompt">;
-
-/** The step wording copied into the user's notes when they first write them. */
-export type TrailStepSnapshot = Pick<TrailStepProgress, "stepId" | "title" | "question">;
-
-/** The user-editable parts of a discovery highlight. */
-export type HighlightInput = Pick<DiscoveryHighlight, "title" | "insight" | "evidenceIds">;
-
-/** The user-editable parts of a connection. */
-export type ConnectionInput = Pick<EvidenceConnection, "fromEvidenceId" | "toEvidenceId" | "relationship" | "explanation">;
-
-/** The user-editable parts of an evidence card. */
-export type EvidenceInput = Omit<EvidenceCard, "id" | "createdAt" | "updatedAt">;

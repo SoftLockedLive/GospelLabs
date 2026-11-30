@@ -9,7 +9,7 @@
  */
 import { formatForDay, localDayIndex, pickConnectSession } from "./connect";
 import { CONNECT_SERIES, findSeries, seriesInSeason, seriesSessions, type ConnectSeries, type ConnectSeriesId } from "./connect-series";
-import { CONNECT_FORMAT_LABELS, CONNECT_FORMATS, type ConnectFormat, type ConnectSession } from "./content-schema";
+import { CONNECT_FORMATS, type ConnectFormat, type ConnectSession } from "./content-schema";
 import { explorationId, type Exploration } from "./user-data";
 
 /** The fields the rotation reads. Lets callers pass lighter objects than whole sessions. */
@@ -90,11 +90,6 @@ export type ConnectLane = ConnectFormat | ConnectSeriesId;
 
 export const isConnectFormat = (lane: string): lane is ConnectFormat => (CONNECT_FORMATS as readonly string[]).includes(lane);
 
-/** A lane's name: "See Christ", or a series' label ("Christmas"). */
-export function connectLaneLabel(lane: ConnectLane, series: readonly ConnectSeries[] = CONNECT_SERIES): string {
-  return isConnectFormat(lane) ? CONNECT_FORMAT_LABELS[lane] : (findSeries(lane, series)?.label ?? lane);
-}
-
 /** Today's pick: the series in season (if it has sessions), else today's format. */
 export function laneForDay(date: Date, sessions: readonly ConnectSessionRef[], series: readonly ConnectSeries[] = CONNECT_SERIES): ConnectLane {
   return seriesInSeason(date, sessions, series)?.id ?? formatForDay(date);
@@ -130,22 +125,6 @@ export function adjacentInLane<T extends ConnectSessionRef>(
   const index = inLane.findIndex((session) => session.id === current.id);
   if (index < 0 || inLane.length < 2) return undefined;
   return inLane[(index + step + inLane.length) % inLane.length];
-}
-
-/** True if the format has a session other than `current` to offer. */
-export function hasAnotherSession(sessions: readonly ConnectSessionRef[], current: ConnectSessionRef): boolean {
-  return sessions.some((session) => session.format === current.format && session.id !== current.id);
-}
-
-/**
- * Previous and Next: the moment before or after `current` in its format, in the order the sessions are written,
- * going round from the last to the first. Nothing counts how far along the learner is.
- */
-export function adjacentSession<T extends ConnectSessionRef>(sessions: readonly T[], current: ConnectSessionRef, step: 1 | -1): T | undefined {
-  const inFormat = sessions.filter((session) => session.format === current.format);
-  const index = inFormat.findIndex((session) => session.id === current.id);
-  if (index < 0 || inFormat.length < 2) return undefined;
-  return inFormat[(index + step + inFormat.length) % inFormat.length];
 }
 
 /**

@@ -1,12 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { investigationReducer } from "@/domain/investigation-reducer";
 import { blankInvestigation, richInvestigation } from "@/domain/test-fixtures";
 import { recoverUnsavedCopies } from "./recovery";
 import { createTestRepository, memoryStore, putUnsavedCopy } from "./test-utils";
 import { readUnsavedCopy } from "./unsaved-copy";
 
 const note = (investigation = richInvestigation("inv-1"), value = "Recovered", now = "2026-10-21T09:00:00.000Z") =>
-  investigationReducer(investigation, { type: "setText", field: "analysisNotes", value, now });
+  ({ ...investigation, analysisNotes: value, updatedAt: now });
 
 describe("recoverUnsavedCopies", () => {
   it("saves a copy that continues from the stored version, then removes it", async () => {

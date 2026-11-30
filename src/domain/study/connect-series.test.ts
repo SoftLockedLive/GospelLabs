@@ -7,7 +7,6 @@ import { STUDY_CONTENT } from "@/lib/study-content";
 import { formatForDay } from "./connect";
 import {
   adjacentInLane,
-  connectLaneLabel,
   laneForDay,
   sessionForLane,
   sessionForToday,
@@ -93,10 +92,5 @@ describe("Connect in the Christmas season", () => {
     expect(adjacentInLane(SESSIONS, "christmas", { id: "xmas-1", format: "reflect" }, -1, [SERIES])?.id).toBe("xmas-3");
     // In a format, the series' moments are just part of that format.
     expect(adjacentInLane(SESSIONS, "see", { id: "see-a", format: "see" }, 1, [SERIES])?.id).toBe("xmas-2");
-  });
-
-  it("names its choice “Christmas” beside the formats", () => {
-    expect(connectLaneLabel("christmas")).toBe("Christmas");
-    expect(connectLaneLabel("see")).toBe("See Christ");
   });
 });

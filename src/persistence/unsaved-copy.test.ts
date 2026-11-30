@@ -1,15 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { investigationReducer } from "@/domain/investigation-reducer";
 import { richInvestigation, T2 } from "@/domain/test-fixtures";
 import { memoryStore, putUnsavedCopy } from "./test-utils";
 import { clearUnsavedCopies, dropUnsavedCopy, readUnsavedCopy, unsavedCopyIds } from "./unsaved-copy";
 
-const edited = investigationReducer(richInvestigation("inv-1"), {
-  type: "setText",
-  field: "analysisNotes",
-  value: "Typed just before closing",
-  now: "2026-10-21T09:00:00.000Z",
-});
+const edited = { ...richInvestigation("inv-1"), analysisNotes: "Typed just before closing", updatedAt: "2026-10-21T09:00:00.000Z" };
 
 describe("the safety copy", () => {
   it("reads back and drops a copy", () => {
