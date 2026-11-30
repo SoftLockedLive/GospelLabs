@@ -67,7 +67,7 @@ test("Verse detective: a wrong tap is ruled out in words, the right phrase is fo
   await expectNoScoring(page);
   await expectStored<DailyResult>(page, "dailyResults", (records) => records.length === 1 && records[0].type === "verse-detective" && records[0].tapsUsed === 2 && records[0].phraseCount === phrases.length);
 
-  await main(page).getByRole("button", { name: "Share" }).click();
+  await main(page).getByRole("button", { name: "Share", exact: true }).click();
   await expect.poll(() => shared(page)).toMatch(new RegExp(`\\nVerse detective\\n●●${"○".repeat(phrases.length - 2)}\\n`));
   expect(await shared(page)).not.toContain(answer.phrase);
 });
@@ -79,7 +79,7 @@ test("Verse detective in a pack: solved, marked solved, and never a daily result
   await expect(page.getByRole("heading", { level: 1, name: "Verse detective" })).toBeVisible();
   await phrase(page, answerOf(puzzle!).phrase).click();
   await expect(main(page).getByText("Found it in 1 tap", { exact: true })).toBeVisible();
-  await expect(main(page).getByRole("button", { name: "Share" })).toHaveCount(0);
+  await expect(main(page).getByRole("button", { name: "Share", exact: true })).toHaveCount(0);
   await expectStored<{ completedActivities: string[] }>(page, "explorations", (records) => records.some((record) => record.completedActivities.includes(puzzle!.id)));
   expect(await readStore(page, "dailyResults")).toEqual([]);
 });
@@ -143,7 +143,7 @@ test("Groups of three: picks are pressed buttons, a near miss says so, groups op
   await expectNoScoring(page);
   await expectStored<DailyResult>(page, "dailyResults", (records) => records.length === 1 && records[0].type === "connections" && records[0].tries === "mgg" && records[0].mistakes === 1);
 
-  await main(page).getByRole("button", { name: "Share" }).click();
+  await main(page).getByRole("button", { name: "Share", exact: true }).click();
   await expect.poll(() => shared(page)).toMatch(/\nGroups of three\n✕■■\n/);
   for (const group of [first, second, third]) expect(await shared(page)).not.toContain(group.label);
 });

@@ -29,6 +29,12 @@ export const characterHref = (attributeId?: string) => (attributeId ? `/characte
 export const connectHref = (sessionId?: string) => (sessionId ? `/connect?session=${encodeURIComponent(sessionId)}` : "/connect");
 
 /**
+ * Today's path (4.8): after today's puzzle, a Connect moment (the one the puzzle is paired with, else today's), which
+ * then ends the day back Home.
+ */
+export const todayMomentHref = (sessionId?: string) => (sessionId ? `${connectHref(sessionId)}&from=today` : "/connect?from=today");
+
+/**
  * The daily puzzle: today's, or a past one (by date or puzzle id) played as practice. One static page
  * serves them all, so every puzzle works offline.
  */

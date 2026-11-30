@@ -80,23 +80,39 @@ test("Who am I?: clues open one at a time, a wrong guess opens the next, and the
   await expect(main(page)).toContainText(puzzle.explanation);
   await expect(main(page)).toContainText("Suggested by Gospel Labs");
   await expect(main(page)).toContainText(puzzle.reflection!);
-  await expect(main(page).getByRole("link", { name: /Jesus Wept/ })).toHaveAttribute("href", "/connect?session=jesus-wept");
+  // Today's path: one primary Next, into the Connect moment the puzzle is paired with (not offered twice).
+  const next = main(page).getByRole("link", { name: /^Next/ });
+  await expect(next).toHaveAttribute("href", "/connect?session=jesus-wept&from=today");
+  await expect(next).toHaveClass(/bg-accent/);
+  await expect(main(page).locator("a.bg-accent")).toHaveCount(1);
+  await expect(main(page).getByRole("heading", { name: "Keep going" })).toHaveCount(0);
+  await expect(main(page).getByRole("link", { name: "More puzzles" })).toHaveAttribute("href", "/study/puzzles");
   // The win: the streak as a big number, with this week (Sunday to Saturday) as lights under day letters.
   await expect(main(page).locator("[data-daily-streak] p").first()).toHaveText("1-day streak");
   await expect(main(page).getByRole("img", { name: "Played 1 day this week" })).toBeVisible();
   await expectNoScoring(page);
   // The next step comes right under the answer, before the verses.
   const order = await main(page).locator("a, button, h2").evaluateAll((elements) => elements.map((element) => element.textContent?.trim() ?? ""));
-  expect(order.indexOf("More puzzles")).toBeLessThan(order.findIndex((text) => text.startsWith("Read on ChurchofJesusChrist")));
+  expect(order.findIndex((text) => text.startsWith("Next"))).toBeLessThan(order.findIndex((text) => text.startsWith("Read on ChurchofJesusChrist")));
   expect(order.indexOf("Share")).toBeLessThan(order.indexOf("Why it matters"));
 
   // The result is saved once, for the date.
   await expectStored<DailyResult>(page, "dailyResults", (records) => records.length === 1 && records[0].id === "2026-11-29" && records[0].cluesUsed === 2);
 
   // Share: spoiler-free, with the number, date, dots and link; never the streak.
-  await main(page).getByRole("button", { name: "Share" }).click();
+  await main(page).getByRole("button", { name: "Share", exact: true }).click();
   const shared = await page.evaluate(() => (window as unknown as { __shared: string }).__shared);
   expect(shared).toBe(`Gospel Labs daily puzzle #1 · Nov 29\nWho am I?\n●●○\n\nhttp://localhost:${process.env.E2E_PORT ?? 3210}/daily?date=2026-11-29`);
+
+  // Share as image: a 1080×1920 PNG made on the device; without file sharing it's saved as a download.
+  const download = page.waitForEvent("download");
+  await main(page).getByRole("button", { name: "Share as image" }).click();
+  const file = await download;
+  expect(file.suggestedFilename()).toBe("gospel-labs-1.png");
+  const png = readFileSync((await file.path())!);
+  expect(png.subarray(1, 4).toString()).toBe("PNG");
+  expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1080, 1920]);
+  await expect(main(page).getByText("Image saved.")).toBeVisible();
 
   // Save as a Discovery Card.
   await main(page).getByRole("button", { name: "Save as a Discovery Card" }).click();
@@ -183,7 +199,7 @@ test("past puzzles can be played as practice from history; practice never change
   await expect(main(page)).toContainText("Practice doesn’t change your streak.");
   await main(page).getByRole("button", { name: "Show me the answer" }).click();
   await expect(main(page).getByRole("heading", { level: 2, name: "loved" })).toBeVisible();
-  await expect(main(page).getByRole("button", { name: "Share" })).toHaveCount(0);
+  await expect(main(page).getByRole("button", { name: "Share", exact: true })).toHaveCount(0);
   expect((await readStore<DailyResult>(page, "dailyResults")).map((record) => record.date)).toEqual(["2026-11-29"]);
 
   // A future puzzle can't be opened early: the link falls back to today's.
@@ -411,4 +427,34 @@ test("after the last written puzzle, days with no puzzle never end the streak", 
   await expect(main(page)).not.toContainText("You missed a day");
   await openOn(page, "2027-03-03", "/daily");
   await expect(page.getByRole("heading", { level: 1, name: "No new puzzle today" })).toBeVisible();
+});
+
+test("today is one path: the puzzle, then Next into a Connect moment, whose Done ends the day back Home", async ({ page }) => {
+  const puzzle = puzzleOn<VerseWordlePuzzle>("2026-12-02");
+  const paired = puzzle.related?.kind === "connect" ? puzzle.related.id : undefined;
+  await openOn(page, "2026-12-02");
+  await main(page).getByRole("button", { name: "Show me the answer" }).click();
+  await main(page).getByRole("group", { name: "Show the answer?" }).getByRole("button", { name: "Show the answer" }).click();
+
+  const next = main(page).getByRole("link", { name: /^Next/ });
+  await expect(next).toHaveAttribute("href", paired ? `/connect?session=${paired}&from=today` : "/connect?from=today");
+  await expect(main(page).locator("a.bg-accent")).toHaveCount(1);
+  await next.click();
+  await expect(page).toHaveURL(/\/connect\?.*from=today/);
+  await expect(main(page).getByRole("button", { name: "Continue", exact: true })).toBeVisible();
+  // The path ends here: one Done back Home, no Previous or Next, and no counters.
+  await expect(main(page).getByRole("navigation", { name: "Moments" })).toHaveCount(0);
+  await expect(main(page).getByRole("link", { name: "Close and return Home" })).toHaveCount(0);
+  await expectNoScoring(page);
+  await main(page).getByRole("button", { name: "Continue", exact: true }).click();
+  await main(page).getByRole("link", { name: "Done for today, back Home" }).click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(main(page).getByRole("region", { name: "Today’s puzzle" })).toContainText("Today’s puzzle is done");
+
+  // The Connect tab itself is unchanged: Close, and Previous and Next.
+  await page.goto("/connect");
+  await expect(main(page).getByRole("navigation", { name: "Moments" })).toBeVisible();
+  await main(page).getByRole("button", { name: "Continue", exact: true }).click();
+  await expect(main(page).getByRole("link", { name: "Close and return Home" })).toBeVisible();
+  await expect(main(page).getByRole("link", { name: "Done for today, back Home" })).toHaveCount(0);
 });

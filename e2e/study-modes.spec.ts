@@ -54,7 +54,7 @@ test("a pack puzzle plays like the daily one, is marked solved, and never touche
   await expect(main(page).getByRole("heading", { level: 2, name: `“${lazarusAnswer.phrase}”` })).toBeVisible();
   await expect(main(page).getByText("Found it in 2 taps", { exact: true })).toBeVisible();
   // No sharing and no streak for a pack puzzle.
-  await expect(main(page).getByRole("button", { name: "Share" })).toHaveCount(0);
+  await expect(main(page).getByRole("button", { name: "Share", exact: true })).toHaveCount(0);
   await expect(main(page).locator("[data-daily-streak]")).toHaveCount(0);
   await expectNoScoring(page);
   await expectStored<{ id: string; kind: string; completedActivities: string[]; dataVersion: number }>(

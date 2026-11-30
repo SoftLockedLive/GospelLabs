@@ -5,9 +5,10 @@
  * word, otherwise in words: "Solved with 2 clues"), the verses in the app with the Church link (for
  * Groups of three, each group with its verse), one short paragraph on why it
  * matters, an optional question to think about, "Save as a Discovery Card",
- * and one short step to keep going.
+ * and one short step to keep going. Today's result leads on to a Connect moment (4.8: one path, puzzle then moment,
+ * which ends back Home): the one the puzzle is paired with, else today's, and can be shared as text or as a story image.
  */
-import { BookmarkPlus, Check, ChevronRight, Eye, Flame, Share2 } from "lucide-react";
+import { ArrowRight, BookmarkPlus, Check, ChevronRight, Eye, Flame, ImageDown, Share2 } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ProvenanceLabel } from "@/components/study/shared/provenance";
@@ -18,15 +19,17 @@ import type { DateKey } from "@/domain/daily/date";
 import type { StepSummary } from "@/domain/daily/keep-going";
 import type { DailyResult, ResultDetail } from "@/domain/daily/results";
 import type { Puzzle } from "@/domain/daily/schema";
-import { shareText } from "@/domain/daily/share";
+import { shareText, type ShareInput } from "@/domain/daily/share";
+import { storyCard, storyFileName } from "@/domain/daily/story-image";
 import { currentStreak, dates, type Milestone, type PuzzleDays } from "@/domain/daily/streak";
 import { answerPhrase } from "@/domain/daily/verse-detective";
 import { decodeMarks } from "@/domain/daily/verse-wordle";
-import { connectHref, dailyHistoryHref, dailyHref, explorerHref, notebookHref, puzzlesHref } from "@/lib/routes";
+import { connectHref, dailyHistoryHref, dailyHref, explorerHref, notebookHref, puzzlesHref, todayMomentHref } from "@/lib/routes";
 import { useDiscoveryCards } from "@/persistence/study-hooks";
 import { toStorageError } from "@/persistence/storage-errors";
 import { saveDailyCard } from "./daily-storage";
 import { GuessGrid, resultWords } from "./marks";
+import { readPalette, storyBlob } from "./story-image";
 import { InstallHint, MilestoneNote, StreakLine, WeekLights } from "./streak";
 
 /** What the result screen shows of how it went: the stored result, or a practice run's (domain/daily/results.ts). */
@@ -94,9 +97,13 @@ export function ResultView({ puzzle, detail, number, mode, today, results, hasPu
         {primary ? (
           <ButtonLink href={primary.href}>{primary.label}</ButtonLink>
         ) : mode === "today" ? (
-          <ButtonLink href={puzzlesHref()}>More puzzles</ButtonLink>
+          <ButtonLink href={todayMomentHref(next?.kind === "connect" ? next.id : undefined)} className="min-w-32">
+            Next<span className="sr-only">: today’s Connect moment</span>
+            <ArrowRight aria-hidden />
+          </ButtonLink>
         ) : null}
         {mode === "today" && <ShareResult puzzle={puzzle} detail={detail} number={number} date={today} />}
+        {mode === "today" && <ShareImage puzzle={puzzle} detail={detail} number={number} date={today} />}
         <SaveCard puzzle={puzzle} origin={mode === "pack" ? "pack-puzzle" : "daily"} />
       </div>
 
@@ -121,7 +128,8 @@ export function ResultView({ puzzle, detail, number, mode, today, results, hasPu
         </section>
       )}
 
-      {next && (
+      {/* Today, Next already opens the puzzle's paired Connect moment, so it isn't offered twice. */}
+      {next && !(mode === "today" && next.kind === "connect") && (
         <section aria-labelledby="next-heading" className="flex flex-col gap-3">
           <h2 id="next-heading" className="text-heading text-fg">
             Keep going
@@ -157,9 +165,16 @@ export function ResultView({ puzzle, detail, number, mode, today, results, hasPu
             </Link>
           ))
         ) : (
-          <Link href={dailyHistoryHref()} className="inline-flex min-h-11 w-fit items-center text-[0.9375rem] font-semibold text-accent hover:text-accent-strong">
-            Past puzzles
-          </Link>
+          <>
+            {mode === "today" && (
+              <Link href={puzzlesHref()} className="inline-flex min-h-11 w-fit items-center text-[0.9375rem] font-semibold text-accent hover:text-accent-strong">
+                More puzzles
+              </Link>
+            )}
+            <Link href={dailyHistoryHref()} className="inline-flex min-h-11 w-fit items-center text-[0.9375rem] font-semibold text-accent hover:text-accent-strong">
+              Past puzzles
+            </Link>
+          </>
         )}
       </div>
     </div>
@@ -317,22 +332,34 @@ function SaveCard({ puzzle, origin }: { puzzle: Puzzle; origin: PuzzleCardOrigin
   );
 }
 
-function ShareResult({ puzzle, detail, number, date }: { puzzle: Puzzle; detail: ResultDetail; number: number | null; date: DateKey }) {
+interface ShareProps {
+  puzzle: Puzzle;
+  detail: ResultDetail;
+  number: number | null;
+  date: DateKey;
+}
+
+/** What both shares are made from: never the answer, never the streak (domain/daily/share.ts). */
+function shareInput({ puzzle, detail, number, date }: ShareProps): ShareInput {
+  return {
+    type: puzzle.type,
+    date,
+    number,
+    outcome: detail.outcome,
+    cluesUsed: detail.cluesUsed,
+    clueCount: detail.clueCount,
+    marks: detail.marks,
+    tapsUsed: detail.tapsUsed,
+    phraseCount: detail.phraseCount,
+    tries: detail.tries,
+    url: `${window.location.origin}${dailyHref({ date })}`,
+  };
+}
+
+function ShareResult(props: ShareProps) {
   const [status, setStatus] = useState("");
   async function share() {
-    const text = shareText({
-      type: puzzle.type,
-      date,
-      number,
-      outcome: detail.outcome,
-      cluesUsed: detail.cluesUsed,
-      clueCount: detail.clueCount,
-      marks: detail.marks,
-      tapsUsed: detail.tapsUsed,
-      phraseCount: detail.phraseCount,
-      tries: detail.tries,
-      url: `${window.location.origin}${dailyHref({ date })}`,
-    });
+    const text = shareText(shareInput(props));
     try {
       if (navigator.share) {
         await navigator.share({ text });
@@ -361,3 +388,73 @@ function ShareResult({ puzzle, detail, number, date }: { puzzle: Puzzle; detail:
   );
 }
 
+
+/**
+ * "Share as image" (4.8): a 1080×1920 story picture made on the device (story-image.ts), shared as a file where the
+ * browser can (Instagram and the like take it from the share sheet), otherwise saved as a download. It's drawn as
+ * soon as the result shows, so the share sheet opens straight from the tap (iOS needs that).
+ */
+function ShareImage(props: ShareProps) {
+  const { puzzle, detail, number, date } = props;
+  const anchor = useRef<HTMLSpanElement>(null);
+  const [image, setImage] = useState<Promise<Blob> | null>(null);
+  const [status, setStatus] = useState("");
+  const words = resultWords(puzzle.type, detail) ?? resultWords(puzzle.type, detail, { short: true });
+  const make = () => {
+    const element = anchor.current?.closest("[data-puzzle-type]") ?? document.documentElement;
+    return storyBlob(storyCard(shareInput(props), words), readPalette(element));
+  };
+  const makeRef = useRef(make);
+  useEffect(() => {
+    makeRef.current = make;
+  });
+  // Drawn again only when what's on it changes.
+  const key = JSON.stringify([puzzle.id, detail, number, date]);
+  useEffect(() => {
+    const made = makeRef.current();
+    made.catch(() => {});
+    setImage(made);
+  }, [key]);
+
+  async function share() {
+    setStatus("");
+    let blob: Blob;
+    try {
+      blob = await (image ?? make());
+    } catch {
+      setStatus("The image couldn’t be made in this browser.");
+      return;
+    }
+    const name = storyFileName({ number, date });
+    const file = new File([blob], name, { type: "image/png" });
+    try {
+      if (navigator.canShare?.({ files: [file] })) {
+        await navigator.share({ files: [file] });
+        return;
+      }
+    } catch (error) {
+      if (error instanceof DOMException && error.name === "AbortError") return;
+    }
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = name;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10_000);
+    setStatus("Image saved.");
+  }
+
+  return (
+    <>
+      <Button variant="secondary" onClick={share}>
+        <ImageDown aria-hidden />
+        Share as image
+      </Button>
+      <span ref={anchor} aria-live="polite" className="text-sm text-muted">
+        {status}
+      </span>
+    </>
+  );
+}

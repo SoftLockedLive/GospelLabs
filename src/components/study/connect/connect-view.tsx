@@ -36,9 +36,15 @@ interface ConnectViewProps {
  * Dec 1–Jan 6) the series is offered first, as one more choice beside the
  * formats, and its moments are read in order. The only thing recorded is that
  * a moment was opened, so the rotation can offer something fresh.
+ *
+ * Opened from today's puzzle (?from=today, 4.8) it's the second half of the day's path: the moment ends with
+ * one "Done" back Home, and there's no Previous or Next.
  */
 export function ConnectView({ sessions, sources }: ConnectViewProps) {
-  const requestedId = useSearchParams().get("session");
+  const params = useSearchParams();
+  const requestedId = params.get("session");
+  // Read once: choosing a moment tidies the address, but the path still ends Home.
+  const [endsToday] = useState(() => params.get("from") === "today");
   const explorations = useExplorations("connect");
   const cards = useDiscoveryCards();
   // Fixed when the page opens, so the session never changes under someone reading past midnight.
@@ -126,9 +132,10 @@ export function ConnectView({ sessions, sources }: ConnectViewProps) {
             cardsReady={cards.status === "ready"}
             cardsUnavailable={cards.status === "error" ? cards.error.message : undefined}
             focusOnShow={chosen?.focus ?? false}
+            endsToday={endsToday}
           />
           {/* The other moments, after this one rather than above it, so the moment comes first on a phone. */}
-          {another && (
+          {another && !endsToday && (
             <nav aria-label="Moments" className="mt-10 flex justify-center gap-2 border-t border-sacred-line pt-6">
               <Button variant="ghost" onClick={() => step(-1)}>
                 <ChevronLeft aria-hidden />

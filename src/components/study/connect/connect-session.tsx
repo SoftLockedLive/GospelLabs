@@ -37,6 +37,8 @@ interface ConnectSessionViewProps {
   cardsUnavailable?: string;
   /** Opens the next moment in this format. */
   onNext?: () => void;
+  /** Today's path (after today's puzzle): the moment ends with one "Done" back Home instead of Close. */
+  endsToday?: boolean;
   /** Move focus to the title when the moment appears (after Previous or Next). */
   focusOnShow?: boolean;
 }
@@ -61,6 +63,7 @@ export function ConnectSessionView({
   cardsReady,
   cardsUnavailable,
   onNext,
+  endsToday = false,
   focusOnShow = false,
 }: ConnectSessionViewProps) {
   const id = useId();
@@ -244,9 +247,15 @@ export function ConnectSessionView({
           <Rest />
           <footer className="text-center">
             <div className="flex flex-wrap justify-center gap-3">
-              <ButtonLink href="/" variant="secondary" size="lg">
-                Close<span className="sr-only"> and return Home</span>
-              </ButtonLink>
+              {endsToday ? (
+                <ButtonLink href="/" size="lg" className="min-w-32">
+                  Done<span className="sr-only"> for today, back Home</span>
+                </ButtonLink>
+              ) : (
+                <ButtonLink href="/" variant="secondary" size="lg">
+                  Close<span className="sr-only"> and return Home</span>
+                </ButtonLink>
+              )}
               {onNext && (
                 <Button variant="ghost" size="lg" onClick={onNext}>
                   Next<span className="sr-only"> moment</span>
