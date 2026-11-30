@@ -135,6 +135,8 @@ function DailyFor({ date, today, puzzles, schedule, steps, results, showStreak, 
         </p>
       )}
       <ResultView
+        // Just finished here: focus moves to the answer, so keyboard and screen-reader users aren't left on a removed button.
+        focusHeading={!!justSaved || !!practice.detail}
         puzzle={puzzle}
         detail={detail}
         number={number}

@@ -17,7 +17,7 @@ import { z } from "zod";
 import { reviewStatusSchema } from "../review-status";
 import { contentIdSchema, sourceSchema, type Source } from "../study/content-schema";
 import { isDateKey } from "./date";
-import { containsLonger, countWord, mentions, mentionsWhole, plainLetters } from "./words";
+import { containsLonger, countWord, meaningfulWords, mentions, mentionsAnyForm, plainLetters, sameOrPlural, sharesRun, verseTokens } from "./words";
 
 export const DAILY_TYPES = ["who-am-i", "verse-wordle", "verse-detective", "connections"] as const;
 export type DailyType = (typeof DAILY_TYPES)[number];
@@ -308,7 +308,9 @@ function detectiveIssues(puzzle: VerseDetectivePuzzle, sources: Map<string, Sour
     }
   }
   if (answer) {
-    if (mentions(paraphrase, answer.phrase)) issues.push({ path: ["content", "paraphrase"], message: "The paraphrase quotes the answer: put it in other words" });
+    if (mentions(paraphrase, answer.phrase) || sharesRun(paraphrase, answer.phrase, 3)) {
+      issues.push({ path: ["content", "paraphrase"], message: "The paraphrase quotes the answer (three or more words in a row): put it in other words" });
+    }
     if (mentions(puzzle.title, answer.phrase)) issues.push({ path: ["title"], message: "The title gives the answer away" });
   }
   return issues;
@@ -353,12 +355,14 @@ function connectionsIssues(puzzle: ConnectionsPuzzle, sources: Map<string, Sourc
       if (otherIndex === groupIndex) return;
       for (const id of other.tileIds) {
         const text = tileText.get(id);
-        if (text && mentionsWhole(shown, text)) {
+        if (text && mentionsAnyForm(shown, text)) {
           issues.push({ path: ["answer", "groups", otherIndex, "tileIds"], message: `"${text}" could belong to "${group.label}" too: its verse says it` });
         }
       }
     });
-    if (mentions(puzzle.title, group.label)) issues.push({ path: ["title"], message: `The title gives a group away: it says "${group.label}"` });
+    const titleWords = verseTokens(puzzle.title).map((token) => token.letters).filter(Boolean);
+    const named = meaningfulWords(group.label).find((word) => titleWords.some((other) => sameOrPlural(other, word)));
+    if (named) issues.push({ path: ["title"], message: `The title gives a group away: it says "${named}" from "${group.label}"` });
   });
   return issues;
 }

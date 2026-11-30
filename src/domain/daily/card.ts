@@ -13,11 +13,16 @@ import { answerOption } from "./who-am-i";
 
 const CHAPTER = /^(.+ \d+):/;
 
-/** "John 3:14–18" and 16 → "John 3:16"; the title when the label isn't a chapter reference. */
+/** One verse of a source's reference: "John 3:14–18" or "Mosiah 2:17, 21" and 16 → "John 3:16"; null without a chapter. */
+export function oneVerseReference(label: string, verse: number): string | null {
+  const chapter = CHAPTER.exec(label)?.[1];
+  return chapter ? `${chapter}:${verse}` : null;
+}
+
+/** One verse of a puzzle's source, or the puzzle's title when the label isn't a chapter reference. */
 function verseLabel(puzzle: Puzzle, sourceId: string, verse: number): string {
   const source = puzzle.sources.find((item) => item.id === sourceId);
-  const chapter = source ? CHAPTER.exec(source.label)?.[1] : undefined;
-  return chapter ? `${chapter}:${verse}` : puzzle.title;
+  return (source && oneVerseReference(source.label, verse)) ?? puzzle.title;
 }
 
 /**

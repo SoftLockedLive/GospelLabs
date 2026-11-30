@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { dailyDiscoveryCard, findDailyCard, puzzleAnswerLabel } from "./card";
 import { addDays, daysBetween, formatLongDateKey, isDateKey, localDateKey, weekdayOf } from "./date";
 import { keepGoing, type StepSummary } from "./keep-going";
-import { dailyResultSchema, firstCompletion, whoAmIResult, wordleResult } from "./results";
+import { dailyResultSchema, firstCompletion, puzzleResult, whoAmIDetail, wordleDetail } from "./results";
 import { pastPuzzles, puzzleForDate, puzzleNumber, scheduledType, scheduleGaps } from "./rotation";
 import { dailyPuzzleSchema, type VerseWordlePuzzle, type WhoAmIPuzzle } from "./schema";
 import { clueDots, shareText } from "./share";
@@ -212,7 +212,7 @@ describe("Who am I?", () => {
   it("records the clues it took", () => {
     const state = guessWhoAmI(whoAmI, guessWhoAmI(whoAmI, startWhoAmI(whoAmI), "wrong").state, "right").state;
     const input = { puzzle: whoAmI, date: "2026-12-01", startedAt: new Date("2026-12-01T15:00:00Z"), completedAt: new Date("2026-12-01T15:02:00Z") };
-    const result = whoAmIResult(input, state, "solved");
+    const result = puzzleResult(input, whoAmIDetail(whoAmI, state, "solved"));
     expect(result).toMatchObject({ id: "2026-12-01", cluesUsed: 2, clueCount: 3, outcome: "solved", updatedAt: "2026-12-01T15:02:00.000Z" });
     expect(dailyResultSchema.safeParse(result).success).toBe(true);
   });
@@ -252,7 +252,7 @@ describe("Missing word", () => {
     expect(state.outcome).toBe("revealed");
     expect(submitGuess(wordle, state, "trust")).toEqual({ ok: false, reason: "over" });
     expect(revealWordle(startWordle()).outcome).toBe("revealed");
-    const result = wordleResult({ puzzle: wordle, date: "2026-12-03", startedAt: new Date(), completedAt: new Date() }, state, "revealed");
+    const result = puzzleResult({ puzzle: wordle, date: "2026-12-03", startedAt: new Date(), completedAt: new Date() }, wordleDetail(wordle.answer.word, state, "revealed"));
     expect(result.marks).toHaveLength(6);
     expect(dailyResultSchema.safeParse(result).success).toBe(true);
   });

@@ -9,11 +9,11 @@
  */
 import { BookmarkPlus, Check, ChevronRight, Share2 } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ProvenanceLabel } from "@/components/study/shared/provenance";
 import { SourceCard } from "@/components/study/shared/source-card";
 import { Button, ButtonLink } from "@/components/ui/button";
-import { findDailyCard, puzzleAnswerLabel, referenceSources, type PuzzleCardOrigin } from "@/domain/daily/card";
+import { findDailyCard, oneVerseReference, puzzleAnswerLabel, referenceSources, type PuzzleCardOrigin } from "@/domain/daily/card";
 import { addDays, type DateKey } from "@/domain/daily/date";
 import type { StepSummary } from "@/domain/daily/keep-going";
 import { MAX_MISTAKES } from "@/domain/daily/connections";
@@ -49,11 +49,17 @@ interface ResultViewProps {
   milestone: Milestone | null;
   next?: StepSummary;
   onPlayAgain?: () => void;
+  /** True when the result appears because a game just ended: focus moves to the answer's heading. */
+  focusHeading?: boolean;
   /** Pack mode: the next puzzle in the pack, or the way back to it. Shown in place of Past puzzles. */
   packLinks?: readonly { href: string; label: string; primary?: boolean }[];
 }
 
-export function ResultView({ puzzle, detail, number, mode, today, results, showStreak, milestone, next, onPlayAgain, packLinks }: ResultViewProps) {
+export function ResultView({ puzzle, detail, number, mode, today, results, showStreak, milestone, next, onPlayAgain, packLinks, focusHeading = false }: ResultViewProps) {
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (focusHeading) heading.current?.focus({ preventScroll: false });
+  }, [focusHeading]);
   const solved = detail.outcome === "solved";
   const answer = puzzleAnswerLabel(puzzle);
   const primary = packLinks?.find((link) => link.primary);
@@ -62,7 +68,7 @@ export function ResultView({ puzzle, detail, number, mode, today, results, showS
     <div className="flex flex-col gap-8">
       <section aria-labelledby="result-heading" className="flex flex-col gap-4">
         <p className="kicker text-muted">{mode === "practice" ? "Practice" : solved ? "You found it" : "Here’s the answer"}</p>
-        <h2 id="result-heading" className="motion-success font-serif text-[2.25rem] leading-[2.625rem] font-medium tracking-[-0.01em] text-balance text-fg">
+        <h2 id="result-heading" ref={heading} tabIndex={-1} className="motion-success outline-none font-serif text-[2.25rem] leading-[2.625rem] font-medium tracking-[-0.01em] text-balance text-fg">
           {puzzle.type === "verse-wordle" ? (
             <span className="uppercase tracking-wide">{puzzle.answer.word}</span>
           ) : puzzle.type === "verse-detective" ? (
@@ -90,7 +96,7 @@ export function ResultView({ puzzle, detail, number, mode, today, results, showS
         <SaveCard puzzle={puzzle} origin={mode === "pack" ? "pack-puzzle" : "daily"} />
       </div>
 
-      {puzzle.type === "connections" ? <GroupsAnswer puzzle={puzzle} /> : <AnswerVerses puzzle={puzzle} />}
+      {puzzle.type === "connections" ? <GroupsAnswer puzzle={puzzle} detail={detail} /> : <AnswerVerses puzzle={puzzle} />}
 
       <section aria-labelledby="why-heading" className="flex flex-col gap-2">
         <h2 id="why-heading" className="text-heading text-fg">
@@ -156,8 +162,6 @@ export function ResultView({ puzzle, detail, number, mode, today, results, showS
   );
 }
 
-/** "John 3:14–18" and 16 → "John 3:16". */
-const oneVerseLabel = (label: string, verse: number) => (/:\d+(?:–\d+)?$/.test(label) ? label.replace(/:\d+(?:–\d+)?$/, `:${verse}`) : label);
 
 /** The verse the answer is in, by itself, or the first reference; then "Show all verses" for the rest of the passage. */
 function AnswerVerses({ puzzle }: { puzzle: Puzzle }) {
@@ -169,7 +173,7 @@ function AnswerVerses({ puzzle }: { puzzle: Puzzle }) {
   if (!main) return null;
   const alone =
     verse !== undefined && (main.verses?.length ?? 0) > 1
-      ? { ...main, label: oneVerseLabel(main.label, verse), verses: main.verses!.filter((item) => item.number === verse) }
+      ? { ...main, label: oneVerseReference(main.label, verse) ?? main.label, verses: main.verses!.filter((item) => item.number === verse) }
       : main;
   const more = alone !== main || sources.length > 1;
   return (
@@ -223,19 +227,24 @@ function highlightFor(puzzle: Puzzle, sourceId: string): number[] | undefined {
 }
 
 /** Groups of three: each group, its tiles, and its verse; then any other reference. */
-function GroupsAnswer({ puzzle }: { puzzle: Extract<Puzzle, { type: "connections" }> }) {
+function GroupsAnswer({ puzzle, detail }: { puzzle: Extract<Puzzle, { type: "connections" }>; detail: ResultDetail }) {
+  // After "Show me the answer" (or the last mistake), the groups the learner didn't find say they were shown.
+  const found = new Set(detail.found ?? []);
+  const shownTag = (id: string) => detail.outcome === "revealed" && detail.found !== undefined && !found.has(id);
+  const groups = [...puzzle.answer.groups].sort((a, b) => Number(shownTag(a.id)) - Number(shownTag(b.id)));
   const groupSources = new Set(puzzle.answer.groups.map((group) => group.sourceId));
   const sources = new Map(puzzle.sources.map((source) => [source.id, source]));
   const others = referenceSources(puzzle).filter((source) => !groupSources.has(source.id));
   return (
     <section aria-label="The groups and their verses" className="flex flex-col gap-5">
-      {puzzle.answer.groups.map((group) => {
+      {groups.map((group) => {
         const source = sources.get(group.sourceId);
         const words = group.tileIds.map((id) => puzzle.content.tiles.find((tile) => tile.id === id)?.text ?? "");
         return (
           <div key={group.id} className="flex flex-col gap-2">
             <h3 className="font-semibold text-fg">
               {group.label}
+              {shownTag(group.id) && <span className="ml-2 inline-flex items-center rounded-full border border-line-strong px-2 align-[0.1em] text-xs font-semibold text-muted">Shown</span>}
               <span className="block font-normal text-muted">{words.join(" · ")}</span>
             </h3>
             {source && <SourceCard source={source} />}

@@ -101,6 +101,7 @@ export function personalBests(results: readonly DailyResult[]): PersonalBests {
     if (result.type === "verse-wordle" && result.guesses?.length) {
       if (!bests.wordle || result.guesses.length < bests.wordle.guesses) bests.wordle = { guesses: result.guesses.length, date: result.date };
     }
+    // Fewest raw taps wins, whatever each puzzle's number of phrases (1 of 6 and 1 of 3 tie): intended, it's a personal note, not a score.
     if (result.type === "verse-detective" && result.tapsUsed && result.phraseCount) {
       if (!bests.detective || result.tapsUsed < bests.detective.tapsUsed) {
         bests.detective = { tapsUsed: result.tapsUsed, phraseCount: result.phraseCount, date: result.date };

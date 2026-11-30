@@ -61,7 +61,7 @@ test("Verse detective: a wrong tap is ruled out in words, the right phrase is fo
   await phrase(page, answer.phrase).focus();
   await page.keyboard.press("Enter");
   await expect(main(page)).toContainText("You found it");
-  await expect(main(page).getByRole("heading", { level: 2, name: `“${answer.phrase}”` })).toBeVisible();
+  await expect(main(page).getByRole("heading", { level: 2, name: `“${answer.phrase}”` })).toBeFocused();
   await expect(main(page).getByRole("img", { name: `Found with 2 of ${phrases.length} taps` })).toBeVisible();
   await expect(main(page).locator("mark").first()).toBeVisible();
   await expectNoScoring(page);
@@ -154,6 +154,9 @@ test("Groups of three in a pack: the third mistake shows the groups, from the ke
   }
   await expect(main(page)).toContainText("Here’s the answer");
   await expect(main(page).getByRole("img", { name: "Answer shown after 3 mistakes" })).toBeVisible();
+  await expect(main(page).locator("#result-heading")).toBeFocused();
+  // None was found, so every group says it was shown.
+  await expect(main(page).getByRole("region", { name: "The groups and their verses" }).getByText("Shown", { exact: true })).toHaveCount(3);
   for (const group of [first, second, third]) await expect(main(page).getByRole("region", { name: "The groups and their verses" })).toContainText(group.label);
   expect(await readStore(page, "dailyResults")).toEqual([]);
   expect((await readStore<{ completedActivities: string[] }>(page, "explorations")).some((record) => record.completedActivities.includes(puzzle!.id))).toBe(false);

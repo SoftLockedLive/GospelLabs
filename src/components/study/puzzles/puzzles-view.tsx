@@ -190,6 +190,7 @@ function PackPuzzle({ pack, puzzle, steps }: { pack: PuzzlePack; puzzle: Puzzle;
         <BackLink href={puzzlesHref({ pack: pack.id })}>{pack.title}</BackLink>
         {header}
         <ResultView
+          focusHeading
           puzzle={puzzle}
           detail={detail}
           number={null}

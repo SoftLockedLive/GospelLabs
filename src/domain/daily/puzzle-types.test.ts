@@ -4,11 +4,11 @@
  * Wednesday and Friday given to the new types. The puzzles are the fixtures in fixtures/puzzle-types.json.
  */
 import { describe, expect, it } from "vitest";
-import { puzzleAnswerLabel, referenceSources } from "./card";
+import { oneVerseReference, puzzleAnswerLabel, referenceSources } from "./card";
 import { checkGroup, groupsFound, MAX_MISTAKES, mistakes, revealConnections, startConnections, tileOrder, tilesLeft, type ConnectionsState } from "./connections";
 import { checkDailyContent } from "./content-checks";
 import { answerKeys, checkPuzzlePacks } from "./packs";
-import { dailyResultSchema, puzzleResult } from "./results";
+import { connectionsDetail, dailyResultSchema, puzzleResult } from "./results";
 import { scheduledType, scheduleGaps } from "./rotation";
 import {
   DAILY_TYPE_LABELS,
@@ -73,6 +73,9 @@ describe("the new types' schema", () => {
       }),
     ).toEqual([expect.stringContaining("2–6 verses")]);
     expect(issues(0, (p) => (p.content.paraphrase = "Good tidings of great joy, which shall be to all people!"))).toEqual([expect.stringContaining("paraphrase quotes the answer")]);
+    // Three words in a row from the phrase is quoting it too; two is fine.
+    expect(issues(0, (p) => (p.content.paraphrase = "News of great joy for everyone."))).toEqual([expect.stringContaining("three or more words in a row")]);
+    expect(issues(0, (p) => (p.content.paraphrase = "News of great happiness for everyone."))).toEqual([]);
   });
 
   it("Groups of three: nine tiles, three groups of three, each tile in exactly one group", () => {
@@ -100,6 +103,15 @@ describe("the new types' schema", () => {
     // Whole words only: "Sam" isn't in "the same country".
     expect(issues(3, (p) => p.sources[2].verses[0].text.length)).toEqual([]);
     expect(issues(2, (p) => (p.title = "The armor of God and more"))).toEqual([expect.stringContaining("The title gives a group away")]);
+    // Any meaningful word of a label in the title gives it away, singular or plural; small words don't.
+    expect(issues(2, (p) => (p.title = "Gifts and more"))).toEqual([expect.stringContaining('says "gifts" from "Gifts the wise men brought"')]);
+    expect(issues(2, (p) => (p.title = "A gift from the New Testament"))).toEqual([expect.stringContaining('says "gifts"')]);
+    // A tile named in another group's verse in its plural (or singular) form is ambiguous too.
+    expect(
+      issues(2, (p) => {
+        p.sources[1].verses[0].text = "But the fruit of the Spirit is love, joy, peace, longsuffering, gentleness, goodness, faith, shields,";
+      }),
+    ).toEqual([expect.stringContaining('"Shield" could belong to "The fruit of the Spirit" too')]);
   });
 });
 
@@ -176,6 +188,7 @@ describe("Groups of three", () => {
     expect(mistakes(state)).toBe(MAX_MISTAKES);
     expect(state).toMatchObject({ found: ["gifts", "fruit", "armor"], tries: "gmmm", outcome: "revealed" });
     expect(groupsFound(state)).toBe(1);
+    expect(connectionsDetail(state, "revealed")).toEqual({ outcome: "revealed", tries: "gmmm", mistakes: 3, found: ["gifts"] });
     expect(revealConnections(groups, startConnections())).toMatchObject({ found: ["gifts", "fruit", "armor"], outcome: "revealed" });
   });
 });
@@ -218,6 +231,9 @@ describe("results, share, bests, cards", () => {
     expect(puzzleAnswerLabel(parsed[1] as VerseDetectivePuzzle)).toBe("Mosiah 2:17");
     expect(puzzleAnswerLabel(groups)).toBe("Gifts the wise men brought · The fruit of the Spirit · The armor of God");
     expect(referenceSources(groups).map((source) => source.label)).toEqual(["Matthew 2:11", "Galatians 5:22", "Ephesians 6:16–17"]);
+    expect(oneVerseReference("Mosiah 2:17, 21", 21)).toBe("Mosiah 2:21");
+    expect(oneVerseReference("John 3:14–18", 16)).toBe("John 3:16");
+    expect(oneVerseReference("Guide to the Scriptures: Faith", 1)).toBeNull();
   });
 });
 

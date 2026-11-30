@@ -12,10 +12,11 @@
 import { z } from "zod";
 import { STUDY_DATA_VERSION } from "../study/user-data";
 import type { DateKey } from "./date";
-import { dateKeySchema, DAILY_TYPES, type DailyType, type Puzzle } from "./schema";
-import { encodeMarks, markGuess } from "./verse-wordle";
+import { groupsFound, mistakes, type ConnectionsState } from "./connections";
+import { dateKeySchema, DAILY_TYPES, type DailyType, type Puzzle, type VerseDetectivePuzzle, type WhoAmIPuzzle } from "./schema";
+import { tapsUsed, type DetectiveState } from "./verse-detective";
+import { encodeMarks, markGuess, type WordleState } from "./verse-wordle";
 import type { PuzzleOutcome, WhoAmIState } from "./who-am-i";
-import type { WordleState } from "./verse-wordle";
 
 export const DAILY_DATA_VERSION = STUDY_DATA_VERSION;
 
@@ -49,6 +50,8 @@ export const dailyResultSchema = z
     /** Groups of three (4.5): each check in order, "g" a group found and "m" a miss ("mgg"), and the misses. */
     tries: z.string().regex(/^[gm]{0,8}$/).optional(),
     mistakes: z.number().int().min(0).optional(),
+    /** Groups of three: the groups the learner found (ids), so a revealed puzzle can tell found from shown. */
+    found: z.array(z.string().min(1)).max(3).optional(),
   })
   .loose()
   .refine((result) => result.id === result.date, { error: "A daily result's id is its date" });
@@ -64,43 +67,34 @@ interface ResultInput {
   completedAt: Date;
 }
 
-/** The record for a finished Who am I? `state` is the state when it was solved, or just before the answer was shown. */
-export function whoAmIResult({ puzzle, date, startedAt, completedAt }: ResultInput, state: WhoAmIState, outcome: PuzzleOutcome): DailyResult {
-  const at = completedAt.toISOString();
-  return {
-    id: date,
-    date,
-    puzzleId: puzzle.id,
-    type: puzzle.type,
-    startedAt: startedAt.toISOString(),
-    completedAt: at,
-    updatedAt: at,
-    outcome,
-    cluesUsed: Math.max(1, state.examined.length),
-    clueCount: puzzle.type === "who-am-i" ? puzzle.content.clues.length : undefined,
-  };
-}
-
-/** The record for a finished missing-word puzzle. */
-export function wordleResult({ puzzle, date, startedAt, completedAt }: ResultInput, state: WordleState, outcome: PuzzleOutcome): DailyResult {
-  const at = completedAt.toISOString();
-  const answer = puzzle.type === "verse-wordle" ? puzzle.answer.word : "";
-  return {
-    id: date,
-    date,
-    puzzleId: puzzle.id,
-    type: puzzle.type,
-    startedAt: startedAt.toISOString(),
-    completedAt: at,
-    updatedAt: at,
-    outcome,
-    guesses: [...state.guesses],
-    marks: state.guesses.map((guess) => encodeMarks(markGuess(guess, answer))),
-  };
-}
-
 /** What a result screen shows of how a puzzle went: a stored result's details, or a practice or pack round's. */
-export type ResultDetail = Pick<DailyResult, "outcome" | "cluesUsed" | "clueCount" | "guesses" | "marks" | "tapsUsed" | "phraseCount" | "tries" | "mistakes">;
+export type ResultDetail = Pick<DailyResult, "outcome" | "cluesUsed" | "clueCount" | "guesses" | "marks" | "tapsUsed" | "phraseCount" | "tries" | "mistakes" | "found">;
+
+/** How each game went, as a ResultDetail. `state` is the state when it was solved, or just before the answer was shown. */
+export const whoAmIDetail = (puzzle: WhoAmIPuzzle, state: WhoAmIState, outcome: PuzzleOutcome): ResultDetail => ({
+  outcome,
+  cluesUsed: Math.max(1, state.examined.length),
+  clueCount: puzzle.content.clues.length,
+});
+
+export const wordleDetail = (answer: string, state: WordleState, outcome: PuzzleOutcome): ResultDetail => ({
+  outcome,
+  guesses: [...state.guesses],
+  marks: state.guesses.map((guess) => encodeMarks(markGuess(guess, answer))),
+});
+
+export const detectiveDetail = (puzzle: VerseDetectivePuzzle, state: DetectiveState, outcome: PuzzleOutcome): ResultDetail => ({
+  outcome,
+  tapsUsed: tapsUsed(state),
+  phraseCount: puzzle.content.phrases.length,
+});
+
+export const connectionsDetail = (state: ConnectionsState, outcome: PuzzleOutcome): ResultDetail => ({
+  outcome,
+  tries: state.tries,
+  mistakes: mistakes(state),
+  found: state.found.slice(0, groupsFound(state)),
+});
 
 /** The record for any finished puzzle, from what its game reported (see puzzle-game.tsx). Undefined details are left out. */
 export function puzzleResult({ puzzle, date, startedAt, completedAt }: ResultInput, detail: ResultDetail): DailyResult {

@@ -4,11 +4,8 @@
  * The game for a puzzle of any type, shared by the daily puzzle page and puzzle packs. Each game reports how it
  * went as a ResultDetail: what the result screen shows, and what today's result stores.
  */
-import { mistakes } from "@/domain/daily/connections";
-import type { ResultDetail } from "@/domain/daily/results";
+import { connectionsDetail, detectiveDetail, whoAmIDetail, wordleDetail, type ResultDetail } from "@/domain/daily/results";
 import type { Puzzle } from "@/domain/daily/schema";
-import { tapsUsed } from "@/domain/daily/verse-detective";
-import { encodeMarks, markGuess } from "@/domain/daily/verse-wordle";
 import { ConnectionsGame } from "./connections-game";
 import { VerseDetectiveGame } from "./verse-detective-game";
 import { VerseWordleGame } from "./verse-wordle-game";
@@ -45,7 +42,7 @@ export function PuzzleGame({ puzzle, onFinish: report, confirmReveal, onMove }: 
         <WhoAmIGame
           {...shared}
           puzzle={puzzle}
-          onFinish={(state, outcome) => onFinish({ outcome, cluesUsed: Math.max(1, state.examined.length), clueCount: puzzle.content.clues.length })}
+          onFinish={(state, outcome) => onFinish(whoAmIDetail(puzzle, state, outcome))}
         />
       );
     case "verse-wordle":
@@ -53,9 +50,7 @@ export function PuzzleGame({ puzzle, onFinish: report, confirmReveal, onMove }: 
         <VerseWordleGame
           {...shared}
           puzzle={puzzle}
-          onFinish={(state, outcome) =>
-            onFinish({ outcome, guesses: state.guesses, marks: state.guesses.map((guess) => encodeMarks(markGuess(guess, puzzle.answer.word))) })
-          }
+          onFinish={(state, outcome) => onFinish(wordleDetail(puzzle.answer.word, state, outcome))}
         />
       );
     case "verse-detective":
@@ -63,10 +58,10 @@ export function PuzzleGame({ puzzle, onFinish: report, confirmReveal, onMove }: 
         <VerseDetectiveGame
           {...shared}
           puzzle={puzzle}
-          onFinish={(state, outcome) => onFinish({ outcome, tapsUsed: tapsUsed(state), phraseCount: puzzle.content.phrases.length })}
+          onFinish={(state, outcome) => onFinish(detectiveDetail(puzzle, state, outcome))}
         />
       );
     case "connections":
-      return <ConnectionsGame {...shared} puzzle={puzzle} onFinish={(state, outcome) => onFinish({ outcome, tries: state.tries, mistakes: mistakes(state) })} />;
+      return <ConnectionsGame {...shared} puzzle={puzzle} onFinish={(state, outcome) => onFinish(connectionsDetail(state, outcome))} />;
   }
 }

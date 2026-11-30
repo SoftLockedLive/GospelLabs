@@ -71,6 +71,8 @@ test("Who am I?: clues open one at a time, a wrong guess opens the next, and the
   await expect(main(page).getByRole("heading", { level: 2, name: "Zacchaeus" })).toBeVisible();
   await expect(main(page)).toContainText("You found it");
   await expect(main(page).getByRole("img", { name: "Found with 2 of 3 clues" })).toBeVisible();
+  // The game's buttons are gone, so focus moves to the answer.
+  await expect(main(page).locator("#result-heading")).toBeFocused();
   // The verse in the app, with the Church link, and one paragraph, labeled as Gospel Labs' suggestion.
   await expect(main(page).getByRole("link", { name: /Read on ChurchofJesusChrist\.org/ }).first()).toHaveAttribute("href", /churchofjesuschrist\.org\/study\/scriptures\/nt\/luke\/19/);
   await expect(main(page)).toContainText(puzzle.explanation);

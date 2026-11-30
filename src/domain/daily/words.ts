@@ -57,13 +57,38 @@ export function mentions(text: string, name: string): boolean {
   return false;
 }
 
-/** True if the words of `name` appear in `text` as whole words, in order ("Sam" is not in "the same"). */
-export function mentionsWhole(text: string, name: string): boolean {
-  const words = verseTokens(text)
+/** The same word, or one with an "s"/"es" plural ending ("shepherd" and "shepherds", "witness" and "witnesses"). */
+export const sameOrPlural = (a: string, b: string) => a === b || a === `${b}s` || b === `${a}s` || a === `${b}es` || b === `${a}es`;
+
+const plainWords = (text: string) =>
+  verseTokens(text)
     .map((token) => token.letters)
     .filter(Boolean);
+
+/** True if the words of `name` appear in `text` in order, as whole words, singular or plural. */
+export function mentionsAnyForm(text: string, name: string): boolean {
+  const words = plainWords(text);
   const target = name.split(/\s+/).map(plainLetters).filter(Boolean);
   if (target.length === 0) return false;
-  for (let i = 0; i + target.length <= words.length; i++) if (target.every((part, j) => words[i + j] === part)) return true;
+  for (let i = 0; i + target.length <= words.length; i++) if (target.every((part, j) => sameOrPlural(words[i + j], part))) return true;
   return false;
 }
+
+/** True if `text` repeats `run` or more words in a row from `phrase` ("great joy, which" from the phrase). */
+export function sharesRun(text: string, phrase: string, run = 3): boolean {
+  const words = plainWords(text);
+  const source = plainWords(phrase);
+  for (let i = 0; i + run <= source.length; i++) {
+    const window = source.slice(i, i + run);
+    for (let j = 0; j + run <= words.length; j++) if (window.every((part, k) => words[j + k] === part)) return true;
+  }
+  return false;
+}
+
+/** Small words that say nothing about a group on their own. */
+const STOPWORDS = new Set(
+  "a an and are as at be by did do for from had has he her his how i in is it its me my of on or our she so that the their them they this to was we were what when where which who whom why will with you your ye thy thee unto".split(" "),
+);
+
+/** The words of a label that carry its meaning: not stopwords, at least three letters. */
+export const meaningfulWords = (label: string) => plainWords(label).filter((word) => word.length >= 3 && !STOPWORDS.has(word));
