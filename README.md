@@ -2,7 +2,7 @@
 
 **Search the scriptures. Know Him.**
 
-Gospel Labs is a private, Christ-centered scripture-study app for youth and adults of The Church of Jesus Christ of Latter-day Saints. It turns real gospel questions into interactive investigations: you examine verified scriptures and teachings, connect evidence, compare interpretations against the sources, and reach an understanding you can see in a growing Discovery Notebook and Discovery Map. Quiet five-minute sessions, a Character of Christ Builder, and a Scripture Explorer sit alongside it, and the original research project ("research notebook" before 3.1) is still here for questions of your own.
+Gospel Labs is a private, Christ-centered scripture-study app for youth and adults of The Church of Jesus Christ of Latter-day Saints. It turns real gospel questions into interactive investigations: you examine verified scriptures and teachings, connect evidence, compare interpretations against the sources, and reach an understanding you can see in a growing Discovery Notebook and Discovery Map. Quiet five-minute sessions, a Character of Christ Builder, a Scripture Explorer, and Personal Study sit alongside it. The original research projects (My research) were retired in 4.2; research saved on a device stays there and can still be exported.
 
 Gospel Labs never claims religious authority, grades testimony, or measures how spiritual anyone is. Nothing about your faith, testimony, or reflections is ever graded, and nobody is ranked. The daily puzzle may show today's result and a streak (which you can hide); Connect with Christ, reflections, and the Journal are never scored. Every explanation says where it comes from: scripture, an official Church resource, a speaker's teaching, scholarship, Gospel Labs' own suggestion, or your interpretation. It is an independent study tool, not an official Church product.
 
@@ -11,7 +11,8 @@ Versions are MAJOR.MINOR.CONTENT.PATCH (major update, improvements and fixes, ne
 ## Study modes (2.0)
 
 - **Daily puzzle (4.0):** a short puzzle each day, the same for everyone on the same local date, at the top of Home and at `/daily`: **Who am I?** (verse clues from hardest to easiest; fewer clues shown as clue dots) and **Missing word** (a real verse with one five-letter word hidden; each wrong guess opens one more verse of the passage). Solving means reading the verse. Afterwards: the verses with the Church link, one short labeled explanation, a question to think about, Save as a Discovery Card, a spoiler-free share, and one short step to keep going. A streak with one grace day a week (Settings › Study › Hide my streak), quiet milestones, and Past puzzles (`/daily/history`) for practice and personal bests. Puzzles are JSON in `src/content/daily/` (`puzzles.json`, and `schedule.json` for which type each weekday gets); every one is an AI draft (`reviewStatus: "ai-draft"`) until the owner reviews it.
-- **Navigation (4.1):** four tabs, Home, Connect, Study, and Notebook, with Settings behind an icon in the corner (and a sidebar on large screens). **Study** (`/study`) links every way to study: Follow a study (guided investigations), Explore scripture (Scripture Explorer, Question Bank, the Map), Your own study (a research project, with My research under a quiet link), and Character of Christ. Every older address still works.
+- **Navigation (4.1):** four tabs, Home, Connect, Study, and Notebook, with Settings behind an icon in the corner (and a sidebar on large screens). **Study** (`/study`) links every way to study: Follow a study (guided investigations), Explore scripture (Scripture Explorer, Question Bank, the Map), Your own study (Personal Study), and Character of Christ. Every older address still works.
+- **Personal Study (4.2):** a start page at `/study/personal`. Pick a topic (the Scripture Explorer passages' themes) to narrow the list, then a passage; it opens in Scripture Explorer, where you highlight, add a note, Save to Notebook, and Write in your journal (linked to the passage). Everything lands in the Notebook and Journal; the page itself stores nothing.
 - **Home:** a greeting (by name, if you set one in Settings › Profile) and the date, today's puzzle, continue where you left off or start an investigation in one tap; choose a quick (three steps, 10–15 minute) or deep (25–35 minute) session; Recommended investigations, today's Connect with Christ moment, your recent discoveries, and What's new.
 - **Investigations:** eight guided investigations on the themes learners asked about most (see [docs/2.0/LEARNER_QUESTIONS.md](docs/2.0/LEARNER_QUESTIONS.md)); no survey response is quoted in the app. Each follows Question → Evidence → Discovery → Understanding through interactive activities: Evidence Connections, Clue Investigations, Build the Principle, Compare Perspectives, Scripture Connections, Vocabulary Matching, Sort It Out, Find It in the Text, and optional reflection.
   - **Four difficulty levels** change the kind of reasoning: Easy (spot it in the verses), Medium (connect the pieces), Hard (weigh what the sources say), Complex (put it all together). New learners start at Easy, and the level and session length you last chose are remembered. Change level any time without losing finished steps; light suggestions are optional.
@@ -31,22 +32,18 @@ Versions are MAJOR.MINOR.CONTENT.PATCH (major update, improvements and fixes, ne
 - **Welcome and What's new:** new learners get a short welcome and tour (with a theme choice), shown below the first study so the main action stays on the first screen; returning learners see what changed since their last visit. Settings › About lists every release.
 - **Backups:** export and import everything (research projects, study progress, Discovery Cards, journal entries, map connections, explorations, preferences) as versioned JSON (format 5), with validation, previews, merge or replace, and atomic, all-or-nothing imports. See [docs/BACKUPS.md](docs/BACKUPS.md).
 
-## My research (the 1.x research notebook, preserved)
+## My research (retired in 4.2)
 
-The original five-stage research project (Question, Hypothesis, Research, Analysis, Conclusion) lives under **Research** (Question Bank, My research). Before 3.1 it was called a "research notebook" in **My Library**; it was renamed so it isn't confused with the Notebook tab, and its claims are now called key points. Routes (`/library`, `/investigations`) and stored data are unchanged:
+The original five-stage research project (Question, Hypothesis, Research, Analysis, Conclusion; "research notebook" in **My Library** before 3.1, then **My research**) was retired in 4.2: the owner didn't use it, and Personal Study is the simpler way to study on your own. What changed:
 
-- **Investigation workspace:** five freely navigable sections; optional subquestions and any number of hypotheses; evidence cards (create, edit, delete) with source, link, observation, relevance, and tags; key points (stored as claims) in Analysis and Conclusion linked to evidence; user-controlled status (investigating, partially understood, concluded), with concluded investigations still editable; Undo for deletions.
-- **Evidence connections:** in Research, connect two pieces of evidence and say how they relate (supports, challenges, raises a question about, or connects to), with an optional explanation. Each connection shows both cards joined by a labeled arrow, opens either card, and can be edited in place or deleted with Undo. Connections are only ever made by the user; Gospel Labs never creates or evaluates them. See [docs/EVIDENCE_CONNECTIONS.md](docs/EVIDENCE_CONNECTIONS.md).
-- **Come unto Christ reflection:** an optional card in Conclusion with three prompts (what you've learned about Jesus Christ, what you'd like to understand better, and how it might influence the way you follow Him), plus your other reflections. Saved as you type; never required, scored, or evaluated, and it doesn't affect the investigation's status.
-- **Discovery highlights:** "Save discovery" beside the section steps keeps an insight from any section, with a short title, the insight, and optional links to evidence. Discoveries gather at the top of Conclusion for review and can be edited or deleted with Undo. See [docs/REFLECTION_AND_DISCOVERIES.md](docs/REFLECTION_AND_DISCOVERIES.md).
-- **Research challenges:** optional prompts in Research (Observe, Connect, Compare, Question, Apply) that suggest a way to look closer at any question. Ask for another, filter by type, and write a response that's saved with the investigation; reopen and edit any response later. Responses are never graded or required. Challenges are defined in JSON; see [docs/RESEARCH_CHALLENGES.md](docs/RESEARCH_CHALLENGES.md).
-- **Discovery trails:** optional guided paths through specific passages for some curated questions, in Research. Each step gives a guiding question and passages to read, separates what the text **states** from what is **open to interpretation**, and has a place to record discoveries and mark the step explored. Steps can be taken in any order, the trail reopens where you left off, and it never supplies a conclusion. The first trail asks "How could Jesus Christ forgive sins before the Atonement?" through Mark 2, John 8, and Mosiah 3. See [docs/DISCOVERY_TRAILS.md](docs/DISCOVERY_TRAILS.md).
-- **Research activities:** Research is organized into tabs: Discover (a question's discovery trail, when it has one), Challenges, Evidence, and Connections, each with its count or progress. Switching never loses unfinished input, actions that belong to another activity switch to it, and the last activity is remembered with the investigation.
-- **Autosave:** every change is saved on the device as you type, including when you switch tabs, navigate away, or close the page. Investigations reopen at the section and activity you last used. If a browser drops the last save while a page is closing, a safety copy restores it next time.
-- **Never silently overwritten:** an open investigation notices at once when another tab or window saves it, and offers to load the newer copy; with unsaved edits on both sides, the user chooses. A tab running an older version of the app won't save over data written by a newer one.
-- **Update notice:** when a new version is deployed, open copies of the app say so, and "Update now" saves everything before reloading.
-- **Question bank:** 13 curated questions with search, topic and difficulty filters, random selection, verified links to official Church scripture and Gospel Topics pages, and study prompts. Suggested references are starting points, never automatic evidence.
-- **My research:** search, filter by status, resume or reopen, preview evidence, and delete with confirmation.
+- **Gone from the app:** Study, Home, the navigation, the Notebook (its "From your research projects" list and search), the Journal, the Question Bank ("Start a research project"), and the install shortcuts. Its editor (`src/components/workspace/`, `library/`) and the e2e specs that drove it were deleted.
+- **Old addresses still open:** `/library`, `/investigations/new`, and `/investigations/view` show a short notice and, only when the device has saved research, **Export your old research** (the full backup export). On a device with saved research, the Notebook ends with one line: "Your old research is still saved here. Export it".
+- **Saved research is never deleted:** the `investigations` table, its schema (`src/domain/investigation.ts`), the repository with its validation and safety-copy recovery, and the backup format are unchanged. Full backups still export and import it, old backups (formats 1–5) still import, and Settings › Backup and data still counts research projects.
+- The 1.x feature docs ([EVIDENCE_CONNECTIONS.md](docs/EVIDENCE_CONNECTIONS.md), [REFLECTION_AND_DISCOVERIES.md](docs/REFLECTION_AND_DISCOVERIES.md), [RESEARCH_CHALLENGES.md](docs/RESEARCH_CHALLENGES.md), [DISCOVERY_TRAILS.md](docs/DISCOVERY_TRAILS.md)) describe the data those records hold.
+
+Still here from 1.x:
+
+- **Question bank:** 13 curated questions with search, topic and difficulty filters, random selection, verified links to official Church scripture and Gospel Topics pages, study prompts, and (for one) a discovery trail's steps. Suggested references are starting points, never automatic evidence. A question's page offers Start Personal Study.
 - **Backups:** export everything as versioned JSON; import with merge or replace, with validation, a preview, and safeguards. See [docs/BACKUPS.md](docs/BACKUPS.md).
 - **Installable and offline:** a Progressive Web App that keeps working without a connection after the first visit.
 - **Accessible:** keyboard operable throughout, screen-reader labels and announcements, WCAG 2.2 AA contrast in dark and light themes, reduced-motion support.
@@ -114,7 +111,7 @@ See **[docs/HOSTING.md](docs/HOSTING.md)** for building, testing, deploying, rol
 
 ## Offline behavior
 
-After one online visit, the service worker caches the app shell: the dashboard, every investigation, Scripture Explorer passage, and Character of Christ page, Connect with Christ, the Notebook, the Map, the question bank, the library, settings, and the static files they need. Offline you can study, keep notes, explore, open your Notebook and Map, use My research, and export or import backups.
+After one online visit, the service worker caches the app shell: the dashboard, every investigation, Scripture Explorer passage, and Character of Christ page, Connect with Christ, the Notebook, the Map, the question bank, the library, settings, and the static files they need. Offline you can study, keep notes, explore, open your Notebook and Map, and export or import backups (including old research).
 
 - Links to ChurchofJesusChrist.org and BYU Speeches need a connection. Gospel Labs never caches other sites, and shows a notice while offline saying so.
 - A page that was never cached shows an "isn't available offline" page instead of a browser error.
@@ -145,14 +142,16 @@ src/
     character/, character/[id]  Character of Christ Builder
     connect/                  Connect with Christ
     notebook/, map/           Discovery Notebook and Discovery Map (personal data via ?card= / ?node=)
-    questions/, library/, investigations/   1.x research notebook (unchanged)
+    study/personal/           Personal Study start page (4.2)
+    questions/                1.x question bank
+    library/, investigations/ My research, retired in 4.2: a notice and "Export your old research"
     settings/, offline/
   components/
     study/                    2.0 features: activities/, player/, explorer/, character/, connect/,
                               notebook/, map/, dashboard/, shared/ (sources, provenance labels)
     ui/                       Primitives: Button, Card, Dialog, Tabs, Sheet, SegmentedControl, …
     layout/                   App shell and navigation
-    workspace/, library/, questions/, settings/, investigations/, pwa/   (1.x and shared)
+    questions/, settings/, investigations/, pwa/   (1.x and shared; investigations/ holds the retired-research notice)
   content/                    2.0 curated content (JSON) and learner-question families
   data/                       1.x question bank, research challenges, discovery trails
   domain/
@@ -176,32 +175,27 @@ See [docs/2.0/ARCHITECTURE.md](docs/2.0/ARCHITECTURE.md) for the full design. In
 - **Content is data.** Curated content lives in `src/content/` and is validated (schemas plus cross-file checks: every source, concept, and Map node exists; highlight passages match their verses exactly) when the app builds.
 - **Study data** lives in four IndexedDB tables added in database version 2 (`studyProgress`, `discoveries`, `personalConnections`, `explorations`), beside the untouched 1.x `investigations` table. The Notebook and Map read the same Discovery Cards, so they can't disagree.
 - **The engine is pure.** Progression, difficulty, hints, and branching are a deterministic reducer (`src/domain/study/engine/`); answer checking is pure per activity type (`src/domain/study/activities/`). Both are unit-tested against all real content.
-- **1.x research notebook:**
+- **1.x research notebook (My research, retired in 4.2; the data layer is kept so saved research stays readable, exportable, and importable):**
   - **Data model:** one self-contained IndexedDB record per investigation; evidence cards, claims, evidence connections, discoveries, challenge responses, trail notes, and reflections inside it reference each other by id. New data is added as new fields with defaults, so older records load without a migration, and fields added by newer versions are preserved rather than dropped. Zod schemas in `src/domain/investigation.ts` define the types and validate records on every read, write, and import.
-  - **State:** every change goes through a pure reducer (`src/domain/investigation-reducer.ts`) via React's `useReducer`; ids and timestamps are passed in, so operations are deterministic and unit-tested.
+  - **State:** the pure reducer (`src/domain/investigation-reducer.ts`) that drove the editor is still unit-tested, though no screen uses it since 4.2.
   - **Persistence:** `src/persistence/investigation-repository.ts` validates data, maps browser storage failures to clear messages, refuses to overwrite changes made elsewhere, and runs multi-record operations in a single transaction. `src/persistence/autosave.ts` debounces and serializes saves independently of React.
 
 ## Testing
 
 - **Unit and integration tests (Vitest):** the 1.x suite plus the 2.0 schemas and content registry (all shipped content validated, every activity's revealed answer checked correct), answer checking for every activity type, the progression engine (difficulty changes, hints, branching, persistence, a playthrough of every investigation), Discovery Card builders, the Map graph and deterministic layout, Notebook search, suggestions, Connect rotation, study repositories, database version-2 upgrade and rollback safety, and backup formats 3 and 4 (round trips, migrations from formats 1 and 2, atomic rollback, merge rules, preferences).
-- **End-to-end tests (Playwright; desktop and mobile Chromium):** run under the production security headers. The 1.x regression suite, plus 2.0 flows; see [docs/GOSPEL_LABS_2.0_RELEASE.md](docs/GOSPEL_LABS_2.0_RELEASE.md) for the current list and results.
+- **End-to-end tests (Playwright; desktop and mobile Chromium):** run under the production security headers. The 1.x regression suite (since 4.2: backups, upgrades, and the retired-research notice and export), plus 2.0 flows; see [docs/GOSPEL_LABS_2.0_RELEASE.md](docs/GOSPEL_LABS_2.0_RELEASE.md) for the current list and results.
 - **Content verification:** `npm run verify:study` checks every source, verse, excerpt, and quotation in 2.0 content against the original.
 
 ## Known limitations
 
 - **One browser, one device.** There is no sync (the data model is ready for it: stable ids, timestamps, version stamps). Use export and import to move study between browsers or devices.
 - **Clearing site data deletes everything stored.** Regular backups are the safeguard. The browser may grant "persistent storage" (Settings), but that is its decision.
-- **Study progress is last-write-wins** across tabs (research notebooks keep 1.1's conflict detection).
+- **Study progress is last-write-wins** across tabs.
 - **Scripture text is limited to short passages** (at most 12 verses per source); everything else links to the original.
 - **Overlapping verse ranges** cited by different content (e.g. John 15:9–15 and John 15:13–15) appear as separate Map nodes.
 - **Doctrinal review:** all quotations are verified and every interpretive note has a recorded resolution (qualified, corrected, or withheld to `docs/2.0/withheld/`), but 17 items still await the owner's personal review; see [docs/2.0/DOCTRINAL_REVIEW.md](docs/2.0/DOCTRINAL_REVIEW.md).
-- **Multiple tabs:** changes from another tab are noticed immediately, and conflicting edits are never overwritten silently, but they aren't merged either: the user chooses which version to keep.
-- **Tabs left open from 1.0:** version 1.0 can't detect updates or newer data, and no later release can change a 1.0 tab that's already running. A 1.0 tab that opens an investigation after 1.1 added connections, discoveries, reflections, challenge responses, or trail notes to it, and is then used to edit it, saves it without them. Reload open tabs after the 1.1 update; see [docs/HOSTING.md](docs/HOSTING.md) for the rollout plan. From 1.1 on, tabs are told about updates, keep data they don't recognise, and refuse to save over newer data.
 - **Safety copies** of unsaved edits live in `localStorage`. Where it's unavailable (some private modes), a page closed within a moment of an edit can still lose that edit in browsers that abandon database writes during unload (Firefox does).
-- **Evidence connections** allow one connection per pair of cards (the explanation can describe more than one aspect), and changing which cards a connection joins means deleting it and creating a new one. They're shown as a list, not a graph.
-- **Discovery trails** exist for one question so far. Trail progress counts only steps the user marks explored; nothing is inferred.
-- **Undo** covers one deletion at a time inside the editor (subquestions, hypotheses, evidence, claims). Deleting a whole research project from My research is confirmed but can't be undone.
-- **Evidence labels** (E1, E2, …) follow list order and shift when a card is deleted. Claim links are unaffected because they use ids, but "E2" typed into free-text notes may then refer to a different card.
+- **Discovery trails** exist for one question so far, and since 4.2 its steps are listed on the question's page only.
 - **Reference verification** uses the content service behind the Church's Gospel Library website, which isn't a documented public API. The check may need updating if that service changes. It runs only as a developer script.
 - **Content Security Policy** allows inline scripts, which Next.js and the theme script need. It still blocks all third-party requests.
 - **Offline support starts after the first online visit**, is active only in production builds, and never includes external websites.

@@ -6,7 +6,7 @@ Gospel Labs stores everything only in the browser's IndexedDB, on the device whe
 
 | In the file | What it is | Stored in |
 | --- | --- | --- |
-| `investigations` | Research investigations (the 1.x notebook): evidence cards, claims, evidence connections, saved discoveries, challenge responses, discovery-trail notes, reflections, and other notes | IndexedDB `investigations` |
+| `investigations` | Research investigations (the 1.x notebook, later My research; retired from the app in 4.2, but still exported, imported, and counted): evidence cards, claims, evidence connections, saved discoveries, challenge responses, discovery-trail notes, reflections, and other notes | IndexedDB `investigations` |
 | `study.progress` | Progress in each guided investigation: difficulty, length, position, every step's state (attempts, hints, answers, reflections), side questions visited, and the Discovery Card it created | IndexedDB `studyProgress` |
 | `study.discoveries` | Discovery Cards: what was discovered, its sources, concepts, connections (demonstrated or suggested), highlights, and your notes | IndexedDB `discoveries` |
 | `study.personalConnections` | Connections you added to your Discovery Map, with your note | IndexedDB `personalConnections` |
@@ -15,6 +15,8 @@ Gospel Labs stores everything only in the browser's IndexedDB, on the device whe
 | `preferences` | Theme, motion, study length, default difficulty, and activity options | localStorage (`gospel-labs:theme`, `gospel-labs:preferences`) |
 
 Curated content (questions, investigations, passages, attributes) is part of the app, not your data, and is never in a backup.
+
+**Old research (4.2).** My research was retired in 4.2, but research saved on a device is never deleted by the update, and this file format didn't change. When the device has any, its old pages (`/library`, `/investigations/new`, `/investigations/view`) offer **Export your old research** (the Notebook links there: "Export it"); that button downloads the same full backup as Settings › Backup and data › Export backup. Backups with research (formats 1–5) still import it, with the same merge and replace rules; it just isn't shown in the app any more.
 
 ## Export
 

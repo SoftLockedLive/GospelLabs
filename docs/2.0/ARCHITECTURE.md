@@ -96,7 +96,9 @@ src/app/                     Routes (all statically exported)
   /connect                             Connect with Christ
   /notebook (?card=id)                 Discovery Notebook
   /map (?node=kind:id)                 Discovery Map
-  /questions, /library, /investigations/*   1.x Research (unchanged)
+  /study, /study/personal              Study hub, Personal Study (4.2)
+  /questions                           1.x Question Bank
+  /library, /investigations/*          My research, retired in 4.2: a notice and "Export your old research"
   /settings
 ```
 

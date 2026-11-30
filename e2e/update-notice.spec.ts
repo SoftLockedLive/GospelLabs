@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
-import { createInvestigation, expectSaved, goToSection } from "./helpers";
+import { CARD_FROM_2_0 } from "../src/persistence/legacy-fixtures";
+import { putStoredRecord } from "./study-raw-storage";
 
 const notice = (page: Page) => page.getByRole("status").filter({ hasText: "A new version of Gospel Labs is available." });
 
@@ -26,29 +27,34 @@ test("the deployed build's manifest matches the running app, and a different one
 });
 
 test("a newer deployment is announced, and updating saves work before reloading", async ({ page }) => {
-  await createInvestigation(page, "Before the update");
+  // A Discovery Card whose notes autosave, and a passage to highlight.
+  await page.goto("/settings/data");
+  await expect(page.getByRole("list", { name: "Saved on this device" })).toBeVisible();
+  await putStoredRecord(page, "discoveries", CARD_FROM_2_0);
   // Pretend a different build has been deployed.
   await page.route("**/version.json*", (route) =>
     route.fulfill({ contentType: "application/json", body: JSON.stringify({ version: "a-newer-build" }) }),
   );
-  await page.reload();
-  await expect(notice(page)).toBeVisible();
 
-  // An unfinished form blocks the reload until the user decides.
-  await page.getByRole("button", { name: "Add evidence", exact: true }).first().click();
-  await page.getByRole("textbox", { name: "Source title or reference" }).fill("Half-written");
+  // An unfinished highlight note blocks the reload until the user decides.
+  await page.goto("/explore/he-will-take-upon-him");
+  await expect(notice(page)).toBeVisible();
+  const word = page.getByRole("group", { name: /words you can highlight$/ }).locator('[data-verse="11"]').getByRole("button", { name: "suffering", exact: true });
+  await expect(word).toBeEnabled();
+  await word.click();
+  await page.getByRole("region", { name: /^New highlight/ }).getByRole("textbox", { name: /^Note/ }).fill("Half-written");
   await notice(page).getByRole("button", { name: "Update now" }).click();
-  await expect(page.getByRole("alert").filter({ hasText: "An unfinished form is open (New evidence)" })).toBeVisible();
-  await page.locator("form").getByRole("button", { name: "Cancel" }).click();
+  await expect(page.getByRole("alert").filter({ hasText: "An unfinished form is open (New highlight)" })).toBeVisible();
 
   // Edits still waiting for autosave are saved first, then the page reloads.
-  await goToSection(page, "Question");
-  await page.getByRole("textbox", { name: "Context" }).fill("Typed just before updating");
+  await page.goto(`/notebook?card=${CARD_FROM_2_0.id}`);
+  await expect(notice(page)).toBeVisible();
+  const notes = page.getByRole("textbox", { name: /Your note/ });
+  await notes.fill("Typed just before updating");
   const reloaded = page.waitForEvent("load");
   await notice(page).getByRole("button", { name: "Update now" }).click();
   await reloaded;
-  await expect(page.getByRole("textbox", { name: "Context" })).toHaveValue("Typed just before updating");
-  await expectSaved(page);
+  await expect(notes).toHaveValue("Typed just before updating");
 });
 
 test("from 2.1, the notice names the new release and its title, leaving what changed to What's new", async ({ page }) => {

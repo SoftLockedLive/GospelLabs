@@ -16,7 +16,7 @@ web
 
 ## Product Purpose
 
-Gospel Labs is a private, Christ-centered scripture-study app ("Search the scriptures. Know Him."). It turns real gospel questions into short interactive investigations (Question → Evidence → Discovery → Understanding), and keeps what the learner finds in a Discovery Notebook, a Journal and a Discovery Map. Around that sit Connect with Christ (quiet five-minute sessions), the Character of Christ Builder, the Scripture Explorer, and the original "My research" projects.
+Gospel Labs is a private, Christ-centered scripture-study app ("Search the scriptures. Know Him."). It turns real gospel questions into short interactive investigations (Question → Evidence → Discovery → Understanding), and keeps what the learner finds in a Discovery Notebook, a Journal and a Discovery Map. Around that sit Connect with Christ (quiet five-minute sessions), the Character of Christ Builder, the Scripture Explorer, and Personal Study. The original "My research" projects were retired in 4.2 (the owner's decision of 2026-11-29); saved research stays on the device and exportable.
 
 Success means a learner finishes a session having read the verses themselves and found something, without feeling graded, rushed, or lost; and comes back by choice. The daily puzzle's streak is an invitation, never a penalty: missing a day is never shown as failure, and it can be hidden.
 
@@ -38,9 +38,10 @@ The learner does the discovering. Gospel Labs never supplies the conclusion, nev
 - All data stays in the browser (IndexedDB + localStorage); export/import backups as versioned JSON. No accounts, analytics, ads, tracking, cookies, AI or cloud services. The app makes no requests to other sites.
 - Optional AI boundary exists in code but ships as a local, non-AI helper; no AI service is included.
 - Four difficulty levels, eight guided investigations, 13 curated research questions, nine Christlike attributes, eight Explorer passages (counts per README.md; re-check before quoting).
-- Versioning is MAJOR.MINOR.CONTENT.PATCH; current release 4.1.0.0 "Home, Connect, Study, Notebook" (2026-11-29).
+- Versioning is MAJOR.MINOR.CONTENT.PATCH; current release 4.2.0.0 "Personal Study" (2026-11-29).
 - **Terminology (binding):**
-  - "My research" (route stays `/library`) and "research project"; "Key points" (stored as claims).
+  - "Personal Study" for studying on your own (`/study/personal`); the button into it is "Start Personal Study".
+  - "My research" is retired (4.2): use the name only on its old pages ("My research was retired") and for the export ("Export your old research", "Your old research is still saved here."). Never offer to start or open a research project. Settings › Backup and data still counts "research projects", since backups hold them.
   - "Show me the answer"; "Skip this step", and a skipped step is "skipped".
   - Compare verdicts: "The sources support it / don't say it / contradict it".
   - "Discovery Card", never "Notebook card"; "Your note" for every note box.
@@ -54,8 +55,8 @@ The learner does the discovering. Gospel Labs never supplies the conclusion, nev
 - Never claims religious authority, grades testimony, or measures how spiritual anyone is. Nothing about faith, testimony or reflections is ever graded, and nobody is ranked. The daily puzzle may show today's result and a streak (with grace days, and "Hide my streak"); Connect with Christ, reflections and the Journal stay unscored. No points or leaderboards. (Changed in 4.0, the owner's decision of 2026-11-29.)
 - **Copy voice (owner's rules):**
   - Never over-explain. Text must not repeat itself or describe a button next to the button, but must never confuse a 14–15-year-old on a phone.
-  - Each reassurance lives in one place: privacy (tour step 6, Journal composer, Settings › Privacy and Backup, sidebar footer, reflection step); "Not graded" (tour step 1, reflection step, Character landing, research Challenges intro).
-  - Keep "Optional" badges on fields. Autosave says "Saved"; a blank research project says "Saves when you start typing".
+  - Each reassurance lives in one place: privacy (tour step 6, Journal composer, Settings › Privacy and Backup, sidebar footer, reflection step); "Not graded" (tour step 1, reflection step, Character landing).
+  - Keep "Optional" badges on fields. Autosave says "Saved".
   - Content edits never touch scripture, quotes, sources, review notes or doctrinal-review caveats: flag those to the owner instead.
 - Copy changes are tested with the owner's persona panel before and after (a 3-second skimmer, an ESL reader, a seminary teacher, a UX writer, a first-run QA tester, a skeptical parent, a VoiceOver user, a daily user).
 
