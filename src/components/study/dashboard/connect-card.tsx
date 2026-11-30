@@ -62,7 +62,7 @@ export function ConnectCard({
         <div className="mt-3 border-t border-sacred-line pt-3" aria-live="polite">
           {format ? (
             <div className="motion-reveal">
-              <p className="scripture-caps text-sacred-accent">Today · {CONNECT_FORMAT_LABELS[format]}</p>
+              <p className="kicker text-sacred-muted">Today · {CONNECT_FORMAT_LABELS[format]}</p>
               <p className="mt-1 font-serif text-[0.9375rem] leading-relaxed">{session ? session.title : CONNECT_FORMAT_DESCRIPTIONS[format]}</p>
             </div>
           ) : (

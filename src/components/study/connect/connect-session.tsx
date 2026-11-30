@@ -127,7 +127,7 @@ export function ConnectSessionView({
 
       {session.question && (
         <div className="mt-8 border-l-2 border-sacred-accent/60 pl-4">
-          <p className="scripture-caps text-sacred-accent">The question</p>
+          <p className="kicker text-sacred-accent">The question</p>
           <p className="mt-1.5 font-serif text-xl leading-snug text-pretty text-sacred-fg">{session.question}</p>
         </div>
       )}

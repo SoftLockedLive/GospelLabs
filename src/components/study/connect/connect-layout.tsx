@@ -20,8 +20,8 @@ export function ConnectHeader() {
   return (
     <header className="text-center">
       <ArtImage use="connect" ratio="square" decorative sizes="6rem" priority className="mx-auto mb-5 hidden size-24 rounded-full ring-1 ring-sacred-line sm:block" />
-      <p className="scripture-caps text-sacred-accent">A few quiet minutes</p>
-      <h1 className="text-title mt-2">Connect with Christ</h1>
+      {/* On phones the Settings icon sits in the top corner (the painting above takes that room from sm up). */}
+      <h1 className="text-title mt-7 sm:mt-0">Connect with Christ</h1>
     </header>
   );
 }

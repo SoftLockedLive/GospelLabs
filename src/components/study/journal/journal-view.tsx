@@ -116,7 +116,7 @@ export function JournalView({ places }: { places: JournalPlacesData }) {
                   <div className="flex flex-col gap-8">
                     {groups.map((group) => (
                       <section key={group.key} aria-labelledby={`journal-month-${group.key}`} className="flex flex-col">
-                        <h3 id={`journal-month-${group.key}`} className="scripture-caps pb-2 text-muted">
+                        <h3 id={`journal-month-${group.key}`} className="kicker pb-2 text-muted">
                           {group.label}
                         </h3>
                         <ul className="flex flex-col divide-y divide-line border-y border-line">
