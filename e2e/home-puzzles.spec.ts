@@ -7,6 +7,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { keepPlaying } from "@/components/study/dashboard/keep-playing";
 import { packExplorationId } from "@/domain/daily/packs";
+import type { VerseDetectivePuzzle } from "@/domain/daily/schema";
 import { PUZZLE_PACKS } from "@/lib/puzzle-packs";
 
 const main = (page: Page) => page.getByRole("main");
@@ -89,15 +90,17 @@ test("once today's puzzle is done, Keep playing opens an unsolved pack puzzle, a
 
   // Solve one pack puzzle: it leaves the row, and its pack comes first.
   const miracles = PACKS.find((pack) => pack.id === "miracles-of-jesus")!;
-  await page.goto("/study/puzzles?pack=miracles-of-jesus&puzzle=lazarus");
-  await main(page).getByRole("region", { name: "Your answer" }).getByRole("button", { name: "Lazarus", exact: true }).click();
-  await expect(main(page).getByRole("heading", { level: 2, name: "Lazarus" })).toBeVisible();
+  const lazarus = miracles.puzzles.find((puzzle) => puzzle.id === "lazarus-come-forth") as VerseDetectivePuzzle;
+  const found = lazarus.content.phrases.find((phrase) => phrase.id === lazarus.answer.phraseId)!;
+  await page.goto("/study/puzzles?pack=miracles-of-jesus&puzzle=lazarus-come-forth");
+  await main(page).getByRole("button", { name: new RegExp(`^${found.phrase}`) }).click();
+  await expect(main(page).getByRole("heading", { level: 2, name: `“${found.phrase}”` })).toBeVisible();
   await page.goto("/");
-  const next = keepPlaying(PACKS, [{ id: packExplorationId(miracles.id), completedActivities: ["lazarus"] }]);
+  const next = keepPlaying(PACKS, [{ id: packExplorationId(miracles.id), completedActivities: ["lazarus-come-forth"] }]);
   await expect(links).toHaveCount(next.length);
   await expect(links.first()).toHaveAttribute("href", `/study/puzzles?pack=${next[0].pack.id}&puzzle=${next[0].puzzle.id}`);
   await expect(keep).toHaveAttribute("href", `/study/puzzles?pack=${next[0].pack.id}&puzzle=${next[0].puzzle.id}`);
-  await expect(row.locator('a[href$="puzzle=lazarus"]')).toHaveCount(0);
+  await expect(row.locator('a[href$="puzzle=lazarus-come-forth"]')).toHaveCount(0);
 
   // Keep playing opens the puzzle on its pack's page.
   await keep.click();

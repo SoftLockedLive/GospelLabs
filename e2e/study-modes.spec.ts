@@ -4,14 +4,17 @@
  * history; what's kept is which pack puzzles were solved, and a case file's progress survives a reload.
  */
 import { expect, test, type Page } from "@playwright/test";
-import type { VerseWordlePuzzle, WhoAmIPuzzle } from "@/domain/daily/schema";
+import type { VerseDetectivePuzzle, VerseWordlePuzzle } from "@/domain/daily/schema";
 import { PUZZLE_PACKS } from "@/lib/puzzle-packs";
 import { getCaseFile } from "@/lib/study-content";
 import { activitySection, answer, checkButton, expectNoScoring, expectStored, fitsTheEvidence, readStore } from "./study-helpers";
 
 const main = (page: Page) => page.getByRole("main");
 const miracles = PUZZLE_PACKS.find((pack) => pack.id === "miracles-of-jesus")!;
-const lazarus = miracles.puzzles.find((puzzle) => puzzle.id === "lazarus") as WhoAmIPuzzle;
+const lazarus = miracles.puzzles.find((puzzle) => puzzle.id === "lazarus-come-forth") as VerseDetectivePuzzle;
+const lazarusAnswer = lazarus.content.phrases.find((phrase) => phrase.id === lazarus.answer.phraseId)!;
+const lazarusDecoy = lazarus.content.phrases.find((phrase) => phrase.id !== lazarus.answer.phraseId)!;
+const phraseButton = (page: Page, text: string) => main(page).getByRole("button", { name: new RegExp(`^${text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`) });
 const cheer = miracles.puzzles.find((puzzle) => puzzle.id === "matthew-14-27") as VerseWordlePuzzle;
 
 test.beforeEach(async ({ page }) => {
@@ -42,15 +45,14 @@ test("a pack puzzle plays like the daily one, is marked solved, and never touche
   await expect(list.getByRole("link")).toHaveCount(miracles.puzzles.length);
 
   await list.getByRole("link", { name: new RegExp(lazarus.title) }).click();
-  await expect(page.getByRole("heading", { level: 1, name: "Who am I?" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Verse detective" })).toBeVisible();
   await expect(main(page)).toContainText(`Miracles of Jesus · 2 of ${miracles.puzzles.length}`);
-  const options = main(page).getByRole("region", { name: "Your answer" });
-  await options.getByRole("button", { name: "Nicodemus", exact: true }).click();
-  await expect(main(page).getByRole("listitem", { name: "Clue 2" })).toBeVisible();
-  await options.getByRole("button", { name: "Lazarus", exact: true }).click();
+  await phraseButton(page, lazarusDecoy.phrase).click();
+  await expect(main(page).getByText(/^Not this one\./)).toBeVisible();
+  await phraseButton(page, lazarusAnswer.phrase).click();
 
-  await expect(main(page).getByRole("heading", { level: 2, name: "Lazarus" })).toBeVisible();
-  await expect(main(page).getByText("Solved with 2 clues", { exact: true })).toBeVisible();
+  await expect(main(page).getByRole("heading", { level: 2, name: `“${lazarusAnswer.phrase}”` })).toBeVisible();
+  await expect(main(page).getByText("Found it in 2 taps", { exact: true })).toBeVisible();
   // No sharing and no streak for a pack puzzle.
   await expect(main(page).getByRole("button", { name: "Share" })).toHaveCount(0);
   await expect(main(page).locator("[data-daily-streak]")).toHaveCount(0);
@@ -58,20 +60,20 @@ test("a pack puzzle plays like the daily one, is marked solved, and never touche
   await expectStored<{ id: string; kind: string; completedActivities: string[]; dataVersion: number }>(
     page,
     "explorations",
-    (records) => records.some((record) => record.id === "puzzle-pack:miracles-of-jesus" && record.completedActivities.includes("lazarus") && record.dataVersion === 2),
+    (records) => records.some((record) => record.id === "puzzle-pack:miracles-of-jesus" && record.completedActivities.includes("lazarus-come-forth") && record.dataVersion === 2),
   );
   expect(await readStore(page, "dailyResults")).toEqual([]);
 
   // Save it as a Discovery Card, from a pack.
   await main(page).getByRole("button", { name: "Save as a Discovery Card" }).click();
   await expect(main(page)).toContainText("Saved as a Discovery Card.");
-  await expectStored<{ origin: { kind: string; contentId: string } }>(page, "discoveries", (cards) => cards.some((card) => card.origin.kind === "pack-puzzle" && card.origin.contentId === "lazarus"));
+  await expectStored<{ origin: { kind: string; contentId: string } }>(page, "discoveries", (cards) => cards.some((card) => card.origin.kind === "pack-puzzle" && card.origin.contentId === "lazarus-come-forth"));
 
   // On to the next one, and back in the pack it shows as solved.
   await main(page).getByRole("link", { name: "Next puzzle" }).click();
   await expect(page).toHaveURL(/puzzle=mark-10-52/);
   await page.goto("/study/puzzles?pack=miracles-of-jesus");
-  await expect(main(page).getByRole("list", { name: "Puzzles in this pack" }).getByRole("link", { name: /Lazarus.*Solved/ })).toBeVisible();
+  await expect(main(page).getByRole("list", { name: "Puzzles in this pack" }).getByRole("link", { name: new RegExp(`${lazarus.title}.*Solved`) })).toBeVisible();
   await page.goto("/study/puzzles");
   await expect(main(page).getByRole("link", { name: /^Miracles of Jesus/ })).toContainText("1 solved");
 });

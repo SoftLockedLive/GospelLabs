@@ -54,7 +54,7 @@ const PAGES = [
   "/study/personal",
   "/study/puzzles",
   "/study/puzzles?pack=miracles-of-jesus",
-  "/study/puzzles?puzzle=lazarus",
+  "/study/puzzles?puzzle=lazarus-come-forth",
   "/study/cases",
   "/study/cases/why-parables",
   "/christmas",
