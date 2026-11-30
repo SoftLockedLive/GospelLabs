@@ -51,11 +51,29 @@
   .notice { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--soft); padding: 8px 14px; border-radius: 6px; max-width: calc(100% - 32px); }
   .empty { color: var(--muted); padding: 24px 2px; }
   .lock { display: inline-flex; gap: 6px; align-items: center; }
+  .session { margin: -6px 0 12px; overflow-wrap: anywhere; }
+  /* Phones (hosted mode is used on one): bigger touch targets, no zoom on focus, rows stack. */
+  @media (max-width: 600px) {
+    main { padding: 12px; }
+    button, select, input[type=search] { min-height: 40px; font-size: 16px; }
+    textarea { font-size: 16px; }
+    .bar select, .bar input[type=search] { flex: 1 1 100%; }
+    .bar .views { display: flex; width: 100%; gap: 8px; }
+    .bar .views button { flex: 1 1 0; }
+    .head .title { flex-basis: 100%; }
+    .actions { flex-wrap: wrap; }
+    .actions a { padding: 8px 4px; }
+    .editor .tools { gap: 6px; }
+    .lock { flex: 1 1 100%; font-size: 14px; }
+    .lock input { width: 20px; height: 20px; }
+    .fields { padding: 4px 8px 8px; }
+  }
 </style>
 </head>
 <body>
 <main>
   <h1>Content editor</h1>
+  <p class="session meta" id="session" hidden></p>
   <div class="bar">
     <span class="views" role="group" aria-label="View">
       <button type="button" id="view-queue" aria-pressed="true">Review queue</button>
@@ -95,7 +113,14 @@ function errorBox(errors) {
 }
 
 async function api(path, body) {
-  const res = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
+  let res;
+  try {
+    res = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
+  } catch (error) {
+    // Hosted: an expired sign-in turns API calls into a redirect to the sign-in page, which fetch can't follow.
+    if (state.config?.hosted) throw new Error("Couldn't reach the editor. If your sign-in expired, reload the page to sign in again. Nothing was saved.");
+    throw error;
+  }
   const data = await res.json();
   if (!res.ok && !data.errors) throw new Error(data.error || `HTTP ${res.status}`);
   return data;
@@ -118,6 +143,10 @@ async function markReviewed(item, row) {
   }
   replaceItem(result.item);
   state.open.delete(key(item));
+  if (result.commit) {
+    state.config.lastCommit = result.commit;
+    showSession();
+  }
   notice(`Marked reviewed: ${item.title}`);
   render();
 }
@@ -266,7 +295,11 @@ async function openEditor(item, row) {
       }
       errors.replaceChildren();
       replaceItem(result.item);
-      notice(`Saved ${result.item.file}. Review it with git diff.`);
+      if (result.commit) {
+        state.config.lastCommit = result.commit;
+        showSession();
+        notice(`Saved and committed ${result.commit.hash}.`);
+      } else notice(`Saved ${result.item.file}. Review it with git diff.`);
       state.open.set(key(item), true);
       render();
     } catch (error) {
@@ -289,9 +322,19 @@ async function openEditor(item, row) {
   box.querySelector("textarea:not([readonly])")?.focus({ preventScroll: true });
 }
 
+/** Hosted mode: who is signed in, the branch saves go to, and the last commit. */
+function showSession() {
+  const { hosted, user, branch, lastCommit } = state.config;
+  if (!hosted) return;
+  const commit = lastCommit ? `last commit ${lastCommit.hash} “${lastCommit.subject}”` : "no commits yet";
+  $("session").textContent = `Signed in as ${user} · branch ${branch ?? "(detached)"} · ${commit}`;
+  $("session").hidden = false;
+}
+
 async function load() {
   try {
     state.config = await api("/api/config");
+    showSession();
     for (const type of state.config.types) $("type").append(el("option", { value: type.id, textContent: type.label }));
     for (const value of state.config.reviewStatuses) $("status").append(el("option", { value, textContent: STATUS_LABELS[value] || value }));
     state.items = await api("/api/items");
