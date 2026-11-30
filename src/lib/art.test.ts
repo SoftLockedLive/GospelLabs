@@ -1,0 +1,54 @@
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { ARTWORKS, ART_USES, artSrc, connectMomentArtFiles } from "./art";
+
+const publicFile = (url: string) => join(process.cwd(), "public", url);
+
+/** Width and height of a lossy or lossless WebP, read from its header. */
+function webpSize(file: string): { width: number; height: number } {
+  const bytes = readFileSync(file);
+  const chunk = bytes.toString("ascii", 12, 16);
+  if (chunk === "VP8 ") return { width: bytes.readUInt16LE(26) & 0x3fff, height: bytes.readUInt16LE(28) & 0x3fff };
+  if (chunk === "VP8L") {
+    const bits = bytes.readUInt32LE(21);
+    return { width: (bits & 0x3fff) + 1, height: ((bits >> 14) & 0x3fff) + 1 };
+  }
+  if (chunk === "VP8X") return { width: bytes.readUIntLE(24, 3) + 1, height: bytes.readUIntLE(27, 3) + 1 };
+  throw new Error(`${file}: not a WebP`);
+}
+
+describe("paintings", () => {
+  it("each come from a public-domain file page on Wikimedia Commons", () => {
+    for (const artwork of ARTWORKS) {
+      expect(artwork.source, artwork.slug).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+      expect(artwork.license, artwork.slug).toBe("Public domain");
+      expect(artwork.alt.length, artwork.slug).toBeGreaterThan(20);
+    }
+  });
+
+  it("each have a 600 and a 1200 px WebP, with height1200 matching the larger", () => {
+    for (const artwork of ARTWORKS) {
+      for (const width of [600, 1200] as const) {
+        const file = publicFile(artSrc(artwork, width));
+        expect(existsSync(file), file).toBe(true);
+        expect(webpSize(file).width, file).toBe(width);
+      }
+      expect(webpSize(publicFile(artSrc(artwork, 1200))).height, artwork.slug).toBe(artwork.height1200);
+    }
+  });
+
+  it("are each named by a use that exists", () => {
+    const slugs = new Set(ARTWORKS.map((artwork) => artwork.slug));
+    for (const [use, slug] of Object.entries(ART_USES)) expect(slugs.has(slug), use).toBe(true);
+  });
+
+  it("paired with Connect moments are all listed for offline caching", () => {
+    const files = new Set(connectMomentArtFiles());
+    const paired = new Set(Object.entries(ART_USES).filter(([use]) => use.startsWith("connect:")).map(([, slug]) => slug));
+    for (const artwork of ARTWORKS.filter((a) => paired.has(a.slug))) {
+      expect(files.has(artSrc(artwork, 600)), artwork.slug).toBe(true);
+      expect(files.has(artSrc(artwork, 1200)), artwork.slug).toBe(true);
+    }
+  });
+});

@@ -284,6 +284,318 @@
         "standard": "50% 62%"
       },
       "height1200": 1214
+    },
+    {
+      "slug": "tissot-jesus-wept",
+      "title": "Jesus Wept",
+      "artist": "James Tissot",
+      "year": "1886–94",
+      "institution": "Brooklyn Museum",
+      "source": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Jesus_Wept_(J%C3%A9sus_pleura)_-_James_Tissot.jpg",
+      "license": "Public domain",
+      "alt": "James Tissot’s painting of Jesus sitting in sorrow outside Bethany as Mary kneels nearby and mourners watch.",
+      "focus": {
+        "wide": "50% 50%",
+        "standard": "50% 50%"
+      },
+      "height1200": 900
+    },
+    {
+      "slug": "tissot-peter-walks-on-the-sea",
+      "title": "Saint Peter Walks on the Sea",
+      "artist": "James Tissot",
+      "year": "1886–94",
+      "institution": "Brooklyn Museum",
+      "source": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Saint_Peter_Walks_on_the_Sea_(Saint_Pierre_marche_sur_la_mer)_-_James_Tissot_-_overall.jpg",
+      "license": "Public domain",
+      "alt": "James Tissot’s painting of Jesus on the night sea reaching out His hand to Peter, who is sinking and reaching up to Him.",
+      "focus": {
+        "wide": "50% 32%",
+        "standard": "50% 29%"
+      },
+      "height1200": 2106
+    },
+    {
+      "slug": "tissot-feed-my-lambs",
+      "title": "Feed My Lambs",
+      "artist": "James Tissot",
+      "year": "1886–94",
+      "institution": "Brooklyn Museum",
+      "source": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Feed_My_Lambs_(Pais_mes_brebis)_-_James_Tissot.jpg",
+      "license": "Public domain",
+      "alt": "James Tissot’s painting of the risen Jesus walking beside Peter on the shore of the Sea of Galilee.",
+      "focus": {
+        "wide": "50% 23%",
+        "standard": "50% 16%"
+      },
+      "height1200": 1822
+    },
+    {
+      "slug": "tissot-apostles-rest",
+      "title": "Jesus Commands the Apostles to Rest",
+      "artist": "James Tissot",
+      "year": "1886–94",
+      "institution": "Brooklyn Museum",
+      "source": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Jesus_Commands_the_Apostles_to_Rest_(J%C3%A9sus_engage_les_ap%C3%B4tres_%C3%A0_se_reposer)_-_James_Tissot.jpg",
+      "license": "Public domain",
+      "alt": "James Tissot’s painting of Jesus standing watch among olive trees while His tired Apostles sleep on the grass.",
+      "focus": {
+        "wide": "50% 50%",
+        "standard": "0% 50%"
+      },
+      "height1200": 866
+    },
+    {
+      "slug": "tissot-two-blind-men-jericho",
+      "title": "The Two Blind Men at Jericho",
+      "artist": "James Tissot",
+      "year": "1886–96",
+      "institution": "Brooklyn Museum",
+      "source": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_The_Two_Blind_Men_at_Jericho_(Les_deux_aveugles_%C3%A0_Jericho)_-_James_Tissot.jpg",
+      "license": "Public domain",
+      "alt": "James Tissot’s painting of two blind men lifting their hands toward Jesus as a crowd gathers outside Jericho.",
+      "focus": {
+        "wide": "50% 25%",
+        "standard": "50% 0%"
+      },
+      "height1200": 1001
+    },
+    {
+      "slug": "tissot-heals-the-lame",
+      "title": "He Heals the Lame",
+      "artist": "James Tissot",
+      "year": "1886–94",
+      "institution": "Brooklyn Museum",
+      "source": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_He_Heals_the_Lame_(Il_gu%C3%A9rit_les_boiteux)_-_James_Tissot.jpg",
+      "license": "Public domain",
+      "alt": "James Tissot’s painting of Jesus bending to help a lame man on crutches, among a crowd of the sick.",
+      "focus": {
+        "wide": "50% 17%",
+        "standard": "50% 50%"
+      },
+      "height1200": 893
+    },
+    {
+      "slug": "tissot-our-lord",
+      "title": "Our Lord Jesus Christ",
+      "artist": "James Tissot",
+      "year": "1886–94",
+      "institution": "Brooklyn Museum",
+      "source": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Our_Lord_Jesus_Christ_(Notre-Seigneur_J%C3%A9sus-Christ)_-_James_Tissot.jpg",
+      "license": "Public domain",
+      "alt": "James Tissot’s portrait of Jesus standing in a white robe, His hand on His heart.",
+      "focus": {
+        "wide": "50% 11%",
+        "standard": "50% 4%"
+      },
+      "height1200": 2063
+    },
+    {
+      "slug": "tissot-teaches-by-the-sea",
+      "title": "Jesus Teaches the People by the Sea",
+      "artist": "James Tissot",
+      "year": "1886–94",
+      "institution": "Brooklyn Museum",
+      "source": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Jesus_Teaches_the_People_by_the_Sea_(J%C3%A9sus_enseigne_le_peuple_pr%C3%A8s_de_la_mer)_-_James_Tissot_-_overall.jpg",
+      "license": "Public domain",
+      "alt": "James Tissot’s painting of Jesus seated on a rock by the Sea of Galilee, teaching a crowd gathered around Him.",
+      "focus": {
+        "wide": "50% 3%",
+        "standard": "100% 50%"
+      },
+      "height1200": 855
+    },
+    {
+      "slug": "tissot-baptism",
+      "title": "The Baptism of Christ",
+      "artist": "James Tissot",
+      "year": "1886–96",
+      "institution": "Brooklyn Museum",
+      "source": "https://commons.wikimedia.org/wiki/File:Baptism_of_Jesus_by_Tissot.jpg",
+      "license": "Public domain",
+      "alt": "James Tissot’s painting of Jesus standing in the river Jordan as John the Baptist raises his hand above Him.",
+      "focus": {
+        "wide": "50% 31%",
+        "standard": "50% 27%"
+      },
+      "height1200": 1908
+    },
+    {
+      "slug": "tissot-lepers-capernaum",
+      "title": "Healing of the Lepers at Capernaum",
+      "artist": "James Tissot",
+      "year": "1886–94",
+      "institution": "Brooklyn Museum",
+      "source": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Healing_of_the_Lepers_at_Capernaum_(Gu%C3%A9rison_des_l%C3%A9preux_%C3%A0_Capernaum)_-_James_Tissot_-_overall.jpg",
+      "license": "Public domain",
+      "alt": "James Tissot’s painting of a leper kneeling in a village street with arms raised toward Jesus.",
+      "focus": {
+        "wide": "50% 43%",
+        "standard": "50% 41%"
+      },
+      "height1200": 2164
+    },
+    {
+      "slug": "tissot-zacchaeus",
+      "title": "Zacchaeus in the Sycamore Awaiting the Passage of Jesus",
+      "artist": "James Tissot",
+      "year": "1886–94",
+      "institution": "Brooklyn Museum",
+      "source": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Zacchaeus_in_the_Sycamore_Awaiting_the_Passage_of_Jesus_(Zach%C3%A9e_sur_le_sycomore_attendant_le_passage_de_J%C3%A9sus)_-_James_Tissot.jpg",
+      "license": "Public domain",
+      "alt": "James Tissot’s painting of Zacchaeus climbing a sycamore tree to see Jesus as He walks by with the crowd.",
+      "focus": {
+        "wide": "50% 50%",
+        "standard": "0% 50%"
+      },
+      "height1200": 857
+    },
+    {
+      "slug": "tissot-good-samaritan",
+      "title": "The Good Samaritan",
+      "artist": "James Tissot",
+      "year": "1886–96",
+      "institution": "Brooklyn Museum",
+      "source": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_The_Good_Samaritan_(Le_bon_samaritain)_-_James_Tissot.jpg",
+      "license": "Public domain",
+      "alt": "James Tissot’s painting of the Good Samaritan tending a wounded traveler beside a rocky road.",
+      "focus": {
+        "wide": "50% 68%",
+        "standard": "50% 71%"
+      },
+      "height1200": 2053
+    },
+    {
+      "slug": "tissot-nicodemus",
+      "title": "Interview between Jesus and Nicodemus",
+      "artist": "James Tissot",
+      "year": "1886–94",
+      "institution": "Brooklyn Museum",
+      "source": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Interview_between_Jesus_and_Nicodemus_(Entretien_de_J%C3%A9sus_et_de_Nicod%C3%A8me)_-_James_Tissot.jpg",
+      "license": "Public domain",
+      "alt": "James Tissot’s painting of Jesus and Nicodemus talking together by lamplight at night.",
+      "focus": {
+        "wide": "50% 29%",
+        "standard": "50% 22%"
+      },
+      "height1200": 1580
+    },
+    {
+      "slug": "tissot-stilling-the-tempest",
+      "title": "Jesus Stilling the Tempest",
+      "artist": "James Tissot",
+      "year": "1886–94",
+      "institution": "Brooklyn Museum",
+      "source": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Jesus_Stilling_the_Tempest_(J%C3%A9sus_calmant_la_temp%C3%AAte)_-_James_Tissot_-_overall.jpg",
+      "license": "Public domain",
+      "alt": "James Tissot’s painting of Jesus standing in a storm-tossed boat, stretching out His hand to calm the sea.",
+      "focus": {
+        "wide": "50% 22%",
+        "standard": "50% 50%"
+      },
+      "height1200": 822
+    },
+    {
+      "slug": "tissot-discourses-disciples",
+      "title": "Jesus Discourses with His Disciples",
+      "artist": "James Tissot",
+      "year": "1886–94",
+      "institution": "Brooklyn Museum",
+      "source": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Jesus_Discourses_with_His_Disciples_(J%C3%A9sus_s%27entretient_avec_ses_disciples)_-_James_Tissot.jpg",
+      "license": "Public domain",
+      "alt": "James Tissot’s painting of Jesus walking and talking with His disciples along a hillside road.",
+      "focus": {
+        "wide": "50% 100%",
+        "standard": "0% 50%"
+      },
+      "height1200": 685
+    },
+    {
+      "slug": "bloch-christ-and-child",
+      "title": "Christ and Child",
+      "artist": "Carl Bloch",
+      "year": "1873",
+      "institution": "Sankt Nikolai Kirke, Holbæk",
+      "source": "https://commons.wikimedia.org/wiki/File:Carl_Bloch_-_Christ_and_Child.jpg",
+      "license": "Public domain",
+      "alt": "Carl Bloch’s painting of Jesus resting His hand gently on the head of a small child beside Him.",
+      "focus": {
+        "wide": "50% 30%",
+        "standard": "50% 30%"
+      },
+      "height1200": 2056
+    },
+    {
+      "slug": "bloch-little-children",
+      "title": "Let the Little Children Come unto Me",
+      "artist": "Carl Bloch",
+      "institution": "Frederiksborg Castle",
+      "source": "https://commons.wikimedia.org/wiki/File:Let_the_Little_Children_Come_unto_Jesus.jpg",
+      "license": "Public domain",
+      "alt": "Carl Bloch’s painting of Jesus seated with His arm around a little boy as children and mothers gather close.",
+      "focus": {
+        "wide": "50% 69%",
+        "standard": "50% 79%"
+      },
+      "height1200": 1386
+    },
+    {
+      "slug": "plockhorst-good-shepherd",
+      "title": "The Good Shepherd",
+      "artist": "Bernhard Plockhorst",
+      "source": "https://commons.wikimedia.org/wiki/File:Bernhard_Plockhorst_-_Good_Shephard.jpg",
+      "license": "Public domain",
+      "alt": "Bernhard Plockhorst’s painting of Jesus carrying a lamb in His arms as His flock follows Him.",
+      "focus": {
+        "wide": "50% 18%",
+        "standard": "50% 9%"
+      },
+      "height1200": 1765
+    },
+    {
+      "slug": "hunt-light-of-the-world",
+      "title": "The Light of the World",
+      "artist": "William Holman Hunt",
+      "year": "1851–52",
+      "institution": "Keble College, Oxford",
+      "source": "https://commons.wikimedia.org/wiki/File:Hunt-light-of-the-world.jpeg",
+      "license": "Public domain",
+      "alt": "William Holman Hunt’s painting of Jesus holding a lantern and knocking at an overgrown door.",
+      "focus": {
+        "wide": "50% 25%",
+        "standard": "50% 21%"
+      },
+      "height1200": 2381
+    },
+    {
+      "slug": "tissot-disbelief-of-thomas",
+      "title": "The Disbelief of Saint Thomas",
+      "artist": "James Tissot",
+      "year": "1886–94",
+      "institution": "Brooklyn Museum",
+      "source": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_The_Disbelief_of_Saint_Thomas_(Incredulit%C3%A9_de_Saint_Thomas)_-_James_Tissot.jpg",
+      "license": "Public domain",
+      "alt": "James Tissot’s painting of the risen Jesus letting Thomas, kneeling before Him, touch the wound in His side as the disciples look on.",
+      "focus": {
+        "wide": "50% 22%",
+        "standard": "50% 15%"
+      },
+      "height1200": 1767
+    },
+    {
+      "slug": "bloch-consolator",
+      "title": "Consolator",
+      "artist": "Carl Bloch",
+      "year": "by 1890",
+      "institution": "Frederiksborg Castle",
+      "source": "https://commons.wikimedia.org/wiki/File:Carl_Heinrich_Bloch_-_Consolator.jpg",
+      "license": "Public domain",
+      "alt": "Carl Bloch’s painting of Jesus with His arms open wide as weary and sorrowing people press close to Him.",
+      "focus": {
+        "wide": "50% 3%",
+        "standard": "50% 0%"
+      },
+      "height1200": 1680
     }
   ],
   "uses": {
@@ -313,6 +625,27 @@
     "connect:on-the-morrow-come-i": "correggio-holy-night",
     "connect:good-tidings": "flinck-angels-shepherds",
     "connect:let-us-now-go": "honthorst-adoration-shepherds",
-    "connect:worshipped-him": "david-adoration-kings"
+    "connect:worshipped-him": "david-adoration-kings",
+    "connect:jesus-wept": "tissot-jesus-wept",
+    "connect:lord-save-me": "tissot-peter-walks-on-the-sea",
+    "connect:lovest-thou-me": "tissot-feed-my-lambs",
+    "connect:rest-unto-your-souls": "tissot-apostles-rest",
+    "connect:what-will-ye": "tissot-two-blind-men-jericho",
+    "connect:a-high-priest-who-understands": "tissot-heals-the-lame",
+    "connect:thy-will-be-done": "tissot-our-lord",
+    "connect:we-talk-of-christ": "tissot-teaches-by-the-sea",
+    "connect:my-beloved-son": "tissot-baptism",
+    "connect:be-thou-clean": "tissot-lepers-capernaum",
+    "connect:to-seek-and-to-save": "tissot-zacchaeus",
+    "connect:go-and-do-thou-likewise": "tissot-good-samaritan",
+    "connect:god-so-loved-the-world": "tissot-nicodemus",
+    "connect:rock-of-our-redeemer": "tissot-stilling-the-tempest",
+    "connect:my-peace-i-give": "bloch-consolator",
+    "connect:as-little-children": "bloch-christ-and-child",
+    "connect:tarry-a-little-longer": "bloch-little-children",
+    "connect:come-unto-christ": "plockhorst-good-shepherd",
+    "connect:i-stand-at-the-door": "hunt-light-of-the-world",
+    "connect:abide-in-me": "tissot-discourses-disciples",
+    "connect:look-unto-me": "tissot-disbelief-of-thomas"
   }
 }

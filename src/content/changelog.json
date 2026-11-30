@@ -2,6 +2,15 @@
   "note": "What changed in each release, newest first, in plain words for learners. Drives the What's new card, the update notice, and Settings › About. Version numbers are MAJOR.MINOR.CONTENT.PATCH (docs/VERSIONING.md; three parts before 2.2.0.1); patches are listed only in Settings › About. The newest entry must match package.json (checked by tests).",
   "releases": [
     {
+      "version": "4.5.1.0",
+      "date": "2026-11-30",
+      "kind": "content",
+      "title": "New paintings",
+      "highlights": [
+        "New paintings: 21 scenes from the Savior’s life, most by James Tissot, now in Connect."
+      ]
+    },
+    {
       "version": "4.5.0.0",
       "date": "2026-11-30",
       "kind": "minor",
