@@ -17,7 +17,7 @@ export function SidebarNav() {
 /** The sidebar without an active item; also the Suspense fallback. */
 export function SidebarNavList({ pathname }: { pathname: string | null }) {
   const baseId = useId();
-  // One item is current across the whole sidebar: Investigate on /investigate, not Study as well.
+  // One item is current across the whole sidebar: Guided studies on /investigate, not Study as well.
   const active = pathname === null ? undefined : activeNavHref(NAV_GROUPS.flatMap((group) => group.items), pathname);
   return (
     <div className="flex flex-col gap-6">

@@ -98,7 +98,13 @@ test("a case file: mark each passage, put it together, build the conclusion, and
   const board = main(page).getByRole("region", { name: "The evidence" });
   const slips = board.getByRole("button");
   await expect(slips).toHaveCount(caseFile.evidence.length + 2);
-  await expect(board.getByRole("button", { name: /^Put it together/ })).toBeDisabled();
+  // A locked slip stays focusable and says why; tapping it does nothing.
+  const locked = board.getByRole("button", { name: /^Put it together/ });
+  await expect(locked).toBeDisabled();
+  await expect(locked).toHaveAttribute("aria-disabled", "true");
+  await expect(locked).toContainText("Mark every passage first");
+  await locked.click({ force: true });
+  await expect(page.getByRole("heading", { level: 1, name: caseFile.question })).toBeVisible();
 
   // The first passage: the verses open above its statements.
   await slips.first().click();
@@ -116,6 +122,17 @@ test("a case file: mark each passage, put it together, build the conclusion, and
   );
   await page.reload();
   await expect(board.getByRole("button", { name: new RegExp(`^Evidence 1.*Marked`) })).toBeVisible();
+
+  // A skipped passage shows as skipped, and stays skipped when reopened and tried again, until it's finished.
+  await board.getByRole("button", { name: /^Evidence 2/ }).click();
+  await main(page).getByRole("button", { name: /^Skip this step/ }).click();
+  await main(page).getByRole("button", { name: "Back to the case board" }).click();
+  await expect(board.getByRole("button", { name: /^Evidence 2.*Skipped/ })).toBeVisible();
+  await board.getByRole("button", { name: /^Evidence 2/ }).click();
+  await main(page).getByRole("radio").first().check();
+  await page.waitForTimeout(1200);
+  await main(page).getByRole("button", { name: /^Case board/ }).click();
+  await expect(board.getByRole("button", { name: /^Evidence 2.*Skipped/ })).toBeVisible();
 
   // The rest of the passages, then Put it together and the conclusion.
   for (const [index, item] of caseFile.evidence.entries()) {
@@ -143,9 +160,31 @@ test("a case file: mark each passage, put it together, build the conclusion, and
   await expect(main(page)).toContainText("Saved as a Discovery Card.");
   await expectNoScoring(page);
   const [card] = (await readStore<{ id: string; origin: { kind: string; contentId: string }; dataVersion: number }>(page, "discoveries")).filter((item) => item.origin.kind === "case-file");
-  expect(card).toMatchObject({ origin: { contentId: caseFile.id }, dataVersion: 2 });
+  expect(card).toMatchObject({ origin: { contentId: caseFile.id }, dataVersion: 3 });
+  // A finished case without its card (here, deleted behind the app's back) gets it back on the board.
+  await page.evaluate(
+    (id) =>
+      new Promise<void>((resolve, reject) => {
+        const request = indexedDB.open("gospel-labs");
+        request.onsuccess = () => {
+          const tx = request.result.transaction("discoveries", "readwrite");
+          tx.objectStore("discoveries").delete(id);
+          tx.oncomplete = () => {
+            request.result.close();
+            resolve();
+          };
+          tx.onerror = () => reject(tx.error);
+        };
+        request.onerror = () => reject(request.error);
+      }),
+    card.id,
+  );
+  await page.reload();
+  await expect(main(page)).toContainText("Saved as a Discovery Card.");
+  await expectStored<{ origin: { kind: string } }>(page, "discoveries", (cards) => cards.filter((item) => item.origin.kind === "case-file").length === 1);
+  await page.reload();
   await main(page).getByRole("link", { name: "Open in Notebook" }).click();
-  await expect(page).toHaveURL(`/notebook?card=${card.id}`);
+  await expect(page).toHaveURL(/\/notebook\?card=/);
   await expect(main(page)).toContainText(caseFile.title);
   await expect(main(page).getByRole("link", { name: "Open the case file" })).toHaveAttribute("href", `/study/cases/${caseFile.id}`);
 });

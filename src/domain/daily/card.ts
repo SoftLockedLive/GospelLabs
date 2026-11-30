@@ -6,7 +6,7 @@
  */
 import { snapshotSource } from "../study/cards/common";
 import type { Source } from "../study/content-schema";
-import { DISCOVERY_DATA_VERSION, type DiscoveryCard } from "../study/user-data";
+import { discoveryDataVersion, type DiscoveryCard } from "../study/user-data";
 import type { Puzzle } from "./schema";
 import { answerOption } from "./who-am-i";
 
@@ -31,8 +31,8 @@ export function puzzleDiscoveryCard({ puzzle, origin, id, now }: { puzzle: Puzzl
   const at = now.toISOString();
   return {
     id,
-    // Stamped 2 so versions before 4.0 (4.4 for packs), which don't know the origin, keep it as stored (see user-data.ts).
-    dataVersion: DISCOVERY_DATA_VERSION,
+    // Daily cards are stamped 2 and pack cards 3, so versions that don't know the origin keep them as stored (see user-data.ts).
+    dataVersion: discoveryDataVersion({ origin: { kind: origin } }),
     createdAt: at,
     updatedAt: at,
     origin: { kind: origin, contentId: puzzle.id },

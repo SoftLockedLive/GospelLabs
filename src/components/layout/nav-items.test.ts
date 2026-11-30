@@ -48,6 +48,9 @@ describe("navigation", () => {
     expect(activeNavHref(sidebarItems, "/investigate/one-by-one")).toBe(INVESTIGATE_ITEM.href);
     expect(activeNavHref(sidebarItems, "/study")).toBe(STUDY_ITEM.href);
     expect(activeNavHref(sidebarItems, "/study/personal")).toBe(STUDY_ITEM.href);
+    expect(activeNavHref(sidebarItems, "/study/puzzles")).toBe("/study/puzzles");
+    expect(activeNavHref(sidebarItems, "/study/cases/why-parables")).toBe("/study/cases");
+    expect(activeNavHref(TAB_ITEMS, "/study/cases/why-parables")).toBe(STUDY_ITEM.href);
     // My research's retired pages count as Study.
     expect(activeNavHref(sidebarItems, "/library")).toBe(STUDY_ITEM.href);
     expect(activeNavHref(sidebarItems, "/daily")).toBe("/");
@@ -55,7 +58,8 @@ describe("navigation", () => {
 
   it("starts the sidebar with the four tabs, then the study modes", () => {
     expect(NAV_GROUPS[0].items).toEqual(TAB_ITEMS);
-    expect(NAV_GROUPS[1].items.map((item) => item.href)).toEqual(["/investigate", "/explore", "/questions", "/map", "/character"]);
+    expect(NAV_GROUPS[1].items.map((item) => item.href)).toEqual(["/study/puzzles", "/investigate", "/study/cases", "/explore", "/questions", "/map", "/character"]);
+    expect(NAV_GROUPS[1].items.slice(0, 3).map((item) => item.label)).toEqual(["Puzzles", "Guided studies", "Case files"]);
   });
 
   it("lists every destination once, with Settings outside the sidebar groups, and no My research (retired in 4.2)", () => {

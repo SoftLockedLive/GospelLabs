@@ -43,11 +43,15 @@ export const isFromNewerStudyVersion = (record: { dataVersion?: number }, curren
  * exported exactly as stored, and never overwritten. Every other card is still stamped 1, so older
  * versions go on reading and editing it. This version reads cards up to 2.
  */
-export const DISCOVERY_DATA_VERSION = 2;
-/** Origins older versions don't know, so their cards are stamped 2: "daily" (4.0), "pack-puzzle" and "case-file" (4.4). */
-const NEWER_ORIGINS: readonly string[] = ["daily", "pack-puzzle", "case-file"];
-export const discoveryDataVersion = (card: { origin?: { kind?: string } }) =>
-  NEWER_ORIGINS.includes(card.origin?.kind ?? "") ? DISCOVERY_DATA_VERSION : STUDY_DATA_VERSION;
+export const DAILY_CARD_DATA_VERSION = 2;
+/**
+ * Cards from a puzzle pack or a case file (4.4) are stamped 3. Versions 4.0–4.3 read cards up to 2, so a card
+ * stamped 2 that they can't read would look damaged to them, and they'd leave it out of their exports. Stamped 3,
+ * they treat it as saved by a newer version, as versions before 4.0 do with daily cards. This version reads cards up to 3.
+ */
+export const DISCOVERY_DATA_VERSION = 3;
+const ORIGIN_DATA_VERSIONS: Readonly<Record<string, number>> = { daily: DAILY_CARD_DATA_VERSION, "pack-puzzle": 3, "case-file": 3 };
+export const discoveryDataVersion = (card: { origin?: { kind?: string } }) => ORIGIN_DATA_VERSIONS[card.origin?.kind ?? ""] ?? STUDY_DATA_VERSION;
 
 const idSchema = z.string().min(1);
 const timestampSchema = z.iso.datetime();

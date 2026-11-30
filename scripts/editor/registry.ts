@@ -59,7 +59,7 @@ export const CONTENT_TYPES: readonly ContentType[] = [
     hasSources: true,
   },
   {
-    // 4.4: one pack per file; each puzzle in it has its own reviewStatus, set field by field.
+    // 4.4: one pack per file. Each puzzle has its own reviewStatus (a status field); Mark reviewed on the pack sets them all.
     id: "puzzle-packs",
     label: "Puzzle packs",
     dir: "src/content/puzzle-packs",

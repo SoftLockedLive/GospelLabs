@@ -83,12 +83,12 @@ describe("progress on the board", () => {
 });
 
 describe("the Discovery Card", () => {
-  it("keeps the question, the passages and the summary, stamped 2 for versions before 4.4", () => {
+  it("keeps the question, the passages and the summary, stamped 3 so versions 4.0–4.3 keep it as stored", () => {
     const sources = caseFile.evidence.map((item) => STUDY_CONTENT.sources.get(item.sourceId)!);
     const card = caseDiscoveryCard({ caseFile, sources, labelFor: (ref) => `Label ${ref}`, demonstrated: true, id: "card-1", now: new Date("2026-12-01T10:00:00Z") });
     expect(discoveryCardSchema.safeParse(card).success).toBe(true);
     expect(card).toMatchObject({
-      dataVersion: 2,
+      dataVersion: 3,
       origin: { kind: "case-file", contentId: caseFile.id },
       title: caseFile.title,
       question: caseFile.question,
@@ -96,7 +96,7 @@ describe("the Discovery Card", () => {
     });
     expect(card.sources.map((source) => source.id)).toEqual(caseFile.evidence.map((item) => item.sourceId));
     expect(card.concepts.every((concept) => concept.demonstrated)).toBe(true);
-    expect(discoveryDataVersion(card)).toBe(2);
+    expect(discoveryDataVersion(card)).toBe(3);
     expect(findCaseCard([card], caseFile.id)).toBe(card);
     expect(findCaseCard([card], "other")).toBeUndefined();
   });

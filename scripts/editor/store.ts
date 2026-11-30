@@ -202,6 +202,8 @@ async function crossCheckIssues(root: string, type: ContentType, override?: { fi
   };
   const daily = checkDailyContent(await read("src/content/daily/puzzles.json"), await read("src/content/daily/schedule.json"), context);
   if (type.crossCheck === "daily") return daily.issues;
+  // Packs are checked against the daily puzzles' answers; with those unreadable, report why instead of passing.
+  if (!daily.content) return daily.issues;
   // Puzzle packs (4.4): the build's checks (src/lib/puzzle-packs.ts), against the daily puzzles as they are on disk.
   return checkPuzzlePacks(await group("src/content/puzzle-packs"), daily.content?.puzzles ?? [], context).issues;
 }
@@ -255,6 +257,17 @@ async function saveNow(root: string, request: SaveRequest, verifier: Verifier): 
   const errors: string[] = [];
   const candidate = structuredClone(item);
   const changes = request.changes.filter((change) => getAt(item, change.path) !== change.value);
+  // A puzzle pack's review status covers its puzzles: Mark reviewed on the pack sets each puzzle too,
+  // unless the request sets that puzzle itself.
+  const packStatus = request.changes.find((change) => change.path.length === 1 && change.path[0] === "reviewStatus");
+  const puzzles = (item as { puzzles?: unknown }).puzzles;
+  if (packStatus && Array.isArray(puzzles)) {
+    puzzles.forEach((puzzle, index) => {
+      const path = ["puzzles", index, "reviewStatus"];
+      const own = request.changes.some((change) => change.path.join(".") === path.join("."));
+      if (!own && (puzzle as { reviewStatus?: unknown }).reviewStatus !== packStatus.value) changes.push({ path, value: packStatus.value });
+    });
+  }
   let scriptureChanged = false;
   for (const change of changes) {
     const current = getAt(item, change.path);

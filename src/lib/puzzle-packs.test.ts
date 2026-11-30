@@ -1,5 +1,6 @@
 /** Every shipped puzzle pack against the build's rules, plus the checks that keep packs apart from the daily puzzle. */
 import { describe, expect, it } from "vitest";
+import { REVIEW_STATUSES } from "@/domain/review-status";
 import { PUZZLE_PACK_FILES } from "@/content/puzzle-packs";
 import { answerKeys, checkPuzzlePacks, findPackPuzzle, solvedInPack, withSolvedPuzzle } from "@/domain/daily/packs";
 import { DAILY_CONTENT } from "./daily-content";
@@ -11,11 +12,11 @@ describe("shipped puzzle packs", () => {
     expect(puzzlePackIssues(PUZZLE_PACK_FILES).issues).toEqual([]);
   });
 
-  it("are three packs of five puzzles, each an AI draft until the owner reviews it", () => {
+  it("are three packs of five puzzles, each with a review status", () => {
     expect(PUZZLE_PACKS.map((pack) => pack.puzzles.length)).toEqual([5, 5, 5]);
     for (const pack of PUZZLE_PACKS) {
-      expect(pack.reviewStatus).toBe("ai-draft");
-      for (const puzzle of pack.puzzles) expect(puzzle.reviewStatus).toBe("ai-draft");
+      expect(REVIEW_STATUSES).toContain(pack.reviewStatus);
+      for (const puzzle of pack.puzzles) expect(REVIEW_STATUSES).toContain(puzzle.reviewStatus);
     }
   });
 

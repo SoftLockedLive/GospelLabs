@@ -340,6 +340,23 @@ describe("puzzle packs (4.4)", () => {
     expect(changedLines(before, await read(FILE))).toHaveLength(1);
   });
 
+  it("Mark reviewed on a pack marks every puzzle in it; one puzzle can be marked on its own", async () => {
+    const item = (await getItem(root, "puzzle-packs", "miracles-of-jesus"))!;
+    const one = item.fields.find((field) => field.path.join(".") === "puzzles.2.reviewStatus")!;
+    expect(one.kind).toBe("status");
+    const single = await saveItem(root, { type: "puzzle-packs", id: "miracles-of-jesus", hash: item.hash, changes: [{ path: one.path, value: "ceo-reviewed" }] }, offlineVerifier());
+    expect(single).toMatchObject({ ok: true, written: true });
+    let data = JSON.parse(await read(FILE));
+    expect(data.reviewStatus).toBe("ai-draft");
+    expect(data.puzzles.map((p: { reviewStatus: string }) => p.reviewStatus)).toEqual(["ai-draft", "ai-draft", "ceo-reviewed", "ai-draft", "ai-draft"]);
+
+    const again = (await getItem(root, "puzzle-packs", "miracles-of-jesus"))!;
+    expect(await saveItem(root, { type: "puzzle-packs", id: "miracles-of-jesus", hash: again.hash, changes: [{ path: ["reviewStatus"], value: "ceo-reviewed" }] }, offlineVerifier())).toMatchObject({ ok: true, written: true });
+    data = JSON.parse(await read(FILE));
+    expect(data.reviewStatus).toBe("ceo-reviewed");
+    expect(data.puzzles.every((p: { reviewStatus: string }) => p.reviewStatus === "ceo-reviewed")).toBe(true);
+  });
+
   it("refuse an edit that makes a clue name the answer", async () => {
     const item = (await getItem(root, "puzzle-packs", "miracles-of-jesus"))!;
     const lead = item.fields.find((field) => field.path.join(".") === "puzzles.1.content.clues.0.lead")!;

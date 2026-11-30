@@ -205,7 +205,7 @@ Until a learner chooses, the theme follows the device ("Follow my device"). Nobo
 - **Phones and tablets:** there is no top bar. Each page starts with its own title, and Home starts with the wordmark. The tab bar holds Home, Connect, Study, and Notebook (4.1); there is no More menu and no puzzle tab (today's puzzle is the top card on Home). Home, Connect, Study, and Notebook show a Settings icon (named "Settings") in their top right corner.
 - **Study step:** `useFocusMode` hides the tab bar, and a slim sticky bar holds "‹ Overview" and the level ("Easy"). On phones, Check and the hint sit in a bar along the bottom edge.
 - **Reading is the puzzle:** a step opens on its question. The activity's own passage sits open right under it, capped at about two fifths of the screen and, on phones and tablets, pinned below the study bar, so the answer controls stay in view; the introduction and the step's other sources are folded below the activity. A verse named in a hint or a wrong-answer note is a link that opens it, marked like a highlighter.
-- **Large screens** (from 64rem): a plain sidebar with the wordmark and the Settings icon beside it, the four main places, then the study modes (Investigate, Scripture Explorer, Question Bank, Discovery Map, Character of Christ).
+- **Large screens** (from 64rem): a plain sidebar with the wordmark and the Settings icon beside it, the four main places, then the ways to study (Puzzles, Guided studies, Case files, Scripture Explorer, Question Bank, Discovery Map, Character of Christ; 4.4).
 - **Settings:** a short list. Each row opens one page: Profile (the name Home greets you by), Study, Appearance, Backup and data, Privacy, Send feedback, About.
 
 ## Elevation & Depth

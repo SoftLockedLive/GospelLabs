@@ -8,7 +8,7 @@
 import { snapshotSource } from "./cards/common";
 import { caseFileActivities, type CaseFile, type Source } from "./content-schema";
 import { activityStates } from "./explorer";
-import { DISCOVERY_DATA_VERSION, explorationId, type DiscoveryCard, type Exploration } from "./user-data";
+import { discoveryDataVersion, explorationId, type DiscoveryCard, type Exploration } from "./user-data";
 import type { NodeRef } from "./vocabulary";
 
 export const caseExplorationId = (caseId: string) => explorationId("case-file", caseId);
@@ -76,13 +76,13 @@ interface CaseCardInput {
 /**
  * The Discovery Card a finished case file creates: the question, the evidence passages, Gospel Labs' summary
  * (labeled as suggested), and the concepts, marked as discovered only if the learner built the conclusion.
- * Stamped 2, like cards from a daily puzzle, because versions before 4.4 don't know the "case-file" origin.
+ * Stamped 3 (see discoveryDataVersion): versions 4.0–4.3 read cards up to 2 and don't know the "case-file" origin.
  */
 export function caseDiscoveryCard({ caseFile, sources, labelFor, demonstrated, id, now }: CaseCardInput): DiscoveryCard {
   const at = now.toISOString();
   return {
     id,
-    dataVersion: DISCOVERY_DATA_VERSION,
+    dataVersion: discoveryDataVersion({ origin: { kind: "case-file" } }),
     createdAt: at,
     updatedAt: at,
     origin: { kind: "case-file", contentId: caseFile.id, contentVersion: caseFile.contentVersion },

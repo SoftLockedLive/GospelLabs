@@ -174,7 +174,7 @@ export function countContents(contents: { investigations: readonly unknown[]; st
 export const RECORD_RULES: Record<DataKind, { schema: z.ZodType; dataVersion: number; merge?: MergeRule; stamp?: (record: never) => number }> = {
   investigations: { schema: investigationSchema, dataVersion: RECORD_DATA_VERSION },
   progress: { schema: studyProgressSchema, dataVersion: STUDY_DATA_VERSION },
-  // Cards from a daily puzzle are stamped 2 (see discoveryDataVersion); this version reads both.
+  // Cards from a daily puzzle are stamped 2, from a pack or case file 3 (see discoveryDataVersion); this version reads all.
   discoveries: { schema: discoveryCardSchema, dataVersion: DISCOVERY_DATA_VERSION, stamp: discoveryDataVersion as (record: never) => number },
   personalConnections: { schema: personalConnectionSchema, dataVersion: STUDY_DATA_VERSION },
   // Puzzle-pack and case-file explorations are stamped 2 (see explorationDataVersion); this version reads both.

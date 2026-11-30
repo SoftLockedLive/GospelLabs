@@ -2,10 +2,12 @@ import {
   BookOpen,
   BookOpenText,
   Compass,
+  FileSearch,
   GraduationCap,
   HandHeart,
   House,
   NotebookPen,
+  Puzzle,
   Settings,
   Sunrise,
   Waypoints,
@@ -32,9 +34,26 @@ export interface NavGroup {
 
 export const HOME_ITEM: NavItem = { href: "/", label: "Home", icon: House };
 
+/** Puzzles (4.4): puzzle packs and past daily puzzles. */
+export const PUZZLES_ITEM: NavItem = {
+  href: "/study/puzzles",
+  label: "Puzzles",
+  icon: Puzzle,
+  description: "Solve a puzzle by reading the verses",
+};
+
+/** Case files (4.4). */
+export const CASE_FILES_ITEM: NavItem = {
+  href: "/study/cases",
+  label: "Case files",
+  icon: FileSearch,
+  description: "Mark the evidence, then decide what it shows",
+};
+
+/** The guided investigations, called Guided studies since 4.4. */
 export const INVESTIGATE_ITEM: NavItem = {
   href: "/investigate",
-  label: "Investigate",
+  label: "Guided studies",
   icon: Compass,
   description: "Guided investigations of gospel questions",
 };
@@ -113,10 +132,11 @@ export const TAB_ITEMS: readonly NavItem[] = [
 
 export const STUDY_ITEM: NavItem = TAB_ITEMS[2];
 
-/** The sidebar's information architecture: the four main places, then the study modes. */
+/** The sidebar's information architecture: the four main places, then the ways to study. */
 export const NAV_GROUPS: readonly NavGroup[] = [
   { id: "main", label: "Gospel Labs", items: TAB_ITEMS },
-  { id: "study", label: "Ways to study", items: [INVESTIGATE_ITEM, EXPLORER_ITEM, QUESTION_BANK_ITEM, MAP_ITEM, CHARACTER_ITEM] },
+  // 4.4: the Study hub's modes first (Puzzles, Guided studies, Case files), then the tools.
+  { id: "study", label: "Ways to study", items: [PUZZLES_ITEM, INVESTIGATE_ITEM, CASE_FILES_ITEM, EXPLORER_ITEM, QUESTION_BANK_ITEM, MAP_ITEM, CHARACTER_ITEM] },
 ];
 
 /** Every destination with a place in the navigation (kept for code written against 1.x). My research was retired in 4.2. */
@@ -132,6 +152,9 @@ export function isNavItemActive(item: NavItem, pathname: string): boolean {
  * include it. In the sidebar, /investigate marks Investigate, not Study as well.
  */
 export function activeNavHref(items: readonly NavItem[], pathname: string): string | undefined {
-  const own = items.find((item) => isNavItemActive({ ...item, matches: undefined }, pathname));
+  // The most specific own page wins: /study/puzzles marks Puzzles, not Study (4.4).
+  const own = items
+    .filter((item) => isNavItemActive({ ...item, matches: undefined }, pathname))
+    .sort((a, b) => b.href.length - a.href.length)[0];
   return (own ?? items.find((item) => isNavItemActive(item, pathname)))?.href;
 }

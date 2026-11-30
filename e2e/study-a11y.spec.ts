@@ -220,9 +220,15 @@ test("the navigation works from the keyboard: four main places, and Settings beh
   const primary = page.getByRole("navigation", { name: "Primary" });
   const tabs = ["Home", isMobile ? "Connect" : "Connect with Christ", "Study", "Notebook"];
   for (const name of tabs) await expect(primary.getByRole("link", { name, exact: true })).toBeVisible();
-  // No More menu, and no puzzle tab: the puzzle is on Home.
+  // No More menu, and no puzzle tab: the puzzle is on Home. Large screens list Puzzles (4.4) under the ways to
+  // study, after the four main places, never as a main place of its own.
   await expect(primary.getByRole("button", { name: "More" })).toHaveCount(0);
-  await expect(primary.getByRole("link", { name: /puzzle/i })).toHaveCount(0);
+  const puzzleLinks = primary.getByRole("link", { name: /puzzle/i });
+  if (isMobile) await expect(puzzleLinks).toHaveCount(0);
+  else {
+    await expect(puzzleLinks).toHaveCount(1);
+    await expect(puzzleLinks).toHaveAttribute("href", "/study/puzzles");
+  }
 
   // Tab to Study, then follow it.
   const study = primary.getByRole("link", { name: "Study", exact: true });

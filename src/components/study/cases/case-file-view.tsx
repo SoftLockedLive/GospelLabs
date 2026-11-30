@@ -74,13 +74,22 @@ export function CaseFileView({ caseFile, conceptLabels, minutes }: CaseFileViewP
     if (open === null) boardRef.current?.focus({ preventScroll: true });
   }, [open]);
 
+  // A finished case always has its card: if it's missing (the save failed, the tab closed first, or the card was
+  // deleted), it's made again once the cards have loaded.
+  const making = useRef(false);
+  const missingCard = record.ready && progress.concluded && cards.status === "ready" && !card;
+
   if (!record.ready && !record.loadError) return <CaseFileLoading />;
 
   const change = (next: (current: Exploration, now: string) => Exploration, immediate = false) =>
     record.update((current, now) => next(current ?? newCaseExploration(caseFile.id, now), now), { immediate });
 
   function saveState(activity: Activity, state: ActivityState) {
-    change((current, now) => withActivityState(current, activity.id, { ...state, skipped: false } as StoredActivityState, now));
+    // A skipped passage stays skipped while it's tried again, until it's actually finished.
+    change((current, now) => {
+      const before = activityStates(current)[activity.id] as (StoredActivityState & { skipped?: boolean }) | undefined;
+      return withActivityState(current, activity.id, { ...state, skipped: state.completed ? false : !!before?.skipped } as StoredActivityState, now);
+    });
   }
 
   function finished(activity: Activity, result: ActivityResult) {
@@ -100,6 +109,8 @@ export function CaseFileView({ caseFile, conceptLabels, minutes }: CaseFileViewP
   }
 
   async function makeCard(builtByLearner: boolean) {
+    if (making.current) return;
+    making.current = true;
     try {
       await record.flush();
       const repository = getStudyRepository();
@@ -117,6 +128,8 @@ export function CaseFileView({ caseFile, conceptLabels, minutes }: CaseFileViewP
       );
     } catch (error) {
       setCardError(toStorageError(error).message);
+    } finally {
+      making.current = false;
     }
   }
 
@@ -213,6 +226,7 @@ export function CaseFileView({ caseFile, conceptLabels, minutes }: CaseFileViewP
         </header>
       </div>
 
+      {missingCard && <WhenMounted run={() => void makeCard(!states[caseFile.conclusion.id]?.revealed)} />}
       {progress.concluded ? (
         <CaseFound caseFile={caseFile} cardId={card?.id} cardError={cardError} />
       ) : (
@@ -264,6 +278,17 @@ export function CaseFileView({ caseFile, conceptLabels, minutes }: CaseFileViewP
   );
 }
 
+/** Runs `run` once, when it's first shown (making a finished case's missing card). */
+function WhenMounted({ run }: { run: () => void }) {
+  const ran = useRef(false);
+  useEffect(() => {
+    if (ran.current) return;
+    ran.current = true;
+    run();
+  }, [run]);
+  return null;
+}
+
 /** The piece after this one: the next unmarked passage, then Put it together, then the conclusion. */
 function nextPiece(caseFile: CaseFile, current: Piece, progress: ReturnType<typeof caseProgress>): Piece | null {
   if (current.kind === "conclusion") return null;
@@ -288,10 +313,11 @@ function Slip({ onOpen, kicker, title, status, lockedNote }: { onOpen: () => voi
   const locked = status === "locked";
   const Icon = locked ? Lock : status === "marked" || status === "shown" ? Check : status === "skipped" ? SkipForward : CircleDashed;
   return (
+    // aria-disabled, not disabled: a locked slip stays focusable, so keyboard and screen-reader users hear why.
     <button
       type="button"
-      onClick={onOpen}
-      disabled={locked}
+      onClick={() => !locked && onOpen()}
+      aria-disabled={locked || undefined}
       data-slip-status={status}
       className={cn(
         "group flex h-full min-h-24 w-full flex-col gap-1.5 rounded-xl border bg-surface p-4 text-left transition-colors",

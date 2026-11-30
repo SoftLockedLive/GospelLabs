@@ -577,7 +577,7 @@ describe("4.4 records: puzzle packs and case files", () => {
   const caseCard = () => ({ ...structuredClone(STUDY_FROM_2_0.discoveries[0]), id: "case-card", origin: { kind: "case-file", contentId: "why-parables", contentVersion: 1 } });
   const packCard = () => ({ ...structuredClone(STUDY_FROM_2_0.discoveries[0]), id: "pack-card", origin: { kind: "pack-puzzle", contentId: "lazarus" } });
 
-  it("are saved stamped 2; other explorations and cards keep their stamps", async () => {
+  it("are saved stamped 2 (explorations) and 3 (cards); other explorations and cards keep their stamps", async () => {
     const { db } = createTestRepository();
     const study = createStudyRepository(db);
     await study.explorations.put(pack);
@@ -588,8 +588,8 @@ describe("4.4 records: puzzle packs and case files", () => {
     expect((await db.explorations.get(pack.id))?.dataVersion).toBe(2);
     expect((await db.explorations.get(caseFile.id))?.dataVersion).toBe(2);
     expect((await db.explorations.get(STUDY_FROM_2_0.explorations[0].id))?.dataVersion).toBe(1);
-    expect((await db.discoveries.get("case-card"))?.dataVersion).toBe(2);
-    expect((await db.discoveries.get("pack-card"))?.dataVersion).toBe(2);
+    expect((await db.discoveries.get("case-card"))?.dataVersion).toBe(3);
+    expect((await db.discoveries.get("pack-card"))?.dataVersion).toBe(3);
     // A case file's activity states survive a read and a save (the loose schema keeps them).
     const read = (await study.explorations.get(caseFile.id))!;
     expect((read as { activityStates?: unknown }).activityStates).toEqual(caseFile.activityStates);
@@ -607,9 +607,33 @@ describe("4.4 records: puzzle packs and case files", () => {
     expect(explorationSchemaIn43.safeParse(storedPack).success).toBe(false);
     expect(discoveryCardSchemaIn43.safeParse(storedCard).success).toBe(false);
     expect(describeStored(storedPack, false, VERSION_IN_43.explorations)).toMatchObject({ readable: false, newer: true });
-    // A 4.3 discovery stamp of 2 is current there, so a 4.3 card store treats it as damaged-but-kept, never replaced.
+    // Cards are stamped 3, newer than the 2 that 4.0–4.3 read, so they aren't mistaken for damaged ones.
+    expect(describeStored(storedCard, false, VERSION_IN_43.discoveries)).toMatchObject({ readable: false, newer: true });
     const plan = planRecords([describeStored(storedPack, false, VERSION_IN_43.explorations)], [{ ...storedPack, updatedAt: "2030-01-01T00:00:00.000Z" }], "merge");
     expect(plan).toMatchObject({ toWrite: [], kept: 1 });
+  });
+
+  it("are kept by a 4.3-style export (readable or newer), so a Replace restore from it loses nothing", async () => {
+    const { db } = createTestRepository();
+    const study = createStudyRepository(db);
+    await study.explorations.put(pack);
+    await study.explorations.put(caseFile as never);
+    await study.discoveries.put(caseCard() as never);
+    await study.discoveries.put(packCard() as never);
+    await study.discoveries.put(structuredClone(STUDY_FROM_2_0.discoveries[0]) as never);
+    // What full-backup.ts's export does, with 4.3's schemas and current record formats.
+    const export43 = async (table: "explorations" | "discoveries", schema: z.ZodType, current: number) =>
+      (await db[table].toArray()).map((record) => describeStored(record, schema.safeParse(record).success, current)).filter((entry) => entry.readable || entry.newer).map((entry) => entry.record);
+    const explorations = await export43("explorations", explorationSchemaIn43, VERSION_IN_43.explorations);
+    const discoveries = await export43("discoveries", discoveryCardSchemaIn43, VERSION_IN_43.discoveries);
+    expect(explorations.map((record) => (record as { id: string }).id).sort()).toEqual(["case-file:why-parables", "puzzle-pack:miracles-of-jesus"]);
+    expect(discoveries.map((record) => (record as { id: string }).id).sort()).toEqual(["case-card", STUDY_FROM_2_0.discoveries[0].id, "pack-card"].sort());
+    // And 4.4 restores that export with every record intact.
+    const { repository } = createTestRepository();
+    await repository.importBackup({ investigations: [], study: { explorations, discoveries } }, "replace");
+    const back = (await repository.exportBackup(EXPORTED_AT)).backup.study;
+    expect(back.discoveries).toHaveLength(3);
+    expect(back.explorations).toHaveLength(2);
   });
 
   it("round-trip through a backup, and a 4.3 backup (format 5) still imports with none of them", async () => {

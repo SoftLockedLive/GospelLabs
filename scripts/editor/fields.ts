@@ -4,7 +4,7 @@
  *   - scripture: verse text and anything that must match it word for word (every field of a source,
  *     highlight chunks, key phrases, scriptural examples). Read-only until unlocked; a changed one is
  *     checked against the original before saving;
- *   - status: the item's top-level reviewStatus;
+ *   - status: the item's top-level reviewStatus, and each puzzle's in a puzzle pack (puzzles.N.reviewStatus);
  *   - fixed: ids, references, and choices from a list (kind, relation, verdict…). Not shown: changing one
  *     would break links between items, so they're edited in the file.
  */
@@ -57,6 +57,7 @@ const lastKey = (path: JsonPath): string | undefined => [...path].reverse().find
 
 export function classifyField(path: JsonPath, value: string): FieldKind {
   if (path.length === 1 && path[0] === "reviewStatus") return "status";
+  if (path.length === 3 && path[0] === "puzzles" && typeof path[1] === "number" && path[2] === "reviewStatus") return "status";
   const key = lastKey(path);
   // A source's id and kind are references; everything else in it is the verse text or what verifies it.
   if (path.includes("sources")) return key === "id" || key === "kind" ? "fixed" : "scripture";

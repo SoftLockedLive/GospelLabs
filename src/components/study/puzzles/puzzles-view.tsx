@@ -9,7 +9,7 @@
 import { Check, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { DailyHomeCard, type DailyHomeContent } from "@/components/daily/daily-home-card";
 import { PuzzleList } from "@/components/daily/history-view";
 import { ResultView, type ResultDetail } from "@/components/daily/result-view";
@@ -159,8 +159,19 @@ function PackPuzzle({ pack, puzzle, steps }: { pack: PuzzlePack; puzzle: Puzzle;
   const index = pack.puzzles.findIndex((item) => item.id === puzzle.id);
   const nextPuzzle = pack.puzzles[index + 1];
 
+  // A solve made before what's already solved has loaded waits here until it has, so it's never lost.
+  const pendingSolve = useRef(false);
+  const { ready, update } = record;
+  const markSolved = useCallback(
+    () => update((current, now) => withSolvedPuzzle(current, pack.id, puzzle.id, now), { immediate: true }),
+    [update, pack.id, puzzle.id],
+  );
+  useEffect(() => {
+    if (ready && pendingSolve.current && markSolved()) pendingSolve.current = false;
+  }, [ready, markSolved]);
+
   function finish(result: ResultDetail) {
-    if (result.outcome === "solved") record.update((current, now) => withSolvedPuzzle(current, pack.id, puzzle.id, now), { immediate: true });
+    if (result.outcome === "solved" && !markSolved()) pendingSolve.current = true;
     setDetail(result);
   }
 
