@@ -144,8 +144,8 @@ for (const theme of THEMES) {
     test.setTimeout(180_000);
     await prepare(page, theme.value);
     const inv = investigation("when-faithful-people-suffer");
-    const steps = pathSteps(inv, "deep");
-    await startInvestigation(page, inv.id, { difficulty: "medium", length: "deep" });
+    const steps = pathSteps(inv);
+    await startInvestigation(page, inv.id, { difficulty: "medium" });
 
     // A wrong answer with its feedback, and a hint.
     const activity = activityAt(steps[0], "medium") as CheckedActivity;
@@ -156,7 +156,7 @@ for (const theme of THEMES) {
     await expectNoViolations(page, `a step with feedback and a hint (${theme.name})`);
 
     // The study settings dialog.
-    await page.getByRole("button", { name: /change difficulty or session length/ }).click();
+    await page.getByRole("button", { name: /change difficulty/ }).click();
     await expectNoViolations(page, `the study settings dialog (${theme.name})`, page.getByRole("dialog", { name: "Study settings" }));
     await page.getByRole("dialog", { name: "Study settings" }).getByRole("button", { name: "Done" }).click();
 
@@ -277,7 +277,7 @@ test("keyboard focus is always visible on study controls", async ({ page }) => {
   await page.keyboard.press("Enter");
   // A control inside the first activity (a matching board).
   const inv = investigation("one-by-one");
-  const step = pathSteps(inv, "quick")[0];
+  const step = pathSteps(inv)[0];
   const section = activitySection(stepArticle(page, step), activityAt(step, "medium"));
   await expect(section).toBeVisible();
   const inActivity = () => section.evaluate((el) => el.contains(document.activeElement) && document.activeElement?.tagName === "BUTTON");

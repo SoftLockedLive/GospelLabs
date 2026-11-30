@@ -16,10 +16,10 @@ import { resolveActivity } from "@/domain/study/content-registry";
 import type { Activity, ActivityOf, CheckedActivity, Step, StudyInvestigation } from "@/domain/study/content-schema";
 import { ATTEMPTS_BEFORE_REVEAL } from "@/domain/study/engine/hints";
 import { mainPath } from "@/domain/study/engine/path";
-import { DIFFICULTY_LABELS, VERDICT_LABELS, VERDICTS, type Difficulty, type StudyLength } from "@/domain/study/vocabulary";
+import { DIFFICULTY_LABELS, VERDICT_LABELS, VERDICTS, type Difficulty } from "@/domain/study/vocabulary";
 import { getInvestigation } from "@/lib/study-content";
 
-export type { Difficulty, StudyLength };
+export type { Difficulty };
 
 /** The validated investigation, failing loudly if the content id is wrong. */
 export function investigation(id: string): StudyInvestigation {
@@ -30,8 +30,8 @@ export function investigation(id: string): StudyInvestigation {
 
 export const activityAt = (step: Step, difficulty: Difficulty) => resolveActivity(step, difficulty).activity;
 
-/** Main-path steps for a session length, in order. */
-export const pathSteps = (inv: StudyInvestigation, length: StudyLength) => mainPath(inv, length);
+/** Main-path steps, in order. */
+export const pathSteps = (inv: StudyInvestigation) => mainPath(inv);
 
 const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 /** Matches an accessible name that starts with `text` (marks such as "Look again" may follow it). */
@@ -71,24 +71,21 @@ export async function pick(radio: Locator) {
 
 // --- Starting -------------------------------------------------------------------------
 
-/** On an investigation's start screen: chooses difficulty and length. */
-export async function chooseStudySettings(scope: Page | Locator, settings: { difficulty?: Difficulty; length?: StudyLength }) {
+/** On an investigation's start screen: chooses the difficulty. */
+export async function chooseStudySettings(scope: Page | Locator, settings: { difficulty?: Difficulty }) {
   if (settings.difficulty) {
     await pick(scope.getByRole("group", { name: "Difficulty" }).getByRole("radio", { name: startsWith(DIFFICULTY_LABELS[settings.difficulty]) }));
-  }
-  if (settings.length) {
-    await pick(scope.getByRole("group", { name: "Session" }).getByRole("radio", { name: settings.length === "quick" ? /^Quick/ : /^Deep/ }));
   }
 }
 
 /** Opens an investigation and begins it with these settings; resolves once the first step is shown. */
-export async function startInvestigation(page: Page, id: string, settings: { difficulty: Difficulty; length: StudyLength }) {
+export async function startInvestigation(page: Page, id: string, settings: { difficulty: Difficulty }) {
   const inv = investigation(id);
   await page.goto(`/investigate/${id}`);
   await expect(page.getByRole("heading", { level: 1, name: inv.title })).toBeVisible();
   await chooseStudySettings(page, settings);
   await page.getByRole("region", { name: "How would you like to study?" }).getByRole("button", { name: "Begin", exact: true }).click();
-  await expect(stepArticle(page, pathSteps(inv, settings.length)[0])).toBeVisible();
+  await expect(stepArticle(page, pathSteps(inv)[0])).toBeVisible();
   return inv;
 }
 
@@ -331,12 +328,12 @@ export async function solveStep(page: Page, step: Step, difficulty: Difficulty, 
 }
 
 /**
- * Completes a whole investigation through the UI at one difficulty and length,
+ * Completes a whole investigation through the UI at one difficulty,
  * ignoring side questions, and opens the discovery. Resolves on the completion view.
  */
-export async function completeInvestigation(page: Page, id: string, settings: { difficulty: Difficulty; length: StudyLength }) {
+export async function completeInvestigation(page: Page, id: string, settings: { difficulty: Difficulty }) {
   const inv = await startInvestigation(page, id, settings);
-  const steps = pathSteps(inv, settings.length);
+  const steps = pathSteps(inv);
   for (const [index, step] of steps.entries()) {
     const last = index === steps.length - 1;
     await solveStep(page, step, settings.difficulty, { next: !last });

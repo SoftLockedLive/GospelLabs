@@ -25,7 +25,7 @@ interface SegmentedControlProps<T extends string> {
 
 /**
  * A small set of mutually exclusive choices shown side by side (for example
- * Quick / Deep). Built on native radio buttons, so arrow keys move between
+ * List / Map). Built on native radio buttons, so arrow keys move between
  * options and screen readers announce "1 of 2, selected".
  */
 export function SegmentedControl<T extends string>({

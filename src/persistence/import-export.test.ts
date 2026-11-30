@@ -7,6 +7,7 @@ import { readStoredPreferences } from "./backup-preferences";
 import {
   BACKUP_FROM_1_0,
   PREFERENCES_FROM_2_0,
+  PREFERENCES_KEPT_FROM_2_0,
   STUDY_FROM_2_0,
   STUDY_FROM_4_0,
   BACKUP_V2_BEFORE_TRAILS,
@@ -206,12 +207,12 @@ describe("whole backups between devices (format 5)", () => {
     });
     const { backup } = await source.repository.exportBackup("2026-10-26T12:00:00.000Z", { preferences });
     const text = serializeBackup(backup);
-    expect(JSON.parse(text)).toMatchObject({ version: 5, study: { journal: fixture.journal, daily: fixture.daily }, preferences: PREFERENCES_FROM_2_0 });
+    expect(JSON.parse(text)).toMatchObject({ version: 5, study: { journal: fixture.journal, daily: fixture.daily }, preferences: PREFERENCES_KEPT_FROM_2_0 });
 
     const target = createTestRepository();
     const result = parseBackup(text);
     if (!result.ok) throw new Error(result.error.message);
-    expect(result.backup.preferences).toEqual(PREFERENCES_FROM_2_0);
+    expect(result.backup.preferences).toEqual(PREFERENCES_KEPT_FROM_2_0);
     await target.repository.importBackup(result.backup, "merge");
 
     expect(await target.repository.list()).toEqual(await source.repository.list());

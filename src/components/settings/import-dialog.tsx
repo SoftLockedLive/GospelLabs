@@ -4,7 +4,7 @@ import { AlertTriangle, Download, Info } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { AcknowledgeCheckbox, Dialog } from "@/components/ui/dialog";
-import { DIFFICULTY_LABELS, STUDY_LENGTH_LABELS } from "@/domain/study/vocabulary";
+import { DIFFICULTY_LABELS } from "@/domain/study/vocabulary";
 import { formatDate } from "@/lib/format";
 import { cn } from "@/lib/cn";
 import { MOTION_LABELS } from "@/lib/preferences";
@@ -61,7 +61,6 @@ function describePreferences(preferences: BackupPreferences): string {
   const parts: string[] = [];
   if (preferences.theme) parts.push(`Theme: ${THEME_LABELS[preferences.theme]}`);
   if (preferences.motion) parts.push(`Motion: ${MOTION_LABELS[preferences.motion]}`);
-  if (preferences.studyLength) parts.push(`Study length: ${STUDY_LENGTH_LABELS[preferences.studyLength]}`);
   if (preferences.difficulty) parts.push(`Difficulty: ${DIFFICULTY_LABELS[preferences.difficulty]}`);
   if (preferences.displayName) parts.push(`Name: ${preferences.displayName}`);
   for (const [option, on] of Object.entries(preferences.activity ?? {}) as [keyof ActivityPreferences, boolean][]) {

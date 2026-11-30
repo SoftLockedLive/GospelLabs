@@ -1,8 +1,8 @@
 /**
  * Where a learner stands in an investigation: each step's status, which
  * steps can be opened, and whether the investigation is complete. An
- * investigation is complete when every main-path step for the current session
- * length is completed or skipped; side branches are always optional.
+ * investigation is complete when every main-path step is completed or skipped;
+ * side branches are always optional.
  */
 import type { StudyInvestigation } from "../content-schema";
 import type { StepState, StudyProgress } from "../user-data";
@@ -25,7 +25,7 @@ export const stepStatus = (progress: StudyProgress, ref: StepRef): StepStatus =>
  */
 export function canOpenStep(investigation: StudyInvestigation, progress: StudyProgress, ref: StepRef): boolean {
   if (ref.branchId && !findBranch(investigation, ref.branchId)) return false;
-  const steps = stepsAround(investigation, progress, ref.branchId);
+  const steps = stepsAround(investigation, ref.branchId);
   const index = steps.findIndex((step) => step.id === ref.stepId);
   if (index < 0) return false;
   if (progress.steps[refKey(ref)]) return true;
@@ -34,7 +34,7 @@ export function canOpenStep(investigation: StudyInvestigation, progress: StudyPr
 }
 
 export interface CompletionState {
-  /** Main-path steps for the current session length. */
+  /** Main-path steps. */
   total: number;
   /** Of those, how many are completed or skipped. */
   done: number;
@@ -46,7 +46,7 @@ export interface CompletionState {
 }
 
 export function completionState(investigation: StudyInvestigation, progress: StudyProgress): CompletionState {
-  const path = mainPath(investigation, progress.length);
+  const path = mainPath(investigation);
   const remaining = path.filter((step) => !isStepDone(progress.steps[refKey({ stepId: step.id })])).map((step) => step.id);
   return {
     total: path.length,

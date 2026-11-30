@@ -26,7 +26,7 @@ import {
   PRIMARY_QUESTIONS,
   RELATIONS,
   SOURCE_KINDS,
-  STUDY_LENGTHS,
+  LEGACY_STUDY_LENGTHS,
   type NodeRef,
 } from "./vocabulary";
 
@@ -95,7 +95,8 @@ export const studyProgressSchema = z
     updatedAt: timestampSchema,
     completedAt: timestampSchema.optional(),
     difficulty: z.enum(DIFFICULTIES),
-    length: z.enum(STUDY_LENGTHS),
+    /** Before 4.3: "quick" or "deep". Ignored since; new progress writes "deep" for older versions, which require it. */
+    length: z.enum(LEGACY_STUDY_LENGTHS).optional(),
     position: studyPositionSchema,
     /** While in a side branch: the main-path step to return to. */
     returnTo: idSchema.optional(),

@@ -9,8 +9,8 @@ const feed = (page: Page) => page.getByRole("region", { name: "Everything you’
 const item = (page: Page, text: string) => feed(page).getByRole("article").filter({ hasText: text });
 
 test("a thought written during a step is kept in the Journal, linked back to that step", async ({ page }) => {
-  const inv = await startInvestigation(page, "again-and-again", { difficulty: "easy", length: "quick" });
-  const [first] = pathSteps(inv, "quick");
+  const inv = await startInvestigation(page, "again-and-again", { difficulty: "easy" });
+  const [first] = pathSteps(inv);
   await solveStep(page, first, "easy", { next: false });
 
   await stepArticle(page, first).getByRole("button", { name: "Write in your journal" }).click();
@@ -68,10 +68,10 @@ test("tender mercies can be written, edited, found, and deleted", async ({ page 
 
 test("reflections written while studying appear in the Journal, where they were written", async ({ page }) => {
   const inv = investigation("again-and-again");
-  const steps = pathSteps(inv, "quick");
+  const steps = pathSteps(inv);
   const reflectStep = steps.find((step) => activityAt(step, "easy").type === "reflect");
   test.skip(!reflectStep, "This investigation's quick path has no reflection step.");
-  await startInvestigation(page, inv.id, { difficulty: "easy", length: "quick" });
+  await startInvestigation(page, inv.id, { difficulty: "easy" });
   for (const step of steps) {
     const isReflection = step === reflectStep;
     await solveStep(page, step, "easy", { reflection: isReflection ? "I can come back every time." : undefined, next: step !== steps.at(-1) });

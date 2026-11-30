@@ -1,31 +1,26 @@
 "use client";
 
-/** Change difficulty or session length mid-investigation. Changes apply at once; finished steps are kept. */
+/** Change difficulty mid-investigation. Changes apply at once; finished steps are kept. */
 import { SlidersHorizontal } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
-import type { StudyInvestigation } from "@/domain/study/content-schema";
-import { mainPath } from "@/domain/study/engine/path";
-import { DIFFICULTIES, DIFFICULTY_DESCRIPTIONS, DIFFICULTY_LABELS, type Difficulty, type StudyLength } from "@/domain/study/vocabulary";
+import { DIFFICULTIES, DIFFICULTY_DESCRIPTIONS, DIFFICULTY_LABELS, type Difficulty } from "@/domain/study/vocabulary";
 import { ChoiceCards } from "./choice-cards";
 
 interface StudySettingsProps {
-  investigation: StudyInvestigation;
   difficulty: Difficulty;
-  length: StudyLength;
   onDifficulty: (difficulty: Difficulty) => void;
-  onLength: (length: StudyLength) => void;
 }
 
-export function StudySettings({ investigation, difficulty, length, onDifficulty, onLength }: StudySettingsProps) {
+export function StudySettings({ difficulty, onDifficulty }: StudySettingsProps) {
   const [open, setOpen] = useState(false);
   return (
     <>
       <Button variant="link" onClick={() => setOpen(true)} className="h-11 px-3" aria-haspopup="dialog">
         <SlidersHorizontal aria-hidden />
-        {DIFFICULTY_LABELS[difficulty]} · {length === "quick" ? "Quick" : "Deep"}
-        <span className="sr-only">: change difficulty or session length</span>
+        {DIFFICULTY_LABELS[difficulty]}
+        <span className="sr-only">: change difficulty</span>
       </Button>
       <Dialog
         open={open}
@@ -45,19 +40,6 @@ export function StudySettings({ investigation, difficulty, length, onDifficulty,
             value={difficulty}
             onChange={onDifficulty}
             options={DIFFICULTIES.map((value) => ({ value, label: DIFFICULTY_LABELS[value], description: DIFFICULTY_DESCRIPTIONS[value] }))}
-          />
-          <ChoiceCards
-            legend="Session"
-            value={length}
-            onChange={onLength}
-            options={[
-              { value: "quick", label: `Quick · about ${investigation.estimatedMinutes.quick} min`, description: `${mainPath(investigation, "quick").length} steps.` },
-              {
-                value: "deep",
-                label: `Deep · about ${investigation.estimatedMinutes.deep} min`,
-                description: investigation.branches.length ? "Every step, plus side questions." : "Every step, including the deeper ones.",
-              },
-            ]}
           />
         </div>
       </Dialog>

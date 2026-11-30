@@ -52,13 +52,7 @@ export function StudyView({ bundle, progress, session, onOverview, ...stepProps 
           <span className="hidden sm:inline">
             <SaveStatusText status={session.saveStatus} />
           </span>
-          <StudySettings
-            investigation={investigation}
-            difficulty={progress.difficulty}
-            length={progress.length}
-            onDifficulty={(difficulty) => session.dispatch({ type: "setDifficulty", difficulty })}
-            onLength={(length) => session.dispatch({ type: "setLength", length })}
-          />
+          <StudySettings difficulty={progress.difficulty} onDifficulty={(difficulty) => session.dispatch({ type: "setDifficulty", difficulty })} />
         </div>
       </div>
       <div className="-mt-3 flex flex-col gap-3">

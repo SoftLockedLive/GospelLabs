@@ -51,13 +51,16 @@ export const CONNECT_SECONDS = {
 /** Investigation labels are rounded to this many minutes ("about 15 min"). */
 export const STUDY_MINUTES_ROUNDING = 5;
 
+/** Every investigation should take about 15 minutes: its unrounded estimate stays within this range (a content check). */
+export const STUDY_MINUTES_RANGE: readonly [number, number] = [12, 18];
+
 // --- Counting -------------------------------------------------------------------
 
 /** Words in a piece of text: letters and digits, with apostrophes inside words. */
 export const wordCount = (text: string) => (text.match(/[\p{L}\p{N}’']+/gu) ?? []).length;
 
 /**
- * Keys that hold ids, settings (a step's phase, method, and depth), answers, text shown only on request
+ * Keys that hold ids, settings (a step's phase and method), answers, text shown only on request
  * (hints, wrong-answer feedback, and the explanation, behind "Why it fits" once an answer is worked out),
  * or Map connections (on the card).
  */
@@ -81,7 +84,6 @@ const SKIP = new Set([
   "verdict",
   "phase",
   "method",
-  "depth",
   "type",
 ]);
 
@@ -114,7 +116,6 @@ interface EstimatedActivity {
 }
 
 interface EstimatedStep {
-  depth?: "core" | "deep";
   intro?: string;
   activities?: Partial<Record<string, EstimatedActivity | undefined>>;
   activity?: EstimatedActivity;
@@ -127,17 +128,14 @@ export interface EstimatedInvestigation {
   intro: string;
   sources: readonly (VerseSource & { id: string })[];
   steps: readonly EstimatedStep[];
-  branches?: readonly { question: string; intro: string; returnNote?: string; steps: readonly EstimatedStep[] }[];
   discovery: { keyIdeas: readonly string[] };
 }
 
 export interface InvestigationEstimate {
-  /** Unrounded minutes for a quick study (the core steps) and a deep one (every step and side question). */
-  quick: number;
-  deep: number;
-  /** Words read by default in each. */
-  quickWords: number;
-  deepWords: number;
+  /** Unrounded minutes for the path (every step; side questions are optional and not counted). */
+  minutes: number;
+  /** Words read by default. */
+  words: number;
 }
 
 /** The activity a step shows at Medium, the level the estimate assumes. */
@@ -161,45 +159,31 @@ function stepCost(step: EstimatedStep, sources: SourceLookup, seen: Set<string>)
 }
 
 /**
- * A quick and a deep investigation. Counted: the start screen's question, hook and intro; each step's activity and
+ * One walk through an investigation. Counted: the start screen's question, hook and intro; each step's activity and
  * insight with the evidence open under it; and the big idea on the end screen. Not counted, because a learner opens
  * it only if they want it: common questions and "the question beneath this one" below Begin, each step's
- * introduction and other sources (folded below the activity), hints and explanations, and the full write-up behind
- * "See everything you found".
+ * introduction and other sources (folded below the activity), hints and explanations, side questions, and the full
+ * write-up behind "See everything you found".
  */
 export function estimateInvestigation(investigation: EstimatedInvestigation): InvestigationEstimate {
   const sources = new Map(investigation.sources.map((source) => [source.id, source]));
   const opening = countAll([investigation.question, investigation.hook, investigation.intro, investigation.discovery.keyIdeas[0] ?? ""]);
-  const walk = (steps: readonly EstimatedStep[], seen: Set<string>) =>
-    steps.reduce(
-      (total, step) => {
-        const cost = stepCost(step, sources, seen);
-        return { words: total.words + cost.words, seconds: total.seconds + cost.seconds };
-      },
-      { words: 0, seconds: 0 },
-    );
-  const quick = walk(
-    investigation.steps.filter((step) => (step.depth ?? "core") === "core"),
-    new Set(),
+  const seen = new Set<string>();
+  const path = investigation.steps.reduce(
+    (total, step) => {
+      const cost = stepCost(step, sources, seen);
+      return { words: total.words + cost.words, seconds: total.seconds + cost.seconds };
+    },
+    { words: 0, seconds: 0 },
   );
-  const deepSeen = new Set<string>();
-  const deep = walk(investigation.steps, deepSeen);
-  for (const branch of investigation.branches ?? []) {
-    deep.words += countAll([branch.question, branch.intro, branch.returnNote ?? ""]);
-    const side = walk(branch.steps, deepSeen);
-    deep.words += side.words;
-    deep.seconds += side.seconds;
-  }
-  const minutes = (cost: { words: number; seconds: number }) => (opening + cost.words) / STUDY_READING_WPM + cost.seconds / 60;
-  return { quick: minutes(quick), deep: minutes(deep), quickWords: opening + quick.words, deepWords: opening + deep.words };
+  const words = opening + path.words;
+  return { minutes: words / STUDY_READING_WPM + path.seconds / 60, words };
 }
 
-/** The minutes shown on an investigation ("Quick · about 15 min"), rounded; a deep study is always the longer. */
-export function investigationMinutes(investigation: EstimatedInvestigation): { quick: number; deep: number } {
-  const estimate = estimateInvestigation(investigation);
-  const round = (value: number) => Math.max(STUDY_MINUTES_ROUNDING, Math.round(value / STUDY_MINUTES_ROUNDING) * STUDY_MINUTES_ROUNDING);
-  const quick = round(estimate.quick);
-  return { quick, deep: Math.max(round(estimate.deep), quick + STUDY_MINUTES_ROUNDING) };
+/** The minutes shown on an investigation ("about 15 min"), rounded. */
+export function investigationMinutes(investigation: EstimatedInvestigation): number {
+  const { minutes } = estimateInvestigation(investigation);
+  return Math.max(STUDY_MINUTES_ROUNDING, Math.round(minutes / STUDY_MINUTES_ROUNDING) * STUDY_MINUTES_ROUNDING);
 }
 
 // --- Connect with Christ ----------------------------------------------------------------

@@ -27,7 +27,7 @@ The learner does the discovering. Gospel Labs never supplies the conclusion, nev
 ## Operating Context
 
 - Mostly phones, installed as a Progressive Web App or in the browser; works offline after the first visit. Large screens get a sidebar.
-- Short sessions: quick (three steps, 10–15 minutes) or deep (25–35 minutes); Connect with Christ is about five minutes.
+- Short sessions: each investigation has one path of about 15 minutes (no quick or deep version since 4.3, the owner's decision of 2026-11-29); Connect with Christ is about five minutes.
 - Launching on Instagram, so the first screen and shared-link previews are a first impression.
 - Hosted as a static site at gospellabs.softlockedlive.com; it is also listed on the owner's home site as "In progress".
 - Links out only to ChurchofJesusChrist.org and BYU Speeches, and only when the learner chooses them.
@@ -38,7 +38,7 @@ The learner does the discovering. Gospel Labs never supplies the conclusion, nev
 - All data stays in the browser (IndexedDB + localStorage); export/import backups as versioned JSON. No accounts, analytics, ads, tracking, cookies, AI or cloud services. The app makes no requests to other sites.
 - Optional AI boundary exists in code but ships as a local, non-AI helper; no AI service is included.
 - Four difficulty levels, eight guided investigations, 13 curated research questions, nine Christlike attributes, eight Explorer passages (counts per README.md; re-check before quoting).
-- Versioning is MAJOR.MINOR.CONTENT.PATCH; current release 4.2.0.0 "Personal Study" (2026-11-29).
+- Versioning is MAJOR.MINOR.CONTENT.PATCH; current release 4.3.0.0 "One length" (2026-11-29).
 - **Terminology (binding):**
   - "Personal Study" for studying on your own (`/study/personal`); the button into it is "Start Personal Study".
   - "My research" is retired (4.2): use the name only on its old pages ("My research was retired") and for the export ("Export your old research", "Your old research is still saved here."). Never offer to start or open a research project. Settings › Backup and data still counts "research projects", since backups hold them.

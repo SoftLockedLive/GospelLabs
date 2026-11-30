@@ -35,8 +35,6 @@ export function ContinueList({ items, now }: ContinueListProps) {
                 </h3>
                 <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-sm text-muted">
                   <span>{position.inBranch ? "In a side question" : `Step ${position.step} of ${position.total}`}</span>
-                  <span aria-hidden>·</span>
-                  <span>{progress.length === "deep" ? "Deep study" : "Quick study"}</span>
                   {now && (
                     <>
                       <span aria-hidden>·</span>

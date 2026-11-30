@@ -36,14 +36,14 @@ const CASES: { type: ActivityType; investigation: string; difficulty: Difficulty
   { type: "clue", investigation: "recognizing-the-spirit", difficulty: "medium" },
   { type: "compare", investigation: "recognizing-the-spirit", difficulty: "hard" },
   { type: "sort", investigation: "christ-at-the-center", difficulty: "easy" },
-  // Vocabulary Matching is the second quick step of Again and Again at medium.
+  // Vocabulary Matching is the second step of Again and Again at medium.
   { type: "vocab-match", investigation: "again-and-again", difficulty: "medium", step: 1 },
 ];
 
 for (const { type, investigation: id, difficulty, step: stepIndex = 0 } of CASES) {
   test(`a ${type} activity can be answered and checked in the investigation player`, async ({ page, isMobile }) => {
-    const inv = await startInvestigation(page, id, { difficulty, length: "quick" });
-    const steps = pathSteps(inv, "quick");
+    const inv = await startInvestigation(page, id, { difficulty });
+    const steps = pathSteps(inv);
     for (const earlier of steps.slice(0, stepIndex)) await solveStep(page, earlier, difficulty);
 
     const step = steps[stepIndex];
@@ -92,8 +92,8 @@ async function tabTo(page: Page, target: Locator, { backwards = false, limit = 8
 }
 
 test("a highlight activity works with the keyboard alone", async ({ page }) => {
-  const inv = await startInvestigation(page, "one-by-one", { difficulty: "easy", length: "quick" });
-  const step = pathSteps(inv, "quick")[0];
+  const inv = await startInvestigation(page, "one-by-one", { difficulty: "easy" });
+  const step = pathSteps(inv)[0];
   const activity = activityAt(step, "easy") as ActivityOf<"highlight">;
   const section = activitySection(stepArticle(page, step), activity);
   const phrases = highlightPhrases(section);
@@ -117,8 +117,8 @@ test("a highlight activity works with the keyboard alone", async ({ page }) => {
 });
 
 test("a build-the-principle activity works with the keyboard alone, with focus following each piece", async ({ page }) => {
-  const inv = await startInvestigation(page, "one-by-one", { difficulty: "complex", length: "quick" });
-  const step = pathSteps(inv, "quick")[0];
+  const inv = await startInvestigation(page, "one-by-one", { difficulty: "complex" });
+  const step = pathSteps(inv)[0];
   const activity = activityAt(step, "complex") as ActivityOf<"build-principle">;
   const section = activitySection(stepArticle(page, step), activity);
   const textOf = (id: string) => activity.fragments.find((fragment) => fragment.id === id)!.text;
@@ -159,8 +159,8 @@ test("a build-the-principle activity works with the keyboard alone, with focus f
 
 test("a matching board works with the keyboard alone, including Escape to cancel a selection", async ({ page, isMobile }) => {
   test.skip(isMobile, "Phones use per-item choice lists of native buttons; the pointer cases cover them");
-  const inv = await startInvestigation(page, "one-by-one", { difficulty: "medium", length: "quick" });
-  const step = pathSteps(inv, "quick")[0];
+  const inv = await startInvestigation(page, "one-by-one", { difficulty: "medium" });
+  const step = pathSteps(inv)[0];
   const activity = activityAt(step, "medium") as ActivityOf<"evidence-connect">;
   const section = activitySection(stepArticle(page, step), activity);
   const left = section.getByRole("group", { name: activity.left.label, exact: true }).getByRole("button");
@@ -187,8 +187,8 @@ test("a matching board works with the keyboard alone, including Escape to cancel
 });
 
 test("an answer can be changed before checking, and Check waits until every item is placed", async ({ page }) => {
-  const inv = await startInvestigation(page, "christ-at-the-center", { difficulty: "easy", length: "quick" });
-  const step = pathSteps(inv, "quick")[0];
+  const inv = await startInvestigation(page, "christ-at-the-center", { difficulty: "easy" });
+  const step = pathSteps(inv)[0];
   const activity = activityAt(step, "easy") as ActivityOf<"sort">;
   const section = activitySection(stepArticle(page, step), activity);
   const [first] = activity.items;

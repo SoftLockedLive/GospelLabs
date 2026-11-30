@@ -7,12 +7,12 @@ Gospel Labs stores everything only in the browser's IndexedDB, on the device whe
 | In the file | What it is | Stored in |
 | --- | --- | --- |
 | `investigations` | Research investigations (the 1.x notebook, later My research; retired from the app in 4.2, but still exported, imported, and counted): evidence cards, claims, evidence connections, saved discoveries, challenge responses, discovery-trail notes, reflections, and other notes | IndexedDB `investigations` |
-| `study.progress` | Progress in each guided investigation: difficulty, length, position, every step's state (attempts, hints, answers, reflections), side questions visited, and the Discovery Card it created | IndexedDB `studyProgress` |
+| `study.progress` | Progress in each guided investigation: difficulty, position, every step's state (attempts, hints, answers, reflections), side questions visited, and the Discovery Card it created | IndexedDB `studyProgress` |
 | `study.discoveries` | Discovery Cards: what was discovered, its sources, concepts, connections (demonstrated or suggested), highlights, and your notes | IndexedDB `discoveries` |
 | `study.personalConnections` | Connections you added to your Discovery Map, with your note | IndexedDB `personalConnections` |
 | `study.explorations` | What you explored in Scripture Explorer, Character of Christ, and Connect with Christ (never a score) | IndexedDB `explorations` |
 | `study.journal` | Journal entries in the Notebook: what you wrote, its kind (a thought, a tender mercy, a question), and where it came up, if you linked it | IndexedDB `journal` |
-| `preferences` | Theme, motion, study length, default difficulty, and activity options | localStorage (`gospel-labs:theme`, `gospel-labs:preferences`) |
+| `preferences` | Theme, motion, default difficulty, and activity options (a study length from before 4.3 is ignored) | localStorage (`gospel-labs:theme`, `gospel-labs:preferences`) |
 
 Curated content (questions, investigations, passages, attributes) is part of the app, not your data, and is never in a backup.
 
@@ -46,7 +46,7 @@ Curated content (questions, investigations, passages, attributes) is part of the
         "updatedAt": "…",
         "completedAt": "…",
         "difficulty": "medium",
-        "length": "quick",
+        "length": "deep",
         "position": { "stepId": "connect" },
         "steps": {
           "notice": { "status": "complete", "difficulty": "medium", "attempts": 2, "hintsShown": 1, "revealed": false, "skipped": false, "response": { "…": "…" }, "updatedAt": "…" },
@@ -91,7 +91,6 @@ Curated content (questions, investigations, passages, attributes) is part of the
   "preferences": {
     "theme": "dawn",
     "motion": "subtle",
-    "studyLength": "quick",
     "difficulty": "medium",
     "activity": { "offerBranches": true, "showReflections": true, "suggestDifficulty": true }
   }

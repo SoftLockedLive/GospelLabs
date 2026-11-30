@@ -17,8 +17,8 @@
  *       "journal": [ …JournalEntry… ],
  *       "daily": [ …DailyResult (one per date)… ]
  *     },
- *     "preferences": { "theme": "dawn", "motion": "subtle", "studyLength": "quick",
- *                      "difficulty": "medium", "activity": { "offerBranches": true, … } }
+ *     "preferences": { "theme": "dawn", "motion": "subtle", "difficulty": "medium",
+ *                      "activity": { "offerBranches": true, … } }
  *   }
  *
  * Version history:
@@ -73,7 +73,7 @@ import {
   type PersonalConnection,
   type StudyProgress,
 } from "@/domain/study/user-data";
-import { DIFFICULTIES, STUDY_LENGTHS, type Difficulty, type StudyLength } from "@/domain/study/vocabulary";
+import { DIFFICULTIES, type Difficulty } from "@/domain/study/vocabulary";
 import { DEFAULT_PREFERENCES, DISPLAY_NAME_MAX, MOTION_PREFERENCES, type MotionPreference, type Preferences } from "@/lib/preferences";
 import { isThemePreference, type ThemePreference } from "@/lib/theme";
 
@@ -207,7 +207,6 @@ export type ActivityPreferences = Preferences["activity"];
 export interface BackupPreferences {
   theme?: ThemePreference;
   motion?: MotionPreference;
-  studyLength?: StudyLength;
   difficulty?: Difficulty;
   hideStreak?: boolean;
   displayName?: string;
@@ -219,7 +218,6 @@ const ACTIVITY_OPTIONS = Object.keys(DEFAULT_PREFERENCES.activity) as (keyof Act
 const PREFERENCE_CHECKS = {
   theme: isThemePreference,
   motion: (value: unknown) => MOTION_PREFERENCES.includes(value as MotionPreference),
-  studyLength: (value: unknown) => STUDY_LENGTHS.includes(value as StudyLength),
   difficulty: (value: unknown) => DIFFICULTIES.includes(value as Difficulty),
   hideStreak: (value: unknown) => typeof value === "boolean",
   displayName: (value: unknown) => typeof value === "string" && value.length <= DISPLAY_NAME_MAX,
@@ -228,7 +226,6 @@ const PREFERENCE_CHECKS = {
 const PREFERENCE_NAMES: Record<keyof BackupPreferences, string> = {
   theme: "theme",
   motion: "motion",
-  studyLength: "study length",
   difficulty: "difficulty",
   hideStreak: "hide my streak",
   displayName: "display name",
@@ -238,7 +235,8 @@ const PREFERENCE_NAMES: Record<keyof BackupPreferences, string> = {
 /**
  * Keeps the preference fields that are present and valid. `invalid` names
  * the fields that were present but unusable. Unknown fields (from a newer
- * version, or `lastMapVisit`) are dropped without comment.
+ * version, `lastMapVisit`, or the `studyLength` backups held before 4.3)
+ * are dropped without comment.
  */
 export function sanitizePreferences(value: Record<string, unknown>): { preferences: BackupPreferences; invalid: string[] } {
   const preferences: Record<string, unknown> = {};

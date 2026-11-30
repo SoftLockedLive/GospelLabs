@@ -14,23 +14,34 @@ const T0 = "2026-10-26T10:00:00.000Z";
 const T1 = "2026-10-26T10:05:00.000Z";
 const T2 = "2026-10-26T10:10:00.000Z";
 
-/** The sample investigation plus a deep step between "connect" and "reflect". */
-function investigation(change?: (raw: typeof SAMPLE_INVESTIGATION & Record<string, unknown>) => void): StudyInvestigation {
-  const raw = structuredClone(SAMPLE_INVESTIGATION) as typeof SAMPLE_INVESTIGATION & Record<string, unknown>;
-  const deep = {
-    id: "go-deeper",
-    title: "Go deeper",
-    phase: "understand",
-    depth: "deep",
-    activity: { type: "reflect", id: "reflect-deeper", prompt: "What else do you notice?" },
-    insight: "Deeper reading.",
-  };
-  (raw.steps as unknown[]).splice(2, 0, deep);
+type RawInvestigation = typeof SAMPLE_INVESTIGATION & Record<string, unknown>;
+
+/** The sample investigation (notice, connect, reflect), changed by `change`. */
+function investigation(change?: (raw: RawInvestigation) => void): StudyInvestigation {
+  const raw = structuredClone(SAMPLE_INVESTIGATION) as RawInvestigation;
   change?.(raw);
   return investigationSchema.parse(raw);
 }
 
 const INV = investigation();
+
+/** As content was before 4.3 could have it: a fourth step, "go-deeper", between "connect" and "reflect". */
+const WITH_DEEPER = investigation((raw) => {
+  const deeper = {
+    id: "go-deeper",
+    title: "Go deeper",
+    phase: "understand",
+    activity: { type: "reflect", id: "reflect-deeper", prompt: "What else do you notice?" },
+    insight: "Deeper reading.",
+  };
+  (raw.steps as unknown[]).splice(2, 0, deeper);
+});
+
+/** 4.3: "go-deeper" taken off the path (resuming at "connect"), content version raised. */
+const ONE_PATH = investigation((raw) => {
+  raw.contentVersion = 2;
+  raw.retiredSteps = [{ id: "go-deeper", title: "Go deeper", resumeAt: "connect" }];
+});
 
 function deepFreeze<T>(value: T): T {
   if (value && typeof value === "object") {
@@ -46,8 +57,7 @@ function apply(progress: StudyProgress, ...actions: ActionInput[]): StudyProgres
   return actions.reduce((state, action) => studyReducer(INV, deepFreeze(state), { now: T1, ...action } as StudyAction), progress);
 }
 
-const start = (difficulty: StudyProgress["difficulty"] = "medium", length: StudyProgress["length"] = "quick") =>
-  startProgress(INV, { difficulty, length, now: T0 });
+const start = (difficulty: StudyProgress["difficulty"] = "medium") => startProgress(INV, { difficulty, now: T0 });
 
 const NOTICE = { stepId: "notice" };
 const CONNECT = { stepId: "connect" };
@@ -58,12 +68,13 @@ const FRIENDS = { stepId: "friends-step", branchId: "friends" };
 describe("starting", () => {
   it("starts at the first step, recorded as started at the chosen level", () => {
     const progress = start();
-    expect(progress).toMatchObject({ id: "sample-investigation", contentVersion: 1, difficulty: "medium", length: "quick", position: NOTICE });
+    // `length` is only for versions before 4.3, which require it.
+    expect(progress).toMatchObject({ id: "sample-investigation", contentVersion: 1, difficulty: "medium", length: "deep", position: NOTICE });
     expect(progress.steps.notice).toMatchObject({ status: "started", difficulty: "medium", attempts: 0, hintsShown: 0 });
   });
 
   it("uses the nearest level a step offers", () => {
-    const progress = apply(start("easy", "deep"), { type: "enterBranch", branchId: "friends" });
+    const progress = apply(start("easy"), { type: "enterBranch", branchId: "friends" });
     // The branch step only has a medium activity.
     expect(progress.steps["friends/friends-step"].difficulty).toBe("medium");
     expect(activityAt(INV, progress, FRIENDS)?.activity.id).toBe("friends-clue");
@@ -71,16 +82,14 @@ describe("starting", () => {
 });
 
 describe("paths", () => {
-  it("quick sessions follow core steps; deep sessions add deep steps", () => {
-    expect(mainPath(INV, "quick").map((s) => s.id)).toEqual(["notice", "connect", "reflect"]);
-    expect(mainPath(INV, "deep").map((s) => s.id)).toEqual(["notice", "connect", "go-deeper", "reflect"]);
+  it("has one path: every step, in order", () => {
+    expect(mainPath(INV).map((s) => s.id)).toEqual(["notice", "connect", "reflect"]);
   });
 
-  it("offers branches only in deep sessions when the learner wants them", () => {
+  it("offers branches when the learner wants them", () => {
     const step = INV.steps[0];
-    expect(branchesOffered(INV, { length: "quick" }, step, { offerBranches: true })).toEqual([]);
-    expect(branchesOffered(INV, { length: "deep" }, step, { offerBranches: false })).toEqual([]);
-    expect(branchesOffered(INV, { length: "deep" }, step, { offerBranches: true }).map((b) => b.id)).toEqual(["friends"]);
+    expect(branchesOffered(INV, step, { offerBranches: false })).toEqual([]);
+    expect(branchesOffered(INV, step, { offerBranches: true }).map((b) => b.id)).toEqual(["friends"]);
   });
 });
 
@@ -181,7 +190,7 @@ describe("answering", () => {
 describe("changing difficulty", () => {
   it("keeps completed steps at their level and moves unfinished steps to the new one", () => {
     let progress = apply(
-      start("medium", "deep"),
+      start("medium"),
       { type: "complete", step: NOTICE, outcome: { attempts: 2, hintsShown: 1 } },
       { type: "next" },
       { type: "attempt", step: CONNECT, response: { pairs: { succor: "alma" } } },
@@ -208,46 +217,9 @@ describe("changing difficulty", () => {
   });
 });
 
-describe("changing length", () => {
-  it("adds the deep steps to the path without losing progress", () => {
-    let progress = apply(start(), { type: "complete", step: NOTICE }, { type: "next" }, { type: "complete", step: CONNECT }, { type: "next" }, { type: "complete", step: REFLECT });
-    expect(completionState(INV, progress)).toMatchObject({ complete: true, total: 3, done: 3 });
-    progress = apply(progress, { type: "setLength", length: "deep" });
-    expect(completionState(INV, progress)).toMatchObject({ complete: false, total: 4, done: 3, remaining: ["go-deeper"] });
-    expect(canOpenStep(INV, progress, DEEPER)).toBe(true);
-    expect(progress.steps.notice.status).toBe("complete");
-  });
-
-  it("moves off a deep step when switching to a quick session", () => {
-    let progress = apply(start("medium", "deep"), { type: "next" }, { type: "next" });
-    expect(progress.position).toEqual(DEEPER);
-    progress = apply(progress, { type: "setLength", length: "quick" });
-    expect(progress.position).toEqual(REFLECT);
-    expect(progress.steps["go-deeper"]).toBeDefined();
-  });
-
-  it("resuming a quick session moves on from a step the content has since made deep-only", () => {
-    // Saved on "go-deeper" in a quick session while that step was still a core one.
-    const saved = { ...apply(start("medium", "deep"), { type: "complete", step: NOTICE }, { type: "next" }, { type: "next" }), length: "quick" as const };
-    expect(saved.position).toEqual(DEEPER);
-    const resumed = apply(saved, { type: "setLength", length: "quick" });
-    expect(resumed.position).toEqual(REFLECT);
-    expect(completionState(INV, resumed)).toMatchObject({ total: 3, done: 1, currentIndex: 2 });
-    // On the path already: nothing changes.
-    expect(apply(resumed, { type: "setLength", length: "quick" })).toBe(resumed);
-  });
-
-  it("returns from a branch when switching to a quick session", () => {
-    const progress = apply(start("medium", "deep"), { type: "enterBranch", branchId: "friends" }, { type: "setLength", length: "quick" });
-    expect(progress.position).toEqual(NOTICE);
-    expect(progress.returnTo).toBeUndefined();
-    expect(progress.visitedBranches).toEqual(["friends"]);
-  });
-});
-
 describe("branches", () => {
   it("enters a branch, remembering where to return", () => {
-    const progress = apply(start("medium", "deep"), { type: "enterBranch", branchId: "friends" });
+    const progress = apply(start("medium"), { type: "enterBranch", branchId: "friends" });
     expect(progress.position).toEqual(FRIENDS);
     expect(progress.returnTo).toBe("notice");
     expect(progress.steps["friends/friends-step"].status).toBe("started");
@@ -256,7 +228,7 @@ describe("branches", () => {
   });
 
   it("returns to the main path and marks the branch visited", () => {
-    let progress = apply(start("medium", "deep"), { type: "enterBranch", branchId: "friends" }, { type: "complete", step: FRIENDS });
+    let progress = apply(start("medium"), { type: "enterBranch", branchId: "friends" }, { type: "complete", step: FRIENDS });
     progress = apply(progress, { type: "returnFromBranch" });
     expect(progress.position).toEqual(NOTICE);
     expect(progress).not.toHaveProperty("returnTo");
@@ -266,19 +238,19 @@ describe("branches", () => {
   });
 
   it("returns when moving past the end (or before the start) of a branch", () => {
-    const branched = apply(start("medium", "deep"), { type: "enterBranch", branchId: "friends" });
+    const branched = apply(start("medium"), { type: "enterBranch", branchId: "friends" });
     expect(apply(branched, { type: "next" }).position).toEqual(NOTICE);
     expect(apply(branched, { type: "previous" }).position).toEqual(NOTICE);
   });
 
   it("leaves the branch when a main-path step is opened from the progress path", () => {
-    const progress = apply(start("medium", "deep"), { type: "enterBranch", branchId: "friends" }, { type: "open", step: NOTICE });
+    const progress = apply(start("medium"), { type: "enterBranch", branchId: "friends" }, { type: "open", step: NOTICE });
     expect(progress.position).toEqual(NOTICE);
     expect(progress.visitedBranches).toEqual(["friends"]);
   });
 
   it("re-entering a visited branch reopens its steps as they were", () => {
-    let progress = apply(start("medium", "deep"), { type: "enterBranch", branchId: "friends" }, { type: "complete", step: FRIENDS }, { type: "returnFromBranch" });
+    let progress = apply(start("medium"), { type: "enterBranch", branchId: "friends" }, { type: "complete", step: FRIENDS }, { type: "returnFromBranch" });
     progress = apply(progress, { type: "open", step: FRIENDS });
     expect(progress.position).toEqual(FRIENDS);
     expect(progress.returnTo).toBe("notice");
@@ -286,8 +258,8 @@ describe("branches", () => {
   });
 
   it("branches don't count toward completion", () => {
-    const progress = apply(start("medium", "deep"), { type: "enterBranch", branchId: "friends" });
-    expect(completionState(INV, progress)).toMatchObject({ total: 4, done: 0, currentIndex: 0 });
+    const progress = apply(start("medium"), { type: "enterBranch", branchId: "friends" });
+    expect(completionState(INV, progress)).toMatchObject({ total: 3, done: 0, currentIndex: 0 });
   });
 });
 
@@ -318,13 +290,13 @@ describe("completion", () => {
 
 describe("content version changes", () => {
   it("keeps states of steps that still exist and drops the rest", () => {
-    let progress = apply(start("medium", "deep"), { type: "complete", step: NOTICE, outcome: { attempts: 1 } }, { type: "next" }, { type: "attempt", step: CONNECT, response: { pairs: {} } });
-    progress = apply(progress, { type: "next" }, { type: "reflect", step: DEEPER, text: "Mine" }, { type: "enterBranch", branchId: "friends" }, { type: "returnFromBranch" });
-    progress = apply(progress, { type: "open", step: DEEPER });
+    const on = (inv: StudyInvestigation, progress: StudyProgress, ...actions: ActionInput[]) =>
+      actions.reduce((state, action) => studyReducer(inv, state, { now: T1, ...action } as StudyAction), progress);
+    let progress = on(WITH_DEEPER, startProgress(WITH_DEEPER, { difficulty: "medium", now: T0 }), { type: "complete", step: NOTICE, outcome: { attempts: 1 } }, { type: "next" }, { type: "attempt", step: CONNECT, response: { pairs: {} } });
+    progress = on(WITH_DEEPER, progress, { type: "next" }, { type: "enterBranch", branchId: "friends" }, { type: "returnFromBranch" });
 
     const updated = investigation((raw) => {
       raw.contentVersion = 2;
-      (raw.steps as { id: string }[]).splice(2, 1); // go-deeper removed
       raw.branches = [];
       (raw.steps[0] as { branchIds?: string[] }).branchIds = [];
     });
@@ -335,6 +307,7 @@ describe("content version changes", () => {
     expect(next.steps.connect).toMatchObject({ attempts: 0, status: "started" });
     expect(next.steps.connect).not.toHaveProperty("response");
     expect(next.visitedBranches).toEqual([]);
+    // "go-deeper" isn't a retired step here: an unknown step moves to the first one.
     expect(next.position).toEqual(NOTICE);
     expect(reconcileContentVersion(updated, next, T2)).toBe(next);
   });
@@ -342,7 +315,7 @@ describe("content version changes", () => {
   it("leaves progress from a newer content version exactly as it is", () => {
     // Saved by a newer build (an older tab, or after a rollback): a step this build doesn't know, an answer in progress, a newer branch.
     const newer: StudyProgress = {
-      ...apply(start("medium", "deep"), { type: "complete", step: NOTICE }, { type: "next" }, { type: "attempt", step: CONNECT, response: { pairs: { a: "b" } } }),
+      ...apply(start("medium"), { type: "complete", step: NOTICE }, { type: "next" }, { type: "attempt", step: CONNECT, response: { pairs: { a: "b" } } }),
       contentVersion: INV.contentVersion + 1,
       completedAt: T1,
       discoveryId: "card-1",
@@ -359,6 +332,93 @@ describe("content version changes", () => {
     expect(isFromNewerContent({ contentVersion: 2 }, { contentVersion: 1 })).toBe(true);
     expect(isFromNewerContent({ contentVersion: 1 }, { contentVersion: 1 })).toBe(false);
     expect(isFromNewerContent({ contentVersion: 1 }, { contentVersion: 2 })).toBe(false);
+  });
+});
+
+describe("one path (4.3)", () => {
+  const on = (inv: StudyInvestigation, progress: StudyProgress, ...actions: ActionInput[]) =>
+    actions.reduce((state, action) => studyReducer(inv, state, { now: T1, ...action } as StudyAction), progress);
+  /** A run saved before 4.3 on WITH_DEEPER, at the length it was saved with. */
+  const saved = (length: "quick" | "deep", ...actions: ActionInput[]): StudyProgress => ({
+    ...on(WITH_DEEPER, { ...startProgress(WITH_DEEPER, { difficulty: "medium", now: T0 }), length }, ...actions),
+  });
+
+  /** Quick runs skipped "go-deeper": on to "reflect" straight from "connect". */
+  const onToReflect = (progress: StudyProgress): StudyProgress => ({
+    ...progress,
+    position: REFLECT,
+    steps: { ...progress.steps, reflect: { status: "started", difficulty: "medium", attempts: 0, hintsShown: 0, revealed: false, skipped: false, updatedAt: T1 } },
+  });
+
+  it("a quick run lands on the step it was on", () => {
+    const quick = onToReflect(saved("quick", { type: "complete", step: NOTICE }, { type: "next" }, { type: "complete", step: CONNECT }));
+    const next = reconcileContentVersion(ONE_PATH, quick, T2);
+    expect(next.position).toEqual(REFLECT);
+    expect(next.steps.notice).toEqual(quick.steps.notice);
+    expect(next.steps.connect).toEqual(quick.steps.connect);
+    expect(completionState(ONE_PATH, next)).toMatchObject({ total: 3, done: 2, currentIndex: 2, remaining: ["reflect"] });
+  });
+
+  it("a deep run on a step taken off the path lands on the nearest earlier step, keeping the note written there", () => {
+    const deep = saved("deep", { type: "complete", step: NOTICE }, { type: "next" }, { type: "complete", step: CONNECT }, { type: "next" }, { type: "reflect", step: DEEPER, text: "Mine" });
+    expect(deep.position).toEqual(DEEPER);
+    const next = reconcileContentVersion(ONE_PATH, deep, T2);
+    expect(next.position).toEqual(CONNECT);
+    expect(next.steps["go-deeper"]).toEqual(deep.steps["go-deeper"]);
+    expect(completionState(ONE_PATH, next)).toMatchObject({ total: 3, done: 2, currentIndex: 1 });
+    // "Next" goes on along the new path.
+    expect(on(ONE_PATH, next, { type: "next" }).position).toEqual(REFLECT);
+    // Starting over still keeps the note; a step taken off the path without one is dropped.
+    expect(on(ONE_PATH, next, { type: "restart" }).steps["go-deeper"]?.reflection).toBe("Mine");
+    const unwritten = reconcileContentVersion(ONE_PATH, saved("deep", { type: "next" }, { type: "next" }), T2);
+    expect(unwritten.steps).not.toHaveProperty("go-deeper");
+  });
+
+  it("a side question entered from a step taken off the path returns to the nearest earlier one", () => {
+    const branched = { ...saved("deep", { type: "next" }, { type: "next" }, { type: "enterBranch", branchId: "friends" }) };
+    expect(branched.returnTo).toBe("go-deeper");
+    const next = reconcileContentVersion(ONE_PATH, branched, T2);
+    expect(next.position).toEqual(FRIENDS);
+    expect(next.returnTo).toBe("connect");
+    expect(on(ONE_PATH, next, { type: "returnFromBranch" }).position).toEqual(CONNECT);
+  });
+
+  it("a finished run stays finished, with its card link", () => {
+    const done = on(WITH_DEEPER, onToReflect(saved("quick", { type: "complete", step: NOTICE }, { type: "next" }, { type: "complete", step: CONNECT })), {
+      type: "complete",
+      step: REFLECT,
+    });
+    const finished = { ...done, completedAt: T1, discoveryId: "card-1" };
+    const next = reconcileContentVersion(ONE_PATH, finished, T2);
+    expect(next).toMatchObject({ completedAt: T1, discoveryId: "card-1", length: "quick" });
+    expect(completionState(ONE_PATH, next).complete).toBe(true);
+  });
+
+  it("a deep run that finished every step, the retired one included, stays finished", () => {
+    const all = saved(
+      "deep",
+      { type: "complete", step: NOTICE },
+      { type: "next" },
+      { type: "complete", step: CONNECT },
+      { type: "next" },
+      { type: "complete", step: DEEPER, outcome: { reflection: "Kept" } },
+      { type: "next" },
+      { type: "complete", step: REFLECT },
+      { type: "finish" },
+    );
+    expect(all.completedAt).toBeDefined();
+    const next = reconcileContentVersion(ONE_PATH, all, T2);
+    expect(next.completedAt).toBe(all.completedAt);
+    expect(next.position).toEqual(REFLECT);
+    expect(next.steps["go-deeper"].reflection).toBe("Kept");
+    expect(studyProgressSchema.parse(JSON.parse(JSON.stringify(next)))).toEqual(next);
+  });
+
+  it("reads progress saved without a length, and ignores one saved with it", () => {
+    const { length: _length, ...withoutLength } = start();
+    void _length;
+    expect(studyProgressSchema.parse(withoutLength)).toEqual(withoutLength);
+    expect(completionState(INV, { ...start(), length: "quick" })).toEqual(completionState(INV, start()));
   });
 });
 
@@ -404,7 +464,7 @@ describe("saving alongside other tabs", () => {
 describe("persistence", () => {
   it("round-trips through the stored schema unchanged", () => {
     const progress = apply(
-      start("hard", "deep"),
+      start("hard"),
       { type: "attempt", step: NOTICE, response: { selected: [1, 4] } },
       { type: "hint", step: NOTICE },
       { type: "complete", step: NOTICE, outcome: { attempts: 2, hintsShown: 1 } },

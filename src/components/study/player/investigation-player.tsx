@@ -123,7 +123,7 @@ export function InvestigationPlayer({ bundle }: { bundle: InvestigationBundle })
     if (!resuming || progress === undefined) return;
     const frame = requestAnimationFrame(() => {
       setResuming(false);
-      if (progress && !progress.completedAt && !session.blocked && session.start({ difficulty: progress.difficulty, length: progress.length })) {
+      if (progress && !progress.completedAt && !session.blocked && session.start({ difficulty: progress.difficulty })) {
         show("study");
       }
     });

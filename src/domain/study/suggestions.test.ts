@@ -1,12 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
-  coreStepCount,
-  deepStepCount,
   describeReason,
   inProgressInvestigations,
-  lengthFit,
   recentConcepts,
-  sessionSteps,
   studyPosition,
   suggestInvestigations,
   type InvestigationSummary,
@@ -24,13 +20,10 @@ function investigation(id: string, overrides: Partial<InvestigationSummary> = {}
     question: `Question ${id}?`,
     hook: "Why it matters.",
     theme: "Jesus Christ",
-    estimatedMinutes: { quick: 7, deep: 25 },
-    steps: [
-      { id: "a", deep: false },
-      { id: "b", deep: true },
-      { id: "c", deep: false },
-      { id: "d", deep: false },
-    ],
+    estimatedMinutes: 15,
+    // "b" was taken off the path (it came between "a" and "c").
+    steps: [{ id: "a" }, { id: "c" }, { id: "d" }],
+    resumeAt: { b: "a" },
     branches: 1,
     related: [],
     ...overrides,
@@ -44,7 +37,6 @@ function progress(id: string, overrides: Partial<StudyProgress> = {}): StudyProg
     startedAt: T0,
     updatedAt: T0,
     difficulty: "medium",
-    length: "quick",
     position: { stepId: "a" },
     steps: {},
     visitedBranches: [],
@@ -68,23 +60,13 @@ const step = (status: "started" | "complete", extra: object = {}) => ({
   ...extra,
 });
 
-describe("session steps", () => {
-  it("follows core steps in a quick session and every step in a deep one", () => {
-    const item = investigation("x");
-    expect(sessionSteps(item, "quick").map((s) => s.id)).toEqual(["a", "c", "d"]);
-    expect(sessionSteps(item, "deep").map((s) => s.id)).toEqual(["a", "b", "c", "d"]);
-    expect(coreStepCount(item)).toBe(3);
-    expect(deepStepCount(item)).toBe(1);
-  });
-});
-
 describe("studyPosition", () => {
   const item = investigation("x");
 
-  it("reports step n of m on the chosen path", () => {
+  it("reports step n of m on the path, whatever length was saved before 4.3", () => {
     const record = progress("x", { position: { stepId: "c" }, steps: { a: step("complete") } });
     expect(studyPosition(record, item)).toEqual({ step: 2, total: 3, completed: 1, inBranch: false });
-    expect(studyPosition({ ...record, length: "deep" }, item)).toMatchObject({ step: 3, total: 4 });
+    expect(studyPosition({ ...record, length: "deep" }, item)).toEqual(studyPosition({ ...record, length: "quick" }, item));
   });
 
   it("counts skipped steps as moved past", () => {
@@ -97,8 +79,9 @@ describe("studyPosition", () => {
     expect(studyPosition(record, item)).toMatchObject({ step: 2, inBranch: true });
   });
 
-  it("places a deep step in a quick session at the next core step", () => {
-    expect(studyPosition(progress("x", { position: { stepId: "b" } }), item)).toMatchObject({ step: 2, total: 3 });
+  it("places a step taken off the path at the step it resumes at", () => {
+    expect(studyPosition(progress("x", { position: { stepId: "b" }, steps: { a: step("complete") } }), item)).toMatchObject({ step: 1, total: 3 });
+    expect(studyPosition(progress("x", { position: { stepId: "q1", branchId: "side" }, returnTo: "b" }), item)).toMatchObject({ step: 1, inBranch: true });
   });
 
   it("places a step that no longer exists after the completed steps", () => {
@@ -154,7 +137,6 @@ describe("suggestInvestigations", () => {
       investigations: items,
       progress: [progress("done", { completedAt: at(2) }), progress("started")],
       discoveries: [],
-      length: "quick",
     });
     expect(suggestions.map((s) => s.investigation.id)).toEqual(["fresh", "done"]);
     expect(suggestions[1].reason).toEqual({ kind: "revisit" });
@@ -166,22 +148,14 @@ describe("suggestInvestigations", () => {
       investigations: items,
       progress: [],
       discoveries: [card(at(4), [["concept:atonement", "the Atonement"]])],
-      length: "quick",
     });
     expect(first.investigation.id).toBe("related");
     expect(first.reason).toEqual({ kind: "related", ref: "concept:atonement", label: "the Atonement" });
   });
 
-  it("matches the session length", () => {
-    const long = investigation("long", { estimatedMinutes: { quick: 15, deep: 35 } });
-    const short = investigation("short", { estimatedMinutes: { quick: 10, deep: 25 }, steps: [{ id: "a", deep: false }], branches: 0 });
-    const quick = suggestInvestigations({ investigations: [long, short], progress: [], discoveries: [], length: "quick" });
-    // The shorter one first, even listed second.
-    expect(quick.map((s) => s.investigation.id)).toEqual(["short", "long"]);
-    expect(quick[0].reason).toEqual({ kind: "fits", minutes: 10 });
-    const deep = suggestInvestigations({ investigations: [short, long], progress: [], discoveries: [], length: "deep" });
-    expect(deep.map((s) => s.investigation.id)).toEqual(["long", "short"]);
-    expect(lengthFit(short, "deep")).toBeLessThan(lengthFit(long, "deep"));
+  it("calls one not started, with nothing related, new", () => {
+    const [first] = suggestInvestigations({ investigations: [investigation("fresh")], progress: [], discoveries: [] });
+    expect(first.reason).toEqual({ kind: "new" });
   });
 
   it("varies the themes in the list", () => {
@@ -190,32 +164,30 @@ describe("suggestInvestigations", () => {
       investigation("a2", { theme: "prayer " }),
       investigation("b1", { theme: "Adversity" }),
     ];
-    const suggestions = suggestInvestigations({ investigations: items, progress: [], discoveries: [], length: "quick" });
+    const suggestions = suggestInvestigations({ investigations: items, progress: [], discoveries: [] });
     expect(suggestions.map((s) => s.investigation.id)).toEqual(["a1", "b1", "a2"]);
   });
 
   it("keeps content order when everything else is equal, and respects the limit and exclusions", () => {
     const items = ["p", "q", "r", "s"].map((id) => investigation(id, { theme: id }));
-    expect(suggestInvestigations({ investigations: items, progress: [], discoveries: [], length: "quick", limit: 2 }).map((s) => s.investigation.id)).toEqual([
+    expect(suggestInvestigations({ investigations: items, progress: [], discoveries: [], limit: 2 }).map((s) => s.investigation.id)).toEqual([
       "p",
       "q",
     ]);
     expect(
-      suggestInvestigations({ investigations: items, progress: [], discoveries: [], length: "quick", exclude: ["p"] }).map((s) => s.investigation.id),
+      suggestInvestigations({ investigations: items, progress: [], discoveries: [], exclude: ["p"] }).map((s) => s.investigation.id),
     ).toEqual(["q", "r", "s"]);
   });
 
   it("returns nothing when there is nothing to suggest", () => {
-    expect(suggestInvestigations({ investigations: [], progress: [], discoveries: [], length: "deep" })).toEqual([]);
+    expect(suggestInvestigations({ investigations: [], progress: [], discoveries: [] })).toEqual([]);
   });
 });
 
 describe("describeReason", () => {
   it("explains each kind of suggestion plainly", () => {
-    expect(describeReason({ kind: "related", ref: "concept:grace", label: "Grace" }, "quick")).toBe("Builds on Grace, from your recent discoveries");
-    expect(describeReason({ kind: "fits", minutes: 8 }, "quick")).toBe("A good fit for a quick study");
-    expect(describeReason({ kind: "fits", minutes: 25 }, "deep")).toBe("Plenty here for a deep study");
-    expect(describeReason({ kind: "new" }, "quick")).toBe("Something new to explore");
-    expect(describeReason({ kind: "revisit" }, "deep")).toBe("Studied before · worth revisiting");
+    expect(describeReason({ kind: "related", ref: "concept:grace", label: "Grace" })).toBe("Builds on Grace, from your recent discoveries");
+    expect(describeReason({ kind: "new" })).toBe("Something new to explore");
+    expect(describeReason({ kind: "revisit" })).toBe("Studied before · worth revisiting");
   });
 });

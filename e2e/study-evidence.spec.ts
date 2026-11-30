@@ -13,8 +13,8 @@ const top = async (locator: Locator) => (await locator.boundingBox())!.y;
 
 test("a step opens on its question, with the verses open under it and in view while answering", async ({ page }, testInfo) => {
   // Fear and Friendship's first step sorts statements using eight passages, and has two more sources and an introduction.
-  const inv = await startInvestigation(page, "fear-god-friend", { difficulty: "easy", length: "quick" });
-  const [first, second] = pathSteps(inv, "quick");
+  const inv = await startInvestigation(page, "fear-god-friend", { difficulty: "easy" });
+  const [first, second] = pathSteps(inv);
   const activity = activityAt(first, "easy");
   const article = stepArticle(page, first);
   const section = activitySection(article, activity);
@@ -68,8 +68,8 @@ test("a step opens on its question, with the verses open under it and in view wh
 
 test("a hint that names a verse opens it, marked", async ({ page }) => {
   // When Faithful People Suffer's first step at Medium: the first hint names Luke 13:2.
-  const inv = await startInvestigation(page, "when-faithful-people-suffer", { difficulty: "medium", length: "quick" });
-  const [first] = pathSteps(inv, "quick");
+  const inv = await startInvestigation(page, "when-faithful-people-suffer", { difficulty: "medium" });
+  const [first] = pathSteps(inv);
   const activity = activityAt(first, "medium");
   if (activity.type === "reflect") throw new Error("Expected a checked activity");
   expect(activity.hints[0]).toContain("Luke 13:2");
@@ -99,8 +99,8 @@ test("on a phone held sideways, the verses stay in place instead of pinning over
   test.skip(testInfo.project.name !== "mobile", "A phone held sideways");
   const size = page.viewportSize()!;
   await page.setViewportSize({ width: size.height, height: size.width });
-  const inv = await startInvestigation(page, "fear-god-friend", { difficulty: "easy", length: "quick" });
-  const [first] = pathSteps(inv, "quick");
+  const inv = await startInvestigation(page, "fear-god-friend", { difficulty: "easy" });
+  const [first] = pathSteps(inv);
   const dock = activitySection(stepArticle(page, first), activityAt(first, "easy")).getByRole("region", { name: "Evidence" });
   await expect(dock.getByRole("button", { name: /^Evidence \(\d+\)/ })).toHaveAttribute("aria-expanded", "true");
   expect(await dock.evaluate((element) => getComputedStyle(element).position)).toBe("static");

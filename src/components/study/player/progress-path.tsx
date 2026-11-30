@@ -29,7 +29,7 @@ interface ProgressPathProps {
 
 export function ProgressPath({ investigation, progress, onOpen }: ProgressPathProps) {
   const listRef = useRef<HTMLOListElement>(null);
-  const path = mainPath(investigation, progress.length);
+  const path = mainPath(investigation);
   const currentIndex = mainPathIndex(investigation, progress);
   const inBranch = !!progress.position.branchId;
 

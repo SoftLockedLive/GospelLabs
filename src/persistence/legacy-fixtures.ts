@@ -384,6 +384,12 @@ export const PREFERENCES_FROM_2_0 = {
   activity: { offerBranches: true, showReflections: false, suggestDifficulty: true },
 } as const;
 
+/** What Gospel Labs keeps of PREFERENCES_FROM_2_0 since 4.3: everything but the study length, which is ignored. */
+export const PREFERENCES_KEPT_FROM_2_0 = (({ studyLength: _ignored, ...kept }) => {
+  void _ignored;
+  return kept;
+})(PREFERENCES_FROM_2_0);
+
 /** A complete version 3 backup file as exported by 2.0, with one 1.1 investigation alongside the study data. */
 export const BACKUP_FROM_2_0 = `${JSON.stringify(
   {

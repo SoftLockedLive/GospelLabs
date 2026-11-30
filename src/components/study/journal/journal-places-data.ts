@@ -18,6 +18,8 @@ export function journalPlacesData(): JournalPlacesData {
       investigations.map((investigation) => [
         investigation.id,
         Object.fromEntries([
+          // Steps taken off the path keep their titles, so notes written there keep their heading.
+          ...investigation.retiredSteps.map((step) => [stepKey(step.id), step.title]),
           ...investigation.steps.map((step) => [stepKey(step.id), step.title]),
           ...investigation.branches.flatMap((branch) => branch.steps.map((step) => [stepKey(step.id, branch.id), step.title])),
         ]),

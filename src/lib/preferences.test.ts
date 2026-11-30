@@ -4,7 +4,7 @@ import { DEFAULT_PREFERENCES, PREFERENCES_STORAGE_KEY, parsePreferences, readPre
 describe("preferences", () => {
   it("start new learners at Easy, and fall back to it when the stored level can't be read", () => {
     expect(DEFAULT_PREFERENCES.difficulty).toBe("easy");
-    expect(parsePreferences({ difficulty: "impossible", studyLength: "deep" })).toMatchObject({ difficulty: "easy", studyLength: "deep" });
+    expect(parsePreferences({ difficulty: "impossible" })).toMatchObject({ difficulty: "easy" });
     expect(parsePreferences({ difficulty: "hard" }).difficulty).toBe("hard");
   });
 });
@@ -34,16 +34,24 @@ describe("updatePreferences", () => {
     expect(JSON.parse(store.get(PREFERENCES_STORAGE_KEY)!)).toEqual({ lastMapVisit: "2026-10-26T21:00:00.000Z" });
     updatePreferences({ difficulty: "hard" });
     expect(JSON.parse(store.get(PREFERENCES_STORAGE_KEY)!)).toEqual({ lastMapVisit: "2026-10-26T21:00:00.000Z", difficulty: "hard" });
-    expect(readPreferences()).toMatchObject({ difficulty: "hard", studyLength: "quick", motion: "system" });
+    expect(readPreferences()).toMatchObject({ difficulty: "hard", motion: "system" });
   });
 
   it("keeps earlier choices when changing another", () => {
-    store.set(PREFERENCES_STORAGE_KEY, JSON.stringify({ motion: "off", studyLength: "deep" }));
+    store.set(PREFERENCES_STORAGE_KEY, JSON.stringify({ motion: "off", difficulty: "medium" }));
     updatePreferences((current) => ({ activity: { ...current.activity, offerBranches: false } }));
     expect(JSON.parse(store.get(PREFERENCES_STORAGE_KEY)!)).toEqual({
       motion: "off",
-      studyLength: "deep",
+      difficulty: "medium",
       activity: { offerBranches: false, showReflections: true, suggestDifficulty: true },
     });
+  });
+
+  it("ignores the study length stored before 4.3, and drops it on the next change", () => {
+    store.set(PREFERENCES_STORAGE_KEY, JSON.stringify({ motion: "off", studyLength: "deep" }));
+    expect(readPreferences()).not.toHaveProperty("studyLength");
+    expect(readPreferences().motion).toBe("off");
+    updatePreferences({ difficulty: "hard" });
+    expect(JSON.parse(store.get(PREFERENCES_STORAGE_KEY)!)).toEqual({ motion: "off", difficulty: "hard" });
   });
 });

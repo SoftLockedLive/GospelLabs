@@ -76,7 +76,7 @@ export function StepView(props: StepViewProps) {
   const status = statusOf(state);
   const done = isStepDone(state);
   const inBranch = !!ref.branchId;
-  const steps = stepsAround(investigation, progress, ref.branchId);
+  const steps = stepsAround(investigation, ref.branchId);
   const index = steps.findIndex((s) => s.id === step.id);
   const isLast = index === steps.length - 1;
   const completion = completionState(investigation, progress);
@@ -85,7 +85,7 @@ export function StepView(props: StepViewProps) {
   const stepSources = step.sourceIds.filter((id) => !activitySources.has(id)).map((id) => sources[id]).filter((source): source is Source => !!source);
   const evidence = activityEvidence(activity, sources);
   const shownHere = shown?.step === key ? shown : null;
-  const branches = !inBranch && done ? branchesOffered(investigation, progress, step, preferences.activity) : [];
+  const branches = !inBranch && done ? branchesOffered(investigation, step, preferences.activity) : [];
   const branch = ref.branchId ? findBranch(investigation, ref.branchId) : undefined;
   const canStopHere = done && !isLast && !inBranch && !!props.saved;
   if (canStopHere && stopNoteAt === null) setStopNoteAt(key);

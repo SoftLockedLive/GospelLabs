@@ -1,8 +1,7 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { ArtImage } from "@/components/ui/art-image";
-import { describeReason, minutesFor, sessionSteps, type Suggestion } from "@/domain/study/suggestions";
-import type { StudyLength } from "@/domain/study/vocabulary";
+import { describeReason, type Suggestion } from "@/domain/study/suggestions";
 import { studyInvestigationHref } from "@/lib/routes";
 
 /**
@@ -10,9 +9,9 @@ import { studyInvestigationHref } from "@/lib/routes";
  * painting across the top from `sm` up. The title is the link (so its accessible name is short); the whole card
  * is clickable through the link's stretched hit area.
  */
-export function InvestigationCard({ suggestion, length, index = 0 }: { suggestion: Suggestion; length: StudyLength; index?: number }) {
+export function InvestigationCard({ suggestion, index = 0 }: { suggestion: Suggestion; index?: number }) {
   const { investigation, reason } = suggestion;
-  const steps = sessionSteps(investigation, length).length;
+  const steps = investigation.steps.length;
   return (
     <article
       style={{ "--motion-index": index } as CSSProperties}
@@ -34,7 +33,7 @@ export function InvestigationCard({ suggestion, length, index = 0 }: { suggestio
         </h3>
         <p className="mt-1 line-clamp-2 font-serif text-[0.9375rem] leading-relaxed text-muted italic sm:line-clamp-3">{investigation.question}</p>
         <p className="mt-2 text-[13px] text-muted sm:mt-auto sm:pt-4">
-          <span className="sr-only">Time: </span>About {minutesFor(investigation, length)} min
+          <span className="sr-only">Time: </span>About {investigation.estimatedMinutes} min
           <span aria-hidden className="mx-1.5">
             ·
           </span>
@@ -44,7 +43,7 @@ export function InvestigationCard({ suggestion, length, index = 0 }: { suggestio
             <span aria-hidden className="mx-1.5">
               ·
             </span>
-            {describeReason(reason, length)}
+            {describeReason(reason)}
           </span>
         </p>
       </div>

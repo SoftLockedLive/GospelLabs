@@ -11,6 +11,7 @@ import {
   BACKUP_FROM_2_0,
   CARD_FROM_2_0,
   PREFERENCES_FROM_2_0,
+  PREFERENCES_KEPT_FROM_2_0,
   RECORD_FROM_1_1,
   STUDY_FROM_2_0,
 } from "../src/persistence/legacy-fixtures";
@@ -133,7 +134,9 @@ test("study data and preferences survive export, delete everything, and import e
 
   const firstPath = testInfo.outputPath("first.json");
   const first = await exportBackup(page, firstPath);
-  expect(first).toMatchObject({ format: "gospel-labs-backup", version: 5, preferences: PREFERENCES_FROM_2_0 });
+  expect(first).toMatchObject({ format: "gospel-labs-backup", version: 5, preferences: PREFERENCES_KEPT_FROM_2_0 });
+  // The study length stored before 4.3 is left out of the backup.
+  expect(first.preferences).not.toHaveProperty("studyLength");
   expect(first.investigations).toEqual([RECORD_FROM_1_1]);
   // Every record exactly as stored, including the field this version doesn't know.
   expect(studyById(first.study)).toEqual(studyById(seededStudy()));
@@ -163,7 +166,6 @@ test("study data and preferences survive export, delete everything, and import e
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dawn");
   expect(JSON.parse((await page.evaluate(() => localStorage.getItem("gospel-labs:preferences"))) ?? "{}")).toMatchObject({
     motion: PREFERENCES_FROM_2_0.motion,
-    studyLength: PREFERENCES_FROM_2_0.studyLength,
     difficulty: PREFERENCES_FROM_2_0.difficulty,
     activity: PREFERENCES_FROM_2_0.activity,
   });

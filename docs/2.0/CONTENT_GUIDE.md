@@ -103,12 +103,17 @@ the owner), `ceo-reviewed`, or `leader-reviewed`. It is never shown to learners.
 written or rewritten with AI goes in as `ai-draft`. The owner reviews drafts in the local content editor
 (`npm run editor`; see the README).
 
-**The quick path** (from 2.2.0.1) is three `core` steps: the opening question, the step
-whose insight gives the big idea (the first of `keyIdeas`, which the end screen shows),
-and the closing reflection. Every other main-path step is `"depth": "deep"`. A quick
-study should take 10–15 minutes and a deep one 25–35 (`STUDY_LENGTH_MINUTES`). Minutes
-aren't written in the file: they're worked out from the content
-(`src/domain/study/time-estimates.ts`). Run `npm run times` after changing steps.
+**One path** (since 4.3): every step in `steps` is on it, and a study should take about
+15 minutes (a test keeps each estimate within `STUDY_MINUTES_RANGE`, 12–18). There's no
+quick or deep version. Every main-path step of a ready investigation needs an activity for
+each difficulty (or one shared reflection). Minutes aren't written in the file: they're
+worked out from the content (`src/domain/study/time-estimates.ts`). Run `npm run times`
+after changing steps.
+
+**Taking a step off the path:** remove it from `steps`, raise `contentVersion`, and add it to
+`retiredSteps` with its title and `resumeAt`, the nearest earlier step still on the path.
+Saved progress on it picks up there, and a note written on it keeps that title in the
+Journal. Move any `branchIds` it offered to a step that stays. Leave its `review` notes.
 
 Use methods of learning (Corbridge) where they fit: `academic` for close reading,
 `analytical` for weighing evidence, `scientific` for "try it" invitations (e.g.

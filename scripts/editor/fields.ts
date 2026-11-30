@@ -24,7 +24,7 @@ const FIXED_KEYS = new Set([
   "relation",
   "url",
   "difficulty",
-  "depth",
+  "resumeAt",
   "phase",
   "method",
   "verdict",

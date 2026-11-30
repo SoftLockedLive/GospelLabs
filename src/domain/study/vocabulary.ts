@@ -34,29 +34,11 @@ export function isDifficulty(value: unknown): value is Difficulty {
   return DIFFICULTIES.includes(value as Difficulty);
 }
 
-/** Quick sessions follow the core path; deep sessions add deeper steps and side questions. */
-export const STUDY_LENGTHS = ["quick", "deep"] as const;
-export type StudyLength = (typeof STUDY_LENGTHS)[number];
-
 /**
- * How long a session takes, in minutes, across the investigations (each one's own estimate is worked out from
- * its content by src/domain/study/time-estimates.ts; `npm run times` prints them). A test keeps every
- * investigation within one rounding step of these.
+ * Session lengths before 4.3, when each investigation had a quick and a deep version. Since 4.3 there's one path;
+ * old progress, preferences and backups may still hold one of these, and it's ignored.
  */
-export const STUDY_LENGTH_MINUTES: Record<StudyLength, readonly [number, number]> = {
-  quick: [10, 15],
-  deep: [25, 35],
-};
-
-const minutes = (length: StudyLength) => `${STUDY_LENGTH_MINUTES[length][0]}–${STUDY_LENGTH_MINUTES[length][1]} min`;
-
-export const STUDY_LENGTH_LABELS: Record<StudyLength, string> = {
-  quick: `Quick study (${minutes("quick")})`,
-  deep: `Deep study (${minutes("deep")})`,
-};
-
-/** "10–15 min" */
-export const studyLengthMinutes = minutes;
+export const LEGACY_STUDY_LENGTHS = ["quick", "deep"] as const;
 
 /**
  * Conceptual phases of an investigation: Question → Evidence → Interactive

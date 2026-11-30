@@ -34,9 +34,12 @@ engine, the Notebook, and the Discovery Map can't drift into incompatible models
 Phases are tags on steps, not mandatory screens. An investigation is a guided
 main path of 3–9 steps with optional side branches. Each step has one activity
 per difficulty; difficulty changes the kind of reasoning (recognize → explain →
-analyze → synthesize), not the number of questions. Quick sessions (10–15 min)
-follow the three `depth: "core"` steps (question, big idea, reflection); deep
-sessions (25–35 min) add the `depth: "deep"` steps and the side branches.
+analyze → synthesize), not the number of questions. Since 4.3 each
+investigation has one path of about 15 minutes (`npm run times`); there's no
+quick or deep version. Steps taken off the path are listed in `retiredSteps`
+with the step saved progress resumes at. Progress records still carry the old
+`length` ("quick" or "deep"; new ones write "deep" for older versions), and
+it's ignored.
 
 Completing an investigation automatically creates a **Discovery Card**. Cards
 feed both the **Notebook** (as cards) and the **Discovery Map** (as nodes and
@@ -72,7 +75,7 @@ src/content/                 Curated content (JSON), one file per item
 
 src/lib/study-content.ts     Loads + validates content at build time. Server-side only:
                              pages pass what clients need as props.
-src/lib/preferences.ts       Motion, study length, difficulty, activity options (localStorage)
+src/lib/preferences.ts       Motion, difficulty, activity options (localStorage)
 src/lib/theme.ts             Themes: dark (Lab), light (Daylight), dawn (Parchment), evening, system
 
 src/persistence/
@@ -162,9 +165,9 @@ restores the main-path position.
 
 - **Skip and reveal.** "Continue anyway" marks a step skipped: it counts as done for progress but adds no sources, concepts, or connections to the Discovery Card. "Show me" completes the step with the answer shown; its concepts and connections are recorded as *suggested*, not *discovered*.
 - **Difficulty changes** never undo completed steps. Unfinished steps (including skipped ones) reset to the new level, so revisiting starts fresh.
-- **Side questions** are offered in deep sessions (and when "offer side questions" is on), after the step that offers them is done.
+- **Side questions** are offered when "offer side questions" is on, after the step that offers them is done.
 - **Completion is explicit:** the card is created when the learner chooses "See your discovery" on the last step; finishing again updates the same card (notes kept).
-- **Content version changes** keep step states whose ids still exist and drop the rest (`engine/progress.ts`), but only when the stored progress is *older* than the content. Progress saved against *newer* content (an old tab, or a rollback) is shown read-only and never saved over.
+- **Content version changes** keep step states whose ids still exist and drop the rest, except states holding a note (a reflection), which are kept so the Journal still shows it (`engine/progress.ts`). A position on a step in `retiredSteps` moves to its `resumeAt` step (the nearest earlier one on the path). This happens only when the stored progress is *older* than the content. Progress saved against *newer* content (an old tab, or a rollback) is shown read-only and never saved over.
 - **Unreadable progress** (a record that fails validation) is never replaced: the start screen explains it and offers only "Study without saving".
 - **Re-completing accumulates discoveries:** sources, concepts, and connections from earlier runs are kept, and anything once demonstrated stays demonstrated. A missing card link is resolved by origin, so finishing again never creates a duplicate card, and a completion saved by another tab is kept.
 - **Restored activities** keep their answer and attempt count; marks from the last check aren't shown again.
@@ -193,7 +196,7 @@ and unit-tested.
 
 `src/lib/preferences.ts` (localStorage `gospel-labs:preferences`): motion
 (`system|full|subtle|off`, applied before paint as `<html data-motion>`;
-`system` = `off` under prefers-reduced-motion, else `subtle`), study length,
+`system` = `off` under prefers-reduced-motion, else `subtle`),
 default difficulty, and activity options (offer branches, show reflections,
 suggest difficulty). Theme keeps its 1.x key `gospel-labs:theme`.
 

@@ -70,15 +70,19 @@ function finishedSteps(investigation: StudyInvestigation, progress: StudyProgres
   return finished;
 }
 
-/** Each reflection the learner wrote, in content order, under the title of its step. */
+/**
+ * Each reflection the learner wrote, in content order, under the title of its step; then any written on steps
+ * taken off the path (kept in the progress, see reconcileContentVersion), under the title the step had.
+ */
 function reflections(investigation: StudyInvestigation, progress: StudyProgress): LearnerWriting[] {
   const steps = [
-    ...investigation.steps.map((step) => ({ step, key: stepKey(step.id) })),
-    ...investigation.branches.flatMap((branch) => branch.steps.map((step) => ({ step, key: stepKey(step.id, branch.id) }))),
+    ...investigation.steps.map((step) => ({ title: step.title, key: stepKey(step.id) })),
+    ...investigation.branches.flatMap((branch) => branch.steps.map((step) => ({ title: step.title, key: stepKey(step.id, branch.id) }))),
+    ...investigation.retiredSteps.map((step) => ({ title: step.title, key: stepKey(step.id) })),
   ];
-  return steps.flatMap(({ step, key }) => {
+  return steps.flatMap(({ title, key }) => {
     const text = progress.steps[key]?.reflection?.trim();
-    return text ? [{ heading: step.title, text }] : [];
+    return text ? [{ heading: title, text }] : [];
   });
 }
 

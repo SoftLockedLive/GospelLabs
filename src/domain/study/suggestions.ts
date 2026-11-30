@@ -7,12 +7,11 @@
  * Suggestions favor, in order:
  *   1. investigations not started yet (completed ones come after, to revisit);
  *   2. ones related to concepts in the learner's recent discoveries;
- *   3. ones that suit the chosen session length;
  * and vary the themes in the list. Nothing here measures how much or how well
  * someone studies: no counts, scores, or streaks influence a suggestion.
  */
 import type { DiscoveryCard, StudyProgress } from "./user-data";
-import { parseNodeRef, STUDY_LENGTH_MINUTES, type NodeRef, type PrimaryQuestion, type StudyLength } from "./vocabulary";
+import { parseNodeRef, type NodeRef, type PrimaryQuestion } from "./vocabulary";
 
 /** What the dashboard knows about an investigation (built on the server from the full content). */
 export interface InvestigationSummary {
@@ -22,9 +21,11 @@ export interface InvestigationSummary {
   hook: string;
   theme: string;
   primaryQuestion?: PrimaryQuestion;
-  estimatedMinutes: { quick: number; deep: number };
-  /** Main-path steps in order. `deep` steps are included only in deep sessions. */
-  steps: readonly { id: string; deep: boolean }[];
+  estimatedMinutes: number;
+  /** Main-path steps in order. */
+  steps: readonly { id: string }[];
+  /** Steps taken off the path → the step saved progress on them resumes at (see retiredSteps in the content). */
+  resumeAt: Readonly<Record<string, string>>;
   /** Number of side questions (branches) offered. */
   branches: number;
   /** Concept, vocabulary, and attribute nodes this investigation works with ("kind:id"). */
@@ -39,17 +40,6 @@ const isRelatedRef = (ref: string) => {
   return parsed !== null && RELATED_KINDS.has(parsed.kind);
 };
 
-/** Steps in a session of the given length, in order. */
-export function sessionSteps(investigation: Pick<InvestigationSummary, "steps">, length: StudyLength) {
-  return length === "deep" ? investigation.steps : investigation.steps.filter((step) => !step.deep);
-}
-
-export const coreStepCount = (investigation: Pick<InvestigationSummary, "steps">) => sessionSteps(investigation, "quick").length;
-export const deepStepCount = (investigation: Pick<InvestigationSummary, "steps">) => investigation.steps.filter((step) => step.deep).length;
-
-export const minutesFor = (investigation: Pick<InvestigationSummary, "estimatedMinutes">, length: StudyLength) =>
-  investigation.estimatedMinutes[length];
-
 export interface StudyPositionSummary {
   /** 1-based step number on the session's path. */
   step: number;
@@ -61,13 +51,12 @@ export interface StudyPositionSummary {
 }
 
 /**
- * Where the learner is: "step n of m" on the path for the session length they
- * chose. While in a side question, the step they'll return to. If the saved
- * position isn't on the path (content changed, or a deep step in a quick
- * session), the next path step after it.
+ * Where the learner is: "step n of m" on the path. While in a side question, the step they'll return to. A step
+ * taken off the path counts as the step it resumes at; a step that no longer exists at all places the learner
+ * after the steps they've done.
  */
-export function studyPosition(progress: StudyProgress, investigation: Pick<InvestigationSummary, "steps">): StudyPositionSummary {
-  const path = sessionSteps(investigation, progress.length);
+export function studyPosition(progress: StudyProgress, investigation: Pick<InvestigationSummary, "steps" | "resumeAt">): StudyPositionSummary {
+  const path = investigation.steps;
   const inBranch = progress.position.branchId !== undefined;
   const stepId = inBranch ? (progress.returnTo ?? progress.position.stepId) : progress.position.stepId;
   const completed = path.filter((step) => {
@@ -76,18 +65,10 @@ export function studyPosition(progress: StudyProgress, investigation: Pick<Inves
   }).length;
 
   const last = Math.max(path.length - 1, 0);
-  let index = path.findIndex((step) => step.id === stepId);
-  if (index < 0) {
-    const fullIndex = investigation.steps.findIndex((step) => step.id === stepId);
-    if (fullIndex < 0) {
-      // The step no longer exists: place the learner after the steps they've done.
-      index = Math.min(completed, last);
-    } else {
-      const order = new Map(investigation.steps.map((step, i) => [step.id, i]));
-      const next = path.findIndex((step) => (order.get(step.id) ?? 0) >= fullIndex);
-      index = next < 0 ? last : next;
-    }
-  }
+  const find = (id: string | undefined) => path.findIndex((step) => step.id === id);
+  let index = find(stepId);
+  if (index < 0) index = find(investigation.resumeAt[stepId]);
+  if (index < 0) index = Math.min(completed, last);
   return { step: path.length === 0 ? 0 : index + 1, total: path.length, completed, inBranch };
 }
 
@@ -106,11 +87,9 @@ export function inProgressInvestigations<T extends Pick<InvestigationSummary, "i
 export type SuggestionReason =
   /** Shares a concept with a recent discovery; `label` names it. */
   | { kind: "related"; ref: NodeRef; label: string }
-  /** Not started, and about the right size for the chosen session. */
-  | { kind: "fits"; minutes: number }
   /** Not started. */
   | { kind: "new" }
-  /** Completed before; worth revisiting (perhaps at another difficulty or length). */
+  /** Completed before; worth revisiting (perhaps at another difficulty). */
   | { kind: "revisit" };
 
 export interface Suggestion<T extends InvestigationSummary = InvestigationSummary> {
@@ -123,7 +102,6 @@ export interface SuggestionInput<T extends InvestigationSummary> {
   progress: readonly StudyProgress[];
   /** The learner's Discovery Cards (any order). Only the most recent few are used. */
   discoveries: readonly Pick<DiscoveryCard, "createdAt" | "concepts" | "connections">[];
-  length: StudyLength;
   /** How many to return. Defaults to 3. */
   limit?: number;
   /** Also leave these out (e.g. the one already offered as the primary action). */
@@ -137,7 +115,6 @@ const RECENCY_DECAY = 0.75;
 
 const TIER_NOT_STARTED = 100;
 const RELATED_WEIGHT = 10;
-const FIT_WEIGHT = 3;
 const SAME_THEME_PENALTY = 6;
 
 /** Concepts in recent discoveries, weighted by recency, with the label the card recorded. */
@@ -159,21 +136,6 @@ export function recentConcepts(
     }
   });
   return concepts;
-}
-
-/**
- * How well an investigation suits a session length, from 0 to 1. For a quick session, shorter is
- * better: across the quick range (STUDY_LENGTH_MINUTES) fit falls from 1 to 0.4, so with nothing
- * else to go on, the shortest investigation is suggested first.
- */
-export function lengthFit(investigation: InvestigationSummary, length: StudyLength): number {
-  if (length === "quick") {
-    const [shortest, longest] = STUDY_LENGTH_MINUTES.quick;
-    const position = (investigation.estimatedMinutes.quick - shortest) / Math.max(1, longest - shortest);
-    return 1 - 0.6 * Math.min(1, Math.max(0, position));
-  }
-  // A deep session is most rewarding where there are deeper steps or side questions to take.
-  return deepStepCount(investigation) + investigation.branches > 0 ? 1 : 0.4;
 }
 
 /**
@@ -199,15 +161,12 @@ export function suggestInvestigations<T extends InvestigationSummary>(input: Sug
         related += concept.weight;
         if (!strongest || concept.weight > strongest.weight) strongest = { ref, ...concept };
       }
-      const fit = lengthFit(investigation, input.length);
-      const score = (notStarted ? TIER_NOT_STARTED : 0) + related * RELATED_WEIGHT + fit * FIT_WEIGHT;
+      const score = (notStarted ? TIER_NOT_STARTED : 0) + related * RELATED_WEIGHT;
       const reason: SuggestionReason = strongest
         ? { kind: "related", ref: strongest.ref, label: strongest.label }
-        : !notStarted
-          ? { kind: "revisit" }
-          : fit === 1
-            ? { kind: "fits", minutes: minutesFor(investigation, input.length) }
-            : { kind: "new" };
+        : notStarted
+          ? { kind: "new" }
+          : { kind: "revisit" };
       return { investigation, score, order, reason };
     })
     .filter((candidate): candidate is NonNullable<typeof candidate> => candidate !== null);
@@ -237,12 +196,10 @@ export function suggestInvestigations<T extends InvestigationSummary>(input: Sug
 const themeKey = (theme: string) => theme.trim().toLowerCase();
 
 /** A short, honest line explaining a suggestion. */
-export function describeReason(reason: SuggestionReason, length: StudyLength): string {
+export function describeReason(reason: SuggestionReason): string {
   switch (reason.kind) {
     case "related":
       return `Builds on ${reason.label}, from your recent discoveries`;
-    case "fits":
-      return length === "quick" ? "A good fit for a quick study" : "Plenty here for a deep study";
     case "new":
       return "Something new to explore";
     case "revisit":

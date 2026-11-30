@@ -10,7 +10,6 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { ArtImage } from "@/components/ui/art-image";
 import { EmptyState } from "@/components/ui/empty-state";
-import { sessionSteps } from "@/domain/study/suggestions";
 import type { StudyProgress } from "@/domain/study/user-data";
 import { formatDate } from "@/lib/format";
 import { studyInvestigationHref } from "@/lib/routes";
@@ -63,8 +62,7 @@ function StatusText({ status }: { status: LibraryStatus | null }) {
 }
 
 function LibraryCard({ item, status, index }: { item: InvestigationSummary; status: LibraryStatus | null; index: number }) {
-  const quickSteps = sessionSteps(item, "quick").length;
-  const deepSteps = sessionSteps(item, "deep").length;
+  const steps = item.steps.length;
   const action = !status || status.kind === "not-started" ? "Start" : status.kind === "completed" ? "Review or study again" : "Continue";
   return (
     <article
@@ -84,13 +82,12 @@ function LibraryCard({ item, status, index }: { item: InvestigationSummary; stat
         <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">{item.hook}</p>
         <div className="mt-auto flex flex-col gap-3 pt-5">
           <p className="text-sm text-muted">
-            {/* Each length with its own step count: one count beside both times read as if Deep had 3 steps too. */}
-            Quick {item.estimatedMinutes.quick} min, {quickSteps} {quickSteps === 1 ? "step" : "steps"}
+            About {item.estimatedMinutes} min
             <span aria-hidden className="mx-1.5">
               ·
             </span>
-            <span className="sr-only">; </span>
-            Deep {item.estimatedMinutes.deep} min, {deepSteps} {deepSteps === 1 ? "step" : "steps"}
+            <span className="sr-only">, </span>
+            {steps} {steps === 1 ? "step" : "steps"}
           </p>
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3">
             <StatusText status={status} />

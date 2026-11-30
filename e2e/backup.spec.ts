@@ -24,7 +24,7 @@ test("delete everything removes the display name, and keeps other preferences", 
   await page.goto("/settings/profile");
   await page.getByRole("textbox", { name: /Your name/ }).fill("Sam");
   await page.goto("/settings/study");
-  await page.getByRole("radio", { name: /^Deep study/ }).check({ force: true });
+  await page.getByRole("radio", { name: /^Hard/ }).check({ force: true });
   await seedResearch(page, researchRecord("grace-and-works", "Grace and works"));
 
   await page.reload();
@@ -37,7 +37,7 @@ test("delete everything removes the display name, and keeps other preferences", 
 
   const stored = await page.evaluate(() => JSON.parse(localStorage.getItem("gospel-labs:preferences") ?? "{}"));
   expect(stored.displayName).toBeUndefined();
-  expect(stored.studyLength).toBe("deep");
+  expect(stored.difficulty).toBe("hard");
   await page.goto("/settings/profile");
   await expect(page.getByRole("textbox", { name: /Your name/ })).toHaveValue("");
 });

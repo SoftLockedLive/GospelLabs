@@ -130,19 +130,19 @@ test("study activity options: side questions and reflection prompts can be turne
   await expect(options.getByRole("switch", { name: /^Offer side questions/ })).not.toBeChecked();
   await expect(options.getByRole("switch", { name: /^Offer a place to write/ })).not.toBeChecked();
 
-  // A deep session offers no side questions now.
+  // No side questions are offered now.
   const inv = investigation("when-faithful-people-suffer");
-  const steps = pathSteps(inv, "deep");
-  await startInvestigation(page, inv.id, { difficulty: "medium", length: "deep" });
+  const steps = pathSteps(inv);
+  await startInvestigation(page, inv.id, { difficulty: "medium" });
   await solveStep(page, steps[0], "medium", { next: false });
   await expect(page.getByRole("complementary", { name: "Side question" })).toHaveCount(0);
 
   // The closing reflection is offered to ponder, without a writing box.
   const short = investigation("again-and-again");
-  const quick = pathSteps(short, "quick");
-  await startInvestigation(page, short.id, { difficulty: "easy", length: "quick" });
-  for (const step of quick.slice(0, -1)) await solveStep(page, step, "easy");
-  const last = quick.at(-1)!;
+  const path = pathSteps(short);
+  await startInvestigation(page, short.id, { difficulty: "easy" });
+  for (const step of path.slice(0, -1)) await solveStep(page, step, "easy");
+  const last = path.at(-1)!;
   expect(activityAt(last, "easy").type).toBe("reflect");
   const article = stepArticle(page, last);
   await expect(article.getByText("Take a quiet moment with this question. Writing is turned off in Settings.")).toBeVisible();

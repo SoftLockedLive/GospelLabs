@@ -410,8 +410,6 @@ export const stepSchema = z
     connections: z.array(connectionDefSchema).default([]),
     /** Side questions offered at this step. */
     branchIds: z.array(contentIdSchema).default([]),
-    /** Quick sessions include only core steps. */
-    depth: z.enum(["core", "deep"]).default("core"),
   })
   .superRefine((step, ctx) => {
     if (!step.activity && DIFFICULTIES.every((difficulty) => !step.activities[difficulty])) {
@@ -467,7 +465,13 @@ export const investigationContentSchema = z.strictObject({
   intro: text(900),
   sources: z.array(sourceSchema).min(1),
   concepts: z.array(conceptSchema).default([]),
+  /** The one path through the investigation, in order (since 4.3 there's no quick or deep version). */
   steps: z.array(stepSchema).min(3).max(9),
+  /**
+   * Steps taken off the path. Saved progress on one resumes at `resumeAt` (the nearest earlier step still on the
+   * path), and notes written there keep `title` as their heading in the Journal.
+   */
+  retiredSteps: z.array(z.strictObject({ id: contentIdSchema, title: text(120), resumeAt: contentIdSchema })).default([]),
   branches: z.array(branchSchema).max(4).default([]),
   discovery: z.strictObject({
     /** Summary of what the evidence shows. Shown in the Discovery Card, labeled as suggested by Gospel Labs. */
@@ -483,7 +487,7 @@ export const investigationContentSchema = z.strictObject({
 });
 
 /**
- * A validated investigation, with the minutes a quick and a deep study take (time-estimates.ts).
+ * A validated investigation, with the minutes it takes (time-estimates.ts).
  *
  * READ-ONLY OUTPUT: this adds the computed `estimatedMinutes`, which is not part of the file format (the
  * file schema is strict and rejects it). Anything that WRITES content files, such as the planned content

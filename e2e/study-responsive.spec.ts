@@ -144,8 +144,8 @@ for (const width of WIDTHS) {
     // Investigation steps with an activity open: a matching board, and building a principle.
     for (const [id, difficulty] of [["one-by-one", "medium"], ["families-beyond-the-veil", "complex"]] as const) {
       const inv = investigation(id);
-      await startInvestigation(page, inv.id, { difficulty, length: "quick" });
-      const step = pathSteps(inv, "quick")[0];
+      await startInvestigation(page, inv.id, { difficulty });
+      const step = pathSteps(inv)[0];
       await expect(stepArticle(page, step).getByRole("region", { name: activityAt(step, difficulty).prompt })).toBeVisible();
       await expectNoHorizontalOverflow(page, `/investigate/${inv.id} step 1 (${difficulty}) at ${width}px`);
     }

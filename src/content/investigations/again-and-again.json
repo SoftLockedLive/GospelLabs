@@ -2,7 +2,7 @@
   "id": "again-and-again",
   "status": "ready",
   "reviewStatus": "ceo-reviewed",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "title": "Again and Again",
   "question": "Does God still forgive me when I keep making the same mistake?",
   "hook": "Many people worry that repeating a sin could use up God’s patience. The scriptures speak to that fear directly, and more than once.",
@@ -735,8 +735,7 @@
           ],
           "note": "Both describe a welcome extended to people who return: the father runs to his son, and the Lord’s arm of mercy is extended to whoever will come."
         }
-      ],
-      "depth": "core"
+      ]
     },
     {
       "id": "as-often-as",
@@ -1054,8 +1053,7 @@
       ],
       "branchIds": [
         "how-to-repent"
-      ],
-      "depth": "core"
+      ]
     },
     {
       "id": "weakness-or-sin",
@@ -1428,358 +1426,7 @@
       ],
       "branchIds": [
         "am-i-good-enough"
-      ],
-      "depth": "deep"
-    },
-    {
-      "id": "knowing-forgiven",
-      "title": "How does God show forgiveness?",
-      "phase": "discover",
-      "method": "analytical",
-      "intro": "The scriptures describe several people who received a remission of their sins, and their experiences weren’t identical. Notice what each received, and what each one’s assurance rested on.",
-      "sourceIds": [
-        "enos-1-5-8",
-        "mosiah-4-2-3",
-        "alma-36-17-21",
-        "dc-58-42-43"
-      ],
-      "activities": {
-        "easy": {
-          "type": "evidence-connect",
-          "id": "forgiven-match",
-          "prompt": "Connect each person or group with what they experienced when they were forgiven.",
-          "sourceIds": [
-            "enos-1-5-8",
-            "mosiah-4-2-3",
-            "alma-36-17-21",
-            "dc-58-42-43"
-          ],
-          "hints": [
-            "Read each passage and look for what happened right after the person or group pleaded for forgiveness.",
-            "One experience on the right isn’t in any of these passages.",
-            "Enos: a voice. Benjamin’s people: the Spirit, joy, and peace. Alma: mercy and relief from torment. Anyone who repents: the Lord remembers no more."
-          ],
-          "explanation": "No one in these passages is promised never to be tempted again.",
-          "left": {
-            "label": "Who",
-            "items": [
-              {
-                "id": "enos",
-                "text": "Enos",
-                "sourceId": "enos-1-5-8"
-              },
-              {
-                "id": "benjamin",
-                "text": "King Benjamin’s people",
-                "sourceId": "mosiah-4-2-3"
-              },
-              {
-                "id": "alma",
-                "text": "Alma the Younger",
-                "sourceId": "alma-36-17-21"
-              },
-              {
-                "id": "anyone",
-                "text": "Anyone who has repented",
-                "sourceId": "dc-58-42-43"
-              }
-            ]
-          },
-          "right": {
-            "label": "What they experienced",
-            "items": [
-              {
-                "id": "voice",
-                "text": "Heard a voice, knew God could not lie, and his guilt was swept away"
-              },
-              {
-                "id": "spirit",
-                "text": "The Spirit came upon them; they were filled with joy and had peace of conscience"
-              },
-              {
-                "id": "mercy",
-                "text": "Cried to Jesus for mercy, and was no longer harrowed up by the memory of his sins"
-              },
-              {
-                "id": "remember",
-                "text": "The Lord promises to remember their sins no more"
-              },
-              {
-                "id": "never-tempted",
-                "text": "Was promised he would never be tempted again"
-              }
-            ]
-          },
-          "pairs": [
-            {
-              "left": "enos",
-              "right": "voice",
-              "because": "Enos 1:5–6: “there came a voice unto me… Enos, thy sins are forgiven thee… my guilt was swept away.”",
-              "clue": "Which experience includes words spoken to him?"
-            },
-            {
-              "left": "benjamin",
-              "right": "spirit",
-              "because": "Mosiah 4:3: “the Spirit of the Lord came upon them, and they were filled with joy, having received a remission of their sins, and having peace of conscience.”",
-              "clue": "Read Mosiah 4:3. What came upon the people?"
-            },
-            {
-              "left": "alma",
-              "right": "mercy",
-              "because": "Alma 36:18–19: “O Jesus, thou Son of God, have mercy on me… I was harrowed up by the memory of my sins no more.”",
-              "clue": "Whom did Alma cry out to in verse 18?"
-            },
-            {
-              "left": "anyone",
-              "right": "remember",
-              "because": "D&C 58:42: “he who has repented of his sins, the same is forgiven, and I, the Lord, remember them no more.”",
-              "clue": "Which passage is a promise to everyone, not an account of one person?"
-            }
-          ]
-        },
-        "medium": {
-          "type": "scripture-connect",
-          "id": "forgiven-connect",
-          "prompt": "Look past the differences between these accounts. What did each person’s forgiveness rest on?",
-          "sourceIds": [
-            "enos-1-5-8",
-            "mosiah-4-2-3",
-            "alma-36-17-21"
-          ],
-          "passages": [
-            "enos-1-5-8",
-            "mosiah-4-2-3",
-            "alma-36-17-21"
-          ],
-          "hints": [
-            "Read the end of each passage: what reason or source does it give for the forgiveness?",
-            "Look for the name of Jesus Christ in each passage.",
-            "Each experience centers on faith in Jesus Christ, and Enos’s peace rested on knowing that “God could not lie.”"
-          ],
-          "explanation": "The experiences differ, but each centers on Jesus Christ: “Because of thy faith in Christ”; “because of the exceeding faith which they had in Jesus Christ”; “O Jesus, thou Son of God, have mercy on me.” And Enos ties his peace to something steady: he “knew that God could not lie; wherefore, my guilt was swept away.” His assurance was trust in what God had said.",
-          "questions": [
-            {
-              "id": "how-done",
-              "prompt": "Enos asked, “Lord, how is it done?” What answer did he receive?",
-              "options": [
-                {
-                  "id": "faith",
-                  "text": "“Because of thy faith in Christ, whom thou hast never before heard nor seen.”"
-                },
-                {
-                  "id": "long-prayer",
-                  "text": "Because his prayer had lasted long enough.",
-                  "feedback": "Read verse 8. What does the Lord name as the reason?"
-                },
-                {
-                  "id": "never-sinned",
-                  "text": "Because he had never sinned seriously.",
-                  "feedback": "Verse 6 speaks of his “guilt.” What does verse 8 credit instead?"
-                }
-              ],
-              "correct": [
-                "faith"
-              ]
-            },
-            {
-              "id": "common",
-              "prompt": "What do Enos, King Benjamin’s people, and Alma have in common?",
-              "options": [
-                {
-                  "id": "christ",
-                  "text": "Each turned to Jesus Christ: Enos’s “faith in Christ,” the people’s faith “in Jesus Christ who should come,” and Alma’s cry, “O Jesus, thou Son of God.”"
-                },
-                {
-                  "id": "angel",
-                  "text": "Each saw an angel announce their forgiveness.",
-                  "feedback": "Look at what actually happens in each passage after they plead."
-                },
-                {
-                  "id": "forgot",
-                  "text": "Each had to wait until they could no longer remember the sin.",
-                  "feedback": "Alma tells this story to his son years later. Does he still remember his sins?"
-                }
-              ],
-              "correct": [
-                "christ"
-              ]
-            },
-            {
-              "id": "enos-knew",
-              "prompt": "Enos 1:6 says, “I, Enos, knew that God could not lie; wherefore, my guilt was swept away.” What was his assurance based on?",
-              "options": [
-                {
-                  "id": "word",
-                  "text": "Trust in God’s word: God had told him he was forgiven, and God does not lie."
-                },
-                {
-                  "id": "feeling",
-                  "text": "A feeling that would never fade.",
-                  "feedback": "What does the word “wherefore” connect his peace to?"
-                },
-                {
-                  "id": "proof",
-                  "text": "Proof that he would never sin again.",
-                  "feedback": "Verse 6 gives one reason his guilt was swept away. What is it?"
-                }
-              ],
-              "correct": [
-                "word"
-              ]
-            }
-          ]
-        },
-        "hard": {
-          "type": "compare",
-          "id": "forgiven-compare",
-          "prompt": "Weigh each statement about knowing you’re forgiven against these four passages.",
-          "sourceIds": [
-            "enos-1-5-8",
-            "mosiah-4-2-3",
-            "alma-36-17-21",
-            "dc-58-42-43"
-          ],
-          "hints": [
-            "Separate what these passages say happened to particular people from what they promise to everyone.",
-            "D&C 58:42 is a promise. Does it mention a voice, a feeling, or a sign?",
-            "Experiences vary, Alma still remembered his sins, and none of the passages makes forgiveness depend on a later feeling."
-          ],
-          "explanation": "The scriptures describe forgiveness in several ways (a voice, the Spirit, joy, peace of conscience, relief from torment), so no single sign is required. Being forgiven doesn’t erase memory: Alma remembered his sins but was no longer “harrowed up” by them. Lingering feelings are real, but these passages never make forgiveness depend on them. D&C 58:42 is the Lord’s promise: “he who has repented of his sins, the same is forgiven.”",
-          "perspectives": [
-            {
-              "id": "voice",
-              "text": "If I don’t hear a voice like Enos did, I haven’t been forgiven.",
-              "voice": "A common worry",
-              "verdict": "contradicted",
-              "rationale": "D&C 58:42 says “he who has repented of his sins, the same is forgiven,” with no mention of a voice, and Benjamin’s people and Alma experienced forgiveness in other ways."
-            },
-            {
-              "id": "forget",
-              "text": "Being forgiven means I’ll forget I ever sinned.",
-              "voice": "A common idea",
-              "verdict": "contradicted",
-              "rationale": "Alma tells his son about his sins years later, so he remembers them, but he says he “was harrowed up by the memory of my sins no more.” In D&C 58:42 it is the Lord who will “remember them no more.”"
-            },
-            {
-              "id": "peace",
-              "text": "Joy and peace of conscience are among the ways people in scripture experienced forgiveness.",
-              "voice": "A classmate",
-              "verdict": "supported",
-              "rationale": "Mosiah 4:3: “they were filled with joy, having received a remission of their sins, and having peace of conscience.”"
-            },
-            {
-              "id": "same-way",
-              "text": "Everyone experiences forgiveness in exactly the same way.",
-              "voice": "A common idea",
-              "verdict": "contradicted",
-              "rationale": "Enos heard a voice; Benjamin’s people felt the Spirit, joy, and peace; Alma was released from torment and filled with joy. The accounts themselves differ."
-            },
-            {
-              "id": "still-bad",
-              "text": "If I still feel bad about a sin after repenting, God hasn’t forgiven me.",
-              "voice": "A common worry",
-              "verdict": "beyond",
-              "rationale": "These passages describe what people experienced, but none of them says forgiveness depends on how a person feels afterward. D&C 58:42 grounds forgiveness in the Lord’s promise to the one who has repented."
-            }
-          ]
-        },
-        "complex": {
-          "type": "build-principle",
-          "id": "forgiven-principle",
-          "prompt": "Build a statement that all four passages support together.",
-          "sourceIds": [
-            "enos-1-5-8",
-            "mosiah-4-2-3",
-            "alma-36-17-21",
-            "dc-58-42-43"
-          ],
-          "hints": [
-            "Start with what the accounts show about variety.",
-            "Then name what every account centers on, and the promise in D&C 58:42.",
-            "Five pieces make the statement. The others require a feeling, require forgetting, or set a limit, and the passages support none of those."
-          ],
-          "explanation": "Enos, Benjamin’s people, and Alma each experienced forgiveness differently, but each turned to Jesus Christ, and the Lord’s promise in D&C 58:42 doesn’t depend on any one experience: “I, the Lord, remember them no more.” No passage requires a strong feeling, requires forgetting, or sets a number of times after which forgiveness stops.",
-          "fragments": [
-            {
-              "id": "ways",
-              "text": "People in scripture experienced forgiveness in different ways,"
-            },
-            {
-              "id": "list",
-              "text": "through a voice, the Spirit, joy, or peace of conscience,"
-            },
-            {
-              "id": "christ",
-              "text": "but each turned to Jesus Christ,"
-            },
-            {
-              "id": "promise",
-              "text": "and the Lord promises"
-            },
-            {
-              "id": "remember",
-              "text": "to remember repented sins no more."
-            },
-            {
-              "id": "feeling",
-              "text": "so forgiveness must always come as a strong feeling,"
-            },
-            {
-              "id": "forget",
-              "text": "and only after the person can no longer remember the sin,"
-            },
-            {
-              "id": "too-many",
-              "text": "because some sins have been repeated too often to forgive."
-            }
-          ],
-          "solution": [
-            "ways",
-            "list",
-            "christ",
-            "promise",
-            "remember"
-          ],
-          "statement": "People in scripture experienced forgiveness in different ways, through a voice, the Spirit, joy, or peace of conscience, but each turned to Jesus Christ, and the Lord promises to remember repented sins no more."
-        }
-      },
-      "insight": "Enos heard a voice; King Benjamin’s people felt the Spirit, joy, and “peace of conscience”; Alma was no longer “harrowed up by the memory” of his sins. Their experiences differed, but each centered on Jesus Christ (“Because of thy faith in Christ”), and these accounts suggest that assurance can rest on something steadier than a feeling. Enos “knew that God could not lie,” and the Lord’s promise is plain: “he who has repented of his sins, the same is forgiven, and I, the Lord, remember them no more.” Scripture doesn’t promise one particular sign of forgiveness. It promises forgiveness to everyone who repents.",
-      "concepts": [
-        "forgiveness-of-sins",
-        "faith",
-        "holy-ghost",
-        "jesus-christ"
-      ],
-      "connections": [
-        {
-          "from": "scripture:enos-1-5-8",
-          "to": "concept:forgiveness-of-sins",
-          "relation": "illustrates",
-          "sourceIds": [
-            "enos-1-5-8"
-          ],
-          "note": "When Enos asked how his guilt had been swept away, the Lord answered, “Because of thy faith in Christ.”"
-        },
-        {
-          "from": "scripture:mosiah-4-2-3",
-          "to": "concept:holy-ghost",
-          "relation": "illustrates",
-          "sourceIds": [
-            "mosiah-4-2-3"
-          ],
-          "note": "The Spirit of the Lord came upon King Benjamin’s people, and they received a remission of their sins with joy and peace of conscience."
-        },
-        {
-          "from": "scripture:dc-58-42-43",
-          "to": "question:again-and-again",
-          "relation": "answers",
-          "sourceIds": [
-            "dc-58-42-43"
-          ],
-          "note": "The Lord promises that whoever has repented is forgiven, and that He remembers those sins no more."
-        }
-      ],
-      "depth": "deep"
+      ]
     },
     {
       "id": "keep-on-trying",
@@ -2132,8 +1779,7 @@
           ],
           "note": "Because He was tempted in all points yet without sin, we can come boldly to the throne of grace to obtain mercy and help."
         }
-      ],
-      "depth": "deep"
+      ]
     },
     {
       "id": "coming-back",
@@ -2166,8 +1812,14 @@
         "jesus-christ",
         "repentance",
         "grace"
-      ],
-      "depth": "core"
+      ]
+    }
+  ],
+  "retiredSteps": [
+    {
+      "id": "knowing-forgiven",
+      "title": "How does God show forgiveness?",
+      "resumeAt": "weakness-or-sin"
     }
   ],
   "branches": [

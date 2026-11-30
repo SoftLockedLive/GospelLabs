@@ -1,12 +1,12 @@
 /**
- * Study preferences: motion, preferred session length, difficulty,
+ * Study preferences: motion, difficulty,
  * activity options, the display name Home greets you by, and whether the daily puzzle's streak is shown. Stored in localStorage (like the theme) so they apply
  * before first paint and without waiting for IndexedDB; included in backups.
  * The theme keeps its own key for compatibility; see theme.ts.
  */
 import { useSyncExternalStore } from "react";
 import { z } from "zod";
-import { DIFFICULTIES, STUDY_LENGTHS } from "@/domain/study/vocabulary";
+import { DIFFICULTIES } from "@/domain/study/vocabulary";
 
 export const PREFERENCES_STORAGE_KEY = "gospel-labs:preferences";
 const PREFERENCES_CHANGE_EVENT = "gospel-labs:preferences-change";
@@ -28,7 +28,6 @@ export const MOTION_LABELS: Record<MotionPreference, string> = {
 
 export const preferencesSchema = z.object({
   motion: z.enum(MOTION_PREFERENCES).catch("system").default("system"),
-  studyLength: z.enum(STUDY_LENGTHS).catch("quick").default("quick"),
   /** New learners start at Easy (most are young teens). The level an investigation is begun or resumed at is saved here (see StartScreen). */
   difficulty: z.enum(DIFFICULTIES).catch("easy").default("easy"),
   activity: z
@@ -50,6 +49,8 @@ export const preferencesSchema = z.object({
   lastMapVisit: z.iso.datetime().optional().catch(undefined),
 });
 export type Preferences = z.infer<typeof preferencesSchema>;
+// Before 4.3 a `studyLength` ("quick" or "deep") was stored here too. It's ignored when read, and dropped from
+// storage the next time a preference changes.
 
 export const DEFAULT_PREFERENCES: Preferences = preferencesSchema.parse({});
 

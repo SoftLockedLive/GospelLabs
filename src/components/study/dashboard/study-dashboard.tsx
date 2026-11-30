@@ -6,8 +6,7 @@ import { DailyHomeCard } from "@/components/daily/daily-home-card";
 import { WelcomeCard } from "@/components/release/welcome-card";
 import { Skeleton, SkeletonText } from "@/components/ui/skeleton";
 import { inProgressInvestigations, studyPosition, suggestInvestigations } from "@/domain/study/suggestions";
-import type { StudyLength } from "@/domain/study/vocabulary";
-import { updatePreferences, usePreferences } from "@/lib/preferences";
+import { usePreferences } from "@/lib/preferences";
 import { investigateHref } from "@/lib/routes";
 import { useDiscoveryCards, useExplorations, useStudyProgressList } from "@/persistence/study-hooks";
 import { ContinueList } from "./continue-list";
@@ -30,7 +29,7 @@ const SUGGESTION_COUNT = 3;
  * Every other way to study is on the Study tab.
  */
 export function StudyDashboard({ content }: { content: DashboardContent }) {
-  const { studyLength, displayName } = usePreferences();
+  const { displayName } = usePreferences();
   const now = useClientDate();
   const progressState = useStudyProgressList();
   const discoveriesState = useDiscoveryCards();
@@ -48,7 +47,6 @@ export function StudyDashboard({ content }: { content: DashboardContent }) {
     investigations: content.investigations,
     progress,
     discoveries,
-    length: studyLength,
     limit: SUGGESTION_COUNT + 1,
   });
 
@@ -64,14 +62,11 @@ export function StudyDashboard({ content }: { content: DashboardContent }) {
   const othersInProgress = inProgress.slice(1);
 
   const recentCards = [...discoveries].sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt)).slice(0, RECENT_DISCOVERIES);
-  const setLength = (length: StudyLength) => updatePreferences({ studyLength: length });
 
   return (
     <div className="flex flex-col gap-10 sm:gap-14">
       <DashboardHero
         now={now}
-        length={studyLength}
-        onLengthChange={setLength}
         focus={focus}
         daily={content.daily && <DailyHomeCard content={content.daily} />}
         name={displayName?.trim() || undefined}
@@ -125,7 +120,7 @@ export function StudyDashboard({ content }: { content: DashboardContent }) {
           ) : (
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
               {listed.map((suggestion, index) => (
-                <InvestigationCard key={suggestion.investigation.id} suggestion={suggestion} length={studyLength} index={index} />
+                <InvestigationCard key={suggestion.investigation.id} suggestion={suggestion} index={index} />
               ))}
             </div>
           )}

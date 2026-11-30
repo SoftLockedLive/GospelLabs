@@ -26,7 +26,7 @@ import {
   type StudyCommand,
 } from "@/domain/study/engine/progress";
 import type { StudyProgress } from "@/domain/study/user-data";
-import type { Difficulty, StudyLength } from "@/domain/study/vocabulary";
+import type { Difficulty } from "@/domain/study/vocabulary";
 import { getStudyRepository } from "@/persistence/client";
 import { useStudyProgress } from "@/persistence/study-hooks";
 import type { SaveStatus } from "./debounced-saver";
@@ -59,7 +59,7 @@ export interface StudySession {
   /** Applies commands in order, stamped with the current time, and saves the result. Null when there is nothing to act on. */
   dispatch: (commands: StudyCommand | readonly StudyCommand[], options?: { typing?: boolean }) => StudyProgress | null;
   /** Starts (or, with existing progress, resumes with these settings). Null for progress from a newer version. */
-  start: (options: { difficulty: Difficulty; length: StudyLength }) => StudyProgress | null;
+  start: (options: { difficulty: Difficulty }) => StudyProgress | null;
   /** Takes over a record saved elsewhere (with its Discovery Card). */
   adopt: (progress: StudyProgress) => void;
   /** Saves anything pending now. */
@@ -156,15 +156,11 @@ export function useStudySession(investigation: StudyInvestigation): StudySession
       if (next !== base || !latest.current) commit(next, !!options.typing);
       return next;
     },
-    start({ difficulty, length }) {
+    start({ difficulty }) {
       if (!latest.current && storedIsNewer) return null;
       const base = current();
       const time = now();
-      const settings: StudyCommand[] = [
-        { type: "setDifficulty", difficulty },
-        { type: "setLength", length },
-      ];
-      const next = base ? apply(investigation, base, settings, time) : startProgress(investigation, { difficulty, length, now: time });
+      const next = base ? apply(investigation, base, [{ type: "setDifficulty", difficulty }], time) : startProgress(investigation, { difficulty, now: time });
       commit(next, false);
       return next;
     },

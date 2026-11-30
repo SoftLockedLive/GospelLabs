@@ -17,11 +17,8 @@ describe("investigation library", () => {
       primaryQuestion: "christ",
       // Worked out from the content (time-estimates.ts).
       estimatedMinutes: investigation.estimatedMinutes,
-      steps: [
-        { id: "notice", deep: false },
-        { id: "connect", deep: false },
-        { id: "reflect", deep: false },
-      ],
+      steps: [{ id: "notice" }, { id: "connect" }, { id: "reflect" }],
+      resumeAt: {},
       branches: 1,
     });
     expect([...summary.related].sort()).toEqual(["concept:atonement", "vocabulary:succor"]);
@@ -30,11 +27,11 @@ describe("investigation library", () => {
 
   it("reports not started, step n of m, and completed", () => {
     expect(libraryStatus(summary)).toEqual({ kind: "not-started" });
-    const started = startProgress(investigation, { difficulty: "medium", length: "quick", now: NOW });
+    const started = startProgress(investigation, { difficulty: "medium", now: NOW });
     expect(libraryStatus(summary, started)).toEqual({ kind: "in-progress", step: 1, total: 3, inBranch: false });
     const moved = studyReducer(investigation, started, { type: "next", now: NOW } as StudyAction);
     expect(libraryStatus(summary, moved)).toMatchObject({ step: 2, total: 3 });
-    const branched = studyReducer(investigation, { ...started, length: "deep" }, { type: "enterBranch", branchId: "friends", now: NOW } as StudyAction);
+    const branched = studyReducer(investigation, started, { type: "enterBranch", branchId: "friends", now: NOW } as StudyAction);
     expect(libraryStatus(summary, branched)).toEqual({ kind: "in-progress", step: 1, total: 3, inBranch: true });
     expect(libraryStatus(summary, { ...moved, completedAt: NOW })).toEqual({ kind: "completed", completedAt: NOW });
   });

@@ -31,12 +31,12 @@ import { deleteStoredRecord } from "./study-raw-storage";
 
 const ID = "when-faithful-people-suffer";
 const inv = investigation(ID);
-const steps = pathSteps(inv, "quick");
+const steps = pathSteps(inv);
 const PASSAGE = "he-will-take-upon-him";
 
-/** Finishes the investigation (quick, medium), choosing "Show me" on the first step. Resolves on the completion view. */
+/** Finishes the investigation (medium), choosing "Show me" on the first step. Resolves on the completion view. */
 async function finishWithOneStepShown(page: Page) {
-  await startInvestigation(page, ID, { difficulty: "medium", length: "quick" });
+  await startInvestigation(page, ID, { difficulty: "medium" });
   const first = activityAt(steps[0], "medium") as CheckedActivity;
   const section = activitySection(stepArticle(page, steps[0]), first);
   await threeWrongTries(page, section, first);

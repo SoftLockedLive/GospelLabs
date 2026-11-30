@@ -1,13 +1,13 @@
 /**
- * The shape of an investigation as the learner walks it: which steps the main
- * path has for a session length, where branches are offered, and which
+ * The shape of an investigation as the learner walks it: the main path, where
+ * branches are offered, and which
  * activity a step uses at a difficulty. Pure helpers shared by the reducer,
  * the player, and the Discovery Card builder.
  */
 import { resolveActivity } from "../content-registry";
 import type { Activity, Branch, Step, StudyInvestigation } from "../content-schema";
 import { stepKey, type StepState, type StudyPosition, type StudyProgress } from "../user-data";
-import type { Difficulty, StudyLength } from "../vocabulary";
+import type { Difficulty } from "../vocabulary";
 
 /** A step on the main path (no branchId) or inside a side branch. Same shape as StudyProgress.position. */
 export type StepRef = StudyPosition;
@@ -16,14 +16,8 @@ export const refKey = (ref: StepRef) => stepKey(ref.stepId, ref.branchId);
 
 export const sameRef = (a: StepRef, b: StepRef) => a.stepId === b.stepId && a.branchId === b.branchId;
 
-/**
- * Main-path steps for a session length. Quick sessions follow the core steps
- * (three: the question, the heart of the answer, and a reflection); deep
- * sessions add the deeper steps. STUDY_LENGTH_MINUTES says how long each takes.
- */
-export function mainPath(investigation: StudyInvestigation, length: StudyLength): Step[] {
-  return length === "deep" ? investigation.steps : investigation.steps.filter((step) => step.depth === "core");
-}
+/** The main path: every step, in order. Since 4.3 each investigation has one path of about 15 minutes. */
+export const mainPath = (investigation: StudyInvestigation): Step[] => investigation.steps;
 
 export const findBranch = (investigation: StudyInvestigation, branchId: string): Branch | undefined =>
   investigation.branches.find((branch) => branch.id === branchId);
@@ -33,9 +27,9 @@ export function findStep(investigation: StudyInvestigation, ref: StepRef): Step 
   return steps?.find((step) => step.id === ref.stepId);
 }
 
-/** The steps the learner moves through at `ref`: its branch's steps, or the main path for the session length. */
-export function stepsAround(investigation: StudyInvestigation, progress: Pick<StudyProgress, "length">, branchId?: string): Step[] {
-  return branchId ? (findBranch(investigation, branchId)?.steps ?? []) : mainPath(investigation, progress.length);
+/** The steps the learner moves through at `ref`: its branch's steps, or the main path. */
+export function stepsAround(investigation: StudyInvestigation, branchId?: string): Step[] {
+  return branchId ? (findBranch(investigation, branchId)?.steps ?? []) : mainPath(investigation);
 }
 
 export const stepStateAt = (progress: StudyProgress, ref: StepRef): StepState | undefined => progress.steps[refKey(ref)];
@@ -52,29 +46,25 @@ export function activityAt(investigation: StudyInvestigation, progress: StudyPro
   return step ? resolveActivity(step, stepDifficulty(progress, ref)) : undefined;
 }
 
-/** Side questions offered at a step. Only deep sessions offer them, and only if the learner wants them. */
-export function branchesOffered(
-  investigation: StudyInvestigation,
-  progress: Pick<StudyProgress, "length">,
-  step: Step,
-  options: { offerBranches: boolean },
-): Branch[] {
-  if (progress.length !== "deep" || !options.offerBranches) return [];
+/** Side questions offered at a step, if the learner wants them (Settings › Study). */
+export function branchesOffered(investigation: StudyInvestigation, step: Step, options: { offerBranches: boolean }): Branch[] {
+  if (!options.offerBranches) return [];
   return step.branchIds.map((id) => findBranch(investigation, id)).filter((branch): branch is Branch => !!branch);
 }
 
+/** Where saved progress on a step taken off the path picks up: the nearest earlier step still on it. */
+export const resumeStepId = (investigation: Pick<StudyInvestigation, "retiredSteps">, stepId: string | undefined) =>
+  investigation.retiredSteps.find((retired) => retired.id === stepId)?.resumeAt;
+
 /**
- * The main-path step the learner is on, or will return to from a branch.
- * When the position isn't on the path for the current length (a deep step
- * in a quick session), the nearest following path step stands in for it.
+ * The main-path step the learner is on, or will return to from a branch. A step taken off the path stands at the
+ * step it resumes at; an unknown one at the first step.
  */
 export function mainPathIndex(investigation: StudyInvestigation, progress: StudyProgress): number {
-  const path = mainPath(investigation, progress.length);
+  const path = mainPath(investigation);
   const stepId = progress.position.branchId ? progress.returnTo : progress.position.stepId;
   const direct = path.findIndex((step) => step.id === stepId);
-  if (direct >= 0 || path.length === 0) return Math.max(direct, 0);
-  const order = investigation.steps.findIndex((step) => step.id === stepId);
-  if (order < 0) return 0;
-  const following = path.findIndex((step) => investigation.steps.indexOf(step) > order);
-  return following >= 0 ? following : path.length - 1;
+  if (direct >= 0) return direct;
+  const resume = resumeStepId(investigation, stepId);
+  return Math.max(path.findIndex((step) => step.id === resume), 0);
 }

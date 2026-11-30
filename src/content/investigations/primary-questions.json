@@ -2,7 +2,7 @@
   "id": "primary-questions",
   "status": "ready",
   "reviewStatus": "ceo-reviewed",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "title": "Primary Questions First",
   "question": "How can I come to know the gospel is true when I have hard questions?",
   "hook": "Elder Corbridge taught that not all questions are equal, and that the most important ones can't be answered by process of elimination. He offered a place to start.",
@@ -625,7 +625,6 @@
       "id": "four-ways-of-learning",
       "title": "Four ways of learning, one beginning",
       "phase": "evidence",
-      "depth": "deep",
       "method": "academic",
       "intro": "How can we know the answers? Elder Corbridge described four methods of learning (scientific, analytical, academic, and divine) and said, “They all begin the same way: with a question.” He tied each one to scripture.",
       "sourceIds": [
@@ -947,7 +946,6 @@
       "id": "not-by-elimination",
       "title": "Can you learn the truth by elimination?",
       "phase": "discover",
-      "depth": "deep",
       "method": "divine",
       "intro": "Elder Corbridge warned against trying to learn the truth “by process of elimination,” that is, by trying to settle every objection first. Then he turned to a moment in the Savior's ministry when Peter answered a primary question.",
       "sourceIds": [
@@ -1644,186 +1642,6 @@
       ]
     },
     {
-      "id": "standing-on-what-you-know",
-      "title": "Standing on what you know",
-      "phase": "understand",
-      "method": "analytical",
-      "depth": "deep",
-      "intro": "Hard questions don't all resolve at once. Scripture shows disciples who held on to what they knew while other things stayed unclear, and Church leaders have counseled the same.",
-      "sourceIds": [
-        "1-nephi-11-16-17",
-        "john-6-66-69",
-        "holland-lord-i-believe-2013",
-        "corbridge-stand-for-ever-2019"
-      ],
-      "activities": {
-        "medium": {
-          "type": "evidence-connect",
-          "id": "holding-fast",
-          "prompt": "Connect each statement with the source that supports it.",
-          "sourceIds": [
-            "1-nephi-11-16-17",
-            "john-6-66-69",
-            "holland-lord-i-believe-2013",
-            "corbridge-stand-for-ever-2019"
-          ],
-          "hints": [
-            "Two statements come from scripture and two from Church leaders.",
-            "Nephi's answer to a question about the condescension of God is in 1 Nephi 11:17.",
-            "Ether 12:6 is about a witness after the trial of faith; it doesn't match any of these statements."
-          ],
-          "explanation": "Nephi knew one thing for certain, that God “loveth his children,” while saying, “I do not know the meaning of all things.” When many disciples left, Peter's reason for staying was the Savior Himself: “thou hast the words of eternal life.” Elder Holland and Elder Corbridge both counsel standing on what you know while other questions remain.",
-          "left": {
-            "label": "Statement",
-            "items": [
-              {
-                "id": "nephi",
-                "text": "Nephi knew God loves His children, though he didn't know the meaning of all things."
-              },
-              {
-                "id": "peter",
-                "text": "When many turned away, Peter said there was no one else to go to."
-              },
-              {
-                "id": "hold-fast",
-                "text": "Hold fast to what you already know until more knowledge comes."
-              },
-              {
-                "id": "primary-answers",
-                "text": "You may not know every answer, but you must know the answers to the primary questions."
-              }
-            ]
-          },
-          "right": {
-            "label": "Evidence",
-            "items": [
-              {
-                "id": "nephi-11",
-                "text": "1 Nephi 11:17",
-                "sourceId": "1-nephi-11-16-17"
-              },
-              {
-                "id": "john-6",
-                "text": "John 6:68",
-                "sourceId": "john-6-66-69"
-              },
-              {
-                "id": "holland",
-                "text": "Elder Holland, “Lord, I Believe”",
-                "sourceId": "holland-lord-i-believe-2013"
-              },
-              {
-                "id": "corbridge",
-                "text": "Elder Corbridge, BYU devotional (2019)",
-                "sourceId": "corbridge-stand-for-ever-2019"
-              },
-              {
-                "id": "ether",
-                "text": "Ether 12:6",
-                "sourceId": "ether-12-6"
-              }
-            ]
-          },
-          "pairs": [
-            {
-              "left": "nephi",
-              "right": "nephi-11",
-              "because": "“I know that he loveth his children; nevertheless, I do not know the meaning of all things.”",
-              "clue": "Look for Nephi's answer when he was asked about the condescension of God."
-            },
-            {
-              "left": "peter",
-              "right": "john-6",
-              "because": "“Lord, to whom shall we go? thou hast the words of eternal life.”",
-              "clue": "Which passage describes disciples who “went back”?"
-            },
-            {
-              "left": "hold-fast",
-              "right": "holland",
-              "because": "“Hold fast to what you already know and stand strong until additional knowledge comes.”",
-              "clue": "This counsel comes from a talk about the father in Mark 9."
-            },
-            {
-              "left": "primary-answers",
-              "right": "corbridge",
-              "because": "“Although we may not know the answer to every question, we must know the answers to the primary questions.”",
-              "clue": "Which talk introduced primary questions?"
-            }
-          ]
-        },
-        "complex": {
-          "type": "compare",
-          "id": "know-and-dont-know",
-          "prompt": "Weigh each statement against 1 Nephi 11:16–17, John 6:66–69, and the counsel of Elder Holland and Elder Corbridge.",
-          "sourceIds": [
-            "1-nephi-11-16-17",
-            "john-6-66-69",
-            "holland-lord-i-believe-2013",
-            "corbridge-stand-for-ever-2019"
-          ],
-          "hints": [
-            "Notice that Nephi says both what he knows and what he doesn't.",
-            "For the statement about Peter, ask whether John 6 says anything about his unanswered questions.",
-            "Two statements are supported, two are contradicted, and one goes beyond what John 6 says."
-          ],
-          "explanation": "These sources show faith that holds on to what it knows while some things remain unclear. They contradict the idea that one unanswered question cancels everything else, or that Nephi had to understand everything first. Elder Holland's counsel is not to deny questions, but to put first what you know.",
-          "perspectives": [
-            {
-              "id": "faith-with-open-questions",
-              "voice": "A classmate",
-              "text": "A person can have real faith while some questions are still unanswered.",
-              "verdict": "supported",
-              "rationale": "Nephi said, “I do not know the meaning of all things,” while knowing God loves His children. Elder Holland: “In this Church, what we know will always trump what we do not know.”"
-            },
-            {
-              "id": "give-up-everything",
-              "voice": "A common idea",
-              "text": "If I can't answer one hard question, I have to give up everything I know.",
-              "verdict": "contradicted",
-              "rationale": "Elder Holland counseled, “hold fast to what you already know,” and Elder Corbridge described dealing with things you don't understand “without jumping ship altogether.”"
-            },
-            {
-              "id": "nephi-understood-all",
-              "voice": "A friend",
-              "text": "Nephi understood everything about God before he trusted Him.",
-              "verdict": "contradicted",
-              "rationale": "Nephi said plainly, “I do not know the meaning of all things.”"
-            },
-            {
-              "id": "peter-no-questions",
-              "voice": "A classmate",
-              "text": "Peter stayed because he had no questions about anything Jesus taught.",
-              "verdict": "beyond",
-              "rationale": "John 6:68–69 gives Peter's reason for staying (“thou hast the words of eternal life”), but it doesn't say whether he had unanswered questions."
-            },
-            {
-              "id": "acknowledge-questions",
-              "voice": "A seminary student",
-              "text": "Elder Holland counseled people to be honest about their questions while putting their faith first.",
-              "verdict": "supported",
-              "rationale": "“Honestly acknowledge your questions and your concerns, but first and forever fan the flame of your faith.”"
-            }
-          ]
-        }
-      },
-      "insight": "Nephi trusted God's love without knowing the meaning of all things, and Peter stayed because the Savior had “the words of eternal life.” Elder Holland counseled holding fast to what you know until more knowledge comes. Faith doesn't have to wait for every question to be answered.",
-      "concepts": [
-        "faith",
-        "testimony"
-      ],
-      "connections": [
-        {
-          "from": "scripture:1-nephi-11-16-17",
-          "to": "concept:faith",
-          "relation": "illustrates",
-          "sourceIds": [
-            "1-nephi-11-16-17"
-          ],
-          "note": "Nephi knew God “loveth his children” while not knowing “the meaning of all things.”"
-        }
-      ]
-    },
-    {
       "id": "whom-say-ye",
       "title": "Whom say ye that I am?",
       "phase": "understand",
@@ -1853,6 +1671,13 @@
         "jesus-christ",
         "testimony"
       ]
+    }
+  ],
+  "retiredSteps": [
+    {
+      "id": "standing-on-what-you-know",
+      "title": "Standing on what you know",
+      "resumeAt": "experiment-upon-the-word"
     }
   ],
   "branches": [

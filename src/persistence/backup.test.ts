@@ -14,6 +14,7 @@ import {
   EXPLORATIONS_FROM_2_0,
   JOURNAL_FROM_3_0,
   PREFERENCES_FROM_2_0,
+  PREFERENCES_KEPT_FROM_2_0,
   PROGRESS_FROM_2_0,
   RECORD_BEFORE_REFLECTION_AS_READ,
   RECORD_BEFORE_CONNECTIONS_AS_READ,
@@ -316,7 +317,7 @@ describe("version 5 files", () => {
       serializeBackup(createBackup([], EXPORTED_AT, { study: withFutureFields, preferences: PREFERENCES_FROM_2_0 })),
     );
     expect(parsed.study).toEqual(withFutureFields);
-    expect(parsed.preferences).toEqual(PREFERENCES_FROM_2_0);
+    expect(parsed.preferences).toEqual(PREFERENCES_KEPT_FROM_2_0);
     expect(parsed.studySkipped).toEqual([]);
     expect(parsed.notes).toEqual([]);
   });
@@ -331,7 +332,7 @@ describe("version 5 files", () => {
         skipped: [],
         study: STUDY_FROM_4_0,
         studySkipped: [],
-        preferences: PREFERENCES_FROM_2_0,
+        preferences: PREFERENCES_KEPT_FROM_2_0,
         notes: [],
       },
     });
@@ -356,7 +357,7 @@ describe("version 5 files", () => {
         skipped: [],
         study: { ...STUDY_FROM_3_0, daily: [] },
         studySkipped: [],
-        preferences: PREFERENCES_FROM_2_0,
+        preferences: PREFERENCES_KEPT_FROM_2_0,
         notes: [],
       },
     });
@@ -416,7 +417,7 @@ describe("version 3 files", () => {
         skipped: [],
         study: { ...STUDY_FROM_2_0, journal: [], daily: [] },
         studySkipped: [],
-        preferences: PREFERENCES_FROM_2_0,
+        preferences: PREFERENCES_KEPT_FROM_2_0,
         notes: [],
       },
     });
@@ -584,7 +585,7 @@ describe("preferences in a backup", () => {
     );
     expect(parsed.preferences).toEqual({ motion: "off", difficulty: "complex" });
     expect(parsed.notes).toEqual([
-      "Some preferences in the file aren't valid and won't be restored: theme, study length, activity options.",
+      "Some preferences in the file aren't valid and won't be restored: theme, activity options.",
     ]);
   });
 

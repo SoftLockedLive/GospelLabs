@@ -16,9 +16,9 @@ import { choiceOptions } from "../activities/choice";
 import { buildInvestigationCard } from "../cards/investigation";
 import { buildContentRegistry, stepActivities } from "../content-registry";
 import type { Activity } from "../content-schema";
-import { STUDY_MINUTES_ROUNDING } from "../time-estimates";
+import { estimateInvestigation, STUDY_MINUTES_RANGE } from "../time-estimates";
 import { discoveryCardSchema, studyProgressSchema, type StudyProgress } from "../user-data";
-import { DIFFICULTIES, STUDY_LENGTH_MINUTES, STUDY_LENGTHS } from "../vocabulary";
+import { DIFFICULTIES } from "../vocabulary";
 import { bundleInvestigation, labelsLookup } from "./bundle";
 import { mainPath, stepsAround } from "./path";
 import { startProgress, studyReducer, type StudyAction, type StudyCommand } from "./progress";
@@ -83,13 +83,21 @@ function play(investigation: (typeof registry.investigations)[number], progress:
 describe.each(registry.investigations.map((investigation) => [investigation.id, investigation] as const))("investigation %s", (_id, investigation) => {
   const bundle = bundleInvestigation(registry, investigation);
 
-  it("takes about as long as the session labels say", () => {
-    // estimatedMinutes is worked out from the content (time-estimates.ts); STUDY_LENGTH_MINUTES is what learners are
-    // told. The estimates are honest guesses until they're calibrated, so allow one rounding step either side.
-    for (const length of STUDY_LENGTHS) {
-      const [min, max] = STUDY_LENGTH_MINUTES[length];
-      expect(investigation.estimatedMinutes[length], length).toBeGreaterThanOrEqual(min - STUDY_MINUTES_ROUNDING);
-      expect(investigation.estimatedMinutes[length], length).toBeLessThanOrEqual(max + STUDY_MINUTES_ROUNDING);
+  it("takes about 15 minutes", () => {
+    // Worked out from the content (time-estimates.ts; `npm run times`). The estimates are honest guesses until
+    // they're calibrated with a stopwatch.
+    const [min, max] = STUDY_MINUTES_RANGE;
+    const { minutes } = estimateInvestigation(investigation);
+    expect(minutes).toBeGreaterThanOrEqual(min);
+    expect(minutes).toBeLessThanOrEqual(max);
+    expect(investigation.estimatedMinutes).toBe(15);
+  });
+
+  it("keeps a resume step for every step taken off the path", () => {
+    const ids = new Set(investigation.steps.map((step) => step.id));
+    for (const retired of investigation.retiredSteps) {
+      expect(ids.has(retired.id), retired.id).toBe(false);
+      expect(ids.has(retired.resumeAt), retired.resumeAt).toBe(true);
     }
   });
 
@@ -104,19 +112,19 @@ describe.each(registry.investigations.map((investigation) => [investigation.id, 
     }
   });
 
-  it.each(DIFFICULTIES.flatMap((difficulty) => STUDY_LENGTHS.map((length) => [difficulty, length] as const)))(
-    "plays through at %s (%s) to a valid Discovery Card",
-    (difficulty, length) => {
-      let progress = startProgress(investigation, { difficulty, length, now: now(0) });
-      const path = mainPath(investigation, length);
+  it.each(DIFFICULTIES)(
+    "plays through at %s to a valid Discovery Card",
+    (difficulty) => {
+      let progress = startProgress(investigation, { difficulty, now: now(0) });
+      const path = mainPath(investigation);
       path.forEach((step, index) => {
         // Alternate: work some out, reveal some, so both provenances are exercised.
         const outcome: StudyCommand = index % 3 === 1 ? { type: "reveal", step: { stepId: step.id } } : { type: "complete", step: { stepId: step.id }, outcome: { attempts: 1 } };
         progress = play(investigation, progress, [outcome]);
-        if (length === "deep" && step.branchIds.length) {
+        if (step.branchIds.length) {
           const branchId = step.branchIds[0];
           progress = play(investigation, progress, [{ type: "enterBranch", branchId }]);
-          for (const branchStep of stepsAround(investigation, progress, branchId)) {
+          for (const branchStep of stepsAround(investigation, branchId)) {
             progress = play(investigation, progress, [{ type: "complete", step: { stepId: branchStep.id, branchId } }, { type: "next" }]);
           }
           expect(progress.position.branchId).toBeUndefined();

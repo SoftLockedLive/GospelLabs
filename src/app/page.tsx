@@ -37,7 +37,8 @@ function summarize(investigation: StudyInvestigation): InvestigationSummary {
     theme: investigation.theme,
     primaryQuestion: investigation.primaryQuestion.id,
     estimatedMinutes: investigation.estimatedMinutes,
-    steps: investigation.steps.map((step) => ({ id: step.id, deep: step.depth === "deep" })),
+    steps: investigation.steps.map((step) => ({ id: step.id })),
+    resumeAt: Object.fromEntries(investigation.retiredSteps.map((retired) => [retired.id, retired.resumeAt])),
     branches: investigation.branches.length,
     related: relatedNodes(investigation),
   };

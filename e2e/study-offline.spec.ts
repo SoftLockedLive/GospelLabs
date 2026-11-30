@@ -38,8 +38,8 @@ test("after the first visit, the study pages open offline and an investigation c
 
   // Study offline: begin, answer, move on, and resume after a reload.
   const inv = investigation("one-by-one");
-  const steps = pathSteps(inv, "quick");
-  await startInvestigation(page, inv.id, { difficulty: "easy", length: "quick" });
+  const steps = pathSteps(inv);
+  await startInvestigation(page, inv.id, { difficulty: "easy" });
   await solveStep(page, steps[0], "easy");
   await expect(stepArticle(page, steps[1])).toBeVisible();
   await page.reload();
@@ -89,7 +89,7 @@ test("a full study session makes no requests to any other site, and nothing is l
   const record = (request: Request) => requests.push(request.url());
   context.on("request", record);
 
-  await completeInvestigation(page, "again-and-again", { difficulty: "medium", length: "quick" });
+  await completeInvestigation(page, "again-and-again", { difficulty: "medium" });
   await expect(page.getByRole("main")).not.toContainText("AI-generated");
   await page.getByRole("link", { name: "Open in Notebook" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();

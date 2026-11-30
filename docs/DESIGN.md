@@ -62,7 +62,7 @@ Scripture is set like the printed books: the reference in `scripture-caps`, a **
 ## Navigation
 
 - **Phones and tablets:** there is no top bar. Each page starts with its own title, and Home starts with the wordmark. The tab bar holds Home, Connect, Study, and Notebook (4.1); there is no More menu and no puzzle tab (today's puzzle is the top card on Home). Home, Connect, Study, and Notebook show a Settings icon (named "Settings") in their top right corner.
-- **Study step:** `useFocusMode` hides the tab bar, and a slim sticky bar holds "‹ Overview" and the level ("Easy · Quick"). On phones, Check and the hint sit in a bar along the bottom edge.
+- **Study step:** `useFocusMode` hides the tab bar, and a slim sticky bar holds "‹ Overview" and the level ("Easy"). On phones, Check and the hint sit in a bar along the bottom edge.
 - **Reading is the puzzle:** a step opens on its question. The activity's own passage sits open right under it, capped at about two fifths of the screen and, on phones and tablets, pinned below the study bar, so the answer controls stay in view; the introduction and the step's other sources are folded below the activity. A verse named in a hint or a wrong-answer note is a link that opens it, marked like a highlighter.
 - **Large screens:** a plain sidebar with the wordmark and the Settings icon beside it, the four main places, then the study modes (Investigate, Scripture Explorer, Question Bank, Discovery Map, Character of Christ).
 - **Settings:** a short list. Each row opens one page: Profile (the name Home greets you by), Study, Appearance, Backup and data, Privacy, Send feedback, About.
@@ -86,7 +86,7 @@ Paintings are listed in `src/content/art.json`, with files in `public/art/` and 
 | List row | The default for collections: a thumbnail or icon, a bold title, one line of detail, and a chevron. Rows are separated by hairlines. |
 | PageHeader | The page's `text-title` `<h1>`, an optional kicker above it, and a short description. |
 | Tabs | Underlined. Use them for two or three views of one place, such as Notebook › Discoveries / Journal. |
-| Segmented control | Two to four mutually exclusive choices, such as Quick / Deep. |
+| Segmented control | Two to four mutually exclusive choices, such as List / Map. |
 | Empty state | A sunken panel with a quiet line icon, a serif title, and one action. |
 
 ## When not to use…

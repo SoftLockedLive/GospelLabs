@@ -93,7 +93,7 @@ describe.each(investigations.map(({ registry, investigation }) => [investigation
   it("renders the start screen, new and in progress", () => {
     const fresh = render(createElement(StartScreen, { investigation, progress: null, preferences: DEFAULT_PREFERENCES, onStart: noop, onRestart: noop, onReview: noop }));
     expect(fresh).toContain("Begin<svg");
-    const progress = startProgress(investigation, { difficulty: "hard", length: "deep", now: NOW });
+    const progress = startProgress(investigation, { difficulty: "hard", now: NOW });
     expect(render(createElement(StartScreen, { investigation, progress, preferences: DEFAULT_PREFERENCES, onStart: noop, onRestart: noop, onReview: noop }))).toContain(
       "Resume",
     );
@@ -102,7 +102,7 @@ describe.each(investigations.map(({ registry, investigation }) => [investigation
   it("offers nothing that writes over progress from a newer version: read-only, with a reload", () => {
     const props = { investigation, preferences: DEFAULT_PREFERENCES, onStart: noop, onRestart: noop, onReview: noop };
     const blocked = { reason: "newer-content" as const, message: NEWER_CONTENT_MESSAGE };
-    const started = { ...startProgress(investigation, { difficulty: "hard", length: "deep", now: NOW }), contentVersion: investigation.contentVersion + 1 };
+    const started = { ...startProgress(investigation, { difficulty: "hard", now: NOW }), contentVersion: investigation.contentVersion + 1 };
     for (const progress of [started, { ...started, completedAt: NOW }]) {
       const html = render(createElement(StartScreen, { ...props, progress, blocked }));
       expect(html).toContain(escape(NEWER_CONTENT_MESSAGE));
@@ -127,7 +127,7 @@ describe.each(investigations.map(({ registry, investigation }) => [investigation
   });
 
   it("renders every main-path step, open and completed", () => {
-    let progress = startProgress(investigation, { difficulty: "complex", length: "deep", now: NOW });
+    let progress = startProgress(investigation, { difficulty: "complex", now: NOW });
     const stepProps = {
       bundle,
       preferences: DEFAULT_PREFERENCES,
@@ -141,7 +141,7 @@ describe.each(investigations.map(({ registry, investigation }) => [investigation
       dismissedBranches: new Set<string>(),
       onDismissBranch: noop,
     };
-    for (const [index, step] of mainPath(investigation, "deep").entries()) {
+    for (const [index, step] of mainPath(investigation).entries()) {
       if (index > 0) progress = act(progress, { type: "next" });
       const open = render(createElement(StepView, { ...stepProps, progress }));
       expect(open).toContain(escape(step.title));

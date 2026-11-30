@@ -3,11 +3,11 @@
 /**
  * The opening of a guided investigation: the question and why it matters,
  * what learners asked, the primary question it rests on, and the choice of
- * difficulty and session length. Resuming shows where the learner left off.
+ * difficulty. Resuming shows where the learner left off.
  * The way in (Begin, or Resume) is offered right under the question too, so
  * nobody has to scroll past the introduction to start; the full setup below
- * is where difficulty and length change. Beginning or resuming saves the
- * level and length as the learner's preferences, so the next investigation
+ * is where difficulty changes. Beginning or resuming saves the level as the
+ * learner's preference, so the next investigation
  * opens the same way.
  *
  * When the session is blocked, nothing here can replace the stored progress:
@@ -23,7 +23,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { Eyebrow } from "@/components/ui/page-header";
 import type { StudyInvestigation } from "@/domain/study/content-schema";
-import { findStep, mainPath } from "@/domain/study/engine/path";
+import { findStep } from "@/domain/study/engine/path";
 import { completionState } from "@/domain/study/engine/status";
 import type { StudyProgress } from "@/domain/study/user-data";
 import { artCredit, artFor } from "@/lib/art";
@@ -33,7 +33,6 @@ import {
   DIFFICULTY_LABELS,
   PRIMARY_QUESTION_TEXT,
   type Difficulty,
-  type StudyLength,
 } from "@/domain/study/vocabulary";
 import { formatDate } from "@/lib/format";
 import { readPreferences, updatePreferences, type Preferences } from "@/lib/preferences";
@@ -52,7 +51,7 @@ interface StartScreenProps {
   preferences: Preferences;
   /** Why the progress can't be started or resumed as usual (see StudySession.blocked). */
   blocked?: SessionBlock | null;
-  onStart: (settings: { difficulty: Difficulty; length: StudyLength }) => void;
+  onStart: (settings: { difficulty: Difficulty }) => void;
   onRestart: () => void;
   onReview: () => void;
 }
@@ -62,19 +61,17 @@ const reload = () => window.location.reload();
 export function StartScreen({ investigation, progress, preferences, blocked = null, onStart, onRestart, onReview }: StartScreenProps) {
   // Choices default to the saved progress, else the learner's preferences (which load after hydration).
   const [difficultyChoice, setDifficulty] = useState<Difficulty | null>(null);
-  const [lengthChoice, setLength] = useState<StudyLength | null>(null);
   const [confirmRestart, setConfirmRestart] = useState(false);
   const difficulty = difficultyChoice ?? progress?.difficulty ?? preferences.difficulty;
-  const length = lengthChoice ?? progress?.length ?? preferences.studyLength;
-  const completion = progress ? completionState(investigation, { ...progress, length }) : null;
+  const completion = progress ? completionState(investigation, progress) : null;
   const completed = !!progress?.completedAt;
   const commonQuestions = investigation.commonQuestions.slice(0, 3);
   const artwork = artFor(investigation.id);
 
   function begin() {
     // Looking back through a finished investigation, or studying without saving, isn't a choice about how to study next.
-    if (!blocked && !completed) rememberStudySettings(difficulty, length);
-    onStart({ difficulty, length });
+    if (!blocked && !completed) rememberDifficulty(difficulty);
+    onStart({ difficulty });
   }
 
   return (
@@ -108,9 +105,9 @@ export function StartScreen({ investigation, progress, preferences, blocked = nu
           <p className="text-[0.9375rem] leading-relaxed text-fg">
             {progress && completion
               ? `You’re on step ${Math.min(completion.currentIndex + 1, completion.total)} of ${completion.total}.`
-              : `${DIFFICULTY_LABELS[difficulty]} · ${length === "quick" ? "Quick" : "Deep"}, about ${investigation.estimatedMinutes[length]} min.`}{" "}
+              : `${DIFFICULTY_LABELS[difficulty]}, about ${investigation.estimatedMinutes} min.`}{" "}
             <a href="#study-setup" className="text-accent underline underline-offset-2 hover:text-accent-strong">
-              {progress ? "Change level or length" : "Change"}
+              {progress ? "Change level" : "Change"}
             </a>
           </p>
           <Button size="lg" onClick={begin} className="shrink-0">
@@ -175,7 +172,7 @@ export function StartScreen({ investigation, progress, preferences, blocked = nu
             <h2 id="study-setup" className="text-heading text-fg">
               {progress && !completed ? "Pick up where you left off" : "How would you like to study?"}
             </h2>
-            <p className="mt-1 text-[0.9375rem] leading-relaxed text-muted">You can change these any time.</p>
+            <p className="mt-1 text-[0.9375rem] leading-relaxed text-muted">You can change it any time.</p>
           </div>
           {blocked && (
             <StorageNotice
@@ -192,23 +189,6 @@ export function StartScreen({ investigation, progress, preferences, blocked = nu
             value={difficulty}
             onChange={setDifficulty}
             options={DIFFICULTIES.map((value) => ({ value, label: DIFFICULTY_LABELS[value], description: DIFFICULTY_DESCRIPTIONS[value] }))}
-          />
-          <ChoiceCards
-            legend="Session"
-            value={length}
-            onChange={setLength}
-            options={[
-              {
-                value: "quick",
-                label: `Quick · about ${investigation.estimatedMinutes.quick} min`,
-                description: `${mainPath(investigation, "quick").length} steps.`,
-              },
-              {
-                value: "deep",
-                label: `Deep · about ${investigation.estimatedMinutes.deep} min`,
-                description: investigation.branches.length ? "Every step, plus side questions." : "Every step, including the deeper ones.",
-              },
-            ]}
           />
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <Button size="lg" onClick={begin} className="w-full sm:w-auto">
@@ -261,16 +241,12 @@ export function StartScreen({ investigation, progress, preferences, blocked = nu
 }
 
 /**
- * Saves the level and length a learner begins or resumes with as their preferences. Only what differs from the
- * current preferences is written: beginning with the defaults doesn't store them as if they had been chosen
- * (updatePreferences stores only changed fields, for the same reason).
+ * Saves the level a learner begins or resumes with as their preference, only if it differs: beginning with the
+ * default doesn't store it as if it had been chosen (updatePreferences stores only changed fields, for the same
+ * reason).
  */
-function rememberStudySettings(difficulty: Difficulty, length: StudyLength) {
-  const current = readPreferences();
-  const change: Partial<Preferences> = {};
-  if (current.difficulty !== difficulty) change.difficulty = difficulty;
-  if (current.studyLength !== length) change.studyLength = length;
-  if (Object.keys(change).length) updatePreferences(change);
+function rememberDifficulty(difficulty: Difficulty) {
+  if (readPreferences().difficulty !== difficulty) updatePreferences({ difficulty });
 }
 
 function PrimaryQuestionCard({ investigation }: { investigation: StudyInvestigation }) {

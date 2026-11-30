@@ -2,6 +2,16 @@
   "note": "What changed in each release, newest first, in plain words for learners. Drives the What's new card, the update notice, and Settings › About. Version numbers are MAJOR.MINOR.CONTENT.PATCH (docs/VERSIONING.md; three parts before 2.2.0.1); patches are listed only in Settings › About. The newest entry must match package.json (checked by tests).",
   "releases": [
     {
+      "version": "4.3.0.0",
+      "date": "2026-11-29",
+      "kind": "minor",
+      "title": "One length",
+      "highlights": [
+        "Each study now has one length, about 15 minutes. No more quick or deep.",
+        "Partway through? You pick up where you were. Your notes are kept."
+      ]
+    },
+    {
       "version": "4.2.0.0",
       "date": "2026-11-29",
       "kind": "minor",

@@ -24,12 +24,12 @@ const savedData = (page: Page) => page.getByRole("list", { name: "Saved on this 
 
 test("study data and preferences made in the app survive export, delete everything, and import", async ({ page }, testInfo) => {
   // A finished investigation, with a note on its card.
-  await completeInvestigation(page, "one-by-one", { difficulty: "easy", length: "quick" });
+  await completeInvestigation(page, "one-by-one", { difficulty: "easy" });
   await page.getByRole("textbox", { name: /Your note/ }).fill("Each one, by name.");
   await expect(page.getByText("Saved", { exact: true }).first()).toBeVisible();
   // An investigation in progress.
-  const inProgress = await startInvestigation(page, "again-and-again", { difficulty: "easy", length: "quick" });
-  await solveStep(page, pathSteps(inProgress, "quick")[0], "easy");
+  const inProgress = await startInvestigation(page, "again-and-again", { difficulty: "easy" });
+  await solveStep(page, pathSteps(inProgress)[0], "easy");
   // An attribute word opened, and a passage highlight.
   await page.goto("/character/meekness");
   await page.getByRole("region", { name: "Words to know" }).getByRole("button").first().click();

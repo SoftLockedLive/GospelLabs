@@ -28,13 +28,31 @@ describe("buildContentRegistry", () => {
     expect(registry.placeholders).toEqual(["attributes/meekness.json"]);
   });
 
-  it("requires every core step of a ready investigation to offer all four difficulties", () => {
+  it("requires every step of a ready investigation to offer all four difficulties", () => {
     const { issues } = buildContentRegistry(
       withInvestigation((investigation) => {
         delete (investigation.steps[0].activities as Record<string, unknown>).complex;
       }),
     );
     expect(issues.map((issue) => issue.message).join("\n")).toMatch(/missing complex/);
+  });
+
+  it("checks steps taken off the path: gone from the steps, resuming at one still on it", () => {
+    const retired = (list: unknown) =>
+      buildContentRegistry(
+        withInvestigation((investigation) => {
+          (investigation as Record<string, unknown>).retiredSteps = list;
+        }),
+      ).issues.map((issue) => issue.message);
+    expect(retired([{ id: "old-step", title: "Old step", resumeAt: "connect" }])).toEqual([]);
+    const messages = retired([
+      { id: "notice", title: "Still here", resumeAt: "connect" },
+      { id: "old-step", title: "Old step", resumeAt: "nowhere" },
+      { id: "old-step", title: "Old step", resumeAt: "connect" },
+    ]).join("\n");
+    expect(messages).toMatch(/"notice" is still a step/);
+    expect(messages).toMatch(/resumes at unknown step "nowhere"/);
+    expect(messages).toMatch(/duplicate retired step id/);
   });
 
   it("reports unknown sources, concepts, branches, and Map nodes", () => {

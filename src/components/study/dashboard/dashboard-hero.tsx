@@ -1,17 +1,15 @@
 "use client";
 
-import { ArrowRight, BookOpen, ChevronRight, Footprints, Hourglass } from "lucide-react";
+import { ArrowRight, BookOpen, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Wordmark } from "@/components/layout/brand";
 import { ArtImage } from "@/components/ui/art-image";
 import { ButtonLink } from "@/components/ui/button";
 import { ProgressPath, pathFromCounts } from "@/components/ui/progress-path";
-import { SegmentedControl, type SegmentedOption } from "@/components/ui/segmented-control";
 import { Skeleton, SkeletonText } from "@/components/ui/skeleton";
-import { describeReason, minutesFor, sessionSteps, type StudyPositionSummary, type Suggestion } from "@/domain/study/suggestions";
+import { describeReason, type StudyPositionSummary, type Suggestion } from "@/domain/study/suggestions";
 import type { StudyProgress } from "@/domain/study/user-data";
-import { studyLengthMinutes, type StudyLength } from "@/domain/study/vocabulary";
 import { connectHref, investigateHref, personalStudyHref, resumeInvestigationHref, studyInvestigationHref } from "@/lib/routes";
 import { formatLongDate, formatShortDate, greetingFor } from "./time";
 import type { InvestigationSummary } from "./types";
@@ -23,18 +21,11 @@ export type HeroFocus =
   /** Nothing to suggest: no guided investigations are published yet (or, defensively, none can be offered). */
   | { kind: "browse"; hasInvestigations: boolean };
 
-const LENGTH_OPTIONS: readonly SegmentedOption<StudyLength>[] = [
-  { value: "quick", label: "Quick", detail: studyLengthMinutes("quick"), icon: Hourglass },
-  { value: "deep", label: "Deep", detail: studyLengthMinutes("deep"), icon: Footprints },
-];
-
 /** The 1200 file on wide screens, the 600 file on phones (a 2× phone still gets the 1200 one). */
 const HERO_SIZES = "(min-width: 80rem) 30rem, (min-width: 40rem) 40rem, 100vw";
 
 interface DashboardHeroProps {
   now: Date | null;
-  length: StudyLength;
-  onLengthChange: (length: StudyLength) => void;
   focus: HeroFocus;
   /** Today's daily puzzle (4.0): the first thing under the title. */
   daily?: ReactNode;
@@ -45,10 +36,10 @@ interface DashboardHeroProps {
 /**
  * The top of the home page. On a phone: the wordmark, a greeting (by name, if one is set) and the date, the title,
  * today's puzzle, then one painting-led card with the next
- * thing to study and its button, all on the first screen; then a way in for someone with only a few minutes, and
- * the quick-or-deep choice. On wide screens the card sits beside the rest.
+ * thing to study and its button, all on the first screen; then a way in for someone with only a few minutes. On
+ * wide screens the card sits beside the rest.
  */
-export function DashboardHero({ now, length, onLengthChange, focus, daily, name }: DashboardHeroProps) {
+export function DashboardHero({ now, focus, daily, name }: DashboardHeroProps) {
   return (
     <section
       aria-labelledby="dashboard-title"
@@ -77,10 +68,10 @@ export function DashboardHero({ now, length, onLengthChange, focus, daily, name 
         {daily && <div className="mt-3 sm:mt-5">{daily}</div>}
       </div>
 
-      <FocusCard focus={focus} length={length} />
+      <FocusCard focus={focus} />
 
       <div className="flex min-w-0 flex-col gap-6 xl:col-start-1 xl:row-start-2">
-        {/* Even a quick investigation takes a while; someone with a few minutes gets a way in too. */}
+        {/* An investigation takes about 15 minutes; someone with a few minutes gets a way in too. */}
         <Link
           href={connectHref()}
           className="group flex min-h-16 w-full max-w-xl items-center gap-4 rounded-xl border border-sacred-line bg-sacred p-2 pr-4 text-sacred-fg transition-colors hover:border-sacred-accent/50"
@@ -92,15 +83,12 @@ export function DashboardHero({ now, length, onLengthChange, focus, daily, name 
           </span>
           <ChevronRight aria-hidden className="size-5 shrink-0 text-sacred-muted transition-transform group-hover:translate-x-0.5" />
         </Link>
-        <div>
-          <SegmentedControl label="How much time do you have?" showLabel options={LENGTH_OPTIONS} value={length} onChange={onLengthChange} />
-        </div>
       </div>
     </section>
   );
 }
 
-function FocusCard({ focus, length }: { focus: HeroFocus; length: StudyLength }) {
+function FocusCard({ focus }: { focus: HeroFocus }) {
   const art = focus.kind === "continue" ? focus.investigation.id : focus.kind === "start" ? focus.suggestion.investigation.id : "home";
   return (
     <div className="w-full max-w-2xl min-w-0 overflow-hidden rounded-xl border border-line bg-surface xl:col-start-2 xl:row-span-2 xl:row-start-1 xl:max-w-none">
@@ -112,7 +100,7 @@ function FocusCard({ focus, length }: { focus: HeroFocus; length: StudyLength })
       <div className="px-5 pt-4 pb-5 sm:p-6">
         {focus.kind === "loading" && <FocusSkeleton />}
         {focus.kind === "continue" && <ContinueFocus {...focus} />}
-        {focus.kind === "start" && <StartFocus suggestion={focus.suggestion} length={length} />}
+        {focus.kind === "start" && <StartFocus suggestion={focus.suggestion} />}
         {focus.kind === "browse" && <BrowseFocus hasInvestigations={focus.hasInvestigations} />}
       </div>
     </div>
@@ -141,16 +129,12 @@ function FocusTitle({ kicker, investigation }: { kicker: string; investigation: 
   );
 }
 
-function ContinueFocus({ investigation, progress, position }: Extract<HeroFocus, { kind: "continue" }>) {
-  const lengthLabel = progress.length === "deep" ? "Deep study" : "Quick study";
+function ContinueFocus({ investigation, position }: Extract<HeroFocus, { kind: "continue" }>) {
   return (
     <div className="motion-reveal">
       <FocusTitle kicker="Pick up where you left off" investigation={investigation} />
       <div className="mt-4">
-        <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-sm">
-          <span className="font-semibold text-fg">{position.inBranch ? "Exploring a side question" : `Step ${position.step} of ${position.total}`}</span>
-          <span className="text-muted">{lengthLabel}</span>
-        </div>
+        <p className="mb-2 text-sm font-semibold text-fg">{position.inBranch ? "Exploring a side question" : `Step ${position.step} of ${position.total}`}</p>
         <ProgressPath steps={pathFromCounts(position.total, Math.max(position.step - 1, 0))} label={`Step ${position.step} of ${position.total}`} />
       </div>
       <ButtonLink href={resumeInvestigationHref(investigation.id)} size="lg" className="mt-4 w-full sm:mt-5">
@@ -161,14 +145,14 @@ function ContinueFocus({ investigation, progress, position }: Extract<HeroFocus,
   );
 }
 
-function StartFocus({ suggestion, length }: { suggestion: Suggestion; length: StudyLength }) {
+function StartFocus({ suggestion }: { suggestion: Suggestion }) {
   const { investigation, reason } = suggestion;
-  const steps = sessionSteps(investigation, length).length;
+  const steps = investigation.steps.length;
   return (
     <div className="motion-reveal">
-      <FocusTitle kicker={length === "deep" ? "For a deep study" : "For a quick study"} investigation={investigation} />
+      <FocusTitle kicker="Up next" investigation={investigation} />
       <p className="mt-2 text-sm text-muted sm:mt-3">
-        <span className="sr-only">Time: </span>About {minutesFor(investigation, length)} min
+        <span className="sr-only">Time: </span>About {investigation.estimatedMinutes} min
         <span aria-hidden className="mx-1.5">
           ·
         </span>
@@ -179,7 +163,7 @@ function StartFocus({ suggestion, length }: { suggestion: Suggestion; length: St
             <span aria-hidden className="mx-1.5">
               ·
             </span>
-            {describeReason(reason, length)}
+            {describeReason(reason)}
           </>
         )}
       </p>
@@ -198,7 +182,7 @@ function BrowseFocus({ hasInvestigations }: { hasInvestigations: boolean }) {
         <p className="kicker text-muted">Investigate</p>
         <h2 className="mt-1.5 font-serif text-[1.375rem] leading-[1.75rem] font-medium text-fg sm:text-2xl">Find your next question</h2>
         <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">
-          Study one again at a new depth, or find a new question.
+          Study one again at another level, or find a new question.
         </p>
         <ButtonLink href={investigateHref()} size="lg" className="mt-5 w-full">
           Browse investigations

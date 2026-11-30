@@ -75,14 +75,14 @@ test("a database created by 1.1 opens in 2.0 with its investigation intact, and 
 
   // The new tables are usable right away, and progress survives a reload.
   const inv = investigation("christ-at-the-center");
-  await startInvestigation(page, inv.id, { difficulty: "easy", length: "quick" });
-  await solveStep(page, pathSteps(inv, "quick")[0], "easy");
-  await expect(stepArticle(page, pathSteps(inv, "quick")[1])).toBeVisible();
+  await startInvestigation(page, inv.id, { difficulty: "easy" });
+  await solveStep(page, pathSteps(inv)[0], "easy");
+  await expect(stepArticle(page, pathSteps(inv)[1])).toBeVisible();
   await page.reload();
   await page.getByRole("button", { name: /^Resume · step 2/ }).click();
-  await expect(stepArticle(page, pathSteps(inv, "quick")[1])).toBeVisible();
+  await expect(stepArticle(page, pathSteps(inv)[1])).toBeVisible();
   const [progress] = await readStore<StudyProgress>(page, "studyProgress");
-  expect(progress).toMatchObject({ id: inv.id, difficulty: "easy", length: "quick" });
+  expect(progress).toMatchObject({ id: inv.id, difficulty: "easy" });
 
   // Its old page still offers the export, and the record is still untouched.
   await page.goto(`/investigations/view?id=${RECORD_FROM_1_1.id}`);

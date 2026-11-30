@@ -2,7 +2,7 @@
   "id": "recognizing-the-spirit",
   "status": "ready",
   "reviewStatus": "ceo-reviewed",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "title": "Recognizing the Spirit",
   "question": "Why don't I feel the Spirit — and how would I recognize Him?",
   "hook": "Many people expect a powerful feeling. Scripture describes a voice that is usually quieter, more varied, and easier to miss.",
@@ -659,6 +659,9 @@
           ],
           "note": "These Lamanites received the Holy Ghost “and they knew it not”: His influence can come before it is recognized."
         }
+      ],
+      "branchIds": [
+        "spirit-highs-and-lows"
       ]
     },
     {
@@ -1007,7 +1010,6 @@
       "id": "what-it-leads-to",
       "title": "What does it invite you to do?",
       "phase": "discover",
-      "depth": "deep",
       "method": "analytical",
       "intro": "Recognizing the Spirit isn't only about how something feels. Mormon gave a way to judge based on what an influence invites and persuades us to do, and Paul described the ‘fruit’ the Spirit produces in a person. Mormon was writing about “the Spirit of Christ,” which Preach My Gospel calls the Light of Christ. Preach My Gospel also shows President Gordon B. Hinckley using these same verses to answer how we recognize the promptings of the Spirit.",
       "sourceIds": [
@@ -1333,7 +1335,6 @@
       "id": "he-shall-testify-of-me",
       "title": "He shall testify of me",
       "phase": "understand",
-      "depth": "deep",
       "method": "academic",
       "intro": "Shortly before His death, the Savior promised His disciples the Comforter. What He said about the Holy Ghost's work points to the most important thing the Spirit testifies of, and gives one more way to recognize Him.",
       "sourceIds": [
@@ -1641,135 +1642,6 @@
       ]
     },
     {
-      "id": "like-a-sunrise",
-      "title": "A light switch or a sunrise?",
-      "phase": "understand",
-      "method": "analytical",
-      "depth": "deep",
-      "intro": "Elder David A. Bednar of the Quorum of the Twelve Apostles compared two patterns of revelation to two ordinary experiences with light. His comparison speaks to anyone who has wondered why they haven't had a dramatic spiritual experience.",
-      "sourceIds": [
-        "bednar-spirit-of-revelation-2011",
-        "2-nephi-28-30",
-        "dc-6-14-15"
-      ],
-      "branchIds": [
-        "spirit-highs-and-lows"
-      ],
-      "activities": {
-        "easy": {
-          "type": "vocab-match",
-          "id": "patterns-of-light",
-          "prompt": "Match each image from Elder Bednar's talk with what it teaches about revelation.",
-          "sourceIds": [
-            "bednar-spirit-of-revelation-2011",
-            "2-nephi-28-30"
-          ],
-          "hints": [
-            "Read the section of the talk titled “Patterns of Revelation.”",
-            "Elder Bednar says one pattern “tends to be more rare than common” and the other is “more common than rare.”",
-            "The cloudy morning is his image for Oliver Cowdery's experience in D&C 6:14–15."
-          ],
-          "explanation": "Elder Bednar taught that both patterns are real, but “most frequently, revelation comes in small increments over time.” He added a third image: as on a cloudy morning, “we many times receive revelation without recognizing precisely how or when we are receiving revelation.” The scriptural pattern behind his comparison is “line upon line, precept upon precept” (2 Nephi 28:30). He also taught that the spirit of revelation belongs to every covenant member, not only to Church leaders.",
-          "pairs": [
-            {
-              "id": "switch",
-              "term": "A light switched on",
-              "meaning": "Revelation received quickly, completely, and all at once: real, but more rare than common"
-            },
-            {
-              "id": "sunrise",
-              "term": "A sunrise",
-              "meaning": "Revelation received gradually, in small increments over time: more common than rare"
-            },
-            {
-              "id": "cloudy",
-              "term": "A cloudy morning",
-              "meaning": "Receiving revelation without recognizing precisely how or when it came"
-            },
-            {
-              "id": "line",
-              "term": "Line upon line",
-              "meaning": "God giving truth a little at a time, and more to those who receive it"
-            }
-          ],
-          "extraMeanings": [
-            "Revelation reserved for presiding Church leaders",
-            "A feeling that proves one person is more spiritual than another"
-          ],
-          "match": "meaning"
-        },
-        "hard": {
-          "type": "compare",
-          "id": "quite-normal",
-          "prompt": "Elder Bednar spoke to people who “question the strength of their personal testimony.” Weigh each statement against his talk, 2 Nephi 28:30, and D&C 6:14–15.",
-          "sourceIds": [
-            "bednar-spirit-of-revelation-2011",
-            "2-nephi-28-30",
-            "dc-6-14-15"
-          ],
-          "hints": [
-            "Elder Bednar speaks directly to two of these statements. Look for “quite normal” and “mighty miracles.”",
-            "For the cloudy morning, compare his talk with D&C 6:14–15.",
-            "Two statements are contradicted, two are supported, and one adds a timeline the sources don't give."
-          ],
-          "explanation": "Elder Bednar taught that dramatic revelation is real but rare, that most revelation comes gradually, and that we can receive it without recognizing exactly when. To people who worry that they lack strong spiritual experiences he said they are “quite normal,” and counseled, “Just keep pressing forward obediently and with faith in the Savior.”",
-          "perspectives": [
-            {
-              "id": "something-wrong",
-              "voice": "A classmate",
-              "text": "If I haven't had an experience like Joseph Smith's in the Sacred Grove, something is wrong with me.",
-              "verdict": "contradicted",
-              "rationale": "Elder Bednar addressed exactly this thought: “If you have had similar thoughts or doubts, please know that you are quite normal.”"
-            },
-            {
-              "id": "no-more-miracles",
-              "voice": "A common idea",
-              "text": "Dramatic, immediate revelations don't happen anymore.",
-              "verdict": "contradicted",
-              "rationale": "“Indeed, these mighty miracles do occur. However, this pattern of revelation tends to be more rare than common.”"
-            },
-            {
-              "id": "small-increments",
-              "voice": "A friend",
-              "text": "Most revelation comes in small pieces over time.",
-              "verdict": "supported",
-              "rationale": "“Most frequently, revelation comes in small increments over time.” 2 Nephi 28:30 describes the same pattern: “line upon line, precept upon precept.”"
-            },
-            {
-              "id": "without-the-moment",
-              "voice": "A youth leader",
-              "text": "A person can be guided by God without being able to point to the moment it happened.",
-              "verdict": "supported",
-              "rationale": "Elder Bednar's cloudy-morning image and the Lord's words to Oliver in D&C 6:14–15 both describe receiving revelation without recognizing precisely how or when."
-            },
-            {
-              "id": "takes-years",
-              "voice": "A classmate",
-              "text": "Gradual revelation always takes years.",
-              "verdict": "beyond",
-              "rationale": "Elder Bednar describes revelation coming gradually, but he gives no timeline. How long any answer takes isn't something these sources say."
-            }
-          ]
-        }
-      },
-      "insight": "Elder Bednar taught that most revelation comes gradually, like a sunrise, and sometimes so subtly that we don't recognize when it came. To anyone who hasn't had a dramatic experience, he said: you are ‘quite normal.’ The pattern of the scriptures is line upon line.",
-      "concepts": [
-        "personal-revelation"
-      ],
-      "connections": [
-        {
-          "from": "scripture:2-nephi-28-30",
-          "to": "concept:personal-revelation",
-          "relation": "teaches",
-          "sourceIds": [
-            "2-nephi-28-30",
-            "bednar-spirit-of-revelation-2011"
-          ],
-          "note": "God gives truth “line upon line, precept upon precept,” the pattern Elder Bednar compared to a sunrise."
-        }
-      ]
-    },
-    {
       "id": "listen-for-him",
       "title": "Listen for Him",
       "phase": "understand",
@@ -1800,6 +1672,13 @@
         "holy-ghost",
         "jesus-christ"
       ]
+    }
+  ],
+  "retiredSteps": [
+    {
+      "id": "like-a-sunrise",
+      "title": "A light switch or a sunrise?",
+      "resumeAt": "he-shall-testify-of-me"
     }
   ],
   "branches": [

@@ -35,8 +35,9 @@ export function summarizeInvestigation(
     hook: investigation.hook,
     theme: investigation.theme,
     primaryQuestion: investigation.primaryQuestion.id,
-    estimatedMinutes: { ...investigation.estimatedMinutes },
-    steps: investigation.steps.map((step) => ({ id: step.id, deep: step.depth === "deep" })),
+    estimatedMinutes: investigation.estimatedMinutes,
+    steps: investigation.steps.map((step) => ({ id: step.id })),
+    resumeAt: Object.fromEntries(investigation.retiredSteps.map((retired) => [retired.id, retired.resumeAt])),
     branches: investigation.branches.length,
     related: [...related],
   };

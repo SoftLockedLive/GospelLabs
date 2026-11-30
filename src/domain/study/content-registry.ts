@@ -301,11 +301,11 @@ export function buildContentRegistry(raw: RawStudyContent): { registry: StudyCon
     if (inBranch && step.branchIds.length) report(file, `${where}: steps inside a branch can't open other branches`);
     checkConnections(file, where, step.connections);
     for (const activity of stepActivities(step)) checkActivity(file, where, activity);
-    if (ready && !inBranch && step.depth === "core") {
+    if (ready && !inBranch) {
       const sharedReflection = step.activity?.type === "reflect";
       const missing = DIFFICULTIES.filter((difficulty) => !step.activities[difficulty]);
       if (missing.length && !sharedReflection) {
-        report(file, `${where}: core steps of a ready investigation need an activity for every difficulty (missing ${missing.join(", ")})`);
+        report(file, `${where}: steps of a ready investigation need an activity for every difficulty (missing ${missing.join(", ")})`);
       }
     }
   }
@@ -333,8 +333,13 @@ export function buildContentRegistry(raw: RawStudyContent): { registry: StudyCon
     );
     const offered = new Set(investigation.steps.flatMap((step) => step.branchIds));
     for (const id of branchIds) if (!offered.has(id)) report(file, `branch "${id}" isn't offered by any step`);
-    if (ready && investigation.steps.filter((step) => step.depth === "core").length < 3) {
-      report(file, "a ready investigation needs at least 3 core steps");
+    const mainIds = new Set(investigation.steps.map((step) => step.id));
+    for (const retired of investigation.retiredSteps) {
+      if (stepIds.has(retired.id)) report(file, `retiredSteps: "${retired.id}" is still a step`);
+      if (!mainIds.has(retired.resumeAt)) report(file, `retiredSteps: "${retired.id}" resumes at unknown step "${retired.resumeAt}"`);
+    }
+    if (new Set(investigation.retiredSteps.map((retired) => retired.id)).size !== investigation.retiredSteps.length) {
+      report(file, "duplicate retired step id");
     }
     if (ready && !investigation.steps.some((step) => step.connections.length > 0)) {
       report(file, "a ready investigation should establish at least one Discovery Map connection");

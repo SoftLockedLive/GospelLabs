@@ -2,7 +2,7 @@
   "id": "when-faithful-people-suffer",
   "status": "ready",
   "reviewStatus": "ceo-reviewed",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "title": "When Faithful People Suffer",
   "question": "Why do faithful people still go through hard things?",
   "hook": "Even Jesus’s disciples assumed that suffering meant someone had sinned. His answer, and the scriptures that follow it, move the question from ‘why me?’ to ‘who is with me?’",
@@ -715,8 +715,7 @@
       ],
       "branchIds": [
         "easier-for-others"
-      ],
-      "depth": "core"
+      ]
     },
     {
       "id": "where-hard-things-come-from",
@@ -1034,8 +1033,7 @@
       ],
       "branchIds": [
         "other-peoples-choices"
-      ],
-      "depth": "deep"
+      ]
     },
     {
       "id": "where-art-thou",
@@ -1390,8 +1388,7 @@
           ],
           "note": "Paul taught that tribulation, distress, and even death cannot separate us from the love of God in Christ."
         }
-      ],
-      "depth": "core"
+      ]
     },
     {
       "id": "descended-below",
@@ -1705,340 +1702,7 @@
           ],
           "note": "Even the Son of God learned obedience by the things He suffered, so suffering cannot be proof of disobedience."
         }
-      ],
-      "depth": "deep"
-    },
-    {
-      "id": "strength-to-bear-it",
-      "title": "Strength to bear it",
-      "phase": "understand",
-      "method": "analytical",
-      "intro": "Many people wonder why God doesn’t simply take hard things away. In each of these passages someone pleads for relief: Alma’s people in bondage, the Apostle Paul, and the Savior in Gethsemane. Notice what changes, what doesn’t, and whether asking was wrong.",
-      "sourceIds": [
-        "mosiah-24-12-15",
-        "2-corinthians-12-7-10",
-        "luke-22-39-44"
-      ],
-      "activities": {
-        "easy": {
-          "type": "evidence-connect",
-          "id": "strength-match",
-          "prompt": "Connect each person who asked God for relief with what they received.",
-          "sourceIds": [
-            "mosiah-24-12-15",
-            "2-corinthians-12-7-10",
-            "luke-22-39-44"
-          ],
-          "hints": [
-            "Read Mosiah 24:14–15, 2 Corinthians 12:9, and Luke 22:43.",
-            "One option on the right appears in none of the accounts.",
-            "Alma’s people: burdens eased. Paul: “My grace is sufficient for thee.” The Savior: an angel strengthening Him."
-          ],
-          "explanation": "Alma’s people had their burdens eased “even while you are in bondage.” In none of the accounts did the hard thing vanish the moment they asked.",
-          "left": {
-            "label": "Who asked",
-            "items": [
-              {
-                "id": "alma",
-                "text": "Alma’s people, in bondage",
-                "sourceId": "mosiah-24-12-15"
-              },
-              {
-                "id": "paul",
-                "text": "Paul, with his “thorn in the flesh”",
-                "sourceId": "2-corinthians-12-7-10"
-              },
-              {
-                "id": "jesus",
-                "text": "Jesus in Gethsemane",
-                "sourceId": "luke-22-39-44"
-              }
-            ]
-          },
-          "right": {
-            "label": "What they received",
-            "items": [
-              {
-                "id": "eased",
-                "text": "Burdens made light, so they could bear them with ease"
-              },
-              {
-                "id": "grace",
-                "text": "“My grace is sufficient for thee”"
-              },
-              {
-                "id": "angel",
-                "text": "An angel from heaven, strengthening Him"
-              },
-              {
-                "id": "vanished",
-                "text": "The trial removed the moment they asked"
-              }
-            ]
-          },
-          "pairs": [
-            {
-              "left": "alma",
-              "right": "eased",
-              "because": "Mosiah 24:15: “the burdens which were laid upon Alma and his brethren were made light.”",
-              "clue": "Read Mosiah 24:15. What happened to their burdens?"
-            },
-            {
-              "left": "paul",
-              "right": "grace",
-              "because": "2 Corinthians 12:9: “My grace is sufficient for thee: for my strength is made perfect in weakness.”",
-              "clue": "Paul asked three times. What did the Lord say to him?"
-            },
-            {
-              "left": "jesus",
-              "right": "angel",
-              "because": "Luke 22:43: “there appeared an angel unto him from heaven, strengthening him.”",
-              "clue": "Read the verse right after His prayer in Luke 22:42."
-            }
-          ]
-        },
-        "medium": {
-          "type": "scripture-connect",
-          "id": "strength-connect",
-          "prompt": "Read the three accounts side by side and look for the pattern.",
-          "sourceIds": [
-            "mosiah-24-12-15",
-            "2-corinthians-12-7-10",
-            "luke-22-39-44"
-          ],
-          "passages": [
-            "mosiah-24-12-15",
-            "2-corinthians-12-7-10",
-            "luke-22-39-44"
-          ],
-          "hints": [
-            "In each account, check two things: did the person ask for relief, and was the hard thing immediately taken away?",
-            "Read Luke 22:44 carefully. What did the Savior do after the angel came?",
-            "Each person asked, none was rebuked for asking, and each received strength while the trial continued."
-          ],
-          "explanation": "Alma’s people poured out their hearts and had their burdens eased “even while you are in bondage” (they were delivered later). Paul “besought the Lord thrice” and was answered with grace rather than removal. The Savior asked, “remove this cup from me,” and was strengthened by an angel, yet even then, “being in an agony he prayed more earnestly.” Strength from God didn’t always end the pain, but it came every time.",
-          "questions": [
-            {
-              "id": "pattern",
-              "prompt": "What pattern do the three accounts share?",
-              "options": [
-                {
-                  "id": "strength",
-                  "text": "Each asked God for relief, and each received strength, though the hard thing wasn’t immediately taken away."
-                },
-                {
-                  "id": "faith",
-                  "text": "Each was refused because they didn’t have enough faith.",
-                  "feedback": "Look at who is praying in Luke 22. Could a lack of faith explain why His cup wasn’t removed?"
-                },
-                {
-                  "id": "wrong-to-ask",
-                  "text": "Each learned that it is wrong to ask God to take a trial away.",
-                  "feedback": "No one in these accounts is rebuked for asking, and the Savior Himself asked. What did each receive?"
-                }
-              ],
-              "correct": [
-                "strength"
-              ]
-            },
-            {
-              "id": "paul-answer",
-              "prompt": "Paul asked three times for his thorn to be removed. What does the Lord’s answer give him instead?",
-              "options": [
-                {
-                  "id": "grace",
-                  "text": "Grace and strength: “my strength is made perfect in weakness,” so that “the power of Christ may rest upon me.”"
-                },
-                {
-                  "id": "explanation",
-                  "text": "Only an explanation of where the thorn came from.",
-                  "feedback": "Read verse 9. Is the Lord’s answer an explanation, or a promise?"
-                },
-                {
-                  "id": "silence",
-                  "text": "No answer at all.",
-                  "feedback": "Verse 9 begins “And he said unto me.” What did He say?"
-                }
-              ],
-              "correct": [
-                "grace"
-              ]
-            },
-            {
-              "id": "after-angel",
-              "prompt": "According to Luke 22:44, what happened after the angel strengthened the Savior?",
-              "options": [
-                {
-                  "id": "earnestly",
-                  "text": "“being in an agony he prayed more earnestly.” The strength didn’t end His agony."
-                },
-                {
-                  "id": "painless",
-                  "text": "His suffering stopped.",
-                  "feedback": "Read verse 44 again. Was He still in agony?"
-                },
-                {
-                  "id": "stopped-praying",
-                  "text": "He stopped praying, since He’d been answered.",
-                  "feedback": "Verse 44 says what He did next. Did He stop?"
-                }
-              ],
-              "correct": [
-                "earnestly"
-              ]
-            }
-          ]
-        },
-        "hard": {
-          "type": "compare",
-          "id": "strength-compare",
-          "prompt": "Weigh each statement against these accounts.",
-          "sourceIds": [
-            "mosiah-24-12-15",
-            "2-corinthians-12-7-10",
-            "luke-22-39-44"
-          ],
-          "hints": [
-            "Look at what happened to each person’s prayer: was it ignored, or answered in a way they didn’t expect?",
-            "Two statements are contradicted by Luke 22. One statement is about something these passages don’t address at all.",
-            "These passages are about strength from God; they neither forbid nor command getting help from doctors or family, so that statement goes beyond them."
-          ],
-          "explanation": "The Savior’s own prayer for the cup to be removed wasn’t granted, yet He was strengthened, so a trial that remains isn’t proof of an unheard prayer. Asking, even repeatedly, is what Paul and the Savior did. Strength didn’t always end the pain (“being in an agony he prayed more earnestly”). These passages don’t address medical care or the help of family and leaders. Nothing in them suggests that God’s strength replaces that help; in Gethsemane the strength itself came through a messenger God sent.",
-          "perspectives": [
-            {
-              "id": "unheard",
-              "text": "If I pray for a trial to be removed and it isn’t, my prayer wasn’t heard.",
-              "voice": "A common worry",
-              "verdict": "contradicted",
-              "rationale": "The Savior asked, “remove this cup from me,” and the cup wasn’t removed, yet “there appeared an angel unto him from heaven, strengthening him.” Paul’s thorn stayed, yet the Lord answered him."
-            },
-            {
-              "id": "ask-again",
-              "text": "It’s right to ask God, more than once, to take a hard thing away.",
-              "voice": "A classmate",
-              "verdict": "supported",
-              "rationale": "Paul “besought the Lord thrice,” and the Savior prayed, “Father, if thou be willing, remove this cup from me.”"
-            },
-            {
-              "id": "no-pain",
-              "text": "When God strengthens someone, the hard thing always stops hurting right away.",
-              "voice": "A common idea",
-              "verdict": "contradicted",
-              "rationale": "After the angel strengthened Him, “being in an agony he prayed more earnestly.”"
-            },
-            {
-              "id": "no-doctors",
-              "text": "Because God gives strength, I shouldn’t also look for help from doctors, family, or leaders.",
-              "voice": "A common idea",
-              "verdict": "beyond",
-              "rationale": "These passages are about strength from God. They don’t address medical care or other people’s help, and nothing in them says God’s strength replaces it."
-            },
-            {
-              "id": "messenger",
-              "text": "In Gethsemane, the strength the Savior received came through a messenger sent from heaven.",
-              "voice": "A classmate",
-              "verdict": "supported",
-              "rationale": "Luke 22:43: “there appeared an angel unto him from heaven, strengthening him.”"
-            }
-          ]
-        },
-        "complex": {
-          "type": "build-principle",
-          "id": "strength-principle",
-          "prompt": "Build a principle that all three accounts support; some pieces promise more than the passages do, and some promise less.",
-          "sourceIds": [
-            "mosiah-24-12-15",
-            "2-corinthians-12-7-10",
-            "luke-22-39-44"
-          ],
-          "hints": [
-            "Begin with what each person did, then what didn’t happen right away.",
-            "Mosiah 24:14 says the Lord does “visit my people in their afflictions.” Include His presence as well as His strength.",
-            "The principle has five pieces, ending with the three examples. Leave out pieces saying God doesn’t hear, that we should stop asking, or that faith always removes trials."
-          ],
-          "explanation": "In all three accounts someone asked, the trial wasn’t removed right away, and strength came: burdens made light, grace that was sufficient, an angel strengthening. Mosiah 24:14 adds the reason: “that ye may know of a surety that I, the Lord God, do visit my people in their afflictions.” The passages don’t say God never removes trials (Alma’s people were later delivered), and they don’t say asking is wrong.",
-          "fragments": [
-            {
-              "id": "ask",
-              "text": "When we ask God to take a trial away,"
-            },
-            {
-              "id": "not-yet",
-              "text": "He may not remove it right away,"
-            },
-            {
-              "id": "strengthen",
-              "text": "but He can strengthen us to bear it"
-            },
-            {
-              "id": "with-us",
-              "text": "and be with us in it,"
-            },
-            {
-              "id": "examples",
-              "text": "as He was with Alma’s people, with Paul, and with His own Son."
-            },
-            {
-              "id": "unheard",
-              "text": "because He doesn’t hear prayers about trials,"
-            },
-            {
-              "id": "stop",
-              "text": "so we should stop asking,"
-            },
-            {
-              "id": "faith-removes",
-              "text": "and He always removes it once our faith is strong enough."
-            }
-          ],
-          "solution": [
-            "ask",
-            "not-yet",
-            "strengthen",
-            "with-us",
-            "examples"
-          ],
-          "statement": "When we ask God to take a trial away, He may not remove it right away, but He can strengthen us to bear it and be with us in it, as He was with Alma’s people, with Paul, and with His own Son."
-        }
-      },
-      "insight": "In each account someone pleaded for relief: Alma’s people, Paul, and the Savior Himself. The hard thing wasn’t immediately taken away, and the pleading wasn’t wrong. Each received strength: burdens eased “even while you are in bondage,” grace that was “sufficient,” an angel “strengthening him.” Strength didn’t always end the pain; after the angel came, Jesus “prayed more earnestly.” These passages don’t say why relief comes sooner for some than for others. They do show that asking is right, and that God strengthens His people and visits them in their afflictions.",
-      "concepts": [
-        "grace",
-        "adversity",
-        "prayer",
-        "weakness"
-      ],
-      "connections": [
-        {
-          "from": "scripture:mosiah-24-12-15",
-          "to": "concept:adversity",
-          "relation": "teaches",
-          "sourceIds": [
-            "mosiah-24-12-15"
-          ],
-          "note": "The Lord eased the burdens of Alma’s people while they were still in bondage, so they would know He visits His people in their afflictions."
-        },
-        {
-          "from": "scripture:2-corinthians-12-7-10",
-          "to": "concept:grace",
-          "relation": "teaches",
-          "sourceIds": [
-            "2-corinthians-12-7-10"
-          ],
-          "note": "When Paul’s thorn wasn’t removed, the Lord told him His grace was sufficient and His strength made perfect in weakness."
-        },
-        {
-          "from": "scripture:luke-22-39-44",
-          "to": "scripture:mosiah-24-12-15",
-          "relation": "relates-to",
-          "sourceIds": [
-            "luke-22-39-44",
-            "mosiah-24-12-15"
-          ],
-          "note": "In both accounts God answered a plea for relief with strength to bear the trial rather than its immediate removal."
-        }
-      ],
-      "depth": "deep"
+      ]
     },
     {
       "id": "who-is-with-you",
@@ -2071,8 +1735,14 @@
         "jesus-christ",
         "succor",
         "love-of-god"
-      ],
-      "depth": "core"
+      ]
+    }
+  ],
+  "retiredSteps": [
+    {
+      "id": "strength-to-bear-it",
+      "title": "Strength to bear it",
+      "resumeAt": "descended-below"
     }
   ],
   "branches": [

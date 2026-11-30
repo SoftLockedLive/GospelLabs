@@ -20,13 +20,14 @@
 import { resolveActivity } from "../content-registry";
 import type { StudyInvestigation } from "../content-schema";
 import { stepKey, type StepState, type StudyProgress } from "../user-data";
-import type { Difficulty, StudyLength } from "../vocabulary";
+import type { Difficulty } from "../vocabulary";
 import {
   findBranch,
   findStep,
   mainPath,
   mainPathIndex,
   refKey,
+  resumeStepId,
   sameRef,
   stepsAround,
   type StepRef,
@@ -72,7 +73,6 @@ export type StudyAction = (
   /** Optional reflection text; can be edited after the step is complete. */
   | { type: "reflect"; step: StepRef; text: string }
   | { type: "setDifficulty"; difficulty: Difficulty }
-  | { type: "setLength"; length: StudyLength }
   | { type: "enterBranch"; branchId: string }
   | { type: "returnFromBranch" }
   /** Marks the investigation completed, if every main-path step is done. */
@@ -115,16 +115,17 @@ function ensureStep(investigation: StudyInvestigation, progress: StudyProgress, 
 /** New progress for an investigation, starting at its first main-path step. */
 export function startProgress(
   investigation: StudyInvestigation,
-  options: { difficulty: Difficulty; length: StudyLength; now: string },
+  options: { difficulty: Difficulty; now: string },
 ): StudyProgress {
-  const first = mainPath(investigation, options.length)[0] ?? investigation.steps[0];
+  const first = mainPath(investigation)[0];
   const progress: StudyProgress = {
     id: investigation.id,
     contentVersion: investigation.contentVersion,
     startedAt: options.now,
     updatedAt: options.now,
     difficulty: options.difficulty,
-    length: options.length,
+    // Only for versions before 4.3, which require it ("deep" was every step there). Ignored since.
+    length: "deep",
     position: { stepId: first.id },
     steps: {},
     visitedBranches: [],
@@ -156,7 +157,7 @@ function moveTo(investigation: StudyInvestigation, progress: StudyProgress, ref:
 
 function returnFromBranch(investigation: StudyInvestigation, progress: StudyProgress, now: string): StudyProgress {
   if (!progress.position.branchId) return progress;
-  const path = mainPath(investigation, progress.length);
+  const path = mainPath(investigation);
   const target = path.find((step) => step.id === progress.returnTo) ?? path[mainPathIndex(investigation, progress)] ?? path[0];
   return target ? moveTo(investigation, progress, { stepId: target.id }, now) : progress;
 }
@@ -164,15 +165,15 @@ function returnFromBranch(investigation: StudyInvestigation, progress: StudyProg
 function step(investigation: StudyInvestigation, progress: StudyProgress, delta: 1 | -1, now: string): StudyProgress {
   const { branchId } = progress.position;
   if (branchId) {
-    const steps = stepsAround(investigation, progress, branchId);
+    const steps = stepsAround(investigation, branchId);
     const index = steps.findIndex((s) => s.id === progress.position.stepId);
     const target = steps[index + delta];
     return target && index >= 0 ? moveTo(investigation, progress, { stepId: target.id, branchId }, now) : returnFromBranch(investigation, progress, now);
   }
-  const path = mainPath(investigation, progress.length);
+  const path = mainPath(investigation);
   const index = mainPathIndex(investigation, progress);
   const onPath = path[index]?.id === progress.position.stepId;
-  // Off the path (a deep step in a quick session), "next" lands on the stand-in step itself.
+  // Off the path (a step taken off it), "next" lands on the stand-in step itself.
   const target = path[onPath || delta < 0 ? index + delta : index];
   return target ? moveTo(investigation, progress, { stepId: target.id }, now) : progress;
 }
@@ -244,29 +245,14 @@ function setDifficulty(investigation: StudyInvestigation, progress: StudyProgres
   return { ...progress, difficulty, steps, updatedAt: now };
 }
 
-/**
- * Changes the session length, and moves the learner onto its path. Choosing the same length again (as resuming
- * does) still moves them on from a step that's no longer on it: content can make a quick step deep-only.
- */
-function setLength(investigation: StudyInvestigation, progress: StudyProgress, length: StudyLength, now: string): StudyProgress {
-  let next: StudyProgress = progress.length === length ? progress : { ...progress, length, updatedAt: now };
-  // Quick sessions don't offer side branches: come back to the main path.
-  if (length === "quick" && next.position.branchId) next = returnFromBranch(investigation, next, now);
-  const path = mainPath(investigation, length);
-  if (!next.position.branchId && !path.some((s) => s.id === next.position.stepId)) {
-    const target = path[mainPathIndex(investigation, next)];
-    if (target) next = moveTo(investigation, next, { stepId: target.id }, now);
-  }
-  return next;
-}
-
 function restart(investigation: StudyInvestigation, progress: StudyProgress, now: string): StudyProgress {
-  const fresh = startProgress(investigation, { difficulty: progress.difficulty, length: progress.length, now });
+  const fresh = startProgress(investigation, { difficulty: progress.difficulty, now });
   // Keep unknown fields (written by a newer version) and the Discovery Card link.
   const { completedAt: _done, returnTo: _returnTo, ...rest } = progress;
   void _done;
   void _returnTo;
-  const restarted: StudyProgress = { ...rest, ...fresh, startedAt: progress.startedAt };
+  // Notes on steps no longer in the content have nowhere else to live: they stay.
+  const restarted: StudyProgress = { ...rest, ...fresh, steps: { ...keptNotes(investigation, progress), ...fresh.steps }, startedAt: progress.startedAt };
   return progress.discoveryId ? { ...restarted, discoveryId: progress.discoveryId } : restarted;
 }
 
@@ -333,8 +319,6 @@ export function studyReducer(investigation: StudyInvestigation, progress: StudyP
 
     case "setDifficulty":
       return setDifficulty(investigation, progress, action.difficulty, now);
-    case "setLength":
-      return setLength(investigation, progress, action.length, now);
     case "finish":
       if (progress.completedAt || !completionState(investigation, progress).complete) return progress;
       return { ...progress, completedAt: now, updatedAt: now };
@@ -355,15 +339,29 @@ export function studyReducer(investigation: StudyInvestigation, progress: StudyP
 export const isFromNewerContent = (progress: Pick<StudyProgress, "contentVersion">, content: { contentVersion: number }) =>
   progress.contentVersion > content.contentVersion;
 
+/** States of steps that are no longer in the content but hold the learner's note: kept, so the note is never lost. */
+function keptNotes(investigation: StudyInvestigation, progress: StudyProgress): Record<string, StepState> {
+  const known = new Set([
+    ...investigation.steps.map((s) => stepKey(s.id)),
+    ...investigation.branches.flatMap((branch) => branch.steps.map((s) => stepKey(s.id, branch.id))),
+  ]);
+  return Object.fromEntries(Object.entries(progress.steps).filter(([key, state]) => !known.has(key) && !!state.reflection?.trim()));
+}
+
 /**
  * Brings progress made against an older content version up to date. When an
  * investigation's contentVersion is raised (its steps or activities changed):
- *   - step states whose step ids still exist are kept, others are dropped;
+ *   - step states whose step ids still exist are kept; states of steps that
+ *     are gone are dropped, unless they hold a note (a reflection), which is
+ *     kept as it was so the Journal still shows it;
  *   - completed steps keep their result exactly as it was;
  *   - unfinished steps start fresh (attempts, hints, and answer reset at the
  *     session difficulty), since their activities may have changed;
  *   - visited branches that no longer exist are forgotten;
- *   - a position on a step that no longer exists moves to the first step;
+ *   - a position on (or a branch's return to) a step taken off the path
+ *     (`retiredSteps`, such as a deep step when 4.3 made one path) moves to
+ *     the nearest earlier step still on it; on any other step that no longer
+ *     exists, to the first step;
  *   - completedAt and the Discovery Card link are kept: the learner did
  *     complete it, and finishing again updates the same card.
  * Returns the same progress if the version already matches, and also if the
@@ -373,7 +371,7 @@ export const isFromNewerContent = (progress: Pick<StudyProgress, "contentVersion
  */
 export function reconcileContentVersion(investigation: StudyInvestigation, progress: StudyProgress, now: string): StudyProgress {
   if (progress.contentVersion >= investigation.contentVersion) return progress;
-  const steps: Record<string, StepState> = {};
+  const steps: Record<string, StepState> = keptNotes(investigation, progress);
   const refs: StepRef[] = [
     ...investigation.steps.map((s) => ({ stepId: s.id })),
     ...investigation.branches.flatMap((branch) => branch.steps.map((s) => ({ stepId: s.id, branchId: branch.id }))),
@@ -399,15 +397,16 @@ export function reconcileContentVersion(investigation: StudyInvestigation, progr
     updatedAt: now,
   };
   if (next.returnTo && !investigation.steps.some((s) => s.id === next.returnTo)) {
-    const { returnTo: _gone, ...rest } = next;
-    void _gone;
-    next = rest;
+    const { returnTo: gone, ...rest } = next;
+    const resume = resumeStepId(investigation, gone);
+    next = resume ? { ...rest, returnTo: resume } : rest;
   }
   if (!findStep(investigation, next.position)) {
     const { returnTo: _gone, ...rest } = next;
     void _gone;
-    const first = mainPath(investigation, next.length)[0] ?? investigation.steps[0];
-    next = ensureStep(investigation, { ...rest, position: { stepId: first.id } }, { stepId: first.id }, now);
+    const resume = next.position.branchId ? undefined : resumeStepId(investigation, next.position.stepId);
+    const target = resume ?? mainPath(investigation)[0].id;
+    next = ensureStep(investigation, { ...rest, position: { stepId: target } }, { stepId: target }, now);
   }
   return next;
 }

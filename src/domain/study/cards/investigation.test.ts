@@ -17,7 +17,7 @@ const conceptRef = (id: string) => bundle.concepts[id].ref;
 function play(...actions: StudyCommand[]): StudyProgress {
   return actions.reduce(
     (progress, action) => studyReducer(investigation, progress, { ...action, now: T0 } as StudyAction),
-    startProgress(investigation, { difficulty: "medium", length: "deep", now: T0 }),
+    startProgress(investigation, { difficulty: "medium", now: T0 }),
   );
 }
 
@@ -118,6 +118,14 @@ describe("buildInvestigationCard", () => {
     // A reflection that isn't in the notes yet is added at the end.
     const later = studyReducer(investigation, progress, { type: "reflect", step: { stepId: "notice" }, text: "And my sins.", now: T1 });
     expect(build(later, edited).notes).toBe(`${edited.notes}\n\nNotice what He takes upon Him\nAnd my sins.`);
+  });
+
+  it("keeps a note written on a step since taken off the path, under the title it had", () => {
+    const retired = { ...investigation, retiredSteps: [{ id: "go-deeper", title: "Go deeper", resumeAt: "connect" }] };
+    const progress = play({ type: "complete", step: { stepId: "notice" } });
+    const withNote: StudyProgress = { ...progress, steps: { ...progress.steps, "go-deeper": { ...progress.steps.notice, reflection: "Kept." } } };
+    const card = buildInvestigationCard({ investigation: retired, progress: withNote, sources: bundle.sources, labelFor: labelsLookup(bundle.labels), conceptRef, id: "card-new", now: T1 });
+    expect(card.notes).toBe("Go deeper\nKept.");
   });
 
   it("re-completing keeps earlier discoveries: a side question explored before, and what was worked out before", () => {

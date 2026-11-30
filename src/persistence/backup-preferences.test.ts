@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { DEFAULT_PREFERENCES, PREFERENCES_STORAGE_KEY, type Preferences } from "@/lib/preferences";
 import { THEME_STORAGE_KEY } from "@/lib/theme";
 import { readStoredPreferences, restoreBackupPreferences, type PreferenceWriters } from "./backup-preferences";
-import { PREFERENCES_FROM_2_0 } from "./legacy-fixtures";
+import { PREFERENCES_FROM_2_0, PREFERENCES_KEPT_FROM_2_0 } from "./legacy-fixtures";
 
 const storage = (values: Record<string, string>) => ({ getItem: (key: string) => values[key] ?? null });
 
@@ -18,7 +18,8 @@ describe("reading preferences for a backup", () => {
         lastMapVisit: "2026-10-25T00:00:00.000Z",
       }),
     });
-    expect(readStoredPreferences(stored)).toEqual(PREFERENCES_FROM_2_0);
+    // The study length stored before 4.3 is left out.
+    expect(readStoredPreferences(stored)).toEqual(PREFERENCES_KEPT_FROM_2_0);
   });
 
   it("leaves out what isn't stored, so restoring it elsewhere changes nothing there", () => {
