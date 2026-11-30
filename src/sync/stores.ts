@@ -14,7 +14,7 @@
 import type { Table } from "dexie";
 import { isNewerStamp, RECORD_RULES, type DataKind } from "@/persistence/backup";
 import type { GospelLabsDatabase } from "@/persistence/db";
-import { readPreferences, updatePreferences, type Preferences } from "@/lib/preferences";
+import { preferencesSchema, readPreferences, updatePreferences, type Preferences } from "@/lib/preferences";
 import type { MergeRule } from "./merge";
 
 export interface StoreAdapter {
@@ -72,6 +72,22 @@ export const SYNCED_PREFERENCES = ["displayName", "difficulty", "hideStreak", "a
 type SyncedPreferences = Partial<Pick<Preferences, (typeof SYNCED_PREFERENCES)[number]>>;
 export const PREFERENCES_KEY = "settings";
 
+/** True when `parsed` keeps every value `raw` gave (an object may gain defaults and drop keys this version doesn't know). */
+function kept(raw: unknown, parsed: unknown): boolean {
+  if (raw && parsed && typeof raw === "object" && typeof parsed === "object" && !Array.isArray(raw) && !Array.isArray(parsed)) {
+    const given = raw as Record<string, unknown>;
+    return Object.entries(parsed).every(([key, value]) => !(key in given) || kept(given[key], value));
+  }
+  return Object.is(raw, parsed);
+}
+
+/** A synced setting as this version stores it, or undefined if this version doesn't know the value (e.g. a newer difficulty). */
+function knownSetting(name: (typeof SYNCED_PREFERENCES)[number], raw: unknown): { value: unknown } | undefined {
+  // The schema replaces a value it doesn't know with the default; that counts as unknown here.
+  const result = preferencesSchema.shape[name].safeParse(raw);
+  return result.success && kept(raw, result.data) ? { value: result.data } : undefined;
+}
+
 const preferencesAdapter: StoreAdapter = {
   store: "preferences",
   rule: "newest",
@@ -87,7 +103,16 @@ const preferencesAdapter: StoreAdapter = {
   accept(data, key) {
     if (key !== PREFERENCES_KEY || !data || typeof data !== "object" || Array.isArray(data)) return null;
     const value = data as Record<string, unknown>;
-    return Object.fromEntries(SYNCED_PREFERENCES.filter((name) => name in value).map((name) => [name, value[name]]));
+    // A setting this version doesn't know keeps its value here, so it's neither reset nor sent back
+    // (what's accepted is exactly what this device will hold, so its fingerprint matches afterwards).
+    const current = readPreferences();
+    const accepted: SyncedPreferences = {};
+    for (const name of SYNCED_PREFERENCES) {
+      const known = name in value ? knownSetting(name, value[name]) : { value: undefined };
+      const next = known ? known.value : current[name];
+      if (next !== undefined) Object.assign(accepted, { [name]: next });
+    }
+    return accepted;
   },
   async write(_db, puts) {
     const incoming = puts[0] as SyncedPreferences | undefined;

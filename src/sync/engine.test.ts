@@ -1,9 +1,9 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import { createTestDatabase } from "@/persistence/test-utils";
 import type { GospelLabsDatabase } from "@/persistence/db";
-import { runSync, type PushItem, type PushResult, type Remote } from "./engine";
+import { pullSince, runSync, type PushItem, type PushResult, type Remote } from "./engine";
 import type { RemoteDoc } from "./merge";
-import { STORE_ADAPTERS } from "./stores";
+import { PREFERENCES_KEY, STORE_ADAPTERS } from "./stores";
 
 // Settings live in localStorage, which these tests don't have; every IndexedDB store is covered.
 const adapters = STORE_ADAPTERS.filter((adapter) => adapter.table);
@@ -154,5 +154,75 @@ describe("runSync", () => {
     server.write({ store: "journal", key: "bad", data: { id: "bad", text: "" }, deleted: false, clientUpdatedAt: 5 });
     await a.sync();
     expect(await a.db.journal.count()).toBe(0);
+  });
+
+  it("pulling records again (the overlap before the cursor) writes and sends nothing", async () => {
+    const server = new FakeServer();
+    const a = new Device(server);
+    await a.db.journal.bulkPut([journal("j1", "Faith"), journal("j2", "Hope", 1)]);
+    await a.sync();
+    const b = new Device(server);
+    await b.sync();
+    // Every pull hands back everything, as an overlap reaching past every record would.
+    const everything = server.remote();
+    const again: Remote = { pull: () => everything.pull(null), push: (items) => everything.push(items) };
+    for (const device of [a, b]) {
+      expect(await runSync(device.db, again, { cursor: device.cursor, adapters })).toMatchObject({ pulled: 0, pushed: 0 });
+    }
+    expect(await b.texts()).toEqual(["Faith", "Hope"]);
+  });
+});
+
+describe("pullSince", () => {
+  it("starts a minute before the cursor, in the server's format", () => {
+    expect(pullSince(null)).toBeNull();
+    expect(pullSince("2026-11-30 10:00:30.123Z")).toBe("2026-11-30 09:59:30.123Z");
+    expect(pullSince("2026-12-01 00:00:10.000Z")).toBe("2026-11-30 23:59:10.000Z");
+  });
+});
+
+describe("synced settings", () => {
+  const settings = STORE_ADAPTERS.filter((adapter) => adapter.store === "preferences");
+  const stored = new Map<string, string>();
+  const useStorage = (preferences: object) => {
+    stored.clear();
+    stored.set("gospel-labs:preferences", JSON.stringify(preferences));
+    const localStorage = { getItem: (key: string) => stored.get(key) ?? null, setItem: (key: string, value: string) => void stored.set(key, value) };
+    Object.assign(globalThis, { window: { localStorage, dispatchEvent: () => true } });
+  };
+  const local = () => JSON.parse(stored.get("gospel-labs:preferences") ?? "{}");
+  afterEach(() => {
+    delete (globalThis as { window?: unknown }).window;
+  });
+
+  it("ignores a value this version doesn't know: no reset here, nothing sent back", async () => {
+    useStorage({ difficulty: "hard", displayName: "Al", motion: "off" });
+    const server = new FakeServer();
+    const newer = {
+      displayName: "Sam",
+      difficulty: "expert",
+      hideStreak: true,
+      activity: { offerBranches: false, showReflections: true, suggestDifficulty: true, futureOption: 1 },
+    };
+    server.write({ store: "preferences", key: PREFERENCES_KEY, data: newer, deleted: false, clientUpdatedAt: 5 });
+    const db = new Device(server).db;
+    const sync = (cursor: string | null) => runSync(db, server.remote(), { cursor, adapters: settings, now: () => Date.UTC(2026, 10, 30, 13) });
+
+    const first = await sync(null);
+    expect(first.pushed).toBe(0);
+    // Known values arrive; the unknown difficulty leaves this device's own in place; device-only settings stay.
+    expect(local()).toMatchObject({ displayName: "Sam", difficulty: "hard", hideStreak: true, motion: "off" });
+    expect(local().activity).toMatchObject({ offerBranches: false });
+    expect(await sync(first.cursor)).toMatchObject({ pulled: 0, pushed: 0 });
+    expect(await sync(null)).toMatchObject({ pushed: 0 });
+    expect(server.docs[0].data).toEqual(newer);
+  });
+
+  it("ignores a value of the wrong kind or out of range", async () => {
+    useStorage({ displayName: "Al", hideStreak: false });
+    const accepted = settings[0].accept({ displayName: "x".repeat(99), hideStreak: "yes", difficulty: "complex" }, PREFERENCES_KEY);
+    expect(accepted).toMatchObject({ displayName: "Al", hideStreak: false, difficulty: "complex" });
+    // A name the account doesn't have is cleared here, as before.
+    expect(settings[0].accept({ difficulty: "easy" }, PREFERENCES_KEY)).not.toHaveProperty("displayName");
   });
 });

@@ -13,7 +13,7 @@ import Dexie from "dexie";
 import PocketBase, { ClientResponseError, LocalAuthStore, type RecordModel } from "pocketbase";
 import { getDatabase, getRepository } from "@/persistence/client";
 import { ACCOUNT_APP, ACCOUNT_URL } from "./config";
-import { clearShadow, runSync, type PushItem, type PushResult, type Remote } from "./engine";
+import { clearShadow, pullSince, runSync, type PushItem, type PushResult, type Remote } from "./engine";
 import type { RemoteDoc } from "./merge";
 import { AUTH_STORAGE_KEY, notifyAccountChange, readSession, readSyncMeta, setSyncPhase, writeSyncMeta } from "./status";
 import { SYNCED_TABLES } from "./stores";
@@ -114,7 +114,7 @@ function remoteFor(userId: string): Remote {
   return {
     async pull(since) {
       const records = await patiently(() =>
-        docs().getFullList({ batch: 500, filter: since ? mine(" && updated >= {:since}", { since }) : mine(), sort: "updated,id", fields: DOC_FIELDS }),
+        docs().getFullList({ batch: 500, filter: since ? mine(" && updated >= {:since}", { since: pullSince(since) }) : mine(), sort: "updated,id", fields: DOC_FIELDS }),
       );
       return records.map(toDoc);
     },

@@ -48,6 +48,22 @@ export interface SyncResult {
 }
 
 const MAX_ROUNDS = 3;
+
+/** How far before the cursor each pull starts again (see pullSince). */
+export const PULL_OVERLAP_MS = 60_000;
+
+/**
+ * Where a pull starts: a minute before the newest server time this device has. A write the server
+ * stamped earlier but committed later (another device's, mid-transaction) would otherwise fall behind
+ * the cursor and never arrive. Pulling a record again is harmless: it matches the shadow, so nothing
+ * is written or sent. The cursor is the server's `updated` ("2026-11-30 10:00:00.123Z").
+ */
+export function pullSince(cursor: string | null): string | null {
+  if (!cursor) return null;
+  const time = Date.parse(cursor.replace(" ", "T"));
+  if (Number.isNaN(time)) return cursor;
+  return new Date(time - PULL_OVERLAP_MS).toISOString().replace("T", " ");
+}
 const shadowId = (store: string, key: string) => `${store}/${key}`;
 
 interface StorePlan {
