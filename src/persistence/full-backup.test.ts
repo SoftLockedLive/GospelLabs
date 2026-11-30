@@ -32,7 +32,9 @@ import {
   STUDY_FROM_4_0,
   DAILY_FROM_4_0,
 } from "./legacy-fixtures";
-import { createTestRepository } from "./test-utils";
+import { deleteEverything, importBackup } from "./full-backup";
+import { createTestRepository, memoryStore, putUnsavedCopy } from "./test-utils";
+import { unsavedCopyIds } from "./unsaved-copy";
 
 afterEach(() => vi.restoreAllMocks());
 
@@ -557,5 +559,33 @@ describe("Discovery Cards from a daily puzzle", () => {
     const { repository } = createTestRepository();
     await repository.importBackup({ investigations: [], study: { discoveries: [stored] } }, "replace");
     expect((await repository.exportBackup(EXPORTED_AT)).backup.study.discoveries).toEqual([stored]);
+  });
+});
+
+describe("safety copies of unsaved research edits", () => {
+  const withCopy = () => {
+    const store = memoryStore();
+    putUnsavedCopy(store, { investigation: richInvestigation("inv-1"), basedOn: null });
+    store.setItem("gospel-labs:preferences", "{}");
+    return store;
+  };
+
+  it("are cleared by Delete everything, so deleted research can't come back from one", async () => {
+    const { db, repository } = createTestRepository();
+    await repository.save(richInvestigation("inv-1"), null);
+    const store = withCopy();
+    await deleteEverything(db, { store });
+    expect(unsavedCopyIds(store)).toEqual([]);
+    expect(store.getItem("gospel-labs:preferences")).toBe("{}");
+  });
+
+  it("are cleared by Replace, and kept by Merge", async () => {
+    const { db } = createTestRepository();
+    const merged = withCopy();
+    await importBackup(db, { investigations: [], study: {} }, "merge", { store: merged });
+    expect(unsavedCopyIds(merged)).toEqual(["inv-1"]);
+    const replaced = withCopy();
+    await importBackup(db, { investigations: [], study: {} }, "replace", { store: replaced });
+    expect(unsavedCopyIds(replaced)).toEqual([]);
   });
 });

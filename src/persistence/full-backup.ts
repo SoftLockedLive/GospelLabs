@@ -44,6 +44,7 @@ import {
 } from "./backup";
 import type { GospelLabsDatabase } from "./db";
 import { StorageError } from "./storage-errors";
+import { clearUnsavedCopies, type CopyStore } from "./unsaved-copy";
 
 type AnyTable = Table<unknown, string>;
 type Stamped = { id: string; updatedAt: string; dataVersion?: number };
@@ -207,10 +208,15 @@ export function previewBackupImport(
  * table, then writes the backup's records. Preferences are not stored in
  * IndexedDB and are not touched here.
  */
-export function importBackup(db: GospelLabsDatabase, contents: BackupContents, mode: ImportMode): Promise<BackupImportSummary> {
+export function importBackup(
+  db: GospelLabsDatabase,
+  contents: BackupContents,
+  mode: ImportMode,
+  { store }: { store?: CopyStore | null } = {},
+): Promise<BackupImportSummary> {
   return (async () => {
     const incoming = prepareAll(contents);
-    return db.transaction("rw", allTables(db), async () => {
+    const summary = await db.transaction("rw", allTables(db), async () => {
       const plans = await planAll(db, incoming, mode);
       if (mode === "replace") {
         for (const kind of DATA_KINDS) await tableFor(db, kind).clear();
@@ -220,20 +226,28 @@ export function importBackup(db: GospelLabsDatabase, contents: BackupContents, m
       }
       return summarize(mode, plans);
     });
+    // Replaced research mustn't come back from a safety copy of an edit made before.
+    if (mode === "replace") clearUnsavedCopies(store);
+    return summary;
   })();
 }
 
-/** Deletes every record in every table, returning how many of each kind were removed. */
-export function deleteEverything(db: GospelLabsDatabase): Promise<DataCounts> {
-  return db.transaction("rw", allTables(db), async () => {
-    const removed = zeroCounts();
+/**
+ * Deletes every record in every table, returning how many of each kind were removed. Safety copies of
+ * unsaved research edits (unsaved-copy.ts) go too, so deleted research can't come back from one.
+ */
+export async function deleteEverything(db: GospelLabsDatabase, { store }: { store?: CopyStore | null } = {}): Promise<DataCounts> {
+  const removed = await db.transaction("rw", allTables(db), async () => {
+    const counts = zeroCounts();
     for (const kind of DATA_KINDS) {
       const table = tableFor(db, kind);
-      removed[kind] = await table.count();
+      counts[kind] = await table.count();
       await table.clear();
     }
-    return removed;
+    return counts;
   });
+  clearUnsavedCopies(store);
+  return removed;
 }
 
 /** Every stored record of each kind, readable or not: what deleting everything would remove. */

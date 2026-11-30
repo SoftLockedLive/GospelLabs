@@ -24,9 +24,7 @@
  * passage's own highlight on that verse already shows it.
  */
 import { z } from "zod";
-import type { Investigation, SectionId } from "../investigation";
-import { COME_UNTO_CHRIST_PROMPTS } from "../reflection";
-import { characterHref, connectHref, explorerHref, investigationHref, mapHref, notebookHref, studyInvestigationHref } from "@/lib/routes";
+import { characterHref, connectHref, explorerHref, mapHref, notebookHref, studyInvestigationHref } from "@/lib/routes";
 import { matchesTerms, normalizeText, ORIGIN_LABELS, searchTerms } from "./notebook";
 import type { DiscoveryCard, DiscoveryOrigin, Exploration, PersonalConnection, StudyProgress } from "./user-data";
 
@@ -172,7 +170,6 @@ export const JOURNAL_SOURCES = [
   "connect-note",
   "passage-highlight",
   "map-connection",
-  "research-note",
 ] as const;
 export type JournalSource = (typeof JOURNAL_SOURCES)[number];
 
@@ -187,7 +184,6 @@ export const JOURNAL_SOURCE_LABELS: Record<JournalSource, string> = {
   "connect-note": "Note",
   "passage-highlight": "Highlight note",
   "map-connection": "Map connection",
-  "research-note": "Research note",
 };
 
 export const JOURNAL_GROUPS = ["entries", "study"] as const;
@@ -216,7 +212,7 @@ interface JournalItemBase {
   where: string;
   /**
    * The place as a journal link, for writing a new entry about it. Absent for places an entry can't
-   * link to (Map connections, 1.x research notebooks) and for entries without a link.
+   * link to (Map connections) and for entries without a link.
    */
   link?: JournalLink;
 }
@@ -246,8 +242,6 @@ export interface CompileJournalInput {
   discoveries?: readonly DiscoveryCard[];
   personalConnections?: readonly PersonalConnection[];
   explorations?: readonly Exploration[];
-  /** 1.x research notebooks. */
-  investigations?: readonly Investigation[];
   places?: JournalPlaces;
 }
 
@@ -343,13 +337,11 @@ const EXPLORATION_SOURCES = { attribute: "attribute-note", passage: "passage-not
  * and from their study, step reflections, Discovery Card notes and highlight
  * notes, private notes on Character of Christ, Scripture Explorer, and
  * Connect with Christ pages, Scripture Explorer highlight notes, Map
- * connections, and in 1.x research notebooks, Come unto Christ answers,
- * other reflections, analysis notes, discovery-trail notes, and saved
- * insights. Empty text is left out, and nothing appears twice (see the top
+ * connections. (Research saved by My research, retired in 4.2, isn't shown.) Empty text is left out, and nothing appears twice (see the top
  * of this file).
  */
 export function compileJournal(input: CompileJournalInput): JournalItem[] {
-  const { entries = [], progress = [], discoveries = [], personalConnections = [], explorations = [], investigations = [], places = {} } = input;
+  const { entries = [], progress = [], discoveries = [], personalConnections = [], explorations = [], places = {} } = input;
 
   // A card saves its place's title, so it names the place when the caller can't (content removed since).
   const cardTitles = new Map<string, string>();
@@ -480,80 +472,7 @@ export function compileJournal(input: CompileJournalInput): JournalItem[] {
     });
   }
 
-  for (const investigation of investigations) items.push(...researchItems(investigation));
-
   return items.sort(byNewest);
-}
-
-interface ResearchPart {
-  /** Identifies the part within its notebook, for the item's id. */
-  part: string;
-  text: string;
-  title?: string;
-  date: string;
-  /** The part, as the notebook names it ("Analysis notes"). */
-  label: string;
-  section: SectionId;
-}
-
-/**
- * The notes and reflections in a 1.x research notebook: what its pages call
- * notes or reflections (Come unto Christ answers, other reflections,
- * analysis notes, discovery-trail notes) and saved insights. Its research
- * itself (the question, hypotheses, evidence, claims, conclusion) is left out.
- * These parts store no time of their own except trail notes and insights, so
- * the others are dated by the notebook's last change.
- */
-function researchItems(investigation: Investigation): StudyWritingItem[] {
-  const notebook = investigation.title.trim() || investigation.question.trim() || "Untitled project";
-  const prompts = new Map(COME_UNTO_CHRIST_PROMPTS.map((prompt) => [prompt.id, prompt.question]));
-  const parts: ResearchPart[] = [
-    // Answers to prompts this version doesn't know (from a newer one) are the learner's words too.
-    ...Object.entries(investigation.christReflection).map(([promptId, answer]) => ({
-      part: `christ:${promptId}`,
-      text: answer,
-      title: prompts.get(promptId),
-      date: investigation.updatedAt,
-      label: "Come unto Christ",
-      section: "conclusion" as const,
-    })),
-    { part: "reflections", text: investigation.reflectionNotes, date: investigation.updatedAt, label: "Reflections", section: "conclusion" },
-    { part: "analysis", text: investigation.analysisNotes, date: investigation.updatedAt, label: "Analysis notes", section: "analysis" },
-    ...investigation.trailProgress.flatMap((trail) =>
-      trail.steps.map((step) => ({
-        part: `trail:${trail.trailId}:${step.stepId}`,
-        text: step.discoveries,
-        title: step.question,
-        date: step.updatedAt,
-        label: step.title.trim() || "Discovery trail",
-        section: "research" as const,
-      })),
-    ),
-    ...investigation.discoveryHighlights.map((highlight) => ({
-      part: `insight:${highlight.id}`,
-      // An insight saved with only a title is all title.
-      ...(highlight.insight.trim() ? { text: highlight.insight, title: highlight.title } : { text: highlight.title }),
-      date: highlight.createdAt,
-      label: "Saved insight",
-      section: "conclusion" as const,
-    })),
-  ];
-  return parts.flatMap(({ part, text, title, date, label, section }): StudyWritingItem[] =>
-    text.trim()
-      ? [
-          {
-            id: `research:${investigation.id}:${part}`,
-            source: "research-note",
-            text: text.trim(),
-            ...(title?.trim() ? { title: title.trim() } : {}),
-            date,
-            where: `${notebook} · ${label}`,
-            href: investigationHref(investigation.id, section),
-            editable: false,
-          },
-        ]
-      : [],
-  );
 }
 
 // --- Filter and search ---------------------------------------------------------------

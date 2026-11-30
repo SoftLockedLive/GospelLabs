@@ -1,12 +1,11 @@
 /**
- * A synchronous safety copy of edits that haven't reached IndexedDB yet.
+ * Synchronous safety copies of research edits that hadn't reached IndexedDB
+ * when a page closed (localStorage, "gospel-labs:unsaved:<id>").
  *
- * When a page is closed or reloaded, a browser may abandon IndexedDB writes
- * still in progress (Firefox does), so autosave's last-moment save can be
- * lost. localStorage writes are synchronous and survive. The copy is written
- * only while edits are unsaved, removed as soon as they're saved, and when
- * the investigation is next opened a copy that's still there is restored
- * through the normal, conflict-checked save. It never overwrites newer data.
+ * My research's editor wrote them until it was retired in 4.2; nothing
+ * writes them now, but a device may still hold some. recovery.ts saves each
+ * one into the database (as a separate "(recovered)" project if it conflicts),
+ * so they end up in backups instead of stranded here.
  */
 import { investigationSchema, type Investigation } from "@/domain/investigation";
 
@@ -20,7 +19,10 @@ export interface UnsavedCopy {
   keptAt?: string;
 }
 
-type KeyValueStore = Pick<Storage, "getItem" | "setItem" | "removeItem">;
+type KeyValueStore = Pick<Storage, "getItem" | "removeItem">;
+
+/** Storage that can also list its keys (localStorage does). */
+export type CopyStore = KeyValueStore & Pick<Storage, "length" | "key">;
 
 /** localStorage, or null where it's unavailable (private modes, blocked storage). */
 function defaultStore(): KeyValueStore | null {
@@ -28,14 +30,6 @@ function defaultStore(): KeyValueStore | null {
     return window.localStorage;
   } catch {
     return null;
-  }
-}
-
-export function keepUnsavedCopy(copy: UnsavedCopy, store: KeyValueStore | null = defaultStore()): void {
-  try {
-    store?.setItem(PREFIX + copy.investigation.id, JSON.stringify({ keptAt: new Date().toISOString(), ...copy }));
-  } catch {
-    // Full or blocked: the regular save still runs; this copy is only a backstop.
   }
 }
 
@@ -70,7 +64,7 @@ export function readUnsavedCopy(id: string, store: KeyValueStore | null = defaul
 }
 
 /** Ids of investigations with a safety copy waiting. */
-export function unsavedCopyIds(store: (KeyValueStore & Pick<Storage, "length" | "key">) | null = defaultStore() as Storage | null): string[] {
+export function unsavedCopyIds(store: CopyStore | null = defaultStore() as Storage | null): string[] {
   const ids: string[] = [];
   try {
     for (let index = 0; store && index < store.length; index++) {
@@ -84,19 +78,9 @@ export function unsavedCopyIds(store: (KeyValueStore & Pick<Storage, "length" | 
 }
 
 /**
- * What to open, given the stored investigation and any safety copy:
- * - no copy, or one already saved: the stored version;
- * - a copy continuing from the stored version: the copy, saved as usual;
- * - a copy based on an older version (another tab saved since): the copy,
- *   saved against its own base, so the save reports a conflict and the user
- *   chooses which version to keep.
+ * Removes every safety copy. Deleting everything, and replacing everything
+ * from a backup, call it, so deleted research can't come back from one.
  */
-export function resolveUnsavedCopy(
-  stored: Investigation,
-  copy: UnsavedCopy | null,
-): { initial: Investigation; basedOn: string | null; restored: boolean } {
-  if (!copy || copy.investigation.updatedAt === stored.updatedAt) {
-    return { initial: stored, basedOn: stored.updatedAt, restored: false };
-  }
-  return { initial: copy.investigation, basedOn: copy.basedOn, restored: true };
+export function clearUnsavedCopies(store: CopyStore | null = defaultStore() as Storage | null): void {
+  for (const id of unsavedCopyIds(store)) dropUnsavedCopy(id, store);
 }

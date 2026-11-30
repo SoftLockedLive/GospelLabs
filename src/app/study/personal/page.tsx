@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description: "Pick a passage or a topic, highlight what stands out, and save it to your Notebook.",
 };
 
-const STEPS = ["Pick a passage.", "Tap words to highlight. Add a note if you like.", "Tap Save to Notebook."] as const;
+const STEPS = ["Pick a passage.", "Select words to highlight. Add a note if you like.", "Tap Save to Notebook."] as const;
 
 /**
  * Personal Study's start page (4.2): the simplest way into studying on your own. Topics are the Scripture

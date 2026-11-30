@@ -178,7 +178,7 @@ See [docs/2.0/ARCHITECTURE.md](docs/2.0/ARCHITECTURE.md) for the full design. In
 - **1.x research notebook (My research, retired in 4.2; the data layer is kept so saved research stays readable, exportable, and importable):**
   - **Data model:** one self-contained IndexedDB record per investigation; evidence cards, claims, evidence connections, discoveries, challenge responses, trail notes, and reflections inside it reference each other by id. New data is added as new fields with defaults, so older records load without a migration, and fields added by newer versions are preserved rather than dropped. Zod schemas in `src/domain/investigation.ts` define the types and validate records on every read, write, and import.
   - **State:** the pure reducer (`src/domain/investigation-reducer.ts`) that drove the editor is still unit-tested, though no screen uses it since 4.2.
-  - **Persistence:** `src/persistence/investigation-repository.ts` validates data, maps browser storage failures to clear messages, refuses to overwrite changes made elsewhere, and runs multi-record operations in a single transaction. `src/persistence/autosave.ts` debounces and serializes saves independently of React.
+  - **Persistence:** `src/persistence/investigation-repository.ts` validates data, maps browser storage failures to clear messages, refuses to overwrite changes made elsewhere, and runs multi-record operations in a single transaction. Safety copies the retired editor left in `localStorage` are saved into the database on the next visit by `src/persistence/recovery.ts` (a copy that conflicts becomes a separate "… (recovered)" project), and Delete all data and Replace clear them.
 
 ## Testing
 

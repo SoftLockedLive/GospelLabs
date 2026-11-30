@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { richInvestigation } from "../test-fixtures";
 import { withLearnerWriting } from "./cards/common";
 import {
   compileJournal,
@@ -235,32 +234,6 @@ describe("compileJournal", () => {
     expect(byId(items)["reflection:removed-study:friends/why-friends"].link).toMatchObject({ stepId: "why-friends", branchId: "friends" });
   });
 
-  it("includes the notes and reflections in 1.x research notebooks, not the research itself", () => {
-    const notebook = { ...richInvestigation("r"), analysisNotes: "The sources agree.", reflectionNotes: "  I felt calm.  " };
-    const items = compileJournal({ investigations: [notebook] });
-    expect(items.map(({ id, text, title, where, href }) => ({ id, text, title, where, href }))).toEqual([
-      // All written at the fixture's last change (or stamped then), so they come in id order.
-      { id: "research:r:analysis", text: "The sources agree.", title: undefined, where: "Investigation r · Analysis notes", href: "/investigations/view?id=r&section=analysis" },
-      {
-        id: "research:r:christ:learned-about-christ",
-        text: "He invites rather than compels.",
-        title: "What have you learned about Jesus Christ?",
-        where: "Investigation r · Come unto Christ",
-        href: "/investigations/view?id=r&section=conclusion",
-      },
-      { id: "research:r:insight:hl-1", text: "Both passages tie faith to hope.", title: "Faith looks forward", where: "Investigation r · Saved insight", href: "/investigations/view?id=r&section=conclusion" },
-      { id: "research:r:reflections", text: "I felt calm.", title: undefined, where: "Investigation r · Reflections", href: "/investigations/view?id=r&section=conclusion" },
-      {
-        id: "research:r:trail:forgiveness-before-the-atonement:mark-2-sins-forgiven",
-        text: "Verse 10.",
-        title: expect.any(String),
-        where: expect.stringMatching(/^Investigation r · /),
-        href: "/investigations/view?id=r&section=research",
-      },
-    ]);
-    expect(texts(items)).not.toContain("My own conclusion.");
-    expect(items.every((item) => item.source === "research-note" && !item.editable && !item.link)).toBe(true);
-  });
 });
 
 describe("nothing appears twice", () => {

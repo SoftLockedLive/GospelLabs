@@ -202,13 +202,6 @@ describe("records from newer versions of the app", () => {
     expect(await db.investigations.get("next")).toEqual(fromNewer);
   });
 
-  it("reports a record's edit time and format for change watching", async () => {
-    const { repository } = createTestRepository();
-    expect(await repository.stamp("nope")).toBeNull();
-    await repository.save(richInvestigation("inv-1"), null);
-    expect(await repository.stamp("inv-1")).toEqual({ updatedAt: T2, dataVersion: RECORD_DATA_VERSION });
-  });
-
   it("exports records exactly as stored, keeping fields this version doesn't know", async () => {
     const { db, repository } = createTestRepository();
     const record = richInvestigation("inv-1");

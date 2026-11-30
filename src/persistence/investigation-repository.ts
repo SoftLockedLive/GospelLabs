@@ -17,7 +17,6 @@ import {
   RECORD_DATA_VERSION,
   type Investigation,
 } from "@/domain/investigation";
-import type { StoredStamp } from "./autosave";
 import { planImport, sameContent, type BackupPreferences, type ImportMode, type ImportPlan } from "./backup";
 import type { GospelLabsDatabase } from "./db";
 import {
@@ -113,20 +112,6 @@ export function createInvestigationRepository(db: GospelLabsDatabase) {
         const result = investigationSchema.safeParse(record);
         if (!result.success) return { status: "unreadable" };
         return isFromNewerVersion(result.data) ? { status: "newer" } : { status: "found", investigation: result.data };
-      }),
-
-    /**
-     * The stored copy's edit time and format, read without validation. Cheap
-     * enough to watch: an open editor uses it to notice changes from elsewhere.
-     */
-    stamp: (id: string) =>
-      guard(async (): Promise<StoredStamp | null> => {
-        const record = (await table.get(id)) as { updatedAt?: unknown; dataVersion?: unknown } | undefined;
-        if (!record) return null;
-        return {
-          updatedAt: String(record.updatedAt),
-          dataVersion: typeof record.dataVersion === "number" ? record.dataVersion : undefined,
-        };
       }),
 
     count: () => guard(() => table.count()),
