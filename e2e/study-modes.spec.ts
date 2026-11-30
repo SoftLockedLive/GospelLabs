@@ -73,7 +73,9 @@ test("a pack puzzle plays like the daily one, is marked solved, and never touche
   await main(page).getByRole("link", { name: "Next puzzle" }).click();
   await expect(page).toHaveURL(/puzzle=mark-10-52/);
   await page.goto("/study/puzzles?pack=miracles-of-jesus");
-  await expect(main(page).getByRole("list", { name: "Puzzles in this pack" }).getByRole("link", { name: new RegExp(`${lazarus.title}.*Solved`) })).toBeVisible();
+  await expect(main(page).getByRole("list", { name: "Puzzles in this pack" }).getByRole("link", { name: /Solved$/ })).toHaveCount(1);
+  // A solved row shows its answer (here the verse reference) in place of the title.
+  await expect(main(page).getByRole("list", { name: "Puzzles in this pack" }).getByRole("listitem").nth(1)).toContainText("Solved");
   await page.goto("/study/puzzles");
   await expect(main(page).getByRole("link", { name: /^Miracles of Jesus/ })).toContainText("1 solved");
 });

@@ -3,19 +3,19 @@
   "releases": [
     {
       "version": "4.6.0.0",
-      "date": "2026-11-30",
+      "date": "2026-11-29",
       "kind": "minor",
       "title": "Advent calendar",
       "highlights": [
         "New: an Advent calendar. Open a door each day from December 1, with a painting behind every one.",
-        "Who am I? is retired. Its days are now Verse detective.",
+        "Who am I? is retired after today. Its days bring the other puzzles instead.",
         "Connect moments show more of the passage, about five minutes each.",
         "Your result says how it went in words, and the week runs Sunday to Saturday."
       ]
     },
     {
       "version": "4.5.1.0",
-      "date": "2026-11-30",
+      "date": "2026-11-29",
       "kind": "content",
       "title": "New paintings",
       "highlights": [
