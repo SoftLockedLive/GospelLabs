@@ -1,20 +1,34 @@
 import { describe, expect, it } from "vitest";
 import {
-  isInMore,
-  isNavItemActive,
-  LIBRARY_ITEM,
-  MORE_ITEMS,
-  NAV_GROUPS,
-  NAV_ITEMS,
-  TAB_ITEMS,
+  activeNavHref,
+  CONNECT_ITEM,
   HOME_ITEM,
   INVESTIGATE_ITEM,
+  isNavItemActive,
+  LIBRARY_ITEM,
+  NAV_GROUPS,
+  NAV_ITEMS,
+  SETTINGS_ITEM,
+  STUDY_ITEM,
+  TAB_ITEMS,
 } from "./nav-items";
 
+const sidebarItems = NAV_GROUPS.flatMap((group) => group.items);
+
 describe("navigation", () => {
-  it("matches Home only on the dashboard", () => {
-    expect(isNavItemActive(HOME_ITEM, "/")).toBe(true);
-    expect(isNavItemActive(HOME_ITEM, "/investigate")).toBe(false);
+  it("has four tabs, Home · Connect · Study · Notebook, and no puzzle or Settings tab", () => {
+    expect(TAB_ITEMS.map((item) => item.shortLabel ?? item.label)).toEqual(["Home", "Connect", "Study", "Notebook"]);
+    expect(TAB_ITEMS.map((item) => item.href)).toEqual(["/", "/connect", "/study", "/notebook"]);
+    expect(TAB_ITEMS.some((item) => item.href === SETTINGS_ITEM.href || item.href.startsWith("/daily"))).toBe(false);
+  });
+
+  it("matches Home on the dashboard and the puzzle pages only", () => {
+    const home = TAB_ITEMS[0];
+    expect(isNavItemActive(home, "/")).toBe(true);
+    expect(isNavItemActive(home, "/daily")).toBe(true);
+    expect(isNavItemActive(home, "/daily/history")).toBe(true);
+    expect(isNavItemActive(home, "/investigate")).toBe(false);
+    expect(isNavItemActive(HOME_ITEM, "/daily")).toBe(false);
   });
 
   it("matches nested routes and extra prefixes", () => {
@@ -24,27 +38,33 @@ describe("navigation", () => {
     expect(isNavItemActive(LIBRARY_ITEM, "/library")).toBe(true);
   });
 
-  it("puts every destination in the tab bar or the More menu exactly once", () => {
-    const phone = [...TAB_ITEMS, ...MORE_ITEMS].map((item) => item.href);
-    expect(new Set(phone).size).toBe(phone.length);
-    expect(new Set(phone)).toEqual(new Set(NAV_ITEMS.map((item) => item.href)));
+  it("marks Study as the current tab on every study mode", () => {
+    for (const path of ["/study", "/investigate/one-by-one", "/explore", "/character/meekness", "/questions", "/map", "/library", "/investigations/view"]) {
+      expect(activeNavHref(TAB_ITEMS, path), path).toBe(STUDY_ITEM.href);
+    }
+    expect(activeNavHref(TAB_ITEMS, "/connect")).toBe(CONNECT_ITEM.href);
+    expect(activeNavHref(TAB_ITEMS, "/notebook")).toBe("/notebook");
+    expect(activeNavHref(TAB_ITEMS, "/settings")).toBeUndefined();
   });
 
-  it("keeps the 1.x research pages under Research", () => {
-    const research = NAV_GROUPS.find((group) => group.id === "research");
-    expect(research?.items.map((item) => item.label)).toEqual(["Question Bank", "My research"]);
+  it("marks one sidebar item: the mode's own, not Study as well", () => {
+    expect(activeNavHref(sidebarItems, "/investigate/one-by-one")).toBe(INVESTIGATE_ITEM.href);
+    expect(activeNavHref(sidebarItems, "/study")).toBe(STUDY_ITEM.href);
+    // My research isn't in the sidebar; Study stands for it.
+    expect(activeNavHref(sidebarItems, "/library")).toBe(STUDY_ITEM.href);
+    expect(activeNavHref(sidebarItems, "/daily")).toBe("/");
   });
 
-  it("marks More as current on pages it contains", () => {
-    expect(isInMore("/questions/born-again")).toBe(true);
-    expect(isInMore("/settings")).toBe(true);
-    expect(isInMore("/notebook")).toBe(false);
-    expect(isInMore("/")).toBe(false);
-    expect(isInMore("/map")).toBe(true);
-    expect(isInMore("/connect")).toBe(false);
+  it("starts the sidebar with the four tabs, then the study modes", () => {
+    expect(NAV_GROUPS[0].items).toEqual(TAB_ITEMS);
+    expect(NAV_GROUPS[1].items.map((item) => item.href)).toEqual(["/investigate", "/explore", "/questions", "/map", "/character"]);
   });
 
-  it("puts Connect with Christ in the phone tab bar, a few minutes being the easiest way in", () => {
-    expect(TAB_ITEMS.map((item) => item.href)).toEqual(["/", "/investigate", "/notebook", "/connect"]);
+  it("lists every destination once, with My research and Settings outside the sidebar groups", () => {
+    const hrefs = NAV_ITEMS.map((item) => item.href);
+    expect(new Set(hrefs).size).toBe(hrefs.length);
+    expect(sidebarItems.map((item) => item.href)).not.toContain(LIBRARY_ITEM.href);
+    expect(sidebarItems.map((item) => item.href)).not.toContain(SETTINGS_ITEM.href);
+    expect(hrefs).toEqual(expect.arrayContaining([LIBRARY_ITEM.href, SETTINGS_ITEM.href]));
   });
 });

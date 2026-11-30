@@ -1,12 +1,11 @@
 "use client";
 
-import { Ellipsis } from "lucide-react";
+import { Settings } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useId, useState } from "react";
-import { Sheet } from "@/components/ui/sheet";
+import { useId } from "react";
 import { cn } from "@/lib/cn";
-import { MORE_GROUPS, NAV_GROUPS, SETTINGS_ITEM, TAB_ITEMS, isInMore, isNavItemActive, type NavItem } from "./nav-items";
+import { NAV_GROUPS, SETTINGS_ITEM, TAB_ITEMS, activeNavHref, isNavItemActive, type NavItem } from "./nav-items";
 
 // --- Sidebar (large screens) --------------------------------------------------------
 
@@ -18,31 +17,31 @@ export function SidebarNav() {
 /** The sidebar without an active item; also the Suspense fallback. */
 export function SidebarNavList({ pathname }: { pathname: string | null }) {
   const baseId = useId();
+  // One item is current across the whole sidebar: Investigate on /investigate, not Study as well.
+  const active = pathname === null ? undefined : activeNavHref(NAV_GROUPS.flatMap((group) => group.items), pathname);
   return (
-    <div className="flex min-h-full flex-col gap-6">
+    <div className="flex flex-col gap-6">
       {NAV_GROUPS.map((group) => {
-        // Group names are not headings, so they don't add to each page's outline.
+        // Group names are not headings, so they don't add to each page's outline. The main places need no name on screen.
         const labelId = `${baseId}-${group.id}`;
+        const main = group.id === "main";
         return (
           <div key={group.id}>
-            <p id={labelId} className="mb-1 px-3 text-[13px] font-semibold text-subtle">
-              {group.label}
-            </p>
-            <ul aria-labelledby={labelId} className="flex flex-col gap-0.5">
+            {!main && (
+              <p id={labelId} className="mb-1 px-3 text-[13px] font-semibold text-subtle">
+                {group.label}
+              </p>
+            )}
+            <ul aria-labelledby={main ? undefined : labelId} aria-label={main ? group.label : undefined} className="flex flex-col gap-0.5">
               {group.items.map((item) => (
                 <li key={item.href}>
-                  <SidebarLink item={item} active={pathname !== null && isNavItemActive(item, pathname)} />
+                  <SidebarLink item={item} active={item.href === active} />
                 </li>
               ))}
             </ul>
           </div>
         );
       })}
-      <ul className="mt-auto border-t border-line pt-3">
-        <li>
-          <SidebarLink item={SETTINGS_ITEM} active={pathname !== null && isNavItemActive(SETTINGS_ITEM, pathname)} />
-        </li>
-      </ul>
     </div>
   );
 }
@@ -64,50 +63,70 @@ function SidebarLink({ item, active }: { item: NavItem; active: boolean }) {
   );
 }
 
+// --- Settings, in the corner ---------------------------------------------------------
+
+/** The Settings icon: beside the wordmark in the sidebar, and in the top corner of each main place on phones. */
+export function SettingsCornerLink({ pathname, className }: { pathname: string | null; className?: string }) {
+  const active = pathname !== null && isNavItemActive(SETTINGS_ITEM, pathname);
+  return (
+    <Link
+      href={SETTINGS_ITEM.href}
+      aria-label="Settings"
+      aria-current={active ? "page" : undefined}
+      className={cn(
+        "flex size-11 shrink-0 items-center justify-center rounded-lg transition-colors",
+        active ? "bg-accent-soft text-accent" : "text-muted hover:bg-surface-raised hover:text-fg",
+        className,
+      )}
+    >
+      <Settings aria-hidden className="size-[1.375rem]" strokeWidth={active ? 2 : 1.75} />
+    </Link>
+  );
+}
+
+/** The sidebar's Settings icon, reading the current path. */
+export function SidebarSettings() {
+  return <SettingsCornerLink pathname={usePathname()} />;
+}
+
+/** Pages that are a tab's own page; on phones they show the Settings icon in their top corner. */
+const CORNER_PAGES = new Set(TAB_ITEMS.map((item) => item.href));
+
+/** The phone and tablet Settings icon: top right of Home, Connect, Study, and Notebook, scrolling with the page. */
+export function PhoneSettingsCorner() {
+  const pathname = usePathname();
+  if (pathname === null || !CORNER_PAGES.has(pathname)) return null;
+  return (
+    <div data-settings-corner className="absolute top-2 right-2 z-20 sm:top-3 sm:right-3 lg:hidden">
+      <SettingsCornerLink pathname={pathname} />
+    </div>
+  );
+}
+
 // --- Tab bar (phones and tablets) ---------------------------------------------------
 
-/** The bottom tab bar: Home, Investigate, Notebook, Connect, and More. */
+/** The bottom tab bar: Home, Connect, Study, and Notebook. */
 export function BottomNav() {
   return <BottomNavList pathname={usePathname()} />;
 }
 
 /** The tab bar without an active item; also the Suspense fallback. */
 export function BottomNavList({ pathname }: { pathname: string | null }) {
-  const [moreOpen, setMoreOpen] = useState(false);
-  const moreActive = pathname !== null && isInMore(pathname);
+  const active = pathname === null ? undefined : activeNavHref(TAB_ITEMS, pathname);
   return (
-    <>
-      <ul className="mx-auto grid max-w-xl grid-cols-5">
-        {TAB_ITEMS.map((item) => {
-          const active = pathname !== null && isNavItemActive(item, pathname);
-          return (
-            <li key={item.href}>
-              <Link href={item.href} aria-current={active ? "page" : undefined} className={tabClasses(active)}>
-                <TabIcon item={item} active={active} />
-                <span className="max-w-full truncate">{item.shortLabel ?? item.label}</span>
-              </Link>
-            </li>
-          );
-        })}
-        <li>
-          <button
-            type="button"
-            aria-haspopup="dialog"
-            aria-expanded={moreOpen}
-            // Says which section is current when it's one of those under More.
-            aria-current={moreActive ? "page" : undefined}
-            onClick={() => setMoreOpen(true)}
-            className={cn(tabClasses(moreActive), "w-full")}
-          >
-            <span className={iconPill(moreActive)}>
-              <Ellipsis aria-hidden className="size-6" strokeWidth={1.75} />
-            </span>
-            <span>More</span>
-          </button>
-        </li>
-      </ul>
-      <MoreMenu open={moreOpen} onClose={() => setMoreOpen(false)} pathname={pathname} />
-    </>
+    <ul className="mx-auto grid max-w-xl grid-cols-4">
+      {TAB_ITEMS.map((item) => {
+        const current = item.href === active;
+        return (
+          <li key={item.href}>
+            <Link href={item.href} aria-current={current ? "page" : undefined} className={tabClasses(current)}>
+              <TabIcon item={item} active={current} />
+              <span className="max-w-full truncate">{item.shortLabel ?? item.label}</span>
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
@@ -126,66 +145,5 @@ function TabIcon({ item, active }: { item: NavItem; active: boolean }) {
     <span className={iconPill(active)}>
       <Icon aria-hidden className="size-6" strokeWidth={active ? 2 : 1.75} />
     </span>
-  );
-}
-
-/** Everything that isn't in the tab bar: the other study tools, Research, and Settings. */
-function MoreMenu({ open, onClose, pathname }: { open: boolean; onClose: () => void; pathname: string | null }) {
-  const baseId = useId();
-  return (
-    <Sheet open={open} onClose={onClose} title="More">
-      <nav aria-label="More" className="flex flex-col gap-5 pt-1">
-        {MORE_GROUPS.map((group, groupIndex) => {
-          const labelId = `${baseId}-${group.id}`;
-          return (
-            <div key={group.id}>
-              <p id={labelId} className="mb-1 px-3 text-[13px] font-semibold text-subtle">
-                {group.label}
-              </p>
-              <ul aria-labelledby={labelId} className="flex flex-col">
-                {group.items.map((item, index) => (
-                  <li key={item.href}>
-                    <MoreLink
-                      item={item}
-                      active={pathname !== null && isNavItemActive(item, pathname)}
-                      onNavigate={onClose}
-                      autoFocus={groupIndex === 0 && index === 0}
-                    />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          );
-        })}
-        <ul className="border-t border-line pt-2">
-          <li>
-            <MoreLink item={SETTINGS_ITEM} active={pathname !== null && isNavItemActive(SETTINGS_ITEM, pathname)} onNavigate={onClose} />
-          </li>
-        </ul>
-        <p className="px-3 text-[13px] leading-relaxed text-subtle">No accounts or tracking. Your study stays on this device.</p>
-      </nav>
-    </Sheet>
-  );
-}
-
-function MoreLink({ item, active, onNavigate, autoFocus }: { item: NavItem; active: boolean; onNavigate: () => void; autoFocus?: boolean }) {
-  const Icon = item.icon;
-  return (
-    <Link
-      href={item.href}
-      aria-current={active ? "page" : undefined}
-      data-autofocus={autoFocus ? "" : undefined}
-      onClick={onNavigate}
-      className={cn(
-        "flex min-h-14 items-center gap-4 rounded-lg px-3 py-2 transition-colors",
-        active ? "bg-accent-soft" : "hover:bg-surface-raised",
-      )}
-    >
-      <Icon aria-hidden className={cn("size-6 shrink-0", active ? "text-accent" : "text-muted")} strokeWidth={1.75} />
-      <span className="flex min-w-0 flex-col">
-        <span className={cn("text-base", active ? "font-semibold text-accent" : "font-medium text-fg")}>{item.label}</span>
-        {item.description && <span className="text-sm text-muted">{item.description}</span>}
-      </span>
-    </Link>
   );
 }

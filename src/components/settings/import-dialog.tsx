@@ -63,6 +63,7 @@ function describePreferences(preferences: BackupPreferences): string {
   if (preferences.motion) parts.push(`Motion: ${MOTION_LABELS[preferences.motion]}`);
   if (preferences.studyLength) parts.push(`Study length: ${STUDY_LENGTH_LABELS[preferences.studyLength]}`);
   if (preferences.difficulty) parts.push(`Difficulty: ${DIFFICULTY_LABELS[preferences.difficulty]}`);
+  if (preferences.displayName) parts.push(`Name: ${preferences.displayName}`);
   for (const [option, on] of Object.entries(preferences.activity ?? {}) as [keyof ActivityPreferences, boolean][]) {
     parts.push(`${ACTIVITY_LABELS[option] ?? option}: ${on ? "on" : "off"}`);
   }

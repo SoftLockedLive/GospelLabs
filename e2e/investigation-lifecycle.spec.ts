@@ -2,9 +2,9 @@ import { expect, test } from "@playwright/test";
 import { addEvidenceButton, createInvestigation, expectSaved, goToSection, libraryItem } from "./helpers";
 
 test("create, edit, resume, conclude, and reopen an investigation", async ({ page }) => {
-  // Create from the dashboard.
-  await page.goto("/");
-  await page.getByRole("link", { name: "New research project" }).click();
+  // Create from the Study tab.
+  await page.goto("/study");
+  await page.getByRole("link", { name: /^Study your own question/ }).click();
   await expect(page.getByText("Saves when you start typing")).toBeVisible();
   await page.getByRole("textbox", { name: "Question", exact: true }).fill("What does it mean to take up the cross?");
   await page.getByRole("textbox", { name: "Title" }).fill("Taking up the cross");

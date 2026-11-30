@@ -34,6 +34,12 @@ describe("reading preferences for a backup", () => {
     expect(readStoredPreferences(stored)).toEqual({ difficulty: "easy" });
   });
 
+  it("carries the display name (4.1), unless it's too long to be one", () => {
+    expect(readStoredPreferences(storage({ [PREFERENCES_STORAGE_KEY]: JSON.stringify({ displayName: "Sam" }) }))).toEqual({ displayName: "Sam" });
+    expect(readStoredPreferences(storage({ [PREFERENCES_STORAGE_KEY]: JSON.stringify({ displayName: "x".repeat(31) }) }))).toEqual({});
+    expect(readStoredPreferences(storage({ [PREFERENCES_STORAGE_KEY]: JSON.stringify({ displayName: 7 }) }))).toEqual({});
+  });
+
   it("never throws: damaged JSON, blocked storage, or no storage give no preferences", () => {
     expect(readStoredPreferences(storage({ [PREFERENCES_STORAGE_KEY]: "{not json" }))).toEqual({});
     expect(readStoredPreferences(storage({ [PREFERENCES_STORAGE_KEY]: "[1]" }))).toEqual({});

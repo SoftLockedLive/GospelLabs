@@ -1,6 +1,6 @@
 /**
  * Study preferences: motion, preferred session length, difficulty,
- * activity options, and whether the daily puzzle's streak is shown. Stored in localStorage (like the theme) so they apply
+ * activity options, the display name Home greets you by, and whether the daily puzzle's streak is shown. Stored in localStorage (like the theme) so they apply
  * before first paint and without waiting for IndexedDB; included in backups.
  * The theme keeps its own key for compatibility; see theme.ts.
  */
@@ -10,6 +10,9 @@ import { DIFFICULTIES, STUDY_LENGTHS } from "@/domain/study/vocabulary";
 
 export const PREFERENCES_STORAGE_KEY = "gospel-labs:preferences";
 const PREFERENCES_CHANGE_EVENT = "gospel-labs:preferences-change";
+
+/** The longest display name (Settings › Profile). */
+export const DISPLAY_NAME_MAX = 30;
 
 export const MOTION_PREFERENCES = ["system", "full", "subtle", "off"] as const;
 export type MotionPreference = (typeof MOTION_PREFERENCES)[number];
@@ -41,6 +44,8 @@ export const preferencesSchema = z.object({
     .default({ offerBranches: true, showReflections: true, suggestDifficulty: true }),
   /** "Hide my streak": the daily puzzle's streak isn't shown anywhere (4.0). It's still worked out from history. */
   hideStreak: z.boolean().catch(false).default(false),
+  /** The name Home greets you by (Settings › Profile, 4.1). Stays on this device; there are no accounts. */
+  displayName: z.string().max(DISPLAY_NAME_MAX).optional().catch(undefined),
   /** When the Discovery Map was last opened, so newly added nodes can be marked. */
   lastMapVisit: z.iso.datetime().optional().catch(undefined),
 });

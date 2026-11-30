@@ -4,14 +4,16 @@ import { UpdateNotice } from "@/components/pwa/update-notice";
 import { WhatsNew } from "@/components/release/whats-new";
 import { cn } from "@/lib/cn";
 import { Brand } from "./brand";
-import { BottomNav, BottomNavList, SidebarNav, SidebarNavList } from "./nav-links";
+import { BottomNav, BottomNavList, PhoneSettingsCorner, SidebarNav, SidebarNavList, SidebarSettings, SettingsCornerLink } from "./nav-links";
 
 /**
- * Responsive application frame: a grouped sidebar on large screens (Study,
- * Discoveries, Research, Settings), and a bottom tab bar with a More menu on
- * phones and tablets. Phones have no top bar (3.0): each page starts with its
- * own title, so the first screen goes to what the learner came for. A study
- * step hides the tab bar too (useFocusMode), and shows its own slim bar.
+ * Responsive application frame (4.0): Home, Connect, Study, and Notebook, as a
+ * bottom tab bar on phones and tablets and at the top of the sidebar on large
+ * screens, with the study modes below them. Settings is an icon in the corner:
+ * beside the wordmark in the sidebar, and at the top right of the four main
+ * pages on phones. Phones have no top bar (3.0): each page starts with its own
+ * title. A study step hides the tab bar too (useFocusMode), and shows its own
+ * slim bar.
  */
 export function AppShell({ children }: { children: ReactNode }) {
   return (
@@ -24,8 +26,11 @@ export function AppShell({ children }: { children: ReactNode }) {
       </a>
 
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-line bg-canvas lg:flex">
-        <div className="px-6 pt-6 pb-6">
+        <div className="flex items-center justify-between gap-2 pt-6 pr-3 pb-6 pl-6">
           <Brand showTagline={false} />
+          <Suspense fallback={<SettingsCornerLink pathname={null} />}>
+            <SidebarSettings />
+          </Suspense>
         </div>
         <nav aria-label="Primary" className="scrollbar-none flex-1 overflow-y-auto px-3 pb-3">
           {/* usePathname suspends on routes whose params are only known at request time. */}
@@ -44,6 +49,9 @@ export function AppShell({ children }: { children: ReactNode }) {
         {/* overflow-x-clip: anything too wide is cut off here instead of widening the page, which on phones also
             pushes the fixed tab bar off screen. e2e/study-responsive.spec.ts still finds such elements. */}
         <main id="main" className="relative isolate flex-1 overflow-x-clip pb-[calc(6rem+env(safe-area-inset-bottom))] lg:pb-0">
+          <Suspense fallback={null}>
+            <PhoneSettingsCorner />
+          </Suspense>
           {children}
         </main>
       </div>

@@ -457,7 +457,8 @@
 /* While a study step is open (useFocusMode), phones and tablets hide the tab bar so the scripture has the room.
    Unlayered, so it wins over the tab bar's and main's own utilities. */
 @media (width < 64rem) {
-  :root[data-chrome="focus"] [data-tabbar] {
+  :root[data-chrome="focus"] [data-tabbar],
+  :root[data-chrome="focus"] [data-settings-corner] {
     display: none;
   }
   :root[data-chrome="focus"] #main {

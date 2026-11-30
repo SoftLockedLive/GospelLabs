@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatLongDate, greetingFor, relativeDay } from "./time";
+import { formatLongDate, formatShortDate, greetingFor, relativeDay } from "./time";
 
 const local = (y: number, m: number, d: number, h = 12) => new Date(y, m - 1, d, h);
 
@@ -29,5 +29,11 @@ describe("relativeDay", () => {
 describe("formatLongDate", () => {
   it("names the weekday and date", () => {
     expect(formatLongDate(local(2026, 10, 26))).toBe("Monday, October 26");
+  });
+});
+
+describe("formatShortDate", () => {
+  it("fits a phone's greeting line", () => {
+    expect(formatShortDate(local(2026, 11, 29))).toBe("Sun, Nov 29");
   });
 });

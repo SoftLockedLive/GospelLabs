@@ -2,6 +2,18 @@
   "note": "What changed in each release, newest first, in plain words for learners. Drives the What's new card, the update notice, and Settings › About. Version numbers are MAJOR.MINOR.CONTENT.PATCH (docs/VERSIONING.md; three parts before 2.2.0.1); patches are listed only in Settings › About. The newest entry must match package.json (checked by tests).",
   "releases": [
     {
+      "version": "4.1.0.0",
+      "date": "2026-11-29",
+      "kind": "minor",
+      "title": "Home, Connect, Study, Notebook",
+      "highlights": [
+        "Four tabs now: Home, Connect, Study, and Notebook.",
+        "Study has every way to study in one place.",
+        "Settings moved to the gear icon in the corner.",
+        "Add your name in Settings › Profile, and Home will say hi."
+      ]
+    },
+    {
       "version": "4.0.0.0",
       "date": "2026-11-29",
       "kind": "major",

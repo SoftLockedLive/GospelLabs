@@ -13,7 +13,7 @@ import { describeReason, minutesFor, sessionSteps, type StudyPositionSummary, ty
 import type { StudyProgress } from "@/domain/study/user-data";
 import { studyLengthMinutes, type StudyLength } from "@/domain/study/vocabulary";
 import { connectHref, investigateHref, newInvestigationHref, resumeInvestigationHref, studyInvestigationHref } from "@/lib/routes";
-import { formatLongDate, greetingFor } from "./time";
+import { formatLongDate, formatShortDate, greetingFor } from "./time";
 import type { InvestigationSummary } from "./types";
 
 export type HeroFocus =
@@ -38,14 +38,17 @@ interface DashboardHeroProps {
   focus: HeroFocus;
   /** Today's daily puzzle (4.0): the first thing under the title. */
   daily?: ReactNode;
+  /** The name to greet (Settings › Profile), if one is set. */
+  name?: string;
 }
 
 /**
- * The top of the home page. On a phone: the name, a greeting, the title, then one painting-led card with the next
+ * The top of the home page. On a phone: the wordmark, a greeting (by name, if one is set) and the date, the title,
+ * today's puzzle, then one painting-led card with the next
  * thing to study and its button, all on the first screen; then a way in for someone with only a few minutes, and
  * the quick-or-deep choice. On wide screens the card sits beside the rest.
  */
-export function DashboardHero({ now, length, onLengthChange, focus, daily }: DashboardHeroProps) {
+export function DashboardHero({ now, length, onLengthChange, focus, daily, name }: DashboardHeroProps) {
   return (
     <section
       aria-labelledby="dashboard-title"
@@ -58,12 +61,12 @@ export function DashboardHero({ now, length, onLengthChange, focus, daily }: Das
           {now && (
             <span className="motion-reveal inline-block">
               {greetingFor(now)}
-              <span className="hidden sm:inline">
-                <span aria-hidden className="mx-2">
-                  ·
-                </span>
-                {formatLongDate(now)}
+              {name && `, ${name}`}
+              <span aria-hidden className="mx-2">
+                ·
               </span>
+              <span className="sm:hidden">{formatShortDate(now)}</span>
+              <span className="hidden sm:inline">{formatLongDate(now)}</span>
             </span>
           )}
         </p>

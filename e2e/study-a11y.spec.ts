@@ -36,12 +36,14 @@ const PAGES = [
   "/character",
   "/character/meekness",
   "/connect",
+  "/study",
   "/notebook",
   `/notebook?card=${CARD_FROM_2_0.id}`,
   "/map",
   `/map?node=${encodeURIComponent("concept:atonement")}`,
   "/notebook?view=journal",
   "/settings",
+  "/settings/profile",
   "/settings/appearance",
   "/settings/study",
   "/settings/data",
@@ -207,39 +209,36 @@ test("the skip link moves focus to the main content", async ({ page }) => {
   expect(await page.evaluate(() => !!document.activeElement?.closest("main"))).toBe(true);
 });
 
-test("the navigation works from the keyboard, including the More sheet on phones", async ({ page, isMobile }) => {
+test("the navigation works from the keyboard: four main places, and Settings behind an icon", async ({ page, isMobile }) => {
   await page.goto("/");
   const primary = page.getByRole("navigation", { name: "Primary" });
-  if (!isMobile) {
-    // Tab through the sidebar to Notebook, then follow it.
-    const notebook = primary.getByRole("link", { name: "Notebook" });
-    for (let i = 0; i < 20 && !(await notebook.evaluate((el) => el === document.activeElement)); i++) await page.keyboard.press("Tab");
-    await expect(notebook).toBeFocused();
-    await page.keyboard.press("Enter");
-    await expect(page).toHaveURL("/notebook");
-    await expect(primary.getByRole("link", { name: "Notebook" })).toHaveAttribute("aria-current", "page");
-    return;
-  }
-  // Phones: a bottom tab bar, with the rest of the sections under More.
-  const more = primary.getByRole("button", { name: "More" });
-  for (let i = 0; i < 80 && !(await more.evaluate((el) => el === document.activeElement)); i++) await page.keyboard.press("Tab");
-  await expect(more).toBeFocused();
+  const tabs = ["Home", isMobile ? "Connect" : "Connect with Christ", "Study", "Notebook"];
+  for (const name of tabs) await expect(primary.getByRole("link", { name, exact: true })).toBeVisible();
+  // No More menu, and no puzzle tab: the puzzle is on Home.
+  await expect(primary.getByRole("button", { name: "More" })).toHaveCount(0);
+  await expect(primary.getByRole("link", { name: /puzzle/i })).toHaveCount(0);
+
+  // Tab to Study, then follow it.
+  const study = primary.getByRole("link", { name: "Study", exact: true });
+  for (let i = 0; i < 80 && !(await study.evaluate((el) => el === document.activeElement)); i++) await page.keyboard.press("Tab");
+  await expect(study).toBeFocused();
   await page.keyboard.press("Enter");
-  const sheet = page.getByRole("dialog", { name: "More" });
-  await expect(sheet).toBeVisible();
-  await expect(more).toHaveAttribute("aria-expanded", "true");
-  // Escape closes it and focus returns to More.
-  await page.keyboard.press("Escape");
-  await expect(sheet).toBeHidden();
-  await expect(more).toBeFocused();
-  // Open it again and follow a link from the keyboard.
-  await page.keyboard.press("Enter");
-  const settings = sheet.getByRole("link", { name: "Settings" });
-  for (let i = 0; i < 20 && !(await settings.evaluate((el) => el === document.activeElement)); i++) await page.keyboard.press("Tab");
+  await expect(page).toHaveURL("/study");
+  await expect(primary.getByRole("link", { name: "Study", exact: true })).toHaveAttribute("aria-current", "page");
+
+  // Settings: an icon with a name, in the corner, reachable from the keyboard.
+  const settings = page.getByRole("link", { name: "Settings", exact: true });
+  await expect(settings).toHaveCount(1);
+  await expect(settings).toBeVisible();
+  await page.reload();
+  for (let i = 0; i < 80 && !(await settings.evaluate((el) => el === document.activeElement)); i++) await page.keyboard.press("Tab");
   await expect(settings).toBeFocused();
+  await expectVisibleFocus(page, "the Settings icon");
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL("/settings");
-  await expect(more).toHaveAttribute("aria-current", "page");
+  // The sidebar's icon shows where you are; phones show it only on the four main places.
+  if (!isMobile) await expect(page.getByRole("link", { name: "Settings", exact: true })).toHaveAttribute("aria-current", "page");
+  else await expect(page.getByRole("link", { name: "Settings", exact: true })).toHaveCount(0);
 });
 
 /** The focused element (or, for a visually hidden input, its label) shows a focus outline or ring. */

@@ -13,8 +13,13 @@ export function greetingFor(date: Date): string {
 const longDate = new Intl.DateTimeFormat("en-US", { weekday: "long", month: "long", day: "numeric" });
 const shortDate = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" });
 
+const weekdayDate = new Intl.DateTimeFormat("en-US", { weekday: "short", month: "short", day: "numeric" });
+
 /** e.g. "Monday, October 26". */
 export const formatLongDate = (date: Date) => longDate.format(date);
+
+/** e.g. "Mon, Oct 26", for a phone's greeting line. */
+export const formatShortDate = (date: Date) => weekdayDate.format(date);
 
 const startOfDay = (date: Date) => new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
 

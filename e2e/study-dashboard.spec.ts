@@ -71,7 +71,7 @@ test("an investigation in progress is offered first, and others under Also in pr
   await expect(continuing.getByRole("link", { name: first.title })).toBeVisible();
   await expect(continuing).toContainText(`Step 2 of ${pathSteps(first, "quick").length}`);
   // Neither in-progress investigation is suggested again as a new one.
-  const suggested = page.getByRole("region", { name: "Start a new investigation" });
+  const suggested = page.getByRole("region", { name: "Recommended" });
   await expect(suggested.getByRole("link", { name: first.title })).toHaveCount(0);
   await expect(suggested.getByRole("link", { name: second.title })).toHaveCount(0);
 

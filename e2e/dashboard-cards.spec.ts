@@ -1,14 +1,13 @@
 /**
- * Every study-tool card on the dashboard opens its page when tapped anywhere
- * on the card, not only on its title. Guards the 2.0 bug where the Connect
- * with Christ card's link only covered its heading.
+ * Home's Connect with Christ card opens its page when tapped anywhere on the
+ * card, not only on its title (the 2.0 bug where its link only covered its
+ * heading). Scripture Explorer and Character of Christ moved to the Study tab
+ * in 4.1 (e2e/study-hub.spec.ts).
  */
 import { expect, test } from "@playwright/test";
 
 const CARDS = [
   { name: "Connect with Christ (today's session)", path: "/connect", tap: /^Today · / },
-  { name: "Scripture Explorer", path: "/explore", tap: "Read a passage closely" },
-  { name: "Character of Christ", path: "/character", tap: "Study an attribute of the Savior" },
 ] as const;
 
 for (const card of CARDS) {

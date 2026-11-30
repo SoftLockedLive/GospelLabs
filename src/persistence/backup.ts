@@ -74,7 +74,7 @@ import {
   type StudyProgress,
 } from "@/domain/study/user-data";
 import { DIFFICULTIES, STUDY_LENGTHS, type Difficulty, type StudyLength } from "@/domain/study/vocabulary";
-import { DEFAULT_PREFERENCES, MOTION_PREFERENCES, type MotionPreference, type Preferences } from "@/lib/preferences";
+import { DEFAULT_PREFERENCES, DISPLAY_NAME_MAX, MOTION_PREFERENCES, type MotionPreference, type Preferences } from "@/lib/preferences";
 import { isThemePreference, type ThemePreference } from "@/lib/theme";
 
 export const BACKUP_FORMAT = "gospel-labs-backup";
@@ -210,6 +210,7 @@ export interface BackupPreferences {
   studyLength?: StudyLength;
   difficulty?: Difficulty;
   hideStreak?: boolean;
+  displayName?: string;
   activity?: Partial<ActivityPreferences>;
 }
 
@@ -221,6 +222,7 @@ const PREFERENCE_CHECKS = {
   studyLength: (value: unknown) => STUDY_LENGTHS.includes(value as StudyLength),
   difficulty: (value: unknown) => DIFFICULTIES.includes(value as Difficulty),
   hideStreak: (value: unknown) => typeof value === "boolean",
+  displayName: (value: unknown) => typeof value === "string" && value.length <= DISPLAY_NAME_MAX,
 } satisfies Record<Exclude<keyof BackupPreferences, "activity">, (value: unknown) => boolean>;
 
 const PREFERENCE_NAMES: Record<keyof BackupPreferences, string> = {
@@ -229,6 +231,7 @@ const PREFERENCE_NAMES: Record<keyof BackupPreferences, string> = {
   studyLength: "study length",
   difficulty: "difficulty",
   hideStreak: "hide my streak",
+  displayName: "display name",
   activity: "activity options",
 };
 

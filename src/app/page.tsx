@@ -4,7 +4,7 @@ import type { DashboardContent, InvestigationSummary } from "@/components/study/
 import type { StudyInvestigation } from "@/domain/study/content-schema";
 import { parseNodeRef, type NodeRef } from "@/domain/study/vocabulary";
 import { DAILY_CONTENT } from "@/lib/daily-content";
-import { getSource, listAttributes, listConnectSessions, listInvestigations, listPassages, STUDY_CONTENT } from "@/lib/study-content";
+import { listConnectSessions, listInvestigations, STUDY_CONTENT } from "@/lib/study-content";
 
 const RELATED_KINDS = new Set(["concept", "vocabulary", "attribute"]);
 
@@ -47,8 +47,6 @@ function summarize(investigation: StudyInvestigation): InvestigationSummary {
 function dashboardContent(): DashboardContent {
   return {
     investigations: listInvestigations().map(summarize),
-    attributes: listAttributes().map(({ id, name, summary }) => ({ id, name, summary })),
-    passages: listPassages().map(({ id, title, sourceId }) => ({ id, title, reference: getSource(sourceId)?.label ?? "" })),
     connectSessions: listConnectSessions().map(({ id, format, title }) => ({ id, format, title })),
     daily: {
       puzzles: DAILY_CONTENT.puzzles.map(({ id, date, type, title }) => ({ id, date, type, title })),

@@ -9,6 +9,15 @@ describe("preferences", () => {
   });
 });
 
+describe("display name", () => {
+  it("is optional, and dropped when it isn't a short string", () => {
+    expect(DEFAULT_PREFERENCES.displayName).toBeUndefined();
+    expect(parsePreferences({ displayName: "Sam" }).displayName).toBe("Sam");
+    expect(parsePreferences({ displayName: "x".repeat(31), difficulty: "hard" })).toMatchObject({ displayName: undefined, difficulty: "hard" });
+    expect(parsePreferences({ displayName: 3 }).displayName).toBeUndefined();
+  });
+});
+
 describe("updatePreferences", () => {
   let store: Map<string, string>;
   beforeEach(() => {

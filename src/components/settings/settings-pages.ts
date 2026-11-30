@@ -1,4 +1,4 @@
-import { Database, GraduationCap, Info, MessageSquare, Palette, ShieldCheck, type LucideIcon } from "lucide-react";
+import { CircleUser, Database, GraduationCap, Info, MessageSquare, Palette, ShieldCheck, type LucideIcon } from "lucide-react";
 
 export interface SettingsPageLink {
   href: string;
@@ -13,8 +13,9 @@ export interface SettingsPageLink {
  * each page holds one kind of thing.
  */
 export const SETTINGS_PAGES: readonly SettingsPageLink[] = [
+  { href: "/settings/profile", title: "Profile", description: "Your name on Home", icon: CircleUser },
+  { href: "/settings/study", title: "Study", description: "Session length, difficulty, and your streak", icon: GraduationCap },
   { href: "/settings/appearance", title: "Appearance", description: "Theme and motion", icon: Palette },
-  { href: "/settings/study", title: "Study", description: "Session length, difficulty, and activity options", icon: GraduationCap },
   { href: "/settings/data", title: "Backup and data", description: "Back up, restore, or delete what’s saved on this device", icon: Database },
   { href: "/settings/privacy", title: "Privacy", description: "What Gospel Labs keeps, and where", icon: ShieldCheck },
   { href: "/settings/feedback", title: "Send feedback", description: "Report a problem or suggest an idea", icon: MessageSquare },

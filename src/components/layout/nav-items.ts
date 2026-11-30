@@ -2,6 +2,7 @@ import {
   BookOpen,
   BookOpenText,
   Compass,
+  GraduationCap,
   HandHeart,
   House,
   Library,
@@ -20,12 +21,12 @@ export interface NavItem {
   icon: LucideIcon;
   /** Additional path prefixes that should highlight this item. */
   matches?: string[];
-  /** One line shown in the More menu. */
+  /** One line about the place (the Study hub uses its own wording). */
   description?: string;
 }
 
 export interface NavGroup {
-  id: "study" | "discoveries" | "research";
+  id: "main" | "study";
   label: string;
   items: readonly NavItem[];
 }
@@ -100,35 +101,49 @@ export const SETTINGS_ITEM: NavItem = {
   description: "Appearance, study preferences, and your data",
 };
 
-/** The sidebar's information architecture. Settings sits apart, at the bottom. */
-export const NAV_GROUPS: readonly NavGroup[] = [
-  { id: "study", label: "Study", items: [HOME_ITEM, INVESTIGATE_ITEM, EXPLORER_ITEM, CHARACTER_ITEM, CONNECT_ITEM] },
-  { id: "discoveries", label: "Discoveries", items: [NOTEBOOK_ITEM, MAP_ITEM] },
-  { id: "research", label: "Research", items: [QUESTION_BANK_ITEM, LIBRARY_ITEM] },
+/**
+ * The four main places (4.0): Home, Connect, Study, and Notebook, in the phone tab bar and at the top of the
+ * sidebar. Settings sits apart, behind an icon in the corner. There's no puzzle tab: today's puzzle is the top card
+ * on Home, so the puzzle pages count as Home.
+ */
+export const TAB_ITEMS: readonly NavItem[] = [
+  { ...HOME_ITEM, matches: ["/daily"] },
+  CONNECT_ITEM,
+  {
+    href: "/study",
+    label: "Study",
+    icon: GraduationCap,
+    // Every study mode lives under the Study hub.
+    matches: ["/investigate", "/explore", "/character", "/questions", "/map", "/library", "/investigations"],
+    description: "Every way to study",
+  },
+  NOTEBOOK_ITEM,
 ];
 
-/** Every destination, in sidebar order (kept for code written against 1.x). */
-export const NAV_ITEMS: readonly NavItem[] = [...NAV_GROUPS.flatMap((group) => group.items), SETTINGS_ITEM];
+export const STUDY_ITEM: NavItem = TAB_ITEMS[2];
+
+/** The sidebar's information architecture: the four main places, then the study modes. */
+export const NAV_GROUPS: readonly NavGroup[] = [
+  { id: "main", label: "Gospel Labs", items: TAB_ITEMS },
+  { id: "study", label: "Ways to study", items: [INVESTIGATE_ITEM, EXPLORER_ITEM, QUESTION_BANK_ITEM, MAP_ITEM, CHARACTER_ITEM] },
+];
 
 /**
- * The phone and tablet tab bar; everything else is under More. Connect with Christ is here, not the Map: a few
- * quiet minutes is the best way in for someone with a few minutes, and the Map reads better on larger screens.
+ * Every destination with a place in the navigation or on the Study hub (kept for code written against 1.x).
+ * My research is only on the Study hub, under a quiet link, until it's retired.
  */
-export const TAB_ITEMS: readonly NavItem[] = [HOME_ITEM, INVESTIGATE_ITEM, NOTEBOOK_ITEM, CONNECT_ITEM];
-
-/** Sections of the More menu on phones and tablets. */
-export const MORE_GROUPS: readonly NavGroup[] = [
-  { id: "study", label: "Study", items: [EXPLORER_ITEM, CHARACTER_ITEM] },
-  { id: "discoveries", label: "Discoveries", items: [MAP_ITEM] },
-  { id: "research", label: "Research", items: [QUESTION_BANK_ITEM, LIBRARY_ITEM] },
-];
-
-export const MORE_ITEMS: readonly NavItem[] = [...MORE_GROUPS.flatMap((group) => group.items), SETTINGS_ITEM];
+export const NAV_ITEMS: readonly NavItem[] = [...NAV_GROUPS.flatMap((group) => group.items), LIBRARY_ITEM, SETTINGS_ITEM];
 
 export function isNavItemActive(item: NavItem, pathname: string): boolean {
-  if (item.href === "/") return pathname === "/";
-  return [item.href, ...(item.matches ?? [])].some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
+  const under = (prefix: string) => (prefix === "/" ? pathname === "/" : pathname === prefix || pathname.startsWith(`${prefix}/`));
+  return [item.href, ...(item.matches ?? [])].some(under);
 }
 
-/** True when the current page lives under More, so the More tab shows as current. */
-export const isInMore = (pathname: string) => MORE_ITEMS.some((item) => isNavItemActive(item, pathname));
+/**
+ * The one item of a list to mark as current: the item whose own page this is, or else the one whose `matches`
+ * include it. In the sidebar, /investigate marks Investigate, not Study as well.
+ */
+export function activeNavHref(items: readonly NavItem[], pathname: string): string | undefined {
+  const own = items.find((item) => isNavItemActive({ ...item, matches: undefined }, pathname));
+  return (own ?? items.find((item) => isNavItemActive(item, pathname)))?.href;
+}

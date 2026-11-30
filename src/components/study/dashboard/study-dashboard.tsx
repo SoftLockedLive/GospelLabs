@@ -16,19 +16,22 @@ import { DashboardHero, type HeroFocus } from "./dashboard-hero";
 import { DashboardSection } from "./dashboard-section";
 import { InvestigationCard } from "./investigation-card";
 import { RECENT_DISCOVERIES, RecentDiscoveries } from "./recent-discoveries";
-import { ResearchCard, StudyTools } from "./study-tools";
+import { WhatsNewRow } from "./whats-new-row";
+import { ConnectCard } from "./connect-card";
 import type { DashboardContent } from "./types";
 import { useClientDate } from "./use-client-date";
 
 const SUGGESTION_COUNT = 3;
 
 /**
- * The home dashboard. Content summaries come from the page; everything
- * personal (progress, discoveries, research projects) is read live from
- * this device. Shows one clear next step, then quieter ways in.
+ * Home (4.1). Content summaries come from the page; everything personal
+ * (progress, discoveries, research projects, the name) is read live from this
+ * device. Today's puzzle on top, one clear next step, then what's in progress,
+ * Recommended, today's Connect moment, recent discoveries, and what's new.
+ * Every other way to study is on the Study tab.
  */
 export function StudyDashboard({ content }: { content: DashboardContent }) {
-  const { studyLength } = usePreferences();
+  const { studyLength, displayName } = usePreferences();
   const now = useClientDate();
   const progressState = useStudyProgressList();
   const discoveriesState = useDiscoveryCards();
@@ -79,6 +82,7 @@ export function StudyDashboard({ content }: { content: DashboardContent }) {
         onLengthChange={setLength}
         focus={focus}
         daily={content.daily && <DailyHomeCard content={content.daily} />}
+        name={displayName?.trim() || undefined}
       />
 
       {storageError && (
@@ -105,7 +109,7 @@ export function StudyDashboard({ content }: { content: DashboardContent }) {
       {(loading || listed.length > 0) && (
         <DashboardSection
           id="suggested"
-          title={focus.kind === "start" ? "Or choose another investigation" : "Start a new investigation"}
+          title="Recommended"
           action={
             <Link href={investigateHref()} className="inline-flex min-h-11 items-center gap-1.5 rounded-lg text-[0.9375rem] font-semibold text-accent hover:text-accent-strong">
               All investigations
@@ -136,15 +140,13 @@ export function StudyDashboard({ content }: { content: DashboardContent }) {
         </DashboardSection>
       )}
 
-      <DashboardSection id="tools" title="More ways to study">
-        <StudyTools
-          passages={content.passages}
-          attributes={content.attributes}
-          connectSessions={content.connectSessions}
-          connectExplorations={connectState.status === "ready" ? connectState.value : []}
-          now={now}
-        />
-      </DashboardSection>
+      <ConnectCard
+        sessions={content.connectSessions}
+        explorations={connectState.status === "ready" ? connectState.value : []}
+        now={now}
+        headingLevel="h2"
+        className="max-w-xl"
+      />
 
       <DashboardSection
         id="discoveries"
@@ -166,7 +168,7 @@ export function StudyDashboard({ content }: { content: DashboardContent }) {
         )}
       </DashboardSection>
 
-      <ResearchCard />
+      <WhatsNewRow />
     </div>
   );
 }

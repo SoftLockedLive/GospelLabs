@@ -54,7 +54,7 @@ The learner does the discovering. Gospel Labs never supplies the conclusion, nev
 - Never claims religious authority, grades testimony, or measures how spiritual anyone is. Nothing about faith, testimony or reflections is ever graded, and nobody is ranked. The daily puzzle may show today's result and a streak (with grace days, and "Hide my streak"); Connect with Christ, reflections and the Journal stay unscored. No points or leaderboards. (Changed in 4.0, the owner's decision of 2026-11-29.)
 - **Copy voice (owner's rules):**
   - Never over-explain. Text must not repeat itself or describe a button next to the button, but must never confuse a 14–15-year-old on a phone.
-  - Each reassurance lives in one place: privacy (tour step 6, Journal composer, Settings › Privacy and Backup, sidebar/More footer, reflection step); "Not graded" (tour step 1, reflection step, Character landing, research Challenges intro).
+  - Each reassurance lives in one place: privacy (tour step 6, Journal composer, Settings › Privacy and Backup, sidebar footer, reflection step); "Not graded" (tour step 1, reflection step, Character landing, research Challenges intro).
   - Keep "Optional" badges on fields. Autosave says "Saved"; a blank research project says "Saves when you start typing".
   - Content edits never touch scripture, quotes, sources, review notes or doctrinal-review caveats: flag those to the owner instead.
 - Copy changes are tested with the owner's persona panel before and after (a 3-second skimmer, an ESL reader, a seminary teacher, a UX writer, a first-run QA tester, a skeptical parent, a VoiceOver user, a daily user).

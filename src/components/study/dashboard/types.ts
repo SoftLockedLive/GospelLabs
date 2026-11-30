@@ -9,19 +9,6 @@ import type { InvestigationSummary } from "@/domain/study/suggestions";
 
 export type { InvestigationSummary };
 
-export interface AttributeSummary {
-  id: string;
-  name: string;
-  summary: string;
-}
-
-export interface PassageSummary {
-  id: string;
-  title: string;
-  /** The scripture reference, e.g. "Alma 7:11–13". */
-  reference: string;
-}
-
 export interface ConnectSessionSummary {
   id: string;
   format: ConnectFormat;
@@ -30,8 +17,6 @@ export interface ConnectSessionSummary {
 
 export interface DashboardContent {
   investigations: InvestigationSummary[];
-  attributes: AttributeSummary[];
-  passages: PassageSummary[];
   connectSessions: ConnectSessionSummary[];
   /** The daily puzzle's dates and titles (4.0), for the card at the top. Optional so older callers still render. */
   daily?: DailyHomeContent;
