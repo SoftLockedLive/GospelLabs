@@ -2,7 +2,8 @@
 import { describe, expect, it } from "vitest";
 import { REVIEW_STATUSES } from "@/domain/review-status";
 import { PUZZLE_PACK_FILES } from "@/content/puzzle-packs";
-import { answerKeys, checkPuzzlePacks, findPackPuzzle, solvedInPack, withSolvedPuzzle } from "@/domain/daily/packs";
+import { answerKeys, checkPuzzlePacks, findPackPuzzle, packGames, packMinutes, packProgress, shownInPack, solvedInPack, withShownPuzzle, withSolvedPuzzle } from "@/domain/daily/packs";
+import { explorationSchema } from "@/domain/study/user-data";
 import { DAILY_CONTENT } from "./daily-content";
 import { PUZZLE_PACKS, puzzlePackIssues } from "./puzzle-packs";
 import { STUDY_CONTENT } from "./study-content";
@@ -68,5 +69,74 @@ describe("pack progress", () => {
   it("finds a puzzle's pack by the puzzle's id", () => {
     expect(findPackPuzzle(PUZZLE_PACKS, pack.puzzles[2].id)?.pack.id).toBe(pack.id);
     expect(findPackPuzzle(PUZZLE_PACKS, "nope")).toBeUndefined();
+  });
+});
+
+describe("what a pack holds", () => {
+  const miracles = PUZZLE_PACKS.find((pack) => pack.id === "miracles-of-jesus")!;
+
+  it("adds up the puzzles' own minutes: five Verse detectives (3) and two Missing words (4)", () => {
+    expect(packMinutes(miracles)).toBe(5 * 3 + 2 * 4);
+  });
+
+  it("lists each game once, in the order it's first played, with its count", () => {
+    expect(packGames(miracles)).toEqual([
+      { type: "verse-detective", count: 5 },
+      { type: "verse-wordle", count: 2 },
+    ]);
+    for (const pack of PUZZLE_PACKS) expect(packGames(pack).reduce((sum, game) => sum + game.count, 0)).toBe(pack.puzzles.length);
+  });
+});
+
+describe("how far along a pack is", () => {
+  const pack = PUZZLE_PACKS.find((item) => item.id === "miracles-of-jesus")!;
+  const [first, second, third] = pack.puzzles.map((puzzle) => puzzle.id);
+  const now = "2026-12-01T10:00:00.000Z";
+
+  it("a fresh pack: nothing done, the first puzzle next", () => {
+    expect(packProgress(undefined, pack)).toMatchObject({ done: 0, total: pack.puzzles.length, next: 0, complete: false });
+  });
+
+  it("a shown answer counts as done but not solved, and the pack moves past it", () => {
+    const record = withShownPuzzle(withSolvedPuzzle(undefined, pack.id, first, now), pack.id, second, now);
+    expect(solvedInPack(record, pack)).toEqual([first]);
+    expect(shownInPack(record, pack)).toEqual([second]);
+    const progress = packProgress(record, pack);
+    expect(progress).toMatchObject({ done: 2, next: 2, complete: false });
+    expect(progress.status.get(first)).toBe("solved");
+    expect(progress.status.get(second)).toBe("shown");
+    expect(progress.status.get(third)).toBe("open");
+  });
+
+  it("the next puzzle is the first not done, even before a done one", () => {
+    const record = withSolvedPuzzle(withSolvedPuzzle(undefined, pack.id, first, now), pack.id, third, now);
+    expect(packProgress(record, pack)).toMatchObject({ done: 2, next: 1 });
+  });
+
+  it("solving a shown puzzle later makes it solved; showing a solved one changes nothing", () => {
+    const shown = withShownPuzzle(undefined, pack.id, first, now);
+    const solved = withSolvedPuzzle(shown, pack.id, first, now);
+    expect(packProgress(solved, pack).status.get(first)).toBe("solved");
+    expect(withShownPuzzle(solved, pack.id, first, "2026-12-02T10:00:00.000Z")).toBe(solved);
+    expect(withShownPuzzle(shown, pack.id, first, "2026-12-02T10:00:00.000Z")).toBe(shown);
+  });
+
+  it("every puzzle done: complete, with nothing next", () => {
+    let record = undefined as ReturnType<typeof withSolvedPuzzle> | undefined;
+    for (const [index, puzzle] of pack.puzzles.entries()) record = (index % 2 ? withShownPuzzle : withSolvedPuzzle)(record, pack.id, puzzle.id, now);
+    expect(packProgress(record, pack)).toMatchObject({ done: pack.puzzles.length, next: null, complete: true });
+  });
+
+  it("ignores retired ids and a damaged shownPuzzles field", () => {
+    const record = { ...withSolvedPuzzle(undefined, pack.id, first, now), shownPuzzles: ["retired-puzzle", 7, second] };
+    expect(shownInPack(record, pack)).toEqual([second]);
+    expect(shownInPack({ ...record, shownPuzzles: "oops" }, pack)).toEqual([]);
+    expect(packProgress({ ...record, shownPuzzles: null }, pack).done).toBe(1);
+  });
+
+  it("the stored record still reads as an Exploration, keeping shownPuzzles", () => {
+    const record = withShownPuzzle(undefined, pack.id, second, now);
+    const parsed = explorationSchema.parse(JSON.parse(JSON.stringify(record)));
+    expect(shownInPack(parsed, pack)).toEqual([second]);
   });
 });

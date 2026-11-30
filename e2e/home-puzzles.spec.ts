@@ -102,7 +102,7 @@ test("once today's puzzle is done, More puzzles lists unsolved pack puzzles, a s
   // A row opens the puzzle on its pack's page.
   await links.first().click();
   await expect(page).toHaveURL(`/study/puzzles?pack=${next[0].pack.id}&puzzle=${next[0].puzzle.id}`);
-  await expect(main(page)).toContainText(`${next[0].pack.title} ·`);
+  await expect(main(page)).toContainText(` · ${next[0].pack.title}`);
 });
 
 test("the Christmas star shows from December 1 to January 6 only, and never moves", async ({ page }) => {

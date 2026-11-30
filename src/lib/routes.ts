@@ -66,10 +66,12 @@ export function mapHref(nodeRef?: string): string {
  * Study › Puzzles: puzzle packs and past daily puzzles. A pack, and a puzzle in it, open by query parameter on the
  * same static page (like the daily puzzle), so every puzzle works offline. A puzzle id is enough: ids are unique.
  */
-export function puzzlesHref(options: { pack?: string; puzzle?: string } = {}): string {
+export function puzzlesHref(options: { pack?: string; puzzle?: string; finished?: boolean } = {}): string {
   const params = new URLSearchParams();
   if (options.pack) params.set("pack", options.pack);
   if (options.puzzle) params.set("puzzle", options.puzzle);
+  // A pack's finish screen (4.9), after its last puzzle.
+  if (options.pack && options.finished) params.set("finished", "1");
   const query = params.toString();
   return query ? `/study/puzzles?${query}` : "/study/puzzles";
 }
