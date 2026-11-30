@@ -50,11 +50,11 @@ describe("Connect sessions", () => {
     for (const format of CONNECT_FORMATS) expect(yearRound.filter((session) => session.format === format)).toHaveLength(10);
   });
 
-  it("shows every session, with the 21 written with AI marked ai-draft until the owner reviews them", () => {
+  it("shows every session, each marked ai-draft until the owner reviews it in the editor", () => {
     expect(AI_DRAFTS).toHaveLength(21);
     for (const session of all) {
       expect(session.status, session.id).toBe("ready");
-      expect(session.reviewStatus, session.id).toBe(AI_DRAFTS.includes(session.id) ? "ai-draft" : "ceo-reviewed");
+      expect(session.reviewStatus, session.id).toBe("ai-draft");
     }
   });
 

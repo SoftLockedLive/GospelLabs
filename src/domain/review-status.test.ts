@@ -1,7 +1,8 @@
 /**
  * Every piece of curated content says who has read it (review-status.ts).
- * Content that was ready before review statuses existed counts as read by the
- * owner; drafts, and anything written with AI since, are ai-draft.
+ * Only the owner marks an item reviewed (in the content editor); everything
+ * else, including content that was ready before review statuses existed, is
+ * ai-draft.
  */
 import { describe, expect, it } from "vitest";
 import { QUESTION_BANK } from "@/lib/question-bank";

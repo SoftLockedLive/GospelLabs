@@ -3,7 +3,7 @@
     {
       "id": "jesus-wept",
       "status": "ready",
-      "reviewStatus": "ceo-reviewed",
+      "reviewStatus": "ai-draft",
       "format": "see",
       "title": "Jesus Wept",
       "sourceId": "john-11-32-36",
@@ -116,7 +116,7 @@
     {
       "id": "tarry-a-little-longer",
       "status": "ready",
-      "reviewStatus": "ceo-reviewed",
+      "reviewStatus": "ai-draft",
       "format": "see",
       "title": "He Stayed a Little Longer",
       "sourceId": "3-nephi-17-5-10",
@@ -233,7 +233,7 @@
     {
       "id": "lord-save-me",
       "status": "ready",
-      "reviewStatus": "ceo-reviewed",
+      "reviewStatus": "ai-draft",
       "format": "see",
       "title": "Lord, Save Me",
       "sourceId": "matthew-14-25-31",
@@ -351,7 +351,7 @@
     {
       "id": "not-my-will",
       "status": "ready",
-      "reviewStatus": "ceo-reviewed",
+      "reviewStatus": "ai-draft",
       "format": "see",
       "title": "Not My Will, but Thine",
       "sourceId": "luke-22-39-44",
@@ -498,7 +498,7 @@
     {
       "id": "lovest-thou-me",
       "status": "ready",
-      "reviewStatus": "ceo-reviewed",
+      "reviewStatus": "ai-draft",
       "format": "see",
       "title": "Lovest Thou Me?",
       "sourceId": "john-21-15-17",
@@ -596,7 +596,7 @@
     {
       "id": "receiveth-sinners",
       "status": "ready",
-      "reviewStatus": "ceo-reviewed",
+      "reviewStatus": "ai-draft",
       "format": "understand",
       "title": "This Man Receiveth Sinners",
       "sourceId": "luke-15-1-7",
@@ -746,7 +746,7 @@
     {
       "id": "rest-unto-your-souls",
       "status": "ready",
-      "reviewStatus": "ceo-reviewed",
+      "reviewStatus": "ai-draft",
       "format": "understand",
       "title": "Rest unto Your Souls",
       "sourceId": "matthew-11-28-30",
@@ -863,7 +863,7 @@
     {
       "id": "what-will-ye",
       "status": "ready",
-      "reviewStatus": "ceo-reviewed",
+      "reviewStatus": "ai-draft",
       "format": "understand",
       "title": "Jesus Stood Still",
       "sourceId": "matthew-20-30-34",
@@ -993,7 +993,7 @@
     {
       "id": "abide-in-me",
       "status": "ready",
-      "reviewStatus": "ceo-reviewed",
+      "reviewStatus": "ai-draft",
       "format": "understand",
       "title": "The Vine and the Branches",
       "sourceId": "john-15-4-5",
@@ -1111,7 +1111,7 @@
     {
       "id": "a-high-priest-who-understands",
       "status": "ready",
-      "reviewStatus": "ceo-reviewed",
+      "reviewStatus": "ai-draft",
       "format": "understand",
       "title": "A High Priest Who Understands",
       "sourceId": "hebrews-4-14-16",
@@ -1224,7 +1224,7 @@
     {
       "id": "my-peace-i-give",
       "status": "ready",
-      "reviewStatus": "ceo-reviewed",
+      "reviewStatus": "ai-draft",
       "format": "reflect",
       "title": "My Peace I Give unto You",
       "sourceId": "john-14-27",
@@ -1296,7 +1296,7 @@
     {
       "id": "borne-our-griefs",
       "status": "ready",
-      "reviewStatus": "ceo-reviewed",
+      "reviewStatus": "ai-draft",
       "format": "reflect",
       "title": "He Hath Borne Our Griefs",
       "sourceId": "isaiah-53-4-5",
@@ -1376,7 +1376,7 @@
     {
       "id": "look-unto-me",
       "status": "ready",
-      "reviewStatus": "ceo-reviewed",
+      "reviewStatus": "ai-draft",
       "format": "reflect",
       "title": "Look unto Me in Every Thought",
       "sourceId": "dc-6-34-37",
@@ -1460,7 +1460,7 @@
     {
       "id": "come-unto-christ",
       "status": "ready",
-      "reviewStatus": "ceo-reviewed",
+      "reviewStatus": "ai-draft",
       "format": "reflect",
       "title": "Come unto Christ",
       "sourceId": "moroni-10-32",
@@ -1532,7 +1532,7 @@
     {
       "id": "we-talk-of-christ",
       "status": "ready",
-      "reviewStatus": "ceo-reviewed",
+      "reviewStatus": "ai-draft",
       "format": "reflect",
       "title": "We Talk of Christ",
       "sourceId": "2-nephi-25-26",
