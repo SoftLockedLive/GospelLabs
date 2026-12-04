@@ -174,8 +174,8 @@ A deliberate extension of the One Accent Rule, for the four daily puzzles only. 
 
 | Type | Icon | Daylight | Parchment | Evening | Lab | Lowest contrast |
 | --- | --- | --- | --- | --- | --- | --- |
-| Who am I? | user-round-search | plum `#6a49c0` | `#64459f` | `#c3a8ff` | `#b9a4f6` | 5.14:1 |
-| Missing word | text-cursor-input | teal `#086776` | `#1e626c` | `#7fd3e0` | periwinkle `#82aef5` | 5.29:1 |
+| Escape room (and Who am I?) | door-open | plum `#6a49c0` | `#64459f` | `#c3a8ff` | `#b9a4f6` | 5.14:1 |
+| Mystery word | whole-word | teal `#086776` | `#1e626c` | `#7fd3e0` | periwinkle `#82aef5` | 5.29:1 |
 | Verse detective | scan-search | rose `#ad3566` | `#a2385e` | `#f5a0c0` | `#f297b6` | 4.88:1 |
 | Groups of three | grid-3x3 | moss `#4f6512` | `#4a5e12` | `#b5d27a` | `#b5d27a` | 5.35:1 |
 

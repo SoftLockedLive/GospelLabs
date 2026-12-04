@@ -55,7 +55,10 @@ export function DailyView({ puzzles, schedule, steps }: DailyViewProps) {
 
   if (!fresh || results.status === "loading") return <DailyLoading />;
   const today = pinned ?? fresh;
-  const { date, later } = requestedDate(puzzles, today, { date: params.get("date"), puzzle: params.get("puzzle") });
+  // The test site opens upcoming puzzles too (as practice), so they can be tried before their day.
+  const asked = { date: params.get("date"), puzzle: params.get("puzzle") };
+  const preview = (asked.date || asked.puzzle) && window.location.hostname.startsWith("gospellabs-test.");
+  const { date, later } = requestedDate(puzzles, preview ? (puzzles.at(-1)?.date ?? today) : today, asked);
   const stored = results.status === "ready" ? results.value.records : [];
   return (
     <DailyFor

@@ -58,7 +58,7 @@ export function HistoryView({ puzzles }: { puzzles: PuzzleSummary[] }) {
         </section>
       )}
 
-      {(bests.whoAmI || bests.wordle || bests.detective || bests.groups) && (
+      {(bests.whoAmI || bests.wordle || bests.detective || bests.groups || bests.escape) && (
         <section aria-labelledby="bests-heading" className="flex flex-col gap-3">
           <h2 id="bests-heading" className="text-heading text-fg">
             Your bests
@@ -93,6 +93,14 @@ export function HistoryView({ puzzles }: { puzzles: PuzzleSummary[] }) {
                 <dt className="text-fg">{DAILY_TYPE_LABELS.connections}</dt>
                 <dd className="text-sm text-muted">
                   {bests.groups.mistakes === 0 ? "No mistakes" : `${bests.groups.mistakes} ${bests.groups.mistakes === 1 ? "mistake" : "mistakes"}`} · {formatShortDateKey(bests.groups.date)}
+                </dd>
+              </div>
+            )}
+            {bests.escape && (
+              <div className="flex items-center justify-between gap-4 py-3">
+                <dt className="text-fg">{DAILY_TYPE_LABELS["escape-room"]}</dt>
+                <dd className="text-sm text-muted">
+                  {resultWords("escape-room", { outcome: "solved", hintsUsed: bests.escape.hintsUsed }, { short: true })} · {formatShortDateKey(bests.escape.date)}
                 </dd>
               </div>
             )}

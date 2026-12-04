@@ -244,7 +244,7 @@ describe("Missing word", () => {
 
   it("ends after six guesses with the answer shown, and keeps the guesses for history", () => {
     let state = startWordle();
-    for (const guess of ["aaaaa", "bbbbb", "ccccc", "ddddd", "eeeee", "fffff"]) {
+    for (const guess of ["apple", "bread", "cloud", "dance", "eagle", "flame"]) {
       const result = submitGuess(wordle, state, guess);
       if (!result.ok) throw new Error("refused");
       state = result.state;
@@ -395,7 +395,7 @@ describe("share", () => {
     const whoText = shareText({ type: "who-am-i", date: "2026-12-01", number: 2, outcome: "solved", cluesUsed: 2, clueCount: 3, url: "https://example.org/daily" });
     expect(whoText).toBe("Gospel Labs daily puzzle #2 · Dec 1\nWho am I?\n●●○\n\nhttps://example.org/daily");
     const wordText = shareText({ type: "verse-wordle", date: "2026-12-03", number: 4, outcome: "solved", marks: ["paaac", "ccccc"], url: "https://example.org/daily" });
-    expect(wordText).toBe("Gospel Labs daily puzzle #4 · Dec 3\nMissing word\n◐○○○●\n●●●●●\n\nhttps://example.org/daily");
+    expect(wordText).toBe("Gospel Labs daily puzzle #4 · Dec 3\nMystery word\n◐○○○●\n●●●●●\n\nhttps://example.org/daily");
     for (const text of [whoText, wordText]) {
       expect(text).not.toMatch(/streak|trust/i);
     }

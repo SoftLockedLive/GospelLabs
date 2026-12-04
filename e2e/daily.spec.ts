@@ -125,11 +125,14 @@ test("Who am I?: clues open one at a time, a wrong guess opens the next, and the
   await expect(main(page).getByText("Solved with 2 clues", { exact: true })).toBeVisible();
 });
 
-test("Missing word: marks every letter with a shape and words, opens a verse per wrong guess, and works from a real keyboard", async ({ page }) => {
+test("Mystery word: marks every letter with a shape and words, gives its verse only as a hint, and works from a real keyboard", async ({ page }) => {
   const puzzle = puzzleOn<VerseWordlePuzzle>("2026-12-02");
   await openOn(page, "2026-12-02");
-  await expect(page.getByRole("heading", { level: 1, name: "Missing word" })).toBeVisible();
-  const passage = main(page).getByRole("region", { name: "The passage" });
+  await expect(page.getByRole("heading", { level: 1, name: "Mystery word" })).toBeVisible();
+  // Nothing but the grid until the hint is asked for.
+  const passage = main(page).getByRole("region", { name: "Hint" });
+  await expect(passage).toHaveCount(0);
+  await main(page).getByRole("button", { name: "Hint", exact: true }).click();
   await expect(passage.locator("[data-verse]")).toHaveCount(1);
   await expect(passage.getByRole("img", { name: "missing word, 5 letters" }).first()).toBeVisible(); // Isaiah 9:2 has the word twice
   // The word itself isn't on the page while it's played.
@@ -139,16 +142,16 @@ test("Missing word: marks every letter with a shape and words, opens a verse per
   await page.keyboard.type("hop");
   await page.keyboard.press("Enter");
   await expect(main(page)).toContainText("Five letters, please.");
-  await page.keyboard.press("Backspace");
-  await page.keyboard.press("Backspace");
-  await page.keyboard.press("Backspace");
+  // Five letters that aren't a word aren't a guess.
+  await page.keyboard.type("zz");
+  await page.keyboard.press("Enter");
+  await expect(main(page)).toContainText("Not in the word list.");
+  for (let i = 0; i < 5; i++) await page.keyboard.press("Backspace");
   await page.keyboard.type("stair");
   await page.keyboard.press("Enter");
-  // On screen, a short line; screen readers also hear the marks, in a few words (the tiles show them on screen).
-  await expect(main(page).getByText("Not yet. Here’s the next verse to help.", { exact: true })).toBeVisible();
+  // Screen readers hear the marks in a few words (the tiles show them on screen).
   await expect(main(page).getByText("S no, T elsewhere, A no, I elsewhere, R no.")).toHaveClass(/sr-only/);
-  // Only the rows used and the one being typed are drawn, so the keyboard stays on a phone's screen.
-  await expect(main(page).getByRole("list", { name: "Your guesses" }).getByRole("listitem")).toHaveCount(2);
+  await expect(main(page).getByRole("list", { name: "Your guesses" }).getByRole("listitem")).toHaveCount(6);
   await expect(passage.locator("[data-verse]")).toHaveCount(2);
   await expect(passage.locator(`[data-verse="${puzzle.content.reveal[0]}"]`)).toBeVisible();
   // Each tile says what it means; nothing rests on colour.
@@ -165,7 +168,7 @@ test("Missing word: marks every letter with a shape and words, opens a verse per
   await expectNoScoring(page);
 });
 
-test("Missing word: mouse and keyboard together, a real Enter after clicking a key submits the guess, not the key again", async ({ page }) => {
+test("Mystery word: mouse and keyboard together, a real Enter after clicking a key submits the guess, not the key again", async ({ page }) => {
   const puzzle = puzzleOn<VerseWordlePuzzle>("2026-12-02");
   await openOn(page, "2026-12-02");
   const keyboard = main(page).getByRole("group", { name: "Keyboard" });
@@ -352,23 +355,19 @@ test("replacing with a backup that has no puzzle history says the past puzzles w
 test("a half-played puzzle carries on after a reload, Home says Continue, and finishing clears the draft", async ({ page }) => {
   const puzzle = puzzleOn<VerseWordlePuzzle>("2026-12-02");
   await openOn(page, "2026-12-02");
-  const passage = main(page).getByRole("region", { name: "The passage" });
   await typeGuess(page, "stair");
-  await expect(passage.locator("[data-verse]")).toHaveCount(2);
   await expectStored<{ id: string }>(page, "puzzleDrafts", (records) => records.length === 1 && records[0].id === "daily:2026-12-02");
 
-  // A reload (or a killed tab) carries on: the guess, its marks, and the verse it opened.
+  // A reload (or a killed tab) carries on: the guess and its marks.
   await page.reload();
   await expect(main(page).getByRole("list", { name: "Your guesses" })).toContainText("T, in the word, wrong spot");
-  await expect(passage.locator("[data-verse]")).toHaveCount(2);
-  await expect(main(page)).toContainText("5 guesses left");
 
   // Home says how far it got.
   await page.goto("/");
   const card = main(page).getByRole("link", { name: /^Today’s puzzle · #4/ });
   await expect(card.getByText("Continue · 1 guess", { exact: true })).toBeVisible();
   await card.click();
-  await expect(main(page)).toContainText("5 guesses left");
+  await expect(main(page).getByRole("list", { name: "Your guesses" })).toContainText("T, in the word, wrong spot");
   await typeGuess(page, puzzle.answer.word);
   await expect(main(page).getByRole("heading", { level: 2, name: "light" })).toBeVisible();
   // The result keeps both guesses, and the draft is gone with it.
@@ -472,4 +471,15 @@ test("today is one path: the puzzle, then Next into a Connect moment, whose Done
   await main(page).getByRole("button", { name: "Continue", exact: true }).click();
   await expect(main(page).getByRole("link", { name: "Close and return Home" })).toBeVisible();
   await expect(main(page).getByRole("link", { name: "Done for today, back Home" })).toHaveCount(0);
+});
+
+test("Mystery word: the answer says how it points to Jesus", async ({ page }, info) => {
+  const puzzle = puzzleOn<VerseWordlePuzzle>("2026-12-08");
+  await openOn(page, "2026-12-08");
+  await typeGuess(page, "house");
+  if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/word-${info.project.name}.png` });
+  await typeGuess(page, puzzle.answer.word);
+  await expect(main(page).getByRole("heading", { name: "How it points to Jesus" })).toBeVisible();
+  await expect(main(page)).toContainText(puzzle.content.connection!);
+  if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/word-out-${info.project.name}.png`, fullPage: true });
 });

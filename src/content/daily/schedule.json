@@ -1,16 +1,43 @@
 {
-  "note": "Which puzzle type each day gets. Change a weekday to change the rotation, or add a date under overrides (\"2026-12-25\": \"connections\"). Types: verse-wordle (Missing word), verse-detective (Verse detective), connections (Groups of three), and who-am-i (Who am I?, dropped from the rotation on 2026-11-30; puzzle #1 keeps it through its override). Puzzle #1 is on startDate. A test fails if any of the 92 days from startDate (through 2027-02-28) has no puzzle of its scheduled type in puzzles.json.",
+  "note": "Which puzzle type each day gets. Change a weekday to change the rotation, or add a date under overrides. Types: verse-wordle (Mystery word), connections (Groups of three), escape-room (Escape room), and two dropped ones: who-am-i (2026-11-30) and verse-detective (2026-12-04; January and February keep theirs through overrides until new puzzles replace them). Puzzle #1 is on startDate. A test fails if any of the 92 days from startDate (through 2027-02-28) has no puzzle of its scheduled type in puzzles.json.",
   "startDate": "2026-11-29",
   "weekdays": {
-    "sunday": "verse-detective",
+    "sunday": "escape-room",
     "monday": "verse-wordle",
-    "tuesday": "verse-detective",
+    "tuesday": "verse-wordle",
     "wednesday": "verse-wordle",
-    "thursday": "verse-detective",
+    "thursday": "verse-wordle",
     "friday": "connections",
     "saturday": "verse-wordle"
   },
   "overrides": {
-    "2026-11-29": "who-am-i"
+    "2026-11-29": "who-am-i",
+    "2026-12-01": "verse-detective",
+    "2026-12-03": "verse-detective",
+    "2027-01-03": "verse-detective",
+    "2027-01-05": "verse-detective",
+    "2027-01-07": "verse-detective",
+    "2027-01-10": "verse-detective",
+    "2027-01-12": "verse-detective",
+    "2027-01-14": "verse-detective",
+    "2027-01-17": "verse-detective",
+    "2027-01-19": "verse-detective",
+    "2027-01-21": "verse-detective",
+    "2027-01-24": "verse-detective",
+    "2027-01-26": "verse-detective",
+    "2027-01-28": "verse-detective",
+    "2027-01-31": "verse-detective",
+    "2027-02-02": "verse-detective",
+    "2027-02-04": "verse-detective",
+    "2027-02-07": "verse-detective",
+    "2027-02-09": "verse-detective",
+    "2027-02-11": "verse-detective",
+    "2027-02-14": "verse-detective",
+    "2027-02-16": "verse-detective",
+    "2027-02-18": "verse-detective",
+    "2027-02-21": "verse-detective",
+    "2027-02-23": "verse-detective",
+    "2027-02-25": "verse-detective",
+    "2027-02-28": "verse-detective"
   }
 }

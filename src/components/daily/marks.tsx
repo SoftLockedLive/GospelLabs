@@ -45,9 +45,15 @@ export function resultWords(type: string, detail: ResultDetail, { short = false 
     const made = detail.mistakes === 0 ? "No mistakes" : plural(detail.mistakes, "mistake", "mistakes");
     return short ? (solved ? made : "Answer shown") : (said(detail.mistakes === 0 ? "" : made.toLowerCase()) ?? made);
   }
+  if (type === "escape-room" && detail.hintsUsed !== undefined) {
+    const hints = detail.hintsUsed === 0 ? "No hints" : plural(detail.hintsUsed, "hint", "hints");
+    return short ? (solved ? hints : "Answer shown") : (said("") ?? `Out with ${hints.toLowerCase()}`);
+  }
   if (type === "verse-wordle" && short && detail.guesses?.length) {
     return solved ? plural(detail.guesses.length, "guess", "guesses") : "Answer shown";
   }
+  // Given up on before the first guess: there's no grid to show it.
+  if (type === "verse-wordle" && !solved && !detail.guesses?.length) return "Answer shown";
   return null;
 }
 

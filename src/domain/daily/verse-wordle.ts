@@ -1,13 +1,13 @@
 /**
- * Missing word (type id "verse-wordle"): the checker. A real verse is shown
- * with one five-letter word hidden. Six guesses; each guess marks every
- * letter as in the right spot, in the word but elsewhere, or not in the word,
- * and each wrong guess opens one more verse of the passage around it, so
- * reading is how it's solved. Any five letters can be guessed: there's no
- * word list to learn.
+ * Mystery word (type id "verse-wordle"): the checker. Six guesses at a
+ * five-letter word; each guess must be a real word (word-list.ts), and marks
+ * every letter as in the right spot, in the word but elsewhere, or not in the
+ * word. The verse it comes from is the hint, and how the word points to Jesus
+ * Christ comes after.
  */
 import type { VerseWordlePuzzle } from "./schema";
 import type { PuzzleOutcome } from "./who-am-i";
+import { isWord } from "./word-list";
 import { splitWord, verseTokens } from "./words";
 
 export const WORD_LENGTH = 5;
@@ -58,13 +58,14 @@ export const startWordle = (): WordleState => ({ guesses: [] });
 
 export type SubmitResult =
   | { ok: true; state: WordleState; marks: LetterMark[]; correct: boolean }
-  | { ok: false; reason: "too-short" | "repeated" | "over" };
+  | { ok: false; reason: "too-short" | "not-a-word" | "repeated" | "over" };
 
 export function submitGuess(puzzle: VerseWordlePuzzle, state: WordleState, input: string): SubmitResult {
   if (state.outcome || state.guesses.length >= MAX_GUESSES) return { ok: false, reason: "over" };
   const guess = normalizeGuess(input);
   if (guess.length < WORD_LENGTH) return { ok: false, reason: "too-short" };
   if (state.guesses.includes(guess)) return { ok: false, reason: "repeated" };
+  if (guess !== puzzle.answer.word && !isWord(guess)) return { ok: false, reason: "not-a-word" };
   const marks = markGuess(guess, puzzle.answer.word);
   const correct = guess === puzzle.answer.word;
   const guesses = [...state.guesses, guess];

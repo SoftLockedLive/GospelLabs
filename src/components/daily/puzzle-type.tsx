@@ -3,15 +3,16 @@
  * globals.css). The mark is the type's badge, like a game's level icon: the tint's soft fill with the
  * icon in the tint. It always sits beside the type's name, so it never carries meaning on its own.
  */
-import { Grid3x3, ScanSearch, TextCursorInput, UserRoundSearch, type LucideIcon } from "lucide-react";
+import { DoorOpen, Grid3x3, ScanSearch, WholeWord, UserRoundSearch, type LucideIcon } from "lucide-react";
 import type { DailyType } from "@/domain/daily/schema";
 import { cn } from "@/lib/cn";
 
 export const PUZZLE_TYPE_ICONS: Record<DailyType, LucideIcon> = {
   "who-am-i": UserRoundSearch,
-  "verse-wordle": TextCursorInput,
+  "verse-wordle": WholeWord,
   "verse-detective": ScanSearch,
   connections: Grid3x3,
+  "escape-room": DoorOpen,
 };
 
 const SIZES = {

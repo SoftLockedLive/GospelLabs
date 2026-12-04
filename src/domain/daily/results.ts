@@ -13,7 +13,8 @@ import { z } from "zod";
 import { STUDY_DATA_VERSION } from "../study/user-data";
 import type { DateKey } from "./date";
 import { groupsFound, mistakes, type ConnectionsState } from "./connections";
-import { dateKeySchema, DAILY_TYPES, type DailyType, type Puzzle, type VerseDetectivePuzzle, type WhoAmIPuzzle } from "./schema";
+import { dateKeySchema, DAILY_TYPES, type DailyType, type EscapeRoomPuzzle, type Puzzle, type VerseDetectivePuzzle, type WhoAmIPuzzle } from "./schema";
+import { lockMarks, type EscapeState } from "./escape-room";
 import { tapsUsed, type DetectiveState } from "./verse-detective";
 import { encodeMarks, markGuess, type WordleState } from "./verse-wordle";
 import type { PuzzleOutcome, WhoAmIState } from "./who-am-i";
@@ -52,6 +53,9 @@ export const dailyResultSchema = z
     mistakes: z.number().int().min(0).optional(),
     /** Groups of three: the groups the learner found (ids), so a revealed puzzle can tell found from shown. */
     found: z.array(z.string().min(1)).max(3).optional(),
+    /** Escape room (4.10): how each lock went ("n" no hint, "h" a hint, "s" shown), and how many hints in all. */
+    locks: z.string().regex(/^[nhs]{1,5}$/).optional(),
+    hintsUsed: z.number().int().min(0).optional(),
   })
   .loose()
   .refine((result) => result.id === result.date, { error: "A daily result's id is its date" });
@@ -68,7 +72,7 @@ interface ResultInput {
 }
 
 /** What a result screen shows of how a puzzle went: a stored result's details, or a practice or pack round's. */
-export type ResultDetail = Pick<DailyResult, "outcome" | "cluesUsed" | "clueCount" | "guesses" | "marks" | "tapsUsed" | "phraseCount" | "tries" | "mistakes" | "found">;
+export type ResultDetail = Pick<DailyResult, "outcome" | "cluesUsed" | "clueCount" | "guesses" | "marks" | "tapsUsed" | "phraseCount" | "tries" | "mistakes" | "found" | "locks" | "hintsUsed">;
 
 /** How each game went, as a ResultDetail. `state` is the state when it was solved, or just before the answer was shown. */
 export const whoAmIDetail = (puzzle: WhoAmIPuzzle, state: WhoAmIState, outcome: PuzzleOutcome): ResultDetail => ({
@@ -94,6 +98,12 @@ export const connectionsDetail = (state: ConnectionsState, outcome: PuzzleOutcom
   tries: state.tries,
   mistakes: mistakes(state),
   found: state.found.slice(0, groupsFound(state)),
+});
+
+export const escapeDetail = (puzzle: EscapeRoomPuzzle, state: EscapeState, outcome: PuzzleOutcome): ResultDetail => ({
+  outcome,
+  locks: lockMarks(puzzle, state),
+  hintsUsed: state.hints.length,
 });
 
 /** The record for any finished puzzle, from what its game reported (see puzzle-game.tsx). Undefined details are left out. */

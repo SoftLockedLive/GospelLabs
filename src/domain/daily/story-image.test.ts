@@ -13,7 +13,7 @@ describe("the story image", () => {
     expect(card).toEqual({
       app: "Gospel Labs",
       kicker: "Daily puzzle #4 · Dec 3",
-      title: "Missing word",
+      title: "Mystery word",
       marks: {
         kind: "grid",
         rows: [

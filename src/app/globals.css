@@ -710,6 +710,8 @@
 [data-puzzle-type="verse-wordle"] { --puzzle: var(--puzzle-word); }
 [data-puzzle-type="verse-detective"] { --puzzle: var(--puzzle-detective); }
 [data-puzzle-type="connections"] { --puzzle: var(--puzzle-groups); }
+/* Who am I? is retired, so the Escape room has its tint. */
+[data-puzzle-type="escape-room"] { --puzzle: var(--puzzle-who); }
 [data-puzzle-type] {
   --puzzle-soft: color-mix(in srgb, var(--puzzle) 14%, var(--surface));
 }

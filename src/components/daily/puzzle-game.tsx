@@ -6,12 +6,14 @@
  */
 import type { ConnectionsState } from "@/domain/daily/connections";
 import type { PuzzleProgress } from "@/domain/daily/drafts";
-import { connectionsDetail, detectiveDetail, whoAmIDetail, wordleDetail, type ResultDetail } from "@/domain/daily/results";
+import { connectionsDetail, detectiveDetail, escapeDetail, whoAmIDetail, wordleDetail, type ResultDetail } from "@/domain/daily/results";
+import type { EscapeState } from "@/domain/daily/escape-room";
 import type { Puzzle } from "@/domain/daily/schema";
 import type { DetectiveState } from "@/domain/daily/verse-detective";
 import type { WordleState } from "@/domain/daily/verse-wordle";
 import type { WhoAmIState } from "@/domain/daily/who-am-i";
 import { ConnectionsGame } from "./connections-game";
+import { EscapeRoomGame } from "./escape-room-game";
 import { VerseDetectiveGame } from "./verse-detective-game";
 import { VerseWordleGame } from "./verse-wordle-game";
 import { WhoAmIGame } from "./who-am-i-game";
@@ -84,5 +86,7 @@ function Game({ puzzle, onFinish: report, confirmReveal, onMove, initial, onProg
       );
     case "connections":
       return <ConnectionsGame {...shared} puzzle={puzzle} initialState={initial as ConnectionsState | undefined} onFinish={(state, outcome) => onFinish(connectionsDetail(state, outcome))} />;
+    case "escape-room":
+      return <EscapeRoomGame {...shared} puzzle={puzzle} initialState={initial as EscapeState | undefined} onFinish={(state, outcome) => onFinish(escapeDetail(puzzle, state, outcome))} />;
   }
 }

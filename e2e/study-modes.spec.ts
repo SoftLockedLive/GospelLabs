@@ -86,7 +86,7 @@ test("a pack says what's in it, then one button plays it in order to a finish sc
   const total = miracles.puzzles.length;
   await page.goto("/study/puzzles");
   const row = main(page).getByRole("link", { name: /^Miracles of Jesus/ });
-  await expect(row).toContainText(`${total} puzzles · About 23 min · Verse detective, Missing word`);
+  await expect(row).toContainText(`${total} puzzles · About 23 min · Verse detective, Mystery word`);
   await row.click();
 
   // How many, how long, and each game in a few words, then one button.
@@ -95,7 +95,7 @@ test("a pack says what's in it, then one button plays it in order to a finish sc
   const games = summary.getByRole("list", { name: "The games" }).getByRole("listitem");
   await expect(games).toHaveCount(2);
   await expect(games.first()).toContainText("Verse detectiveFind the phrase that matches the clue.");
-  await expect(games.nth(1)).toContainText("Missing wordGuess the word hidden in a verse.");
+  await expect(games.nth(1)).toContainText("Mystery wordGuess the five-letter word.");
   await summary.getByRole("link", { name: "Start" }).click();
 
   // Puzzle 1, played in the pack.
@@ -140,7 +140,7 @@ test("a pack says what's in it, then one button plays it in order to a finish sc
 
 test("a missing-word pack puzzle is solved by typing the word from the verse", async ({ page }) => {
   await page.goto(`/study/puzzles?puzzle=${cheer.id}`);
-  await expect(page.getByRole("heading", { level: 1, name: "Missing word" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Mystery word" })).toBeVisible();
   const keyboard = main(page).getByRole("group", { name: "Keyboard" });
   for (const letter of cheer.answer.word) await keyboard.getByRole("button", { name: new RegExp(`^${letter.toUpperCase()}(,|$)`) }).click();
   await keyboard.getByRole("button", { name: "Enter guess" }).click();

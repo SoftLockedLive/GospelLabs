@@ -39,6 +39,7 @@ export function storyCard(input: ShareInput, words: string | null): StoryCard {
     marks = { kind: "dots", used: Math.min(input.tapsUsed, input.phraseCount), total: input.phraseCount };
   }
   if (input.type === "connections" && input.tries) marks = { kind: "tries", tries: [...input.tries].map((mark) => (mark === "g" ? "found" : "miss")) };
+  if (input.type === "escape-room" && input.locks) marks = { kind: "dots", used: [...input.locks].filter((mark) => mark !== "s").length, total: input.locks.length };
   return { app: "Gospel Labs", kicker, title: DAILY_TYPE_LABELS[input.type], marks, words, link: storyLink(input.url) };
 }
 

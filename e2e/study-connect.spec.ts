@@ -261,6 +261,8 @@ test("in See Christ, each detail worth noticing opens from its phrase in the ver
 });
 
 test("Home's Connect card shows the moment /connect opens, and follows Next", async ({ page }) => {
+  // Outside December: Home's Advent row counts its days ("day 4 of 25").
+  await page.clock.install({ time: new Date("2026-11-30T12:00:00Z") });
   await page.goto("/connect");
   const opened = await titleOf(page);
   await page.goto("/");

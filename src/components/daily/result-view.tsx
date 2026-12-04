@@ -72,7 +72,7 @@ export function ResultView({ puzzle, detail, number, mode, today, results, hasPu
       <section aria-labelledby="result-heading" className="flex flex-col gap-4">
         {/* Revealed: no kicker, since the marks below already say "Answer shown…" (persona pass 2026-11-30). Groups of
             three say it in the heading instead. */}
-        {(mode === "practice" || (solved && puzzle.type !== "connections")) && (
+        {(mode === "practice" || (solved && puzzle.type !== "connections" && puzzle.type !== "escape-room")) && (
           <p className="kicker text-muted">{mode === "practice" ? "Practice" : "You found it"}</p>
         )}
         <h2 id="result-heading" ref={heading} tabIndex={-1} className="motion-success outline-none font-serif text-[2.25rem] leading-[2.625rem] font-medium tracking-[-0.01em] text-balance text-fg">
@@ -82,12 +82,20 @@ export function ResultView({ puzzle, detail, number, mode, today, results, hasPu
             `“${answerPhrase(puzzle).phrase}”`
           ) : puzzle.type === "connections" ? (
             solved ? "You found all three" : "The three groups"
+          ) : puzzle.type === "escape-room" ? (
+            solved ? "You’re out" : "How the locks open"
           ) : (
             answer
           )}
         </h2>
         {(puzzle.type === "verse-wordle" || puzzle.type === "verse-detective") && <p className="scripture-caps text-muted">{answer}</p>}
         <ResultMarks puzzle={puzzle} detail={detail} />
+        {puzzle.type === "verse-wordle" && puzzle.content.connection && (
+          <div data-connection className="motion-reveal flex max-w-[34em] flex-col gap-1">
+            <h3 className="kicker text-muted">How it points to Jesus</h3>
+            <p className="font-serif text-xl leading-relaxed text-fg">{puzzle.content.connection}</p>
+          </div>
+        )}
         {mode === "today" && showStreak && <StreakHero results={results} today={today} hasPuzzle={hasPuzzle} />}
         {mode === "today" && showStreak && milestone && <MilestoneNote milestone={milestone} />}
       </section>
@@ -108,6 +116,8 @@ export function ResultView({ puzzle, detail, number, mode, today, results, hasPu
       </div>
 
       {puzzle.type === "connections" ? <GroupsAnswer puzzle={puzzle} detail={detail} /> : <AnswerVerses puzzle={puzzle} />}
+
+      {puzzle.type === "escape-room" && <LocksAnswer puzzle={puzzle} />}
 
       <section aria-labelledby="why-heading" className="flex flex-col gap-2">
         <h2 id="why-heading" className="text-heading text-fg">
@@ -268,6 +278,22 @@ function GroupsAnswer({ puzzle, detail }: { puzzle: Extract<Puzzle, { type: "con
   );
 }
 
+/** Escape room: why each lock opened. */
+function LocksAnswer({ puzzle }: { puzzle: Extract<Puzzle, { type: "escape-room" }> }) {
+  return (
+    <section aria-labelledby="locks-heading" className="flex flex-col gap-2">
+      <h2 id="locks-heading" className="text-heading text-fg">
+        The locks
+      </h2>
+      <ol className="flex max-w-[38em] list-decimal flex-col gap-1.5 pl-5 text-base leading-relaxed text-fg">
+        {puzzle.content.locks.map((lock) => (
+          <li key={lock.id}>{lock.solution}</li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
 /** How it went: the guess grid for the missing word (it speaks for itself), otherwise one line of words. */
 function ResultMarks({ puzzle, detail }: { puzzle: Puzzle; detail: ResultDetail }) {
   if (puzzle.type === "verse-wordle" && detail.guesses?.length) {
@@ -352,6 +378,7 @@ function shareInput({ puzzle, detail, number, date }: ShareProps): ShareInput {
     tapsUsed: detail.tapsUsed,
     phraseCount: detail.phraseCount,
     tries: detail.tries,
+    locks: detail.locks,
     url: `${window.location.origin}${dailyHref({ date })}`,
   };
 }

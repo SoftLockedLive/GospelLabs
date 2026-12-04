@@ -594,7 +594,8 @@
         "reveal": [
           4,
           3
-        ]
+        ],
+        "connection": "A ruler was promised from tiny Bethlehem. Jesus was born there."
       },
       "answer": {
         "word": "ruler"
@@ -642,101 +643,255 @@
       }
     },
     {
-      "type": "verse-detective",
-      "id": "david-anointed",
+      "type": "escape-room",
+      "id": "escape-lions-den",
       "date": "2026-12-06",
       "difficulty": "medium",
-      "title": "Sent to Bethlehem",
+      "title": "The lions’ den",
       "content": {
-        "paraphrase": "The Lord told Samuel that this boy was the one He had chosen.",
-        "sourceId": "daily-1-sam-16-11-13",
-        "phrases": [
+        "scene": "den",
+        "intro": "You’re in the den with Daniel. The lions are asleep. Get out before morning.",
+        "objects": [
           {
-            "id": "youngest",
-            "verse": 11,
-            "phrase": "There remaineth yet the youngest",
-            "feedback": "That’s Jesse talking. Look for what the Lord said."
+            "id": "law",
+            "label": "King’s law",
+            "prop": "scroll",
+            "x": 18,
+            "y": 18,
+            "sourceId": "daily-dan-6-7"
           },
           {
-            "id": "sit",
-            "verse": 11,
-            "phrase": "we will not sit down till he come hither",
-            "feedback": "That’s Samuel waiting. Look for the Lord’s words."
+            "id": "window",
+            "label": "His window",
+            "prop": "window",
+            "x": 82,
+            "y": 18,
+            "sourceId": "daily-dan-6-10"
           },
           {
-            "id": "ruddy",
-            "verse": 12,
-            "phrase": "he was ruddy, and withal of a beautiful countenance",
-            "feedback": "That’s how he looked. Look for what the Lord said about him."
+            "id": "chest",
+            "label": "Chest",
+            "prop": "chest",
+            "x": 50,
+            "y": 70,
+            "lockId": "chest"
           },
           {
-            "id": "this-is-he",
-            "verse": 12,
-            "phrase": "Arise, anoint him: for this is he"
+            "id": "wall",
+            "label": "Carving",
+            "prop": "tablet",
+            "x": 50,
+            "y": 18,
+            "after": "chest",
+            "note": "B O H F M\nStep each letter back, once for every stone on the den.",
+            "sourceId": "daily-dan-6-17"
           },
           {
-            "id": "spirit",
-            "verse": 13,
-            "phrase": "the Spirit of the Lord came upon David from that day forward",
-            "feedback": "That happened after. Look for the moment God chose him."
+            "id": "jar",
+            "label": "Sealed jar",
+            "prop": "jar",
+            "x": 18,
+            "y": 66,
+            "after": "chest",
+            "lockId": "jar"
+          },
+          {
+            "id": "light",
+            "label": "Morning light",
+            "prop": "lamp",
+            "x": 50,
+            "y": 44,
+            "after": "jar",
+            "sourceId": "daily-dan-6-19"
+          },
+          {
+            "id": "stone",
+            "label": "The stone",
+            "prop": "stone",
+            "x": 82,
+            "y": 66,
+            "after": "jar",
+            "lockId": "stone"
+          }
+        ],
+        "locks": [
+          {
+            "id": "chest",
+            "kind": "code",
+            "prompt": "Days the law lasts, then prayers in one day.",
+            "hints": [
+              "The law and the window each have a number.",
+              "Thirty days. Three times a day."
+            ],
+            "opened": "The chest opens. There’s more to see in the den.",
+            "solution": "30 days and 3 prayers a day: 303."
+          },
+          {
+            "id": "jar",
+            "kind": "word",
+            "prompt": "It wants a word.",
+            "hints": [
+              "The carving is in code. Count the stones in its verse.",
+              "One stone, so one step back: B becomes A."
+            ],
+            "opened": "The jar opens, and light comes in.",
+            "solution": "One stone, so each letter steps back once: BOHFM is ANGEL."
+          },
+          {
+            "id": "stone",
+            "kind": "order",
+            "prompt": "What happened, first to last?",
+            "items": [
+              {
+                "id": "sealed",
+                "text": "The den is sealed"
+              },
+              {
+                "id": "king",
+                "text": "The king hurries back"
+              },
+              {
+                "id": "law",
+                "text": "The law is signed"
+              },
+              {
+                "id": "prays",
+                "text": "Daniel prays"
+              }
+            ],
+            "hints": [
+              "Daniel prayed when he knew the law was signed.",
+              "The king hurried back in the morning, after the den was sealed."
+            ],
+            "opened": "The stone rolls away.",
+            "solution": "The law was signed, Daniel prayed, the den was sealed, and the king hurried back."
           }
         ]
       },
       "answer": {
-        "phraseId": "this-is-he"
+        "locks": [
+          {
+            "id": "chest",
+            "sequence": [
+              "3",
+              "0",
+              "3"
+            ]
+          },
+          {
+            "id": "jar",
+            "sequence": [
+              "a",
+              "n",
+              "g",
+              "e",
+              "l"
+            ]
+          },
+          {
+            "id": "stone",
+            "sequence": [
+              "law",
+              "prays",
+              "sealed",
+              "king"
+            ]
+          }
+        ]
       },
-      "context": "The prophet Samuel was sent to Jesse’s family in Bethlehem to anoint a new king. He met Jesse’s older sons first.",
-      "explanation": "God chose the youngest son, the one out with the sheep. Jesus was born into David’s family line, in David’s town, and the angel told Mary that God would give her Son “the throne of his father David.”",
+      "context": "Daniel was thrown to the lions for praying, and God sent an angel to keep him safe.",
+      "explanation": "A stone was sealed over the den, and Daniel came out unhurt. Long after, a stone was sealed over Jesus’ tomb. On the third day He rose.",
       "references": [
-        "daily-1-sam-16-11-13",
-        "daily-luke-1-32"
+        "daily-dan-6-22",
+        "daily-matt-27-66"
       ],
-      "reflection": "David was the youngest, and God still chose him. When has God used someone you didn’t expect?",
+      "reflection": "When has God been with you somewhere hard?",
       "related": {
-        "kind": "passage",
-        "id": "weak-things-become-strong"
+        "kind": "connect",
+        "id": "that-he-lives"
       },
       "concepts": [
-        "jesus-christ",
-        "faith"
+        "jesus-christ"
       ],
       "sources": [
         {
-          "id": "daily-1-sam-16-11-13",
+          "id": "daily-dan-6-7",
           "kind": "scripture",
-          "label": "1 Samuel 16:11–13",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/1-sam/16?lang=eng&id=p11-p13#p11",
+          "label": "Daniel 6:7",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/dan/6?lang=eng&id=p7#p7",
           "verses": [
             {
-              "number": 11,
-              "text": "And Samuel said unto Jesse, Are here all thy children? And he said, There remaineth yet the youngest, and, behold, he keepeth the sheep. And Samuel said unto Jesse, Send and fetch him: for we will not sit down till he come hither."
-            },
-            {
-              "number": 12,
-              "text": "And he sent, and brought him in. Now he was ruddy, and withal of a beautiful countenance, and goodly to look to. And the Lord said, Arise, anoint him: for this is he."
-            },
-            {
-              "number": 13,
-              "text": "Then Samuel took the horn of oil, and anointed him in the midst of his brethren: and the Spirit of the Lord came upon David from that day forward. So Samuel rose up, and went to Ramah."
+              "number": 7,
+              "text": "All the presidents of the kingdom, the governors, and the princes, the counsellors, and the captains, have consulted together to establish a royal statute, and to make a firm decree, that whosoever shall ask a petition of any God or man for thirty days, save of thee, O king, he shall be cast into the den of lions."
             }
           ]
         },
         {
-          "id": "daily-luke-1-32",
+          "id": "daily-dan-6-10",
           "kind": "scripture",
-          "label": "Luke 1:32",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/1?lang=eng&id=p32#p32",
+          "label": "Daniel 6:10",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/dan/6?lang=eng&id=p10#p10",
           "verses": [
             {
-              "number": 32,
-              "text": "He shall be great, and shall be called the Son of the Highest: and the Lord God shall give unto him the throne of his father David:"
+              "number": 10,
+              "text": "¶ Now when Daniel knew that the writing was signed, he went into his house; and his windows being open in his chamber toward Jerusalem, he kneeled upon his knees three times a day, and prayed, and gave thanks before his God, as he did aforetime."
+            }
+          ]
+        },
+        {
+          "id": "daily-dan-6-17",
+          "kind": "scripture",
+          "label": "Daniel 6:17",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/dan/6?lang=eng&id=p17#p17",
+          "verses": [
+            {
+              "number": 17,
+              "text": "And a stone was brought, and laid upon the mouth of the den; and the king sealed it with his own signet, and with the signet of his lords; that the purpose might not be changed concerning Daniel."
+            }
+          ]
+        },
+        {
+          "id": "daily-dan-6-19",
+          "kind": "scripture",
+          "label": "Daniel 6:19",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/dan/6?lang=eng&id=p19#p19",
+          "verses": [
+            {
+              "number": 19,
+              "text": "Then the king arose very early in the morning, and went in haste unto the den of lions."
+            }
+          ]
+        },
+        {
+          "id": "daily-dan-6-22",
+          "kind": "scripture",
+          "label": "Daniel 6:22",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/dan/6?lang=eng&id=p22#p22",
+          "verses": [
+            {
+              "number": 22,
+              "text": "My God hath sent his angel, and hath shut the lions’ mouths, that they have not hurt me: forasmuch as before him innocency was found in me; and also before thee, O king, have I done no hurt."
+            }
+          ]
+        },
+        {
+          "id": "daily-matt-27-66",
+          "kind": "scripture",
+          "label": "Matthew 27:66",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/27?lang=eng&id=p66#p66",
+          "verses": [
+            {
+              "number": 66,
+              "text": "So they went, and made the sepulchre sure, sealing the stone, and setting a watch."
             }
           ]
         }
       ],
       "reviewStatus": "ai-draft",
       "review": {
-        "notes": []
+        "notes": [
+          "The comparison between the den’s stone and the sealed tomb is Gospel Labs’ own."
+        ]
       }
     },
     {
@@ -751,7 +906,8 @@
         "reveal": [
           4,
           5
-        ]
+        ],
+        "connection": "Isaiah told of a voice calling in the wilderness. It was John the Baptist, telling everyone Jesus was coming."
       },
       "answer": {
         "word": "voice"
@@ -817,89 +973,43 @@
       }
     },
     {
-      "type": "verse-detective",
-      "id": "luke-1-13-17",
+      "type": "verse-wordle",
+      "id": "word-shoes",
       "date": "2026-12-08",
       "difficulty": "medium",
-      "title": "An angel’s promise",
+      "title": "Something you wear",
       "content": {
-        "paraphrase": "He’ll help people get ready to meet the Lord.",
-        "sourceId": "daily-luke-1-13-17",
-        "phrases": [
-          {
-            "id": "heard",
-            "verse": 13,
-            "phrase": "thy prayer is heard",
-            "feedback": "That’s about Zacharias’s prayer. Look for what his son will do."
-          },
-          {
-            "id": "joy",
-            "verse": 14,
-            "phrase": "thou shalt have joy and gladness",
-            "feedback": "That’s how his parents will feel."
-          },
-          {
-            "id": "great",
-            "verse": 15,
-            "phrase": "he shall be great in the sight of the Lord",
-            "feedback": "That says what he’ll be like. Look for what he’ll do for people."
-          },
-          {
-            "id": "hearts",
-            "verse": 17,
-            "phrase": "to turn the hearts of the fathers to the children",
-            "feedback": "That’s about families. Look for getting ready."
-          },
-          {
-            "id": "ready",
-            "verse": 17,
-            "phrase": "to make ready a people prepared for the Lord"
-          }
-        ]
+        "sourceId": "daily-mark-1-7",
+        "verse": 7,
+        "reveal": [],
+        "connection": "John the Baptist was a famous prophet. He said he wasn’t worthy even to undo Jesus’ shoes."
       },
       "answer": {
-        "phraseId": "ready"
+        "word": "shoes"
       },
-      "context": "An angel appeared to Zacharias in the temple and told him about the son he would have.",
-      "explanation": "Zacharias’s son, John, had one big job: to get people ready for Jesus. Isaiah and Lehi had both said someone would come first.",
+      "context": "John was baptizing people in the Jordan River and telling them someone greater was coming.",
+      "explanation": "Everyone came to see John. He pointed them to Jesus.",
       "references": [
-        "daily-luke-1-13-17"
+        "daily-mark-1-7"
       ],
-      "reflection": "What’s one way you can get ready for Christmas on the inside?",
+      "reflection": "How could you point someone to Jesus this week?",
       "related": {
         "kind": "connect",
-        "id": "come-unto-christ"
+        "id": "my-beloved-son"
       },
       "concepts": [
-        "jesus-christ",
-        "prayer"
+        "jesus-christ"
       ],
       "sources": [
         {
-          "id": "daily-luke-1-13-17",
+          "id": "daily-mark-1-7",
           "kind": "scripture",
-          "label": "Luke 1:13–17",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/1?lang=eng&id=p13-p17#p13",
+          "label": "Mark 1:7",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/mark/1?lang=eng&id=p7#p7",
           "verses": [
             {
-              "number": 13,
-              "text": "But the angel said unto him, Fear not, Zacharias: for thy prayer is heard; and thy wife Elisabeth shall bear thee a son, and thou shalt call his name John."
-            },
-            {
-              "number": 14,
-              "text": "And thou shalt have joy and gladness; and many shall rejoice at his birth."
-            },
-            {
-              "number": 15,
-              "text": "For he shall be great in the sight of the Lord, and shall drink neither wine nor strong drink; and he shall be filled with the Holy Ghost, even from his mother’s womb."
-            },
-            {
-              "number": 16,
-              "text": "And many of the children of Israel shall he turn to the Lord their God."
-            },
-            {
-              "number": 17,
-              "text": "And he shall go before him in the spirit and power of Elias, to turn the hearts of the fathers to the children, and the disobedient to the wisdom of the just; to make ready a people prepared for the Lord."
+              "number": 7,
+              "text": "And preached, saying, There cometh one mightier than I after me, the latchet of whose shoes I am not worthy to stoop down and unloose."
             }
           ]
         }
@@ -921,7 +1031,8 @@
         "reveal": [
           4,
           3
-        ]
+        ],
+        "connection": "The Lord left heaven to dwell here with us, as one of us."
       },
       "answer": {
         "word": "dwell"
@@ -969,94 +1080,43 @@
       }
     },
     {
-      "type": "verse-detective",
-      "id": "zacharias-asks",
+      "type": "verse-wordle",
+      "id": "word-table",
       "date": "2026-12-10",
       "difficulty": "medium",
-      "title": "Too good to believe",
+      "title": "Something at home",
       "content": {
-        "paraphrase": "Zacharias wanted proof before he would believe the angel.",
-        "sourceId": "daily-luke-1-18-20",
-        "phrases": [
-          {
-            "id": "whereby",
-            "verse": 18,
-            "phrase": "Whereby shall I know this?"
-          },
-          {
-            "id": "old",
-            "verse": 18,
-            "phrase": "for I am an old man",
-            "feedback": "That’s why it seemed impossible. Look for what he asked for."
-          },
-          {
-            "id": "gabriel",
-            "verse": 19,
-            "phrase": "I am Gabriel, that stand in the presence of God",
-            "feedback": "That’s the angel speaking. Look for what Zacharias asked."
-          },
-          {
-            "id": "tidings",
-            "verse": 19,
-            "phrase": "to shew thee these glad tidings",
-            "feedback": "That’s why the angel came. Look for Zacharias’s question."
-          },
-          {
-            "id": "dumb",
-            "verse": 20,
-            "phrase": "thou shalt be dumb, and not able to speak",
-            "feedback": "That’s what happened next. Look for what Zacharias asked first."
-          }
-        ]
+        "sourceId": "daily-luke-1-63",
+        "verse": 63,
+        "reveal": [],
+        "connection": "Zacharias wrote “His name is John” on a writing table. That baby grew up to get people ready for Jesus."
       },
       "answer": {
-        "phraseId": "whereby"
+        "word": "table"
       },
-      "context": "The angel had just told Zacharias that his prayer was heard: he and Elisabeth, both old, would have a son.",
-      "explanation": "Zacharias asked for a sign. The angel, Gabriel, gave him one: he couldn’t speak until the promise came true. When his son was born and named John, he spoke again and praised God.",
+      "context": "Zacharias hadn’t been able to speak since an angel told him he would have a son. Everyone expected the baby to have his father’s name.",
+      "explanation": "He wrote the name the angel had given. Then he could speak again.",
       "references": [
-        "daily-luke-1-18-20",
-        "daily-luke-1-64"
+        "daily-luke-1-63"
       ],
-      "reflection": "When is it hard for you to believe a promise from God?",
+      "reflection": "When has doing what God asked helped you?",
       "related": {
         "kind": "connect",
         "id": "good-tidings"
       },
       "concepts": [
-        "prayer",
-        "faith"
+        "jesus-christ"
       ],
       "sources": [
         {
-          "id": "daily-luke-1-18-20",
+          "id": "daily-luke-1-63",
           "kind": "scripture",
-          "label": "Luke 1:18–20",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/1?lang=eng&id=p18-p20#p18",
+          "label": "Luke 1:63",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/1?lang=eng&id=p63#p63",
           "verses": [
             {
-              "number": 18,
-              "text": "And Zacharias said unto the angel, Whereby shall I know this? for I am an old man, and my wife well stricken in years."
-            },
-            {
-              "number": 19,
-              "text": "And the angel answering said unto him, I am Gabriel, that stand in the presence of God; and am sent to speak unto thee, and to shew thee these glad tidings."
-            },
-            {
-              "number": 20,
-              "text": "And, behold, thou shalt be dumb, and not able to speak, until the day that these things shall be performed, because thou believest not my words, which shall be fulfilled in their season."
-            }
-          ]
-        },
-        {
-          "id": "daily-luke-1-64",
-          "kind": "scripture",
-          "label": "Luke 1:64",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/1?lang=eng&id=p64#p64",
-          "verses": [
-            {
-              "number": 64,
-              "text": "And his mouth was opened immediately, and his tongue loosed, and he spake, and praised God."
+              "number": 63,
+              "text": "And he asked for a writing table, and wrote, saying, His name is John. And they marvelled all."
             }
           ]
         }
@@ -1217,7 +1277,8 @@
           32,
           31,
           30
-        ]
+        ],
+        "connection": "Kings come and go. The angel told Mary that Jesus would reign for ever."
       },
       "answer": {
         "word": "reign"
@@ -1269,89 +1330,235 @@
       }
     },
     {
-      "type": "verse-detective",
-      "id": "mary-answers",
+      "type": "escape-room",
+      "id": "escape-peters-prison",
       "date": "2026-12-13",
-      "difficulty": "easy",
-      "title": "A visit from Gabriel",
+      "difficulty": "medium",
+      "title": "Peter’s prison",
       "content": {
-        "paraphrase": "Mary said yes to what the angel told her.",
-        "sourceId": "daily-luke-1-34-38",
-        "phrases": [
+        "scene": "prison",
+        "intro": "Peter is locked up, and his friends are praying. Help him out before sunrise.",
+        "objects": [
           {
-            "id": "how",
-            "verse": 34,
-            "phrase": "How shall this be",
-            "feedback": "That’s Mary’s question. Look for her answer."
+            "id": "guards",
+            "label": "Guard list",
+            "prop": "scroll",
+            "x": 18,
+            "y": 18,
+            "sourceId": "daily-acts-12-4"
           },
           {
-            "id": "holy-ghost",
-            "verse": 35,
-            "phrase": "The Holy Ghost shall come upon thee",
-            "feedback": "That’s the angel explaining. Look for what Mary said back."
+            "id": "lamp",
+            "label": "By lamplight",
+            "prop": "lamp",
+            "x": 82,
+            "y": 18,
+            "sourceId": "daily-acts-12-6"
           },
           {
-            "id": "cousin",
-            "verse": 36,
-            "phrase": "thy cousin Elisabeth",
-            "feedback": "That’s news about Elisabeth. Look for Mary’s answer."
+            "id": "chains",
+            "label": "Chains",
+            "prop": "chains",
+            "x": 50,
+            "y": 70,
+            "lockId": "chains"
           },
           {
-            "id": "impossible",
-            "verse": 37,
-            "phrase": "with God nothing shall be impossible",
-            "feedback": "That’s the angel’s promise. Look for Mary’s reply."
+            "id": "wall",
+            "label": "Scratched wall",
+            "prop": "tablet",
+            "x": 50,
+            "y": 18,
+            "after": "chains",
+            "note": "KING\nROCK\nADAM\nOne letter from each. The chains know which."
           },
           {
-            "id": "word",
-            "verse": 38,
-            "phrase": "be it unto me according to thy word"
+            "id": "chest",
+            "label": "Guard’s box",
+            "prop": "chest",
+            "x": 18,
+            "y": 68,
+            "after": "chains",
+            "lockId": "box"
+          },
+          {
+            "id": "angel",
+            "label": "Angel’s words",
+            "prop": "star",
+            "x": 50,
+            "y": 44,
+            "after": "box",
+            "sourceId": "daily-acts-12-7-8"
+          },
+          {
+            "id": "gate",
+            "label": "Iron gate",
+            "prop": "door",
+            "x": 82,
+            "y": 66,
+            "after": "box",
+            "lockId": "gate"
+          }
+        ],
+        "locks": [
+          {
+            "id": "chains",
+            "kind": "code",
+            "prompt": "Quaternions. Soldiers beside him. Chains.",
+            "hints": [
+              "A quaternion is a group of four soldiers. Count the groups.",
+              "Four groups, two soldiers, two chains."
+            ],
+            "opened": "The chains fall off.",
+            "solution": "Four quaternions, two soldiers, two chains: 422."
+          },
+          {
+            "id": "box",
+            "kind": "word",
+            "prompt": "Who were his friends praying to?",
+            "hints": [
+              "Use the code that opened the chains on the scratched words.",
+              "The 4th letter of KING, the 2nd of ROCK, the 2nd of ADAM."
+            ],
+            "opened": "The box opens, and the cell fills with light.",
+            "solution": "Letters 4, 2 and 2 of KING, ROCK and ADAM: GOD."
+          },
+          {
+            "id": "gate",
+            "kind": "order",
+            "prompt": "Do what the angel said, in order.",
+            "items": [
+              {
+                "id": "cloak",
+                "text": "Put on your cloak"
+              },
+              {
+                "id": "up",
+                "text": "Get up"
+              },
+              {
+                "id": "follow",
+                "text": "Follow me"
+              },
+              {
+                "id": "sandals",
+                "text": "Tie your sandals"
+              }
+            ],
+            "hints": [
+              "The angel’s words are in the order you need.",
+              "Get up comes first. Follow comes last."
+            ],
+            "opened": "The gate opens by itself.",
+            "solution": "Get up, sandals on, cloak on, follow."
           }
         ]
       },
       "answer": {
-        "phraseId": "word"
+        "locks": [
+          {
+            "id": "chains",
+            "sequence": [
+              "4",
+              "2",
+              "2"
+            ]
+          },
+          {
+            "id": "box",
+            "sequence": [
+              "g",
+              "o",
+              "d"
+            ]
+          },
+          {
+            "id": "gate",
+            "sequence": [
+              "up",
+              "sandals",
+              "cloak",
+              "follow"
+            ]
+          }
+        ]
       },
-      "context": "The angel Gabriel had told Mary she would have a son, the Son of God, and call His name Jesus.",
-      "explanation": "Mary didn’t know how it could happen, but she trusted God: “Behold the handmaid of the Lord; be it unto me according to thy word.”",
+      "context": "King Herod had put Peter in prison. His friends prayed for him all the while.",
+      "explanation": "Jesus said He was sent to set captives free. He can free us, too, from sin and from fear.",
       "references": [
-        "daily-luke-1-34-38"
+        "daily-luke-4-18",
+        "daily-acts-12-10"
       ],
-      "reflection": "Mary trusted the Lord before she understood everything. What helps you trust Him?",
+      "reflection": "What would you like the Savior to free you from?",
       "related": {
         "kind": "connect",
-        "id": "he-loveth-his-children"
+        "id": "my-peace-i-give"
       },
       "concepts": [
-        "faith",
         "jesus-christ"
       ],
       "sources": [
         {
-          "id": "daily-luke-1-34-38",
+          "id": "daily-acts-12-4",
           "kind": "scripture",
-          "label": "Luke 1:34–38",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/1?lang=eng&id=p34-p38#p34",
+          "label": "Acts 12:4",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/acts/12?lang=eng&id=p4#p4",
           "verses": [
             {
-              "number": 34,
-              "text": "Then said Mary unto the angel, How shall this be, seeing I know not a man?"
+              "number": 4,
+              "text": "And when he had apprehended him, he put him in prison, and delivered him to four quaternions of soldiers to keep him; intending after Easter to bring him forth to the people."
+            }
+          ]
+        },
+        {
+          "id": "daily-acts-12-6",
+          "kind": "scripture",
+          "label": "Acts 12:6",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/acts/12?lang=eng&id=p6#p6",
+          "verses": [
+            {
+              "number": 6,
+              "text": "And when Herod would have brought him forth, the same night Peter was sleeping between two soldiers, bound with two chains: and the keepers before the door kept the prison."
+            }
+          ]
+        },
+        {
+          "id": "daily-acts-12-7-8",
+          "kind": "scripture",
+          "label": "Acts 12:7–8",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/acts/12?lang=eng&id=p7-p8#p7",
+          "verses": [
+            {
+              "number": 7,
+              "text": "And, behold, the angel of the Lord came upon him, and a light shined in the prison: and he smote Peter on the side, and raised him up, saying, Arise up quickly. And his chains fell off from his hands."
             },
             {
-              "number": 35,
-              "text": "And the angel answered and said unto her, The Holy Ghost shall come upon thee, and the power of the Highest shall overshadow thee: therefore also that holy thing which shall be born of thee shall be called the Son of God."
-            },
+              "number": 8,
+              "text": "And the angel said unto him, Gird thyself, and bind on thy sandals. And so he did. And he saith unto him, Cast thy garment about thee, and follow me."
+            }
+          ]
+        },
+        {
+          "id": "daily-acts-12-10",
+          "kind": "scripture",
+          "label": "Acts 12:10",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/acts/12?lang=eng&id=p10#p10",
+          "verses": [
             {
-              "number": 36,
-              "text": "And, behold, thy cousin Elisabeth, she hath also conceived a son in her old age: and this is the sixth month with her, who was called barren."
-            },
+              "number": 10,
+              "text": "When they were past the first and the second ward, they came unto the iron gate that leadeth unto the city; which opened to them of his own accord: and they went out, and passed on through one street; and forthwith the angel departed from him."
+            }
+          ]
+        },
+        {
+          "id": "daily-luke-4-18",
+          "kind": "scripture",
+          "label": "Luke 4:18",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/4?lang=eng&id=p18#p18",
+          "verses": [
             {
-              "number": 37,
-              "text": "For with God nothing shall be impossible."
-            },
-            {
-              "number": 38,
-              "text": "And Mary said, Behold the handmaid of the Lord; be it unto me according to thy word. And the angel departed from her."
+              "number": 18,
+              "text": "The Spirit of the Lord is upon me, because he hath anointed me to preach the gospel to the poor; he hath sent me to heal the brokenhearted, to preach deliverance to the captives, and recovering of sight to the blind, to set at liberty them that are bruised,"
             }
           ]
         }
@@ -1375,7 +1582,8 @@
           8,
           7,
           11
-        ]
+        ],
+        "connection": "God sent His Son into the world because He loves us."
       },
       "answer": {
         "word": "world"
@@ -1432,89 +1640,47 @@
       }
     },
     {
-      "type": "verse-detective",
-      "id": "elisabeth-knew",
+      "type": "verse-wordle",
+      "id": "word-towel",
       "date": "2026-12-15",
       "difficulty": "medium",
-      "title": "A cousin’s visit",
+      "title": "Something by the sink",
       "content": {
-        "paraphrase": "Elisabeth couldn’t believe who had come to visit her.",
-        "sourceId": "daily-luke-1-41-45",
-        "phrases": [
-          {
-            "id": "leaped",
-            "verse": 41,
-            "phrase": "the babe leaped in her womb",
-            "feedback": "That’s what her baby did. Look for what Elisabeth said about her visitor."
-          },
-          {
-            "id": "filled",
-            "verse": 41,
-            "phrase": "Elisabeth was filled with the Holy Ghost",
-            "feedback": "That’s how she knew. Look for what she said."
-          },
-          {
-            "id": "blessed",
-            "verse": 42,
-            "phrase": "Blessed art thou among women",
-            "feedback": "That’s a blessing for Mary. Look for Elisabeth’s surprise."
-          },
-          {
-            "id": "mother",
-            "verse": 43,
-            "phrase": "the mother of my Lord should come to me"
-          },
-          {
-            "id": "believed",
-            "verse": 45,
-            "phrase": "blessed is she that believed",
-            "feedback": "That’s about Mary’s faith. Look for who came to visit."
-          }
-        ]
+        "sourceId": "daily-john-13-4-5",
+        "verse": 4,
+        "reveal": [],
+        "connection": "The night before He died, Jesus picked up a towel and washed His friends’ feet."
       },
       "answer": {
-        "phraseId": "mother"
+        "word": "towel"
       },
-      "context": "Mary went to visit her cousin Elisabeth, who was expecting a baby too.",
-      "explanation": "Elisabeth was filled with the Holy Ghost and knew Mary’s baby would be the Lord. Even before He was born, she called Him “my Lord.”",
+      "context": "It was the Last Supper. Washing feet was a servant’s job.",
+      "explanation": "He was their Lord, and He served them.",
       "references": [
-        "daily-luke-1-41-45"
+        "daily-john-13-4-5"
       ],
-      "reflection": "Elisabeth was happy for Mary. Who could you be happy for this week?",
+      "reflection": "Who could you serve quietly today?",
       "related": {
         "kind": "connect",
-        "id": "good-tidings"
+        "id": "dost-thou-wash-my-feet"
       },
       "concepts": [
-        "holy-ghost",
-        "testimony"
+        "jesus-christ"
       ],
       "sources": [
         {
-          "id": "daily-luke-1-41-45",
+          "id": "daily-john-13-4-5",
           "kind": "scripture",
-          "label": "Luke 1:41–45",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/1?lang=eng&id=p41-p45#p41",
+          "label": "John 13:4–5",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/john/13?lang=eng&id=p4-p5#p4",
           "verses": [
             {
-              "number": 41,
-              "text": "And it came to pass, that, when Elisabeth heard the salutation of Mary, the babe leaped in her womb; and Elisabeth was filled with the Holy Ghost:"
+              "number": 4,
+              "text": "He riseth from supper, and laid aside his garments; and took a towel, and girded himself."
             },
             {
-              "number": 42,
-              "text": "And she spake out with a loud voice, and said, Blessed art thou among women, and blessed is the fruit of thy womb."
-            },
-            {
-              "number": 43,
-              "text": "And whence is this to me, that the mother of my Lord should come to me?"
-            },
-            {
-              "number": 44,
-              "text": "For, lo, as soon as the voice of thy salutation sounded in mine ears, the babe leaped in my womb for joy."
-            },
-            {
-              "number": 45,
-              "text": "And blessed is she that believed: for there shall be a performance of those things which were told her from the Lord."
+              "number": 5,
+              "text": "After that he poureth water into a basin, and began to wash the disciples’ feet, and to wipe them with the towel wherewith he was girded."
             }
           ]
         }
@@ -1537,7 +1703,8 @@
           12,
           11,
           13
-        ]
+        ],
+        "connection": "John knew Jesus, and said He was “full of grace and truth.”"
       },
       "answer": {
         "word": "grace"
@@ -1590,89 +1757,43 @@
       }
     },
     {
-      "type": "verse-detective",
-      "id": "luke-1-46-50",
+      "type": "verse-wordle",
+      "id": "word-seats",
       "date": "2026-12-17",
       "difficulty": "medium",
-      "title": "Mary’s song",
+      "title": "Something in every classroom",
       "content": {
-        "paraphrase": "God has done amazing things for me.",
-        "sourceId": "daily-luke-1-46-50",
-        "phrases": [
-          {
-            "id": "magnify",
-            "verse": 46,
-            "phrase": "My soul doth magnify the Lord",
-            "feedback": "That’s how Mary starts praising. Look for what God did for her."
-          },
-          {
-            "id": "rejoiced",
-            "verse": 47,
-            "phrase": "my spirit hath rejoiced in God my Saviour",
-            "feedback": "That’s how she feels. Look for what God did."
-          },
-          {
-            "id": "blessed",
-            "verse": 48,
-            "phrase": "all generations shall call me blessed",
-            "feedback": "That’s what people will say about her."
-          },
-          {
-            "id": "mighty",
-            "verse": 49,
-            "phrase": "he that is mighty hath done to me great things"
-          },
-          {
-            "id": "mercy",
-            "verse": 50,
-            "phrase": "his mercy is on them that fear him",
-            "feedback": "That’s about everyone who honors God. Look for Mary herself."
-          }
-        ]
+        "sourceId": "daily-luke-1-52",
+        "verse": 52,
+        "reveal": [],
+        "connection": "Mary sang that God takes the mighty from their seats and lifts up the humble. Then her own Son, the King, was born in a stable."
       },
       "answer": {
-        "phraseId": "mighty"
+        "word": "seats"
       },
-      "context": "Mary went to visit her cousin Elisabeth. When Elisabeth blessed her, Mary praised God.",
-      "explanation": "Mary didn’t take the credit. She said God had done great things for her, and that His mercy reaches everyone who honors Him.",
+      "context": "Mary sang this while she was visiting Elisabeth, before Jesus was born.",
+      "explanation": "God notices people the world doesn’t.",
       "references": [
-        "daily-luke-1-46-50"
+        "daily-luke-1-52"
       ],
-      "reflection": "What great things has God done for you?",
+      "reflection": "Who do you know that gets overlooked?",
       "related": {
         "kind": "connect",
-        "id": "he-loveth-his-children"
+        "id": "unto-us-a-child-is-born"
       },
       "concepts": [
-        "love-of-god",
-        "prayer"
+        "jesus-christ"
       ],
       "sources": [
         {
-          "id": "daily-luke-1-46-50",
+          "id": "daily-luke-1-52",
           "kind": "scripture",
-          "label": "Luke 1:46–50",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/1?lang=eng&id=p46-p50#p46",
+          "label": "Luke 1:52",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/1?lang=eng&id=p52#p52",
           "verses": [
             {
-              "number": 46,
-              "text": "And Mary said, My soul doth magnify the Lord,"
-            },
-            {
-              "number": 47,
-              "text": "And my spirit hath rejoiced in God my Saviour."
-            },
-            {
-              "number": 48,
-              "text": "For he hath regarded the low estate of his handmaiden: for, behold, from henceforth all generations shall call me blessed."
-            },
-            {
-              "number": 49,
-              "text": "For he that is mighty hath done to me great things; and holy is his name."
-            },
-            {
-              "number": 50,
-              "text": "And his mercy is on them that fear him from generation to generation."
+              "number": 52,
+              "text": "He hath put down the mighty from their seats, and exalted them of low degree."
             }
           ]
         }
@@ -1849,7 +1970,8 @@
         "reveal": [
           19,
           18
-        ]
+        ],
+        "connection": "In a dream, an angel told Joseph not to be afraid. Mary’s baby was the Savior."
       },
       "answer": {
         "word": "dream"
@@ -1912,94 +2034,212 @@
       }
     },
     {
-      "type": "verse-detective",
-      "id": "joseph-obeyed",
+      "type": "escape-room",
+      "id": "escape-bethlehem",
       "date": "2026-12-20",
-      "difficulty": "easy",
-      "title": "After the dream",
+      "difficulty": "medium",
+      "title": "The road to Bethlehem",
       "content": {
-        "paraphrase": "Joseph did exactly what the angel told him to do.",
-        "sourceId": "daily-matt-1-24-25",
-        "phrases": [
+        "scene": "town",
+        "intro": "It’s late, and the town is full. Find the stable.",
+        "objects": [
           {
-            "id": "sleep",
-            "verse": 24,
-            "phrase": "being raised from sleep",
-            "feedback": "That’s when it happened. Look for what he did."
+            "id": "route",
+            "label": "Route",
+            "prop": "scroll",
+            "x": 18,
+            "y": 18,
+            "sourceId": "daily-luke-2-4"
           },
           {
-            "id": "bidden",
-            "verse": 24,
-            "phrase": "did as the angel of the Lord had bidden him"
+            "id": "gate",
+            "label": "Town gate",
+            "prop": "door",
+            "x": 82,
+            "y": 64,
+            "lockId": "gate"
           },
           {
-            "id": "wife",
-            "verse": 24,
-            "phrase": "took unto him his wife",
-            "feedback": "That’s one thing he did. Look for the words that say he obeyed."
+            "id": "lamp",
+            "label": "Lamp note",
+            "prop": "lamp",
+            "x": 18,
+            "y": 64,
+            "after": "gate",
+            "note": "Sheep sleep on the hill.\nTravelers fill every room.\nAngels sang tonight.\nRun and see Him."
           },
           {
-            "id": "firstborn",
-            "verse": 25,
-            "phrase": "her firstborn son",
-            "feedback": "That’s about the baby. Look for what Joseph did."
+            "id": "chest",
+            "label": "Trunk",
+            "prop": "chest",
+            "x": 50,
+            "y": 62,
+            "after": "gate",
+            "lockId": "trunk"
           },
           {
-            "id": "name",
-            "verse": 25,
-            "phrase": "he called his name Jesus",
-            "feedback": "That’s the name he gave. Look for how he answered the angel."
+            "id": "angel",
+            "label": "Angel’s news",
+            "prop": "star",
+            "x": 50,
+            "y": 18,
+            "after": "trunk",
+            "sourceId": "daily-luke-2-10-11"
+          },
+          {
+            "id": "gifts",
+            "label": "Gifts",
+            "prop": "basket",
+            "x": 82,
+            "y": 18,
+            "after": "trunk",
+            "sourceId": "daily-matt-2-11"
+          },
+          {
+            "id": "stable",
+            "label": "Stable",
+            "prop": "door",
+            "x": 50,
+            "y": 87,
+            "after": "trunk",
+            "lockId": "stable"
+          }
+        ],
+        "locks": [
+          {
+            "id": "gate",
+            "kind": "order",
+            "prompt": "Follow Joseph’s route, as the verse names it.",
+            "items": [
+              {
+                "id": "nazareth",
+                "text": "Nazareth"
+              },
+              {
+                "id": "bethlehem",
+                "text": "Bethlehem"
+              },
+              {
+                "id": "judaea",
+                "text": "Judæa"
+              },
+              {
+                "id": "galilee",
+                "text": "Galilee"
+              }
+            ],
+            "hints": [
+              "Read the route from the start.",
+              "Galilee is first. Bethlehem is last."
+            ],
+            "opened": "The gate swings open.",
+            "solution": "Galilee, Nazareth, Judæa, Bethlehem."
+          },
+          {
+            "id": "trunk",
+            "kind": "word",
+            "prompt": "Four lines, four letters.",
+            "hints": [
+              "Look at how each line of the note begins.",
+              "Read the first letters from top to bottom."
+            ],
+            "opened": "A star comes out over the town.",
+            "solution": "The first letters of the note: STAR."
+          },
+          {
+            "id": "stable",
+            "kind": "code",
+            "prompt": "Angels who spoke. Gifts. Names for the baby in the angel’s news.",
+            "hints": [
+              "One angel brought the news. Count the treasures.",
+              "One angel, three gifts, three names: Saviour, Christ, Lord."
+            ],
+            "opened": "The door opens. There He is.",
+            "solution": "One angel, three gifts (gold, frankincense, myrrh), and three names (Saviour, Christ, Lord): 133."
           }
         ]
       },
       "answer": {
-        "phraseId": "bidden"
+        "locks": [
+          {
+            "id": "gate",
+            "sequence": [
+              "galilee",
+              "nazareth",
+              "judaea",
+              "bethlehem"
+            ]
+          },
+          {
+            "id": "trunk",
+            "sequence": [
+              "s",
+              "t",
+              "a",
+              "r"
+            ]
+          },
+          {
+            "id": "stable",
+            "sequence": [
+              "1",
+              "3",
+              "3"
+            ]
+          }
+        ]
       },
-      "context": "Joseph was engaged to Mary. In a dream, an angel told him not to be afraid to take Mary as his wife, and to name her son Jesus.",
-      "explanation": "Joseph woke up and did what the angel said. Later, when an angel warned him in another dream, he got up in the night and took Mary and Jesus to safety.",
+      "context": "Joseph and Mary traveled to Bethlehem, where Jesus was born.",
+      "explanation": "The angel said the good news was for all people. That includes you.",
       "references": [
-        "daily-matt-1-24-25",
-        "daily-matt-2-13-14"
+        "daily-luke-2-10-11"
       ],
-      "reflection": "Joseph protected his family. How can you look out for yours?",
+      "reflection": "What would you have said to Him that night?",
       "related": {
         "kind": "connect",
-        "id": "not-my-will"
+        "id": "let-us-now-go"
       },
       "concepts": [
-        "eternal-families",
-        "discipleship"
+        "jesus-christ"
       ],
       "sources": [
         {
-          "id": "daily-matt-1-24-25",
+          "id": "daily-luke-2-4",
           "kind": "scripture",
-          "label": "Matthew 1:24–25",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/1?lang=eng&id=p24-p25#p24",
+          "label": "Luke 2:4",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/2?lang=eng&id=p4#p4",
           "verses": [
             {
-              "number": 24,
-              "text": "Then Joseph being raised from sleep did as the angel of the Lord had bidden him, and took unto him his wife:"
-            },
-            {
-              "number": 25,
-              "text": "And knew her not till she had brought forth her firstborn son: and he called his name Jesus."
+              "number": 4,
+              "text": "And Joseph also went up from Galilee, out of the city of Nazareth, into Judæa, unto the city of David, which is called Bethlehem; (because he was of the house and lineage of David:)"
             }
           ]
         },
         {
-          "id": "daily-matt-2-13-14",
+          "id": "daily-luke-2-10-11",
           "kind": "scripture",
-          "label": "Matthew 2:13–14",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/2?lang=eng&id=p13-p14#p13",
+          "label": "Luke 2:10–11",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/2?lang=eng&id=p10-p11#p10",
           "verses": [
             {
-              "number": 13,
-              "text": "And when they were departed, behold, the angel of the Lord appeareth to Joseph in a dream, saying, Arise, and take the young child and his mother, and flee into Egypt, and be thou there until I bring thee word: for Herod will seek the young child to destroy him."
+              "number": 10,
+              "text": "And the angel said unto them, Fear not: for, behold, I bring you good tidings of great joy, which shall be to all people."
             },
             {
-              "number": 14,
-              "text": "When he arose, he took the young child and his mother by night, and departed into Egypt:"
+              "number": 11,
+              "text": "For unto you is born this day in the city of David a Saviour, which is Christ the Lord."
+            }
+          ]
+        },
+        {
+          "id": "daily-matt-2-11",
+          "kind": "scripture",
+          "label": "Matthew 2:11",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/2?lang=eng&id=p11#p11",
+          "verses": [
+            {
+              "number": 11,
+              "text": "¶ And when they were come into the house, they saw the young child with Mary his mother, and fell down, and worshipped him: and when they had opened their treasures, they presented unto him gifts; gold, and frankincense, and myrrh."
             }
           ]
         }
@@ -2007,7 +2247,7 @@
       "reviewStatus": "ai-draft",
       "review": {
         "notes": [
-          "Matthew 1:25 (“knew her not till…”) is shown as written; no marked phrase is about it."
+          "The wise men’s gifts (Matthew 2:11) came later, to a house; they’re used here only as a clue."
         ]
       }
     },
@@ -2024,7 +2264,8 @@
           78,
           77,
           76
-        ]
+        ],
+        "connection": "Jesus came to guide our feet into the way of peace."
       },
       "answer": {
         "word": "guide"
@@ -2077,91 +2318,43 @@
       }
     },
     {
-      "type": "verse-detective",
-      "id": "luke-2-4-7",
+      "type": "verse-wordle",
+      "id": "word-nests",
       "date": "2026-12-22",
-      "difficulty": "easy",
-      "title": "Into Bethlehem",
+      "difficulty": "medium",
+      "title": "Something in a tree",
       "content": {
-        "paraphrase": "Every place to stay was already full.",
-        "sourceId": "daily-luke-2-4-7",
-        "phrases": [
-          {
-            "id": "lineage",
-            "verse": 4,
-            "phrase": "because he was of the house and lineage of David",
-            "feedback": "That says why Joseph went to Bethlehem."
-          },
-          {
-            "id": "child",
-            "verse": 5,
-            "phrase": "being great with child",
-            "feedback": "That says Mary would soon have her baby."
-          },
-          {
-            "id": "delivered",
-            "verse": 6,
-            "phrase": "the days were accomplished that she should be delivered",
-            "feedback": "That’s when the baby came. Look for where they stayed."
-          },
-          {
-            "id": "swaddling",
-            "verse": 7,
-            "phrase": "wrapped him in swaddling clothes",
-            "feedback": "That’s how Mary cared for Him."
-          },
-          {
-            "id": "manger",
-            "verse": 7,
-            "phrase": "laid him in a manger",
-            "feedback": "That’s where she laid Him. Look for why."
-          },
-          {
-            "id": "inn",
-            "verse": 7,
-            "phrase": "there was no room for them in the inn"
-          }
-        ]
+        "sourceId": "daily-matt-8-20",
+        "verse": 20,
+        "reveal": [],
+        "connection": "Birds have nests, Jesus said, but He had nowhere to lay His head. There was no room for Him at the inn, either."
       },
       "answer": {
-        "phraseId": "inn"
+        "word": "nests"
       },
-      "context": "Joseph and Mary traveled from Nazareth to Bethlehem to be counted for a tax.",
-      "explanation": "The Son of God was born where there was no room and laid in a manger. He came humbly, for everyone.",
+      "context": "A man had told Jesus he would follow Him anywhere. This was the answer.",
+      "explanation": "Jesus gave up comfort to be with us.",
       "references": [
-        "daily-luke-2-4-7"
+        "daily-matt-8-20"
       ],
-      "reflection": "How can you make room for Him this Christmas?",
+      "reflection": "Where can you make room for Him this Christmas?",
       "related": {
         "kind": "connect",
-        "id": "good-tidings"
+        "id": "god-so-loved-the-world"
       },
       "concepts": [
-        "jesus-christ",
-        "reverence"
+        "jesus-christ"
       ],
       "sources": [
         {
-          "id": "daily-luke-2-4-7",
+          "id": "daily-matt-8-20",
           "kind": "scripture",
-          "label": "Luke 2:4–7",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/2?lang=eng&id=p4-p7#p4",
+          "label": "Matthew 8:20",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/8?lang=eng&id=p20#p20",
           "verses": [
             {
-              "number": 4,
-              "text": "And Joseph also went up from Galilee, out of the city of Nazareth, into Judæa, unto the city of David, which is called Bethlehem; (because he was of the house and lineage of David:)"
-            },
-            {
-              "number": 5,
-              "text": "To be taxed with Mary his espoused wife, being great with child."
-            },
-            {
-              "number": 6,
-              "text": "And so it was, that, while they were there, the days were accomplished that she should be delivered."
-            },
-            {
-              "number": 7,
-              "text": "And she brought forth her firstborn son, and wrapped him in swaddling clothes, and laid him in a manger; because there was no room for them in the inn."
+              "number": 20,
+              "text": "And Jesus saith unto him, The foxes have holes, and the birds of the air have nests; but the Son of man hath not where to lay his head."
             }
           ]
         }
@@ -2186,7 +2379,8 @@
           15,
           10,
           12
-        ]
+        ],
+        "connection": "It’s what the angels sang about the night Jesus was born."
       },
       "answer": {
         "word": "peace"
@@ -2258,94 +2452,43 @@
       }
     },
     {
-      "type": "verse-detective",
-      "id": "shepherds-go",
+      "type": "verse-wordle",
+      "id": "word-watch",
       "date": "2026-12-24",
-      "difficulty": "easy",
-      "title": "That same night",
+      "difficulty": "medium",
+      "title": "You might be wearing one",
       "content": {
-        "paraphrase": "The shepherds decided together to go and see it for themselves.",
-        "sourceId": "daily-luke-2-15-17",
-        "phrases": [
-          {
-            "id": "go",
-            "verse": 15,
-            "phrase": "Let us now go even unto Bethlehem"
-          },
-          {
-            "id": "known",
-            "verse": 15,
-            "phrase": "which the Lord hath made known unto us",
-            "feedback": "That’s who told them. Look for what they decided."
-          },
-          {
-            "id": "haste",
-            "verse": 16,
-            "phrase": "they came with haste",
-            "feedback": "That’s how fast they went. Look for what they decided first."
-          },
-          {
-            "id": "found",
-            "verse": 16,
-            "phrase": "found Mary, and Joseph, and the babe lying in a manger",
-            "feedback": "That’s what they found. Look for what they said to each other."
-          },
-          {
-            "id": "abroad",
-            "verse": 17,
-            "phrase": "they made known abroad the saying",
-            "feedback": "That’s what they did after. Look for what they decided first."
-          }
-        ]
+        "sourceId": "daily-luke-2-8",
+        "verse": 8,
+        "reveal": [],
+        "connection": "The shepherds were keeping watch over their sheep the night Jesus was born. They were the first ones told."
       },
       "answer": {
-        "phraseId": "go"
+        "word": "watch"
       },
-      "context": "An angel had just told shepherds near Bethlehem that a Saviour was born, and a multitude of angels praised God.",
-      "explanation": "God sent angels first to shepherds working the night shift. They went right away, found the baby, and told everyone.",
+      "context": "It was night in the fields near Bethlehem.",
+      "explanation": "The good news went first to people who were at work in the dark.",
       "references": [
-        "daily-luke-2-15-17",
-        "daily-luke-2-20"
+        "daily-luke-2-8"
       ],
-      "reflection": "The shepherds told others. Who would you tell?",
+      "reflection": "Why do you think the shepherds were told first?",
       "related": {
         "kind": "connect",
         "id": "let-us-now-go"
       },
       "concepts": [
-        "testimony",
         "jesus-christ"
       ],
       "sources": [
         {
-          "id": "daily-luke-2-15-17",
+          "id": "daily-luke-2-8",
           "kind": "scripture",
-          "label": "Luke 2:15–17",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/2?lang=eng&id=p15-p17#p15",
+          "label": "Luke 2:8",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/2?lang=eng&id=p8#p8",
           "verses": [
             {
-              "number": 15,
-              "text": "And it came to pass, as the angels were gone away from them into heaven, the shepherds said one to another, Let us now go even unto Bethlehem, and see this thing which is come to pass, which the Lord hath made known unto us."
-            },
-            {
-              "number": 16,
-              "text": "And they came with haste, and found Mary, and Joseph, and the babe lying in a manger."
-            },
-            {
-              "number": 17,
-              "text": "And when they had seen it, they made known abroad the saying which was told them concerning this child."
-            }
-          ]
-        },
-        {
-          "id": "daily-luke-2-20",
-          "kind": "scripture",
-          "label": "Luke 2:20",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/2?lang=eng&id=p20#p20",
-          "verses": [
-            {
-              "number": 20,
-              "text": "And the shepherds returned, glorifying and praising God for all the things that they had heard and seen, as it was told unto them."
+              "number": 8,
+              "text": "And there were in the same country shepherds abiding in the field, keeping watch over their flock by night."
             }
           ]
         }
@@ -2522,7 +2665,8 @@
           10,
           8,
           7
-        ]
+        ],
+        "connection": "Helaman told his sons to build on one rock: Jesus Christ."
       },
       "answer": {
         "word": "build"
@@ -2582,85 +2726,248 @@
       }
     },
     {
-      "type": "verse-detective",
-      "id": "nephites-one-by-one",
+      "type": "escape-room",
+      "id": "escape-ark",
       "date": "2026-12-27",
-      "difficulty": "easy",
-      "title": "At the temple in Bountiful",
+      "difficulty": "medium",
+      "title": "Inside the ark",
       "content": {
-        "paraphrase": "Every person came to Him, one at a time, until all of them had come.",
-        "sourceId": "daily-3-ne-11-14-15",
-        "phrases": [
+        "scene": "ark",
+        "intro": "The rain has stopped. Get the big door open.",
+        "objects": [
           {
-            "id": "arise",
-            "verse": 14,
-            "phrase": "Arise and come forth unto me",
-            "feedback": "That’s His invitation. Look for how the people came."
+            "id": "plan",
+            "label": "Building plan",
+            "prop": "tablet",
+            "x": 18,
+            "y": 18,
+            "sourceId": "daily-gen-6-16"
           },
           {
-            "id": "prints",
-            "verse": 14,
-            "phrase": "the prints of the nails in my hands and in my feet",
-            "feedback": "That’s what they would feel. Look for how they came."
+            "id": "rain",
+            "label": "Window",
+            "prop": "window",
+            "x": 82,
+            "y": 18,
+            "sourceId": "daily-gen-7-12"
           },
           {
-            "id": "god",
-            "verse": 14,
-            "phrase": "the God of Israel, and the God of the whole earth",
-            "feedback": "That says who He is. Look for what the people did."
+            "id": "chest",
+            "label": "Tool chest",
+            "prop": "chest",
+            "x": 50,
+            "y": 70,
+            "lockId": "chest"
           },
           {
-            "id": "one-by-one",
-            "verse": 15,
-            "phrase": "going forth one by one until they had all gone forth"
+            "id": "feed",
+            "label": "Feed list",
+            "prop": "scroll",
+            "x": 50,
+            "y": 18,
+            "after": "chest",
+            "note": "12 · 5 · 1 · 6\nA is 1. B is 2."
           },
           {
-            "id": "record",
-            "verse": 15,
-            "phrase": "did know of a surety and did bear record",
-            "feedback": "That’s what happened after. Look for how they came."
+            "id": "basket",
+            "label": "Basket",
+            "prop": "basket",
+            "x": 18,
+            "y": 68,
+            "after": "chest",
+            "lockId": "basket"
+          },
+          {
+            "id": "log",
+            "label": "Noah’s log",
+            "prop": "scroll",
+            "x": 50,
+            "y": 44,
+            "after": "basket",
+            "sourceId": "daily-gen-8-7-12"
+          },
+          {
+            "id": "door",
+            "label": "The door",
+            "prop": "door",
+            "x": 82,
+            "y": 66,
+            "after": "basket",
+            "lockId": "door"
+          }
+        ],
+        "locks": [
+          {
+            "id": "chest",
+            "kind": "code",
+            "prompt": "Stories in the ark, then days of rain.",
+            "hints": [
+              "The plan counts the stories, or floors.",
+              "Three stories. Forty days."
+            ],
+            "opened": "The chest opens. There’s more to see.",
+            "solution": "3 stories and 40 days: 340."
+          },
+          {
+            "id": "basket",
+            "kind": "word",
+            "prompt": "It wants a word.",
+            "hints": [
+              "The feed list isn’t about food. Each number is a letter.",
+              "L is 12 and E is 5."
+            ],
+            "opened": "An olive leaf! Somewhere there’s dry land.",
+            "solution": "12, 5, 1, 6 is LEAF."
+          },
+          {
+            "id": "door",
+            "kind": "order",
+            "prompt": "Who left the ark, first to last?",
+            "items": [
+              {
+                "id": "leaf",
+                "text": "Dove, back with a leaf"
+              },
+              {
+                "id": "raven",
+                "text": "Raven"
+              },
+              {
+                "id": "away",
+                "text": "Dove, doesn’t come back"
+              },
+              {
+                "id": "nothing",
+                "text": "Dove, back with nothing"
+              }
+            ],
+            "hints": [
+              "Noah’s log tells it in order. A dove went out three times.",
+              "The raven is first. The dove that stays away is last."
+            ],
+            "opened": "The door opens, and the sun comes in.",
+            "solution": "The raven, then the dove that found nothing, the one with the leaf, and the one that stayed away."
           }
         ]
       },
       "answer": {
-        "phraseId": "one-by-one"
+        "locks": [
+          {
+            "id": "chest",
+            "sequence": [
+              "3",
+              "4",
+              "0"
+            ]
+          },
+          {
+            "id": "basket",
+            "sequence": [
+              "l",
+              "e",
+              "a",
+              "f"
+            ]
+          },
+          {
+            "id": "door",
+            "sequence": [
+              "raven",
+              "nothing",
+              "leaf",
+              "away"
+            ]
+          }
+        ]
       },
-      "context": "After His Resurrection, Jesus Christ visited the people gathered at the temple in the land Bountiful, after days of destruction and darkness.",
-      "explanation": "The people came one by one to feel the prints in His hands and feet, until every one of them knew for themselves. He didn’t hurry; He let each one come.",
+      "context": "Noah’s family and the animals were safe in the ark through the flood.",
+      "explanation": "The plan for the ark gave it a door to come in by and be safe. Jesus said, “I am the door.”",
       "references": [
-        "daily-3-ne-11-14-15"
+        "daily-john-10-9"
       ],
-      "reflection": "If you could come to the Savior one by one, what would you want to tell Him?",
+      "reflection": "What helps you feel safe with Him?",
       "related": {
-        "kind": "passage",
-        "id": "behold-your-little-ones"
+        "kind": "connect",
+        "id": "i-stand-at-the-door"
       },
       "concepts": [
-        "jesus-christ",
-        "resurrection",
-        "testimony"
+        "jesus-christ"
       ],
       "sources": [
         {
-          "id": "daily-3-ne-11-14-15",
+          "id": "daily-gen-6-16",
           "kind": "scripture",
-          "label": "3 Nephi 11:14–15",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/bofm/3-ne/11?lang=eng&id=p14-p15#p14",
+          "label": "Genesis 6:16",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/gen/6?lang=eng&id=p16#p16",
           "verses": [
             {
-              "number": 14,
-              "text": "Arise and come forth unto me, that ye may thrust your hands into my side, and also that ye may feel the prints of the nails in my hands and in my feet, that ye may know that I am the God of Israel, and the God of the whole earth, and have been slain for the sins of the world."
+              "number": 16,
+              "text": "A window shalt thou make to the ark, and in a cubit shalt thou finish it above; and the door of the ark shalt thou set in the side thereof; with lower, second, and third stories shalt thou make it."
+            }
+          ]
+        },
+        {
+          "id": "daily-gen-7-12",
+          "kind": "scripture",
+          "label": "Genesis 7:12",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/gen/7?lang=eng&id=p12#p12",
+          "verses": [
+            {
+              "number": 12,
+              "text": "And the rain was upon the earth forty days and forty nights."
+            }
+          ]
+        },
+        {
+          "id": "daily-gen-8-7-12",
+          "kind": "scripture",
+          "label": "Genesis 8:7–12",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/ot/gen/8?lang=eng&id=p7-p12#p7",
+          "verses": [
+            {
+              "number": 7,
+              "text": "And he sent forth a raven, which went forth to and fro, until the waters were dried up from off the earth."
             },
             {
-              "number": 15,
-              "text": "And it came to pass that the multitude went forth, and thrust their hands into his side, and did feel the prints of the nails in his hands and in his feet; and this they did do, going forth one by one until they had all gone forth, and did see with their eyes and did feel with their hands, and did know of a surety and did bear record, that it was he, of whom it was written by the prophets, that should come."
+              "number": 8,
+              "text": "Also he sent forth a dove from him, to see if the waters were abated from off the face of the ground;"
+            },
+            {
+              "number": 9,
+              "text": "But the dove found no rest for the sole of her foot, and she returned unto him into the ark, for the waters were on the face of the whole earth: then he put forth his hand, and took her, and pulled her in unto him into the ark."
+            },
+            {
+              "number": 10,
+              "text": "And he stayed yet other seven days; and again he sent forth the dove out of the ark;"
+            },
+            {
+              "number": 11,
+              "text": "And the dove came in to him in the evening; and, lo, in her mouth was an olive leaf plucked off: so Noah knew that the waters were abated from off the earth."
+            },
+            {
+              "number": 12,
+              "text": "And he stayed yet other seven days; and sent forth the dove; which returned not again unto him any more."
+            }
+          ]
+        },
+        {
+          "id": "daily-john-10-9",
+          "kind": "scripture",
+          "label": "John 10:9",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/john/10?lang=eng&id=p9#p9",
+          "verses": [
+            {
+              "number": 9,
+              "text": "I am the door: by me if any man enter in, he shall be saved, and shall go in and out, and find pasture."
             }
           ]
         }
       ],
       "reviewStatus": "ai-draft",
       "review": {
-        "notes": []
+        "notes": [
+          "Comparing the ark’s door to John 10:9 is Gospel Labs’ own."
+        ]
       }
     },
     {
@@ -2675,7 +2982,8 @@
         "reveal": [
           5,
           4
-        ]
+        ],
+        "connection": "God does great things with small ones. The Savior of the world came as a baby."
       },
       "answer": {
         "word": "small"
@@ -2724,98 +3032,43 @@
       }
     },
     {
-      "type": "verse-detective",
-      "id": "zacchaeus-came-down",
+      "type": "verse-wordle",
+      "id": "word-couch",
       "date": "2026-12-29",
-      "difficulty": "easy",
-      "title": "In Jericho",
+      "difficulty": "medium",
+      "title": "Something in the living room",
       "content": {
-        "paraphrase": "He was glad to have Jesus come to his house.",
-        "sourceId": "daily-luke-19-3-6",
-        "phrases": [
-          {
-            "id": "stature",
-            "verse": 3,
-            "phrase": "he was little of stature",
-            "feedback": "That’s why he couldn’t see. Look for how he felt."
-          },
-          {
-            "id": "tree",
-            "verse": 4,
-            "phrase": "climbed up into a sycomore tree",
-            "feedback": "That’s how he saw Jesus. Look for how he felt when Jesus came."
-          },
-          {
-            "id": "haste",
-            "verse": 5,
-            "phrase": "make haste, and come down",
-            "feedback": "That’s what Jesus said. Look for how Zacchaeus felt."
-          },
-          {
-            "id": "abide",
-            "verse": 5,
-            "phrase": "to day I must abide at thy house",
-            "feedback": "That’s what Jesus said. Look for how Zacchaeus answered."
-          },
-          {
-            "id": "joyfully",
-            "verse": 6,
-            "phrase": "received him joyfully"
-          }
-        ]
+        "sourceId": "daily-luke-5-24",
+        "verse": 24,
+        "reveal": [],
+        "connection": "Jesus told a man who couldn’t walk to pick up his couch and go home. He forgave his sins first."
       },
       "answer": {
-        "phraseId": "joyfully"
+        "word": "couch"
       },
-      "context": "Zacchaeus was a chief tax collector in Jericho, and rich. Many people saw tax collectors as sinners.",
-      "explanation": "Jesus didn’t wait for Zacchaeus to change before calling him. He called him by name and went to his house. Zacchaeus came down with joy and promised to make things right.",
+      "context": "The man’s friends had let him down through the roof to reach Jesus.",
+      "explanation": "He healed the man’s body to show He can forgive sins, too.",
       "references": [
-        "daily-luke-19-3-6",
-        "daily-luke-19-9"
+        "daily-luke-5-24"
       ],
-      "reflection": "Jesus called Zacchaeus by name. What does that tell you about how He knows you?",
+      "reflection": "What would you ask Jesus to heal?",
       "related": {
         "kind": "connect",
-        "id": "to-seek-and-to-save"
+        "id": "be-thou-clean"
       },
       "concepts": [
-        "repentance",
-        "love-of-god"
+        "jesus-christ"
       ],
       "sources": [
         {
-          "id": "daily-luke-19-3-6",
+          "id": "daily-luke-5-24",
           "kind": "scripture",
-          "label": "Luke 19:3–6",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/19?lang=eng&id=p3-p6#p3",
+          "label": "Luke 5:24",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/5?lang=eng&id=p24#p24",
           "verses": [
             {
-              "number": 3,
-              "text": "And he sought to see Jesus who he was; and could not for the press, because he was little of stature."
-            },
-            {
-              "number": 4,
-              "text": "And he ran before, and climbed up into a sycomore tree to see him: for he was to pass that way."
-            },
-            {
-              "number": 5,
-              "text": "And when Jesus came to the place, he looked up, and saw him, and said unto him, Zacchæus, make haste, and come down; for to day I must abide at thy house."
-            },
-            {
-              "number": 6,
-              "text": "And he made haste, and came down, and received him joyfully."
-            }
-          ]
-        },
-        {
-          "id": "daily-luke-19-9",
-          "kind": "scripture",
-          "label": "Luke 19:9",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/19?lang=eng&id=p9#p9",
-          "verses": [
-            {
-              "number": 9,
-              "text": "And Jesus said unto him, This day is salvation come to this house, forsomuch as he also is a son of Abraham."
+              "number": 24,
+              "text": "But that ye may know that the Son of man hath power upon earth to forgive sins, (he said unto the sick of the palsy,) I say unto thee, Arise, and take up thy couch, and go into thine house."
             }
           ]
         }
@@ -2840,7 +3093,8 @@
           7,
           3,
           1
-        ]
+        ],
+        "connection": "Jesus trusted His Father even in Gethsemane, when it was hardest."
       },
       "answer": {
         "word": "trust"
@@ -2906,81 +3160,43 @@
       }
     },
     {
-      "type": "verse-detective",
-      "id": "luke-2-46-48",
+      "type": "verse-wordle",
+      "id": "word-coals",
       "date": "2026-12-31",
-      "difficulty": "easy",
-      "title": "Twelve years old",
+      "difficulty": "medium",
+      "title": "Something hot",
       "content": {
-        "paraphrase": "He listened to the teachers and asked them questions.",
-        "sourceId": "daily-luke-2-46-48",
-        "phrases": [
-          {
-            "id": "found",
-            "verse": 46,
-            "phrase": "after three days they found him in the temple",
-            "feedback": "That’s when His parents found Him."
-          },
-          {
-            "id": "sitting",
-            "verse": 46,
-            "phrase": "sitting in the midst of the doctors",
-            "feedback": "That says where He sat. Look for what He did."
-          },
-          {
-            "id": "asking",
-            "verse": 46,
-            "phrase": "both hearing them, and asking them questions"
-          },
-          {
-            "id": "astonished",
-            "verse": 47,
-            "phrase": "all that heard him were astonished at his understanding and answers",
-            "feedback": "That’s how others felt."
-          },
-          {
-            "id": "sorrowing",
-            "verse": 48,
-            "phrase": "thy father and I have sought thee sorrowing",
-            "feedback": "That’s what His mother said."
-          }
-        ]
+        "sourceId": "daily-john-21-9",
+        "verse": 9,
+        "reveal": [],
+        "connection": "After He rose from the dead, Jesus cooked breakfast for His friends over a fire of coals."
       },
       "answer": {
-        "phraseId": "asking"
+        "word": "coals"
       },
-      "context": "When Jesus was twelve, His family went to Jerusalem for the Passover. On the way home, they couldn’t find Him.",
-      "explanation": "Jesus learned by listening and asking questions. The teachers were amazed at what He understood.",
+      "context": "The disciples had fished all night and caught nothing until He told them where to cast the net.",
+      "explanation": "He had overcome death, and He still made them breakfast.",
       "references": [
-        "daily-luke-2-46-48"
+        "daily-john-21-9"
       ],
-      "reflection": "What question would you like to ask about the gospel?",
+      "reflection": "What small thing could you do for a friend?",
       "related": {
         "kind": "connect",
-        "id": "it-is-written"
+        "id": "lovest-thou-me"
       },
       "concepts": [
-        "scriptures",
-        "ways-of-learning"
+        "jesus-christ"
       ],
       "sources": [
         {
-          "id": "daily-luke-2-46-48",
+          "id": "daily-john-21-9",
           "kind": "scripture",
-          "label": "Luke 2:46–48",
-          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/2?lang=eng&id=p46-p48#p46",
+          "label": "John 21:9",
+          "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/john/21?lang=eng&id=p9#p9",
           "verses": [
             {
-              "number": 46,
-              "text": "And it came to pass, that after three days they found him in the temple, sitting in the midst of the doctors, both hearing them, and asking them questions."
-            },
-            {
-              "number": 47,
-              "text": "And all that heard him were astonished at his understanding and answers."
-            },
-            {
-              "number": 48,
-              "text": "And when they saw him, they were amazed: and his mother said unto him, Son, why hast thou thus dealt with us? behold, thy father and I have sought thee sorrowing."
+              "number": 9,
+              "text": "As soon then as they were come to land, they saw a fire of coals there, and fish laid thereon, and bread."
             }
           ]
         }
@@ -3157,7 +3373,8 @@
         "reveal": [
           11,
           13
-        ]
+        ],
+        "connection": "Jesus was twelve when the teachers in the temple were amazed at His answers."
       },
       "answer": {
         "word": "youth"
@@ -3311,7 +3528,8 @@
           15,
           14,
           13
-        ]
+        ],
+        "connection": "Jesus is the light of the world. He asks us to let our light shine, too."
       },
       "answer": {
         "word": "shine"
@@ -3459,7 +3677,8 @@
           21,
           18,
           17
-        ]
+        ],
+        "connection": "It’s how Nephi says to go on: press forward, with your faith in Christ."
       },
       "answer": {
         "word": "press"
@@ -3790,7 +4009,8 @@
         "reveal": [
           10,
           8
-        ]
+        ],
+        "connection": "Jesus got weary too. He once sat down to rest at a well, and changed a woman’s life there."
       },
       "answer": {
         "word": "weary"
@@ -3952,7 +4172,8 @@
           9,
           7,
           2
-        ]
+        ],
+        "connection": "Jesus told a storm to be still, and it was."
       },
       "answer": {
         "word": "still"
@@ -4140,7 +4361,8 @@
         "verse": 41,
         "reveal": [
           40
-        ]
+        ],
+        "connection": "Keeping His commandments is how King Benjamin said people become truly happy."
       },
       "answer": {
         "word": "happy"
@@ -4418,7 +4640,8 @@
           27,
           25,
           26
-        ]
+        ],
+        "connection": "Is something heavy? Jesus said to come to Him, and He will give you rest."
       },
       "answer": {
         "word": "heavy"
@@ -4581,7 +4804,8 @@
           15,
           12,
           14
-        ]
+        ],
+        "connection": "You’re worth so much to God that Jesus gave His life for you."
       },
       "answer": {
         "word": "worth"
@@ -4754,7 +4978,8 @@
         "reveal": [
           6,
           8
-        ]
+        ],
+        "connection": "Jesus healed a man no one could calm. People found him sitting there with a sound mind."
       },
       "answer": {
         "word": "sound"
@@ -5061,7 +5286,8 @@
           34,
           33,
           32
-        ]
+        ],
+        "connection": "Thomas doubted that Jesus was alive. Jesus came and showed him His hands."
       },
       "answer": {
         "word": "doubt"
@@ -5224,7 +5450,8 @@
         "reveal": [
           11,
           9
-        ]
+        ],
+        "connection": "Jesus never sinned, so He could save all of us who do."
       },
       "answer": {
         "word": "never"
@@ -5385,7 +5612,8 @@
           10,
           11,
           7
-        ]
+        ],
+        "connection": "Jesus mourned with His friends. When Lazarus died, He wept."
       },
       "answer": {
         "word": "mourn"
@@ -5676,7 +5904,8 @@
           13,
           10,
           9
-        ]
+        ],
+        "connection": "Jesus took on our pains, so He knows how to help."
       },
       "answer": {
         "word": "pains"
@@ -5843,7 +6072,8 @@
           16,
           21,
           17
-        ]
+        ],
+        "connection": "He loved us first."
       },
       "answer": {
         "word": "first"
@@ -6004,7 +6234,8 @@
         "reveal": [
           7,
           6
-        ]
+        ],
+        "connection": "Jesus showed mercy even on the cross. He asked His Father to forgive the people there."
       },
       "answer": {
         "word": "mercy"
@@ -6297,7 +6528,8 @@
           8,
           4,
           5
-        ]
+        ],
+        "connection": "In Jesus’ hardest trial, in Gethsemane, an angel came to strengthen Him."
       },
       "answer": {
         "word": "trial"
@@ -6459,7 +6691,8 @@
         "verse": 3,
         "reveal": [
           4
-        ]
+        ],
+        "connection": "Jesus said He came to serve, not to be served."
       },
       "answer": {
         "word": "serve"
@@ -6606,7 +6839,8 @@
           37,
           36,
           35
-        ]
+        ],
+        "connection": "Help the person everyone overlooks, Jesus said, and you’ve helped Him."
       },
       "answer": {
         "word": "least"
@@ -6917,7 +7151,8 @@
           2,
           4,
           3
-        ]
+        ],
+        "connection": "When people accused Jesus, He didn’t answer them in anger."
       },
       "answer": {
         "word": "anger"
@@ -7059,7 +7294,8 @@
           45,
           42,
           46
-        ]
+        ],
+        "connection": "Jesus blessed people who were unkind to Him, and asks us to do it, too."
       },
       "answer": {
         "word": "bless"
@@ -7221,7 +7457,8 @@
         "verse": 15,
         "reveal": [
           17
-        ]
+        ],
+        "connection": "“Feed my lambs,” Jesus told Peter. He meant people."
       },
       "answer": {
         "word": "lambs"
@@ -7511,7 +7748,8 @@
         "verse": 40,
         "reveal": [
           39
-        ]
+        ],
+        "connection": "Jesus noticed who was hungry, sick or alone, and helped them."
       },
       "answer": {
         "word": "needy"
@@ -7653,7 +7891,8 @@
           22,
           19,
           18
-        ]
+        ],
+        "connection": "Jesus prayed that His followers would be one, as He and His Father are one."
       },
       "answer": {
         "word": "unity"
@@ -7816,7 +8055,8 @@
           4,
           1,
           2
-        ]
+        ],
+        "connection": "Stephen looked up into heaven and saw Jesus on the right hand of God."
       },
       "answer": {
         "word": "right"
@@ -8117,7 +8357,8 @@
           29,
           28,
           30
-        ]
+        ],
+        "connection": "Tired? Isaiah says the Lord can renew your strength."
       },
       "answer": {
         "word": "renew"

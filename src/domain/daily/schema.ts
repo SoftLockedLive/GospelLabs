@@ -19,7 +19,7 @@ import { contentIdSchema, sourceSchema, type Source } from "../study/content-sch
 import { isDateKey } from "./date";
 import { containsLonger, countWord, meaningfulWords, mentions, mentionsAnyForm, plainLetters, sameOrPlural, sharesRun, verseTokens } from "./words";
 
-export const DAILY_TYPES = ["who-am-i", "verse-wordle", "verse-detective", "connections"] as const;
+export const DAILY_TYPES = ["who-am-i", "verse-wordle", "verse-detective", "connections", "escape-room"] as const;
 export type DailyType = (typeof DAILY_TYPES)[number];
 
 /**
@@ -28,9 +28,10 @@ export type DailyType = (typeof DAILY_TYPES)[number];
  */
 export const DAILY_TYPE_LABELS: Record<DailyType, string> = {
   "who-am-i": "Who am I?",
-  "verse-wordle": "Missing word",
+  "verse-wordle": "Mystery word",
   "verse-detective": "Verse detective",
   connections: "Groups of three",
+  "escape-room": "Escape room",
 };
 
 /** About how long each type takes, for the Home card. */
@@ -39,6 +40,7 @@ export const DAILY_TYPE_MINUTES: Record<DailyType, number> = {
   "verse-wordle": 4,
   "verse-detective": 3,
   connections: 4,
+  "escape-room": 8,
 };
 
 export const DAILY_DIFFICULTIES = ["easy", "medium", "hard"] as const;
@@ -113,7 +115,10 @@ export const whoAmIPuzzleSchema = z.strictObject({
   }),
 });
 
-/** Missing word: a real verse with one five-letter word hidden; each wrong guess opens one more verse around it. */
+/**
+ * Mystery word (4.10; "Missing word" before): guess a five-letter word with nothing but the letters' marks. The verse it
+ * comes from, with the word hidden, is the hint; after the hint each wrong guess opens one more verse around it.
+ */
 export const verseWordlePuzzleSchema = z.strictObject({
   type: z.literal("verse-wordle"),
   ...frame,
@@ -124,6 +129,8 @@ export const verseWordlePuzzleSchema = z.strictObject({
     verse: z.number().int().positive(),
     /** Verses of the passage opened one per wrong guess, in this order. None may contain the word. */
     reveal: z.array(z.number().int().positive()).max(5),
+    /** How the word points to Jesus Christ: the payoff, shown with the answer. Every daily word from 2026-12-05 has one. */
+    connection: text(220).optional(),
   }),
   answer: z.strictObject({
     word: z.string().regex(/^[a-z]{5}$/, { error: "Five lowercase letters" }),
@@ -202,6 +209,62 @@ export const connectionsPuzzleSchema = z.strictObject({
   }),
 });
 
+export const ESCAPE_SCENES = ["den", "prison", "town", "ark"] as const;
+export const ESCAPE_PROPS = ["scroll", "tablet", "chest", "window", "door", "lamp", "chains", "jar", "basket", "star", "stone"] as const;
+
+/** Escape room (4.10): things to look at and locks to open (escape-room.ts). */
+export const escapeRoomPuzzleSchema = z.strictObject({
+  type: z.literal("escape-room"),
+  ...frame,
+  content: z.strictObject({
+    scene: z.enum(ESCAPE_SCENES),
+    /** Where you are and what you want, in a sentence or two. */
+    intro: text(200),
+    objects: z
+      .array(
+        z.strictObject({
+          id: contentIdSchema,
+          label: text(24),
+          prop: z.enum(ESCAPE_PROPS),
+          /** Its middle in the room, in percent. */
+          x: z.number().min(12).max(88),
+          y: z.number().min(12).max(88),
+          /** What it says, beside or instead of a verse. Line breaks are kept. */
+          note: text(300).optional(),
+          sourceId: contentIdSchema.optional(),
+          /** The lock on it. */
+          lockId: contentIdSchema.optional(),
+          /** Hidden until this lock is open. */
+          after: contentIdSchema.optional(),
+        }),
+      )
+      .min(4)
+      .max(9),
+    locks: z
+      .array(
+        z.strictObject({
+          id: contentIdSchema,
+          kind: z.enum(["code", "word", "order"]),
+          prompt: text(160),
+          /** "order" locks: the things to put in order, listed in another order. */
+          items: z.array(z.strictObject({ id: contentIdSchema, text: text(48) })).min(3).max(6).optional(),
+          /** Each says more than the one before; the last all but opens it. */
+          hints: z.array(text(200)).min(2).max(3),
+          /** What happens when it opens. */
+          opened: text(160),
+          /** Why that was the answer, shown on the result. */
+          solution: text(200),
+        }),
+      )
+      .min(2)
+      .max(5),
+  }),
+  answer: z.strictObject({
+    /** What opens each lock: digits, lowercase letters, or item ids, one by one. */
+    locks: z.array(z.strictObject({ id: contentIdSchema, sequence: z.array(z.string().min(1)).min(3).max(8) })).min(2),
+  }),
+});
+
 /** A daily puzzle is a puzzle on a date: the local calendar date it is today's puzzle on. */
 const dated = { date: dateKeySchema };
 export const whoAmISchema = whoAmIPuzzleSchema.extend(dated);
@@ -209,15 +272,18 @@ export const verseWordleSchema = verseWordlePuzzleSchema.extend(dated);
 export const verseDetectiveSchema = verseDetectivePuzzleSchema.extend(dated);
 export const connectionsSchema = connectionsPuzzleSchema.extend(dated);
 
-const puzzleUnion = z.discriminatedUnion("type", [whoAmISchema, verseWordleSchema, verseDetectiveSchema, connectionsSchema]);
-const undatedPuzzleUnion = z.discriminatedUnion("type", [whoAmIPuzzleSchema, verseWordlePuzzleSchema, verseDetectivePuzzleSchema, connectionsPuzzleSchema]);
+export const escapeRoomSchema = escapeRoomPuzzleSchema.extend(dated);
+
+const puzzleUnion = z.discriminatedUnion("type", [whoAmISchema, verseWordleSchema, verseDetectiveSchema, connectionsSchema, escapeRoomSchema]);
+const undatedPuzzleUnion = z.discriminatedUnion("type", [whoAmIPuzzleSchema, verseWordlePuzzleSchema, verseDetectivePuzzleSchema, connectionsPuzzleSchema, escapeRoomPuzzleSchema]);
 
 /** A puzzle of any type, without a date: what the games, the result screen and puzzle packs need. */
 export type WhoAmIPuzzle = z.infer<typeof whoAmIPuzzleSchema>;
 export type VerseWordlePuzzle = z.infer<typeof verseWordlePuzzleSchema>;
 export type VerseDetectivePuzzle = z.infer<typeof verseDetectivePuzzleSchema>;
 export type ConnectionsPuzzle = z.infer<typeof connectionsPuzzleSchema>;
-export type Puzzle = WhoAmIPuzzle | VerseWordlePuzzle | VerseDetectivePuzzle | ConnectionsPuzzle;
+export type EscapeRoomPuzzle = z.infer<typeof escapeRoomPuzzleSchema>;
+export type Puzzle = WhoAmIPuzzle | VerseWordlePuzzle | VerseDetectivePuzzle | ConnectionsPuzzle | EscapeRoomPuzzle;
 /** A daily puzzle: a puzzle with its date. */
 export type DailyPuzzle = z.infer<typeof puzzleUnion>;
 
@@ -367,6 +433,40 @@ function connectionsIssues(puzzle: ConnectionsPuzzle, sources: Map<string, Sourc
   return issues;
 }
 
+function escapeIssues(puzzle: EscapeRoomPuzzle): Issue[] {
+  const issues: Issue[] = [];
+  const { objects, locks } = puzzle.content;
+  const lockIds = locks.map((lock) => lock.id);
+  if (new Set(lockIds).size !== lockIds.length) issues.push({ path: ["content", "locks"], message: "Lock ids must be unique" });
+  if (new Set(objects.map((object) => object.id)).size !== objects.length) issues.push({ path: ["content", "objects"], message: "Object ids must be unique" });
+  if (puzzle.answer.locks.map((lock) => lock.id).sort().join() !== [...lockIds].sort().join()) issues.push({ path: ["answer", "locks"], message: "Every lock needs exactly one answer" });
+  objects.forEach((object, index) => {
+    const path = ["content", "objects", index];
+    if (!object.note && !object.sourceId && !object.lockId) issues.push({ path, message: "An object needs a note, a verse or a lock" });
+    for (const id of [object.lockId, object.after]) if (id && !lockIds.includes(id)) issues.push({ path, message: `Unknown lock "${id}"` });
+  });
+  // Every lock can be reached: open whatever is in sight until nothing new appears.
+  const open = new Set<string>();
+  for (let grew = true; grew; ) {
+    const next = objects.filter((object) => object.lockId && !open.has(object.lockId) && (!object.after || open.has(object.after)));
+    next.forEach((object) => open.add(object.lockId!));
+    grew = next.length > 0;
+  }
+  locks.forEach((lock, index) => {
+    const path = ["content", "locks", index];
+    if (!open.has(lock.id)) issues.push({ path, message: "This lock can't be reached" });
+    const sequence = puzzle.answer.locks.find((item) => item.id === lock.id)?.sequence ?? [];
+    if (lock.kind === "order") {
+      const items = (lock.items ?? []).map((item) => item.id);
+      if ([...items].sort().join() !== [...sequence].sort().join()) issues.push({ path, message: "The order must use every item once" });
+      else if (items.join() === sequence.join()) issues.push({ path, message: "The items are listed in the answer's order" });
+    } else if (!sequence.every((value) => (lock.kind === "code" ? /^[0-9]$/ : /^[a-z]$/).test(value))) {
+      issues.push({ path, message: lock.kind === "code" ? "A code is single digits" : "A word is single lowercase letters" });
+    }
+  });
+  return issues;
+}
+
 /** Every source id a puzzle uses while it's played, with where. */
 function sourcesUsed(puzzle: Puzzle): { id: string; path: (string | number)[] }[] {
   switch (puzzle.type) {
@@ -377,6 +477,8 @@ function sourcesUsed(puzzle: Puzzle): { id: string; path: (string | number)[] }[
       return [{ id: puzzle.content.sourceId, path: ["content", "sourceId"] }];
     case "connections":
       return puzzle.answer.groups.map((group, index) => ({ id: group.sourceId, path: ["answer", "groups", index, "sourceId"] }));
+    case "escape-room":
+      return puzzle.content.objects.flatMap((object, index) => (object.sourceId ? [{ id: object.sourceId, path: ["content", "objects", index, "sourceId"] }] : []));
   }
 }
 
@@ -390,6 +492,8 @@ function typeIssues(puzzle: Puzzle, sources: Map<string, Source>): Issue[] {
       return detectiveIssues(puzzle, sources);
     case "connections":
       return connectionsIssues(puzzle, sources);
+    case "escape-room":
+      return escapeIssues(puzzle);
   }
 }
 

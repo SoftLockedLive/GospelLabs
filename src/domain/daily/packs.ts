@@ -46,6 +46,9 @@ export function answerKeys(puzzle: Puzzle): string[] {
       const text = new Map(puzzle.content.tiles.map((tile) => [tile.id, plainLetters(tile.text)]));
       return puzzle.answer.groups.map((group) => `group:${group.tileIds.map((id) => text.get(id) ?? id).sort().join("+")}`);
     }
+    // A room isn't spoiled by its name; its locks are its own.
+    case "escape-room":
+      return [`room:${puzzle.id}`];
     case "who-am-i": {
       const option = answerOption(puzzle);
       return [puzzle.answer.optionId, option?.text ?? "", ...puzzle.answer.names].map(plainLetters).filter(Boolean);

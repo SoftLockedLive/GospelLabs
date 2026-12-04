@@ -52,6 +52,12 @@ const FIXED_KEYS = new Set([
   "word",
   "phraseId",
   "tileIds",
+  // Escape rooms (4.10): how things link, and what opens each lock.
+  "scene",
+  "prop",
+  "lockId",
+  "after",
+  "sequence",
 ]);
 
 const ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;

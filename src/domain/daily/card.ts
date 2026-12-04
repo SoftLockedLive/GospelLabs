@@ -39,6 +39,8 @@ export function puzzleAnswerLabel(puzzle: Puzzle): string {
       return verseLabel(puzzle, puzzle.content.sourceId, answerPhrase(puzzle).verse);
     case "connections":
       return puzzle.answer.groups.map((group) => group.label).join(" · ");
+    case "escape-room":
+      return puzzle.title;
   }
 }
 

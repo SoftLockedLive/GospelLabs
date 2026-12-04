@@ -114,9 +114,10 @@ function PuzzlesHub({ packs, today, daily }: PuzzlesViewProps) {
 /** Each game in a few words, from how it's played. Shown once, on the pack page, beside the game's name. */
 const GAME_HOW: Record<DailyType, string> = {
   "who-am-i": "Name the person from the clues.",
-  "verse-wordle": "Guess the word hidden in a verse.",
+  "verse-wordle": "Guess the five-letter word.",
   "verse-detective": "Find the phrase that matches the clue.",
   connections: "Sort nine tiles into three groups.",
+  "escape-room": "Search the room and open the locks.",
 };
 
 /** "7 puzzles · About 23 min" */

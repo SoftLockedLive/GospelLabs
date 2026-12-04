@@ -1,10 +1,11 @@
 "use client";
 
 /**
- * Missing word: the verse is the clue. Type a five-letter guess on the
- * on-screen keyboard (or a real one); each letter is marked, and each wrong
- * guess opens one more verse of the passage around it.
+ * Mystery word: guess the five-letter word on the on-screen keyboard (or a real one); each letter is marked.
+ * Stuck? The hint is the verse the word comes from, with the word hidden; after it, each wrong guess opens one
+ * more verse around it. How the word points to Jesus Christ is on the result.
  */
+import { Lightbulb } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { VerseWordlePuzzle } from "@/domain/daily/schema";
 import {
@@ -22,6 +23,7 @@ import {
   type WordleState,
 } from "@/domain/daily/verse-wordle";
 import type { PuzzleOutcome } from "@/domain/daily/who-am-i";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
 import { GuessGrid } from "./marks";
 import { RevealButton } from "./reveal-button";
@@ -43,6 +45,7 @@ interface VerseWordleGameProps {
 
 const REASONS = {
   "too-short": "Five letters, please.",
+  "not-a-word": "Not in the word list.",
   repeated: "You’ve tried that word.",
   over: "",
 } as const;
@@ -51,6 +54,7 @@ export function VerseWordleGame({ puzzle, onFinish, confirmReveal = false, onMov
   const [state, setState] = useState<WordleState>(() => initialState ?? startWordle());
   useReportProgress(state, onProgress);
   const [typed, setTyped] = useState("");
+  const [hint, setHint] = useState(false);
   const [message, setMessage] = useState("");
   // The marks of the last guess in words, for screen readers only: the tiles and keys show them on screen.
   const [said, setSaid] = useState("");
@@ -59,7 +63,6 @@ export function VerseWordleGame({ puzzle, onFinish, confirmReveal = false, onMov
   const source = puzzle.sources.find((item) => item.id === puzzle.content.sourceId);
   const open = new Set(openVerses(puzzle, state));
   const verses = (source?.verses ?? []).filter((verse) => open.has(verse.number));
-  const left = MAX_GUESSES - state.guesses.length;
 
   const finish = useCallback(
     (next: WordleState) => {
@@ -84,9 +87,9 @@ export function VerseWordleGame({ puzzle, onFinish, confirmReveal = false, onMov
     setSaid(`${describeMarks(result.state.guesses[result.state.guesses.length - 1], result.marks)}.`);
     if (result.correct) setMessage("You found it.");
     else if (result.state.outcome) setMessage("That was the last guess.");
-    else setMessage(left - 1 === 1 ? "Not yet. Here’s the next verse to help, and one guess is left." : "Not yet. Here’s the next verse to help.");
+    else setMessage("");
     if (result.state.outcome) finish(result.state);
-  }, [finish, left, onMove, puzzle, state, typed]);
+  }, [finish, onMove, puzzle, state, typed]);
 
   const type = useCallback((letter: string) => {
     onMove?.();
@@ -119,27 +122,14 @@ export function VerseWordleGame({ puzzle, onFinish, confirmReveal = false, onMov
   }, [backspace, enter, state.outcome, type]);
 
   return (
-    <div className="flex flex-col gap-6">
-      <section aria-label="The passage" className="border-y border-line py-5">
-        <div className="flex max-w-[34em] flex-col gap-3 font-serif text-[1.0625rem] leading-[1.8] text-fg sm:text-lg">
-          {verses.map((verse) => (
-            <p key={verse.number} data-verse={verse.number} className={cn(verse.number !== puzzle.content.verse && "motion-reveal text-muted")}>
-              <b className="mr-1.5 text-[0.85em] font-bold">{verse.number}</b>
-              {verse.number === puzzle.content.verse ? <BlankedText text={verse.text} word={word} typed={typed} /> : verse.text}
-            </p>
-          ))}
-        </div>
-      </section>
-
+    <div className="flex flex-col gap-5">
       <div className="flex flex-col items-center gap-3">
-        {/* Only the rows used so far and the one being typed: empty future rows would push the keyboard off a phone's screen. */}
         <GuessGrid
           guesses={state.guesses.map((guess) => ({ guess, marks: markGuess(guess, word) }))}
           current={typed}
-          rows={state.outcome ? state.guesses.length : Math.min(MAX_GUESSES, state.guesses.length + 1)}
+          rows={MAX_GUESSES}
           label="Your guesses"
         />
-        <p className="text-sm text-muted">{left === 1 ? "1 guess left" : `${left} guesses left`}</p>
         <p aria-live="polite" className="min-h-6 text-center text-[0.9375rem] font-medium text-fg">
           {said && <span className="sr-only">{said} </span>}
           <span>{message}</span>
@@ -148,15 +138,41 @@ export function VerseWordleGame({ puzzle, onFinish, confirmReveal = false, onMov
 
       <LetterKeyboard marks={keyboardMarks(state.guesses, word)} onLetter={type} onEnter={enter} onBackspace={backspace} disabled={!!state.outcome} />
 
-      <RevealButton
-        confirm={confirmReveal}
-        className="self-center"
-        onReveal={() => {
-          const next = revealWordle(state);
-          setState(next);
-          finish(next);
-        }}
-      />
+      {hint && (
+        <section aria-label="Hint" className="border-y border-line py-5">
+          <div className="flex max-w-[34em] flex-col gap-3 font-serif text-[1.0625rem] leading-[1.8] text-fg sm:text-lg">
+            {verses.map((verse) => (
+              <p key={verse.number} data-verse={verse.number} className={cn(verse.number !== puzzle.content.verse && "motion-reveal text-muted")}>
+                <b className="mr-1.5 text-[0.85em] font-bold">{verse.number}</b>
+                {verse.number === puzzle.content.verse ? <BlankedText text={verse.text} word={word} typed={typed} /> : verse.text}
+              </p>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <div className="flex flex-wrap items-center justify-center gap-3">
+        {!hint && !state.outcome && (
+          <Button
+            variant="secondary"
+            onClick={() => {
+              onMove?.();
+              setHint(true);
+            }}
+          >
+            <Lightbulb aria-hidden />
+            Hint
+          </Button>
+        )}
+        <RevealButton
+          confirm={confirmReveal}
+                  onReveal={() => {
+            const next = revealWordle(state);
+            setState(next);
+            finish(next);
+          }}
+        />
+      </div>
     </div>
   );
 }

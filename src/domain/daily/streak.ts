@@ -103,6 +103,8 @@ export interface PersonalBests {
   detective?: { tapsUsed: number; phraseCount: number; date: DateKey };
   /** Fewest mistakes in a solved Groups of three. */
   groups?: { mistakes: number; date: DateKey };
+  /** Fewest hints in an Escape room got out of. */
+  escape?: { hintsUsed: number; date: DateKey };
 }
 
 /** Personal bests per type, from solved puzzles only. Shown only inside history. */
@@ -126,6 +128,9 @@ export function personalBests(results: readonly DailyResult[]): PersonalBests {
     }
     if (result.type === "connections" && result.mistakes !== undefined) {
       if (!bests.groups || result.mistakes < bests.groups.mistakes) bests.groups = { mistakes: result.mistakes, date: result.date };
+    }
+    if (result.type === "escape-room" && result.hintsUsed !== undefined) {
+      if (!bests.escape || result.hintsUsed < bests.escape.hintsUsed) bests.escape = { hintsUsed: result.hintsUsed, date: result.date };
     }
   }
   return bests;

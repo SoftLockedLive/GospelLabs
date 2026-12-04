@@ -19,6 +19,11 @@ export const TRY_SYMBOLS = { g: "■", m: "✕" } as const;
 
 export const trySymbols = (tries: string) => [...tries].map((mark) => TRY_SYMBOLS[mark as keyof typeof TRY_SYMBOLS] ?? "").join("");
 
+/** Escape room: one symbol per lock, full when opened alone, half with a hint, empty when shown. */
+export const LOCK_SYMBOLS = { n: "■", h: "◧", s: "□" } as const;
+
+export const lockSymbols = (locks: string) => [...locks].map((mark) => LOCK_SYMBOLS[mark as keyof typeof LOCK_SYMBOLS] ?? "").join("");
+
 export const clueDots = (cluesUsed: number, clueCount: number) =>
   CLUE_DOT.used.repeat(Math.min(cluesUsed, clueCount)) + CLUE_DOT.unused.repeat(Math.max(clueCount - cluesUsed, 0));
 
@@ -33,6 +38,7 @@ export interface ShareInput {
   tapsUsed?: number;
   phraseCount?: number;
   tries?: string;
+  locks?: string;
   /** The puzzle page, e.g. https://gospellabs.softlockedlive.com/daily */
   url: string;
 }
@@ -55,6 +61,9 @@ export function shareText(input: ShareInput): string {
     const symbols = trySymbols(input.tries);
     if (input.outcome === "solved") lines.push(symbols);
     else lines.push(symbols ? `${symbols} (answer shown)` : "(answer shown)");
+  }
+  if (input.type === "escape-room" && input.locks) {
+    lines.push(`${lockSymbols(input.locks)}${input.outcome === "revealed" ? " (answer shown)" : ""}`);
   }
   lines.push("", input.url);
   return lines.join("\n");

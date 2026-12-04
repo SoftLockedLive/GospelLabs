@@ -13,6 +13,7 @@ import { STUDY_DATA_VERSION } from "../study/user-data";
 import { MAX_MISTAKES, type ConnectionsState } from "./connections";
 import type { DateKey } from "./date";
 import { dateKeySchema, type DailyType, type Puzzle } from "./schema";
+import type { EscapeState } from "./escape-room";
 import type { DetectiveState } from "./verse-detective";
 import { MAX_GUESSES, type WordleState } from "./verse-wordle";
 import type { WhoAmIState } from "./who-am-i";
@@ -31,8 +32,10 @@ const wordleStateSchema = z.object({ guesses: z.array(z.string().regex(/^[a-z]{5
 const detectiveStateSchema = z.object({ tapped: ids });
 const connectionsStateSchema = z.object({ found: ids, tries: z.string().regex(/^[gm]{0,8}$/), missed: z.array(z.string().min(1)).max(8) });
 
+const escapeStateSchema = z.object({ opened: ids, hints: ids });
+
 /** Where a game stood: the state its checker works on, never finished. */
-export type PuzzleProgress = WhoAmIState | WordleState | DetectiveState | ConnectionsState;
+export type PuzzleProgress = WhoAmIState | WordleState | DetectiveState | ConnectionsState | EscapeState;
 
 export const puzzleDraftSchema = z
   .object({
@@ -142,6 +145,14 @@ export function restoreProgress(puzzle: Puzzle, draft: unknown): PuzzleProgress 
         missed.every((key) => key.split("+").every((id) => tiles.has(id)));
       return ok ? { found, tries, missed } : undefined;
     }
+    case "escape-room": {
+      const result = escapeStateSchema.safeParse(state);
+      if (!result.success) return undefined;
+      const { opened, hints } = result.data;
+      const locks = puzzle.content.locks.map((lock) => lock.id);
+      const ok = opened.length + hints.length > 0 && unique(opened) && within(opened, locks) && within(hints, locks) && opened.length < locks.length;
+      return ok ? { opened, hints } : undefined;
+    }
   }
 }
 
@@ -173,6 +184,10 @@ export function draftProgressWords(draft: unknown, puzzle: { id: string; type: D
       if (!result.success || result.data.tries.length === 0) return null;
       const { found, missed } = result.data;
       return found.length > 0 ? `${plural(found.length, "group", "groups")} found` : plural(missed.length, "mistake", "mistakes");
+    }
+    case "escape-room": {
+      const result = escapeStateSchema.safeParse(state);
+      return result.success && result.data.opened.length > 0 ? `${plural(result.data.opened.length, "lock", "locks")} open` : null;
     }
   }
 }
