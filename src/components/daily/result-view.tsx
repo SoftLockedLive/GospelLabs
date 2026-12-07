@@ -8,12 +8,13 @@
  * and one short step to keep going. Today's result leads on to a Connect moment (4.8: one path, puzzle then moment,
  * which ends back Home): the one the puzzle is paired with, else today's, and can be shared as text or as a story image.
  */
-import { ArrowRight, BookmarkPlus, Check, ChevronRight, Eye, Flame, ImageDown, Share2 } from "lucide-react";
+import { ArrowRight, BookmarkPlus, Check, ChevronRight, Eye, Flame, ImageDown, LoaderCircle, Share2 } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ProvenanceLabel } from "@/components/study/shared/provenance";
 import { SourceCard } from "@/components/study/shared/source-card";
 import { Button, ButtonLink } from "@/components/ui/button";
+import { WinMark } from "@/components/ui/win-mark";
 import { findDailyCard, oneVerseReference, puzzleAnswerLabel, referenceSources, type PuzzleCardOrigin } from "@/domain/daily/card";
 import type { DateKey } from "@/domain/daily/date";
 import type { StepSummary } from "@/domain/daily/keep-going";
@@ -72,8 +73,13 @@ export function ResultView({ puzzle, detail, number, mode, today, results, hasPu
       <section aria-labelledby="result-heading" className="flex flex-col gap-4">
         {/* Revealed: no kicker, since the marks below already say "Answer shown…" (persona pass 2026-11-30). Groups of
             three say it in the heading instead. */}
-        {(mode === "practice" || (solved && puzzle.type !== "connections" && puzzle.type !== "escape-room")) && (
-          <p className="kicker text-muted">{mode === "practice" ? "Practice" : "You found it"}</p>
+        {(solved || mode === "practice") && (
+          <div className="flex items-center gap-3">
+            {solved && <WinMark />}
+            {(mode === "practice" || (puzzle.type !== "connections" && puzzle.type !== "escape-room")) && (
+              <p className={mode === "practice" ? "kicker text-muted" : "text-lg font-semibold text-green"}>{mode === "practice" ? "Practice" : "You found it"}</p>
+            )}
+          </div>
         )}
         <h2 id="result-heading" ref={heading} tabIndex={-1} className="motion-success outline-none font-serif text-[2.25rem] leading-[2.625rem] font-medium tracking-[-0.01em] text-balance text-fg">
           {puzzle.type === "verse-wordle" ? (
@@ -301,6 +307,7 @@ function ResultMarks({ puzzle, detail }: { puzzle: Puzzle; detail: ResultDetail 
       <GuessGrid
         rows={detail.guesses.length}
         label="Your guesses"
+        win={detail.outcome === "solved"}
         guesses={detail.guesses.map((guess, i) => ({ guess, marks: decodeMarks(detail.marks?.[i] ?? "aaaaa") }))}
       />
     );
@@ -325,7 +332,7 @@ function SaveCard({ puzzle, origin }: { puzzle: Puzzle; origin: PuzzleCardOrigin
   if (saved) {
     return (
       <p className="inline-flex min-h-11 flex-wrap items-center gap-x-2 text-sm text-fg">
-        <Check aria-hidden className="size-4 text-green" />
+        <Check aria-hidden className="motion-success size-4 text-green" />
         Saved as a Discovery Card.
         <Link href={notebookHref(saved.id)} className="font-semibold text-accent hover:text-accent-strong hover:underline">
           Open in Notebook
@@ -346,8 +353,8 @@ function SaveCard({ puzzle, origin }: { puzzle: Puzzle; origin: PuzzleCardOrigin
           );
         }}
       >
-        <BookmarkPlus aria-hidden />
-        Save as a Discovery Card
+        {state.kind === "saving" ? <LoaderCircle aria-hidden className="motion-safe:animate-spin" /> : <BookmarkPlus aria-hidden />}
+        {state.kind === "saving" ? "Saving…" : "Save as a Discovery Card"}
       </Button>
       {state.kind === "error" && (
         <p role="alert" className="w-full text-sm text-danger">
@@ -385,7 +392,24 @@ function shareInput({ puzzle, detail, number, date }: ShareProps): ShareInput {
 
 function ShareResult(props: ShareProps) {
   const [status, setStatus] = useState("");
+  const [copied, setCopied] = useState(false);
+  const sharing = useRef(false);
+  useEffect(() => {
+    if (!copied) return;
+    const timer = window.setTimeout(() => setCopied(false), 1600);
+    return () => window.clearTimeout(timer);
+  }, [copied]);
   async function share() {
+    // Five quick taps open one share sheet.
+    if (sharing.current) return;
+    sharing.current = true;
+    try {
+      await shareOnce();
+    } finally {
+      sharing.current = false;
+    }
+  }
+  async function shareOnce() {
     const text = shareText(shareInput(props));
     try {
       if (navigator.share) {
@@ -398,17 +422,18 @@ function ShareResult(props: ShareProps) {
     try {
       await navigator.clipboard.writeText(text);
       setStatus("Copied. Paste it anywhere.");
+      setCopied(true);
     } catch {
       setStatus("Sharing isn’t available in this browser.");
     }
   }
   return (
     <>
-      <Button variant="secondary" onClick={share}>
-        <Share2 aria-hidden />
-        Share
+      <Button variant="secondary" onClick={share} className="min-w-28">
+        {copied ? <Check aria-hidden className="motion-success text-green" /> : <Share2 aria-hidden />}
+        {copied ? "Copied" : "Share"}
       </Button>
-      <p aria-live="polite" className="text-sm text-muted">
+      <p aria-live="polite" className={copied ? "sr-only" : "text-sm text-muted"}>
         {status}
       </p>
     </>
@@ -443,7 +468,17 @@ function ShareImage(props: ShareProps) {
     setImage(made);
   }, [key]);
 
+  const sharing = useRef(false);
   async function share() {
+    if (sharing.current) return;
+    sharing.current = true;
+    try {
+      await shareOnce();
+    } finally {
+      sharing.current = false;
+    }
+  }
+  async function shareOnce() {
     setStatus("");
     let blob: Blob;
     try {

@@ -136,7 +136,7 @@ export function ConnectView({ sessions, sources }: ConnectViewProps) {
           />
           {/* The other moments, after this one rather than above it, so the moment comes first on a phone. */}
           {another && !endsToday && (
-            <nav aria-label="Moments" className="mt-10 flex justify-center gap-2 border-t border-sacred-line pt-6">
+            <nav aria-label="Moments" className="mt-10 flex flex-wrap justify-center gap-2 border-t border-sacred-line pt-6">
               <Button variant="ghost" onClick={() => step(-1)}>
                 <ChevronLeft aria-hidden />
                 Previous<span className="sr-only"> moment</span>

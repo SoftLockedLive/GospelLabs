@@ -52,10 +52,10 @@ export function ConnectCard({
       {hero ? (
         // From xl the painting fills a column as tall as the card (at least 11rem), whatever the title's length.
         <div className="relative size-24 shrink-0 empty:hidden xl:size-auto xl:min-h-44 xl:w-2/5 xl:max-w-56 xl:self-stretch">
-          <ArtImage key={art} use={art} ratio="square" decorative sizes="(min-width: 80rem) 14rem, 6rem" className="size-24 rounded-lg xl:absolute xl:inset-0 xl:aspect-auto xl:size-full" />
+          <ArtImage key={art} use={art} ratio="square" decorative sizes="(min-width: 80rem) 14rem, 6rem" className="size-[min(6rem,26vw)] rounded-lg xl:absolute xl:inset-0 xl:aspect-auto xl:size-full" />
         </div>
       ) : (
-        <ArtImage key={art} use={art} ratio="square" decorative sizes="6rem" className="size-24 shrink-0 rounded-lg" />
+        <ArtImage key={art} use={art} ratio="square" decorative sizes="6rem" className="size-[min(6rem,26vw)] shrink-0 rounded-lg" />
       )}
       <div className="flex min-w-0 flex-1 flex-col">
         <Heading className={cn("text-[1.0625rem] font-bold", hero && "xl:pt-1 xl:text-lg")}>

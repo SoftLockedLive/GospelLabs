@@ -15,6 +15,7 @@ import { CONNECTIONS_SHAPE, type ConnectionsPuzzle } from "@/domain/daily/schema
 import type { PuzzleOutcome } from "@/domain/daily/who-am-i";
 import { MistakeMarks } from "./marks";
 import { RevealButton } from "./reveal-button";
+import { shake } from "@/lib/shake";
 import { useReportProgress } from "./use-progress";
 
 interface ConnectionsGameProps {
@@ -36,6 +37,7 @@ export function ConnectionsGame({ puzzle, onFinish, confirmReveal = false, onMov
   const [picked, setPicked] = useState<string[]>([]);
   const [message, setMessage] = useState("");
   const finished = useRef(false);
+  const board = useRef<HTMLUListElement>(null);
   const sources = new Map(puzzle.sources.map((source) => [source.id, source]));
   const tiles = tilesLeft(puzzle, state);
   const made = mistakes(state);
@@ -74,6 +76,8 @@ export function ConnectionsGame({ puzzle, onFinish, confirmReveal = false, onMov
     } else if (result.state.outcome) {
       setMessage("Not a group. That was the last mistake, so here are the groups.");
     } else {
+      // "No": the three picked tiles shake their heads.
+      board.current?.querySelectorAll('[aria-pressed="true"]').forEach((tile) => shake(tile));
       const left = MAX_MISTAKES - mistakes(result.state);
       setMessage(`${result.near ? "Not a group, but two of them go together." : "Not a group."} ${left === 1 ? "One mistake left." : `${left} mistakes left.`}`);
     }
@@ -90,7 +94,7 @@ export function ConnectionsGame({ puzzle, onFinish, confirmReveal = false, onMov
             </h2>
             <MistakeMarks used={made} total={MAX_MISTAKES} label={made === 0 ? `No mistakes yet, ${MAX_MISTAKES} allowed` : `${made} ${made === 1 ? "mistake" : "mistakes"} made, ${MAX_MISTAKES} allowed`} />
           </div>
-          <ul aria-label="Tiles" className="grid grid-cols-3 gap-2">
+          <ul ref={board} aria-label="Tiles" className="grid grid-cols-3 gap-2">
             {tiles.map((tile) => {
               const on = picked.includes(tile.id);
               return (

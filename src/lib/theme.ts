@@ -99,7 +99,15 @@ export const themeInitScript = `(function(){
   function apply(pref){
     if (pref !== "system" && themes.indexOf(pref) < 0) pref = fallback;
     var theme = pref === "system" ? (mq.matches ? systemThemes.dark : systemThemes.light) : pref;
-    document.documentElement.dataset.theme = theme;
+    var root = document.documentElement;
+    if (root.dataset.theme === theme) return;
+    // Switching themes: colours change at once, with no button or card fading on its own.
+    var still = document.createElement("style");
+    still.textContent = "*,*::before,*::after{transition:none!important}";
+    document.head.appendChild(still);
+    root.dataset.theme = theme;
+    window.getComputedStyle(root).color;
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ still.remove(); }); });
   }
   function applyMotion(pref){
     var m = pref === "full" || pref === "subtle" || pref === "off" ? pref : (rm.matches ? "off" : "subtle");

@@ -27,7 +27,7 @@ export function SourceLink({ source, className, children }: { source: Pick<Sourc
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        "inline-flex min-h-11 w-fit items-center gap-1.5 rounded-md text-sm text-accent hover:text-accent-strong hover:underline sm:min-h-0 sm:py-1",
+        "inline-flex min-h-11 w-fit max-w-full items-center gap-1.5 rounded-md text-sm [overflow-wrap:anywhere] text-accent hover:text-accent-strong hover:underline sm:min-h-0 sm:py-1",
         className,
       )}
     >

@@ -19,7 +19,7 @@ interface DashboardHeroProps {
 export function DashboardHero({ now, name, children }: DashboardHeroProps) {
   return (
     <section aria-labelledby="dashboard-title" className="flex min-w-0 flex-col">
-      <Wordmark className="mb-4 flex sm:mb-5 lg:hidden" />
+      <Wordmark className="mb-4 flex pr-14 sm:mb-5 lg:hidden" />
       {/* The hour is only known in the browser; the line keeps its height until then. */}
       <p className="kicker min-h-5 text-muted">
         {now && (

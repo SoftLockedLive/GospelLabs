@@ -78,7 +78,7 @@ async function signIn(page: Page, create: boolean) {
   await page.goto("/settings/account");
   if (create) await page.getByRole("button", { name: "Create an account" }).click();
   await page.getByLabel("Email").fill(EMAIL);
-  await page.getByLabel("Password").fill(PASSWORD);
+  await page.getByLabel("Password", { exact: true }).fill(PASSWORD);
   await page.getByRole("button", { name: create ? "Create account" : "Sign in", exact: true }).click();
   await expect(page.getByText(`Signed in as ${EMAIL}`)).toBeVisible();
   await expect(status(page)).toHaveText("Synced just now.");
@@ -150,7 +150,14 @@ test("sign up, sync to a second device, and sign out keeping the data", async ({
   // Deleting the server copy leaves the laptop's data in place too.
   await laptop.goto("/settings/account");
   await laptop.getByRole("button", { name: "Delete my Gospel Labs data from the server" }).click();
-  await laptop.getByRole("dialog").getByRole("button", { name: "Delete from server" }).click();
+  // Hold to confirm: a plain click does nothing.
+  const hold = laptop.getByRole("dialog").getByRole("button", { name: "Hold to delete from server" });
+  await hold.click();
+  await expect(laptop.getByRole("dialog")).toBeVisible();
+  await hold.hover();
+  await laptop.mouse.down();
+  await laptop.waitForTimeout(1200);
+  await laptop.mouse.up();
   await expect(laptop.getByRole("button", { name: "Sign in", exact: true })).toBeVisible();
   expect((await readStore(laptop, "journal")).length).toBe(3);
 

@@ -61,9 +61,10 @@ export function TodayPuzzle({ content, packs }: { content: DailyHomeContent; pac
         className={cn("tile group w-full max-w-xl lg:max-w-none xl:flex-1", season && "[--tile-edge:color-mix(in_srgb,var(--season)_60%,var(--surface))]")}
       >
         <span className={cn("tile-face flex-col items-stretch justify-between p-5 sm:p-6", season && "border-season/60")}>
-          <span className="flex items-start gap-4">
+          {/* With very big text the mark goes above the words instead of squeezing them. */}
+          <span className="flex flex-wrap items-start gap-4">
             <PuzzleTypeMark type={puzzle.type} className="mt-1" />
-            <span className="min-w-0 flex-1">
+            <span className="min-w-0 flex-1 basis-[min(10rem,100%)]">
               <span className="flex items-center gap-2">
                 <span className="kicker text-muted">Today’s puzzle{number && ` · #${number}`}</span>
                 {season && <SeasonStar />}

@@ -361,6 +361,8 @@
     background-color: var(--canvas);
     color: var(--fg);
     font-family: var(--font-sans);
+    /* With the biggest text size, a long word (ChurchofJesusChrist.org) breaks instead of running off the screen. */
+    overflow-wrap: break-word;
   }
 
   ::selection {
@@ -569,7 +571,7 @@
 @custom-variant motion-off (&:where([data-motion="off"] *));
 
 :root[data-motion="full"] {
-  --motion-reveal: gl-reveal 460ms var(--ease-gentle) both;
+  --motion-reveal: gl-reveal 300ms var(--ease-gentle) both;
   --motion-success: gl-success 520ms var(--ease-gentle) both;
   --motion-glow: gl-glow 1400ms ease-in-out 2;
   --motion-draw: gl-draw 900ms var(--ease-gentle) both;
@@ -579,7 +581,7 @@
   --motion-glow-size: 6px;
   --motion-pulse-scale: 1.12;
   --motion-stagger: 60ms;
-  --motion-press: 0.975;
+  --motion-press: 0.97;
 }
 
 :root[data-motion="subtle"] {
@@ -593,13 +595,14 @@
   --motion-glow-size: 4px;
   --motion-pulse-scale: 1.05;
   --motion-stagger: 30ms;
-  --motion-press: 0.99;
+  --motion-press: 0.97;
 }
 
+/* Things arrive from slightly smaller (0.97), never from nothing. */
 @keyframes gl-reveal {
   from {
     opacity: 0;
-    transform: translateY(var(--motion-rise, 0));
+    transform: translateY(var(--motion-rise, 0)) scale(0.97);
   }
   to {
     opacity: 1;
@@ -684,7 +687,7 @@
   &:where([data-motion="full"] *, [data-motion="subtle"] *) {
     transition-property: transform, color, background-color, border-color, box-shadow;
     transition-duration: 150ms;
-    transition-timing-function: var(--ease-gentle);
+    transition-timing-function: var(--ease-snap);
   }
   &:where([data-motion="full"] *, [data-motion="subtle"] *):active:not(:disabled) {
     transform: scale(var(--motion-press, 1));
@@ -823,6 +826,107 @@
 @utility motion-flip {
   animation: var(--motion-flip, none);
   animation-delay: calc(var(--motion-index, 0) * var(--motion-flip-stagger, 0ms));
+}
+
+/*
+ * The win (peak-end): solving a puzzle or finishing a study ends on a moment, not a page change.
+ *   motion-hop   The winning row of the missing word hops, tile by tile, after its marks turn over.
+ *   win-mark     A check in a filled circle that pops in, with a ring of short rays that fly out once
+ *                (win-mark.tsx). Scale and opacity only; with motion off, it is simply there.
+ * Both run under full and subtle (it is the one moment the app celebrates); subtle is quicker and smaller.
+ */
+:root[data-motion="full"] {
+  --motion-hop: gl-hop 420ms var(--ease-snap) both;
+  --motion-hop-delay: 520ms;
+  --motion-hop-stagger: 70ms;
+  --motion-hop-height: -10px;
+  --motion-win: gl-win 480ms cubic-bezier(0.34, 1.4, 0.64, 1) both;
+  --motion-ray: gl-ray 560ms var(--ease-snap) 120ms both;
+}
+:root[data-motion="subtle"] {
+  --motion-hop: gl-hop 300ms var(--ease-snap) both;
+  --motion-hop-delay: 260ms;
+  --motion-hop-stagger: 45ms;
+  --motion-hop-height: -6px;
+  --motion-win: gl-win 300ms cubic-bezier(0.34, 1.3, 0.64, 1) both;
+  --motion-ray: gl-ray 420ms var(--ease-snap) 80ms both;
+}
+
+@keyframes gl-hop {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  45% {
+    translate: 0 var(--motion-hop-height, 0);
+  }
+}
+
+@keyframes gl-win {
+  from {
+    scale: 0.5;
+    opacity: 0;
+  }
+  to {
+    scale: 1;
+    opacity: 1;
+  }
+}
+
+/* Each ray is a short bar turned to its angle (--ray-angle); it slides out from the circle and fades. */
+@keyframes gl-ray {
+  0% {
+    transform: rotate(var(--ray-angle)) translateY(-14px) scaleY(0.2);
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(var(--ray-angle)) translateY(-30px) scaleY(1);
+    opacity: 0;
+  }
+}
+
+@utility motion-hop {
+  animation: var(--motion-hop, none);
+  animation-delay: calc(var(--motion-hop-delay, 0ms) + var(--motion-index, 0) * var(--motion-hop-stagger, 0ms));
+}
+
+@layer components {
+  .win-mark {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+  }
+  .win-mark-dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    background-color: var(--green);
+    color: var(--canvas);
+    animation: var(--motion-win, none);
+  }
+  .win-mark-ray {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 3px;
+    height: 9px;
+    margin: -4.5px 0 0 -1.5px;
+    border-radius: 9999px;
+    background-color: var(--sacred-accent);
+    opacity: 0;
+    transform-origin: 50% 50%;
+    animation: var(--motion-ray, none);
+    pointer-events: none;
+  }
 }
 
 /* "Off" means off: stop everything, including Tailwind's animate-* and transitions. */

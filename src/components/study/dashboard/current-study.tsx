@@ -63,7 +63,7 @@ interface StudyRowProps {
 function StudyRow({ href, kicker, title, art, action, children }: StudyRowProps) {
   return (
     <Link href={href} className="motion-reveal group flex items-center gap-4 border-y border-line py-3 hover:bg-surface-raised sm:px-2">
-      {art && <ArtImage use={art} ratio="square" decorative sizes="5rem" className="size-20 shrink-0 rounded-lg" />}
+      {art && <ArtImage use={art} ratio="square" decorative sizes="5rem" className="size-[min(5rem,22vw)] shrink-0 rounded-lg" />}
       <span className="min-w-0 flex-1">
         <span className="kicker block text-muted">{kicker}</span>
         <h2 className="mt-0.5 font-serif text-xl leading-snug font-medium text-balance text-fg">{title}</h2>

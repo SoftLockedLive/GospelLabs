@@ -21,9 +21,12 @@ const variants: Record<Variant, string> = {
     "border border-danger/40 text-danger hover:bg-danger-soft disabled:hover:bg-transparent",
 };
 
-/** md grows to 44px on touch screens; lg is always at least 48px. */
+/**
+ * md grows to 44px on touch screens; lg is always at least 48px. sm stays 32px to look at, but on touch screens an
+ * invisible strip makes it 44px tall to hit.
+ */
 const sizes: Record<Size, string> = {
-  sm: "h-8 px-3 text-sm",
+  sm: "relative h-8 px-3 text-sm pointer-coarse:before:absolute pointer-coarse:before:inset-x-0 pointer-coarse:before:top-1/2 pointer-coarse:before:h-11 pointer-coarse:before:-translate-y-1/2 pointer-coarse:before:content-['']",
   md: "h-10 px-4 text-base pointer-coarse:h-11",
   lg: "h-12 px-5 text-base",
 };

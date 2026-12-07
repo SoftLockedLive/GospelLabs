@@ -13,6 +13,7 @@ import { hintsTaken, lockSequence, revealEscape, startEscape, takeHint, tryLock,
 import type { EscapeRoomPuzzle } from "@/domain/daily/schema";
 import type { PuzzleOutcome } from "@/domain/daily/who-am-i";
 import { cn } from "@/lib/cn";
+import { shake } from "@/lib/shake";
 import { PropArt, SceneArt } from "./escape-scene";
 import { RevealButton } from "./reveal-button";
 import { useReportProgress } from "./use-progress";
@@ -179,6 +180,8 @@ interface LockPanelProps {
 function LockPanel({ lock, length, hints, onTry, onHint }: LockPanelProps) {
   const [values, setValues] = useState<string[]>(() => (lock.kind === "code" ? Array.from({ length }, () => "0") : []));
   const [message, setMessage] = useState("");
+  const answer = useRef<HTMLDivElement>(null);
+  const left = length - values.length;
   const change = (next: string[]) => {
     setMessage("");
     setValues(next);
@@ -188,10 +191,13 @@ function LockPanel({ lock, length, hints, onTry, onHint }: LockPanelProps) {
       className="flex flex-col gap-4 border-t border-line pt-4"
       onSubmit={(event) => {
         event.preventDefault();
-        if (!onTry(values)) setMessage("It doesn’t open.");
+        if (onTry(values)) return;
+        setMessage("It doesn’t open.");
+        shake(answer.current);
       }}
     >
       <p className="text-base font-semibold text-fg">{lock.prompt}</p>
+      <div ref={answer} className="flex flex-col gap-2 self-start w-full">
       {lock.kind === "code" && (
         <div role="group" aria-label="Code" className="flex gap-2">
           {values.map((value, i) => {
@@ -242,9 +248,11 @@ function LockPanel({ lock, length, hints, onTry, onHint }: LockPanelProps) {
           })}
         </ul>
       )}
+      </div>
       <div className="flex flex-wrap items-center gap-3">
-        <Button type="submit" disabled={values.length < length}>
-          Try it
+        {/* Not ready yet: the button says what's missing instead of just going grey. */}
+        <Button type="submit" disabled={left > 0}>
+          {left <= 0 ? "Try it" : lock.kind === "order" ? `Pick ${left} more` : `${left} more ${left === 1 ? "letter" : "letters"}`}
         </Button>
         {hints < lock.hints.length && (
           <Button variant="secondary" onClick={onHint}>

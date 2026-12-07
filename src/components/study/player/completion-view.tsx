@@ -13,6 +13,7 @@
 import { BookMarked, Check, ChevronDown, CircleCheck, ListChecks, Network } from "lucide-react";
 import { useEffect, useId, useState, type ReactNode } from "react";
 import { ArtImage } from "@/components/ui/art-image";
+import { WinMark } from "@/components/ui/win-mark";
 import { ButtonLink, Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/input";
 import type { StudyInvestigation } from "@/domain/study/content-schema";
@@ -112,8 +113,8 @@ export function CompletionView({ investigation, progress, card, saved, saveError
     <div className="mx-auto flex max-w-3xl flex-col gap-6">
       <header className="motion-reveal">
         <ArtImage use={investigation.id} sizes="(min-width: 48rem) 48rem, 100vw" className="mb-5 w-full rounded-xl" decorative />
-        <p className="flex items-center gap-2 text-base font-semibold text-green">
-          <CircleCheck aria-hidden className="motion-success size-5" />
+        <p className="flex items-center gap-3 text-lg font-semibold text-green">
+          <WinMark />
           You finished the study!
         </p>
         {saved && (

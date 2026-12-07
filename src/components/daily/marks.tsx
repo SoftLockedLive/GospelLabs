@@ -72,14 +72,14 @@ export const markClasses: Record<LetterMark, string> = {
   absent: "border border-line bg-surface-sunken text-subtle",
 };
 
-export function LetterTile({ letter, mark, size = "md", index = 0 }: { letter?: string; mark?: LetterMark; size?: "sm" | "md"; index?: number }) {
+export function LetterTile({ letter, mark, size = "md", index = 0, hop = false }: { letter?: string; mark?: LetterMark; size?: "sm" | "md"; index?: number; hop?: boolean }) {
   const Icon = mark ? MARK_ICONS[mark] : null;
-  return (
+  const tile = (
     <span
       className={cn(
         "relative inline-flex items-center justify-center rounded-lg font-semibold uppercase",
-        // 36px on phones, so the grid and the keyboard fit on one screen.
-        size === "sm" ? "size-7 text-xs" : "size-9 text-base sm:size-13 sm:text-xl",
+        // 36px on phones, so the grid and the keyboard fit on one screen; never wider than the screen with big text.
+        size === "sm" ? "size-[min(1.75rem,9vw)] text-xs" : "size-[min(2.25rem,12vw)] text-base sm:size-[min(3.25rem,12vw)] sm:text-xl",
         // A guess's marks flip over one by one; a typed letter pops into its tile in the puzzle's tint.
         mark ? cn(markClasses[mark], "motion-flip") : letter ? "motion-pop border-2 border-puzzle bg-surface text-fg" : "border-2 border-line-strong/70 bg-surface",
       )}
@@ -90,6 +90,14 @@ export function LetterTile({ letter, mark, size = "md", index = 0 }: { letter?: 
       {letter && <span className="sr-only">{mark ? `${letter.toUpperCase()}, ${MARK_WORDS[mark]}` : letter.toUpperCase()}</span>}
     </span>
   );
+  // The winning row hops, tile by tile, once its marks have turned over.
+  return hop ? (
+    <span className="motion-hop inline-flex" style={{ "--motion-index": index } as React.CSSProperties}>
+      {tile}
+    </span>
+  ) : (
+    tile
+  );
 }
 
 export interface GuessRow {
@@ -98,17 +106,17 @@ export interface GuessRow {
 }
 
 /** The guesses as rows of tiles. `current` is the row being typed; empty rows fill up to `rows`. */
-export function GuessGrid({ guesses, current, rows, size = "md", label }: { guesses: readonly GuessRow[]; current?: string; rows: number; size?: "sm" | "md"; label: string }) {
+export function GuessGrid({ guesses, current, rows, size = "md", label, win = false }: { guesses: readonly GuessRow[]; current?: string; rows: number; size?: "sm" | "md"; label: string; /** The last guess found the word: its row hops. */ win?: boolean }) {
   const lines: { letters: string; marks?: readonly LetterMark[]; key: string }[] = guesses.map((row, i) => ({ letters: row.guess, marks: row.marks, key: `g${i}` }));
   if (current !== undefined && lines.length < rows) lines.push({ letters: current, key: "current" });
   while (lines.length < rows) lines.push({ letters: "", key: `e${lines.length}` });
   return (
     <ol aria-label={label} className={cn("flex flex-col", size === "sm" ? "gap-1" : "gap-1.5")}>
       {lines.map((line, rowIndex) => (
-        <li key={line.key} className={cn("flex", size === "sm" ? "gap-1" : "gap-1.5")}>
+        <li key={line.key} data-current={line.key === "current" || undefined} className={cn("flex", size === "sm" ? "gap-1" : "gap-1.5")}>
           <span className="sr-only">{line.marks ? `Guess ${rowIndex + 1}: ` : line.key === "current" && line.letters ? "Typing: " : ""}</span>
           {Array.from({ length: 5 }, (_, i) => (
-            <LetterTile key={i} letter={line.letters[i]} mark={line.marks?.[i]} size={size} index={i} />
+            <LetterTile key={i} letter={line.letters[i]} mark={line.marks?.[i]} size={size} index={i} hop={win && rowIndex === guesses.length - 1} />
           ))}
         </li>
       ))}

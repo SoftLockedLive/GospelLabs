@@ -69,7 +69,7 @@ export function StudyDashboard({ content }: { content: DashboardContent }) {
       <DashboardHero now={now} name={displayName?.trim() || undefined}>
         {/* Phones and tablets: one column (puzzle, welcome, Connect). From xl, today's puzzle and today's Connect
             moment sit side by side as the two cards of today, the same height; the welcome row spans below them. */}
-        <div className="grid gap-10 sm:gap-14 xl:grid-cols-2 xl:gap-x-6 xl:gap-y-8">
+        <div className="grid grid-cols-1 gap-10 sm:gap-14 xl:grid-cols-2 xl:gap-x-6 xl:gap-y-8">
           <div className="flex min-w-0 flex-col xl:col-start-1 xl:row-start-1">
             {content.daily && <TodayPuzzle content={content.daily} packs={content.packs ?? []} />}
             {/* December 1 to January 6 only. */}

@@ -25,6 +25,7 @@ import {
 import type { PuzzleOutcome } from "@/domain/daily/who-am-i";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
+import { shake } from "@/lib/shake";
 import { GuessGrid } from "./marks";
 import { RevealButton } from "./reveal-button";
 import { useReportProgress } from "./use-progress";
@@ -59,6 +60,7 @@ export function VerseWordleGame({ puzzle, onFinish, confirmReveal = false, onMov
   // The marks of the last guess in words, for screen readers only: the tiles and keys show them on screen.
   const [said, setSaid] = useState("");
   const finished = useRef(false);
+  const grid = useRef<HTMLDivElement>(null);
   const word = puzzle.answer.word;
   const source = puzzle.sources.find((item) => item.id === puzzle.content.sourceId);
   const open = new Set(openVerses(puzzle, state));
@@ -78,6 +80,8 @@ export function VerseWordleGame({ puzzle, onFinish, confirmReveal = false, onMov
     if (!result.ok) {
       setSaid("");
       setMessage(REASONS[result.reason]);
+      // "No": the row being typed shakes its head.
+      shake(grid.current?.querySelector("[data-current]") ?? grid.current);
       return;
     }
     onMove?.();
@@ -123,7 +127,7 @@ export function VerseWordleGame({ puzzle, onFinish, confirmReveal = false, onMov
 
   return (
     <div className="flex flex-col gap-5">
-      <div className="flex flex-col items-center gap-3">
+      <div ref={grid} className="flex flex-col items-center gap-3">
         <GuessGrid
           guesses={state.guesses.map((guess) => ({ guess, marks: markGuess(guess, word) }))}
           current={typed}
