@@ -32,7 +32,7 @@ export function RecentDiscoveries({ cards, now }: { cards: readonly DiscoveryCar
                     {card.title}
                   </Link>
                 </h3>
-                {now && <p className="kicker shrink-0 text-muted">{relativeDay(card.createdAt, now)}</p>}
+                {now && <p className="kicker shrink-0 text-muted">Saved {relativeDay(card.createdAt, now)}</p>}
               </div>
               <div className="ruled px-4 [--rule-gap:1.625rem]">
                 {card.question && <p className="line-clamp-2 text-[0.9375rem] text-fg">{card.question}</p>}

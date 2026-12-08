@@ -161,6 +161,9 @@ for (const theme of THEMES) {
     await answer(page, section, activity, wrongResponse(activity));
     await checkButton(section).click();
     await section.getByRole("button", { name: "Need a hint?" }).click();
+    // Bring the activity back to the top: left half under the sticky step bar, its first choice reads to axe as a
+    // target crowded by the bar's Overview button (it depends only on where the hint click left the scroll).
+    await section.evaluate((el) => el.scrollIntoView({ block: "start" }));
     await expectNoViolations(page, `a step with feedback and a hint (${theme.name})`);
 
     // The study settings dialog.

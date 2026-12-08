@@ -59,7 +59,7 @@ test("the sidebar runs the full height of a long page, and its privacy line stay
   await expect(sidebar.getByRole("link", { name: "Home" })).toBeInViewport();
 });
 
-test("Home from 1280 px: today's puzzle and today's Connect moment side by side, the same height", async ({ page }) => {
+test("Home from 1280 px: today's puzzle and today's Connect moment side by side, tops aligned", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.clock.setFixedTime(new Date("2026-11-30T12:00:00Z"));
   await page.goto("/");
@@ -69,7 +69,8 @@ test("Home from 1280 px: today's puzzle and today's Connect moment side by side,
   await expect(connect.getByText(/^Today · /)).toBeVisible();
   const a = (await puzzle.boundingBox())!;
   const b = (await connect.boundingBox())!;
-  expect(Math.abs(a.y - b.y)).toBeLessThanOrEqual(1);
+  // The puzzle is a clipping taped in a little crooked and Connect a taped print beside it (2026-12-07, the study
+  // notebook), so they are no longer two equal cards: their tops line up within the clipping's tilt.
+  expect(Math.abs(a.y - b.y)).toBeLessThanOrEqual(6);
   expect(b.x).toBeGreaterThan(a.x + a.width);
-  expect(Math.abs(a.height - b.height)).toBeLessThanOrEqual(4);
 });

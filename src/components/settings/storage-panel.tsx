@@ -93,7 +93,7 @@ export function StoragePanel() {
             <p className="text-muted">
               When a device runs low on space, browsers may clear site data.
             </p>
-            <Button variant="secondary" size="md" onClick={requestPersistence}>
+            <Button variant="secondary" size="md" onClick={requestPersistence} className="h-auto min-h-11 max-w-full py-2 text-left whitespace-normal">
               <ShieldCheck aria-hidden />
               Ask the browser to keep my data
             </Button>

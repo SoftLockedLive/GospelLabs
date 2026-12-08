@@ -49,14 +49,15 @@ test("every older page still opens at its own address", async ({ page }) => {
 test("Home greets you by the name set in Settings › Profile", async ({ page }) => {
   await page.goto("/");
   const greeting = page.getByRole("region", { name: /^Search the scriptures/ }).locator(".kicker").first();
-  await expect(greeting).toContainText(/^Good (morning|afternoon|evening)·/);
+  // The greeting is written on the page's top line, with the date at its far end (2026-12-07).
+  await expect(greeting).toContainText(/^Good (morning|afternoon|evening)[A-Z]/);
 
   await page.goto("/settings");
   await page.getByRole("link", { name: /^Profile/ }).click();
   await expect(page).toHaveURL("/settings/profile");
   await page.getByRole("textbox", { name: /Your name/ }).fill("Sam");
   await page.goto("/");
-  await expect(greeting).toContainText(/^Good (morning|afternoon|evening), Sam·/);
+  await expect(greeting).toContainText(/^Good (morning|afternoon|evening), Sam[A-Z]/);
 
   // Clearing it goes back to the plain greeting.
   await page.goto("/settings/profile");

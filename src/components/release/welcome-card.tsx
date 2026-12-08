@@ -40,7 +40,7 @@ export function WelcomeCard({ className }: { className?: string }) {
   };
 
   return (
-    <section aria-labelledby="welcome-heading" className={cn("motion-reveal sticky-note flex max-w-sm items-center gap-1 py-1.5 pr-1 pl-4", className)}>
+    <section aria-labelledby="welcome-heading" className={cn("motion-reveal sticky-note flex max-w-sm items-center gap-1 py-0.5 pr-1 pl-4 [rotate:0.5deg]", className)}>
       <h2 id="welcome-heading" className="min-w-0 flex-1 font-hand text-base font-semibold">
         Welcome to Gospel Labs
       </h2>
