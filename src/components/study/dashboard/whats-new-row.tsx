@@ -17,15 +17,15 @@ export function WhatsNewRow() {
   const latest = CHANGELOG.releases.find(isAnnounced);
   if (!latest) return null;
   return (
-    <section aria-labelledby="home-whats-new-heading" className="border-t border-line pt-8">
-      <h2 id="home-whats-new-heading" className="text-heading text-fg">
+    <section aria-labelledby="home-whats-new-heading">
+      <h2 id="home-whats-new-heading" className="border-b-[1.5px] border-line pb-1 font-hand text-2xl font-semibold text-fg">
         What&rsquo;s new
       </h2>
       <button
         type="button"
         aria-haspopup="dialog"
         onClick={() => setOpen(true)}
-        className="group mt-2 flex min-h-16 w-full max-w-xl items-center gap-4 rounded-lg py-3 text-left hover:bg-surface-raised sm:px-2 lg:max-w-none"
+        className="group flex min-h-16 w-full max-w-xl items-center gap-4 border-b border-line py-3 text-left hover:bg-surface-raised lg:max-w-none"
       >
         <span className="min-w-0 flex-1">
           <span className="block font-semibold text-fg">

@@ -18,7 +18,6 @@ import { puzzleDays } from "@/domain/daily/streak";
 import { usePreferences } from "@/lib/preferences";
 import { dailyHistoryHref, dailyHref } from "@/lib/routes";
 import { useDailyResults, usePuzzleDraft } from "@/persistence/study-hooks";
-import { PuzzleTypeMark } from "./puzzle-type";
 import { StreakLine } from "./streak";
 import { useToday } from "./use-today";
 
@@ -79,12 +78,11 @@ export function DailyHomeCard({ content }: { content: DailyHomeContent }) {
 
   return (
     // Compact, so on a phone the rest of the top of Home still fits on the first screen.
-    <Link href={dailyHref()} data-puzzle-type={puzzle.type} className="tile group w-full max-w-xl lg:max-w-none">
-      <span className="tile-face gap-3 px-4 py-3 sm:gap-4 sm:p-4">
-      <PuzzleTypeMark type={puzzle.type} size="sm" />
+    <Link href={dailyHref()} data-puzzle-type={puzzle.type} className="clipping graph group flex w-full max-w-xl lg:max-w-none">
+      <span className="flex flex-1 items-center gap-3 px-4 py-3 sm:gap-4 sm:p-4">
       <span className="min-w-0 flex-1">
         <span className="kicker block text-muted">Today’s puzzle{number && ` · #${number}`}</span>
-        <span className="block font-semibold text-fg">{DAILY_TYPE_LABELS[puzzle.type]}</span>
+        <span className="block font-serif text-lg font-bold text-fg"><span className="marker [--marker:var(--puzzle)] [--marker-strength:30%]">{DAILY_TYPE_LABELS[puzzle.type]}</span></span>
         <span className="flex flex-wrap items-center gap-x-3 text-sm text-muted">
           <span>
             {puzzle.title} · About {DAILY_TYPE_MINUTES[puzzle.type]} min

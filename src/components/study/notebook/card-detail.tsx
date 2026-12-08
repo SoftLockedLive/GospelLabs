@@ -99,7 +99,7 @@ function LoadedCard({ card, onDeleted, onUnsavedNotesChange, gone }: LoadedCardP
               id="discovery-card-title"
               ref={headingRef}
               tabIndex={-1}
-              className="text-2xl font-semibold tracking-tight text-fg focus:outline-none sm:text-3xl"
+              className="font-serif text-[2rem] leading-tight font-semibold text-fg focus:outline-none sm:text-[2.5rem]"
             >
               {card.title}
             </h1>
@@ -138,11 +138,12 @@ function LoadedCard({ card, onDeleted, onUnsavedNotesChange, gone }: LoadedCardP
       </div>
 
       {card.question && (
-        <section aria-labelledby="card-question" className="rounded-xl border border-accent/25 bg-accent-soft px-5 py-4">
-          <h2 id="card-question" className="kicker text-muted">
+        // The front of the index card: the question written on its ruled lines, under the red rule.
+        <section aria-labelledby="card-question" className="index-card -rotate-[0.3deg]">
+          <h2 id="card-question" className="kicker index-card-head px-5 pt-3 pb-1.5 text-muted">
             The question
           </h2>
-          <p className="mt-1.5 font-serif text-lg leading-relaxed text-fg">{card.question}</p>
+          <p className="ruled px-5 pb-2 font-serif text-lg text-fg [--rule-gap:2rem]">{card.question}</p>
         </section>
       )}
 
@@ -199,7 +200,7 @@ function LoadedCard({ card, onDeleted, onUnsavedNotesChange, gone }: LoadedCardP
                   const concept = highlight.conceptId ? card.concepts.find((c) => c.ref.endsWith(`:${highlight.conceptId}`)) : undefined;
                   return (
                     <li key={`${highlight.sourceId}-${highlight.verse}-${index}`} className="rounded-xl border border-line bg-surface p-4">
-                      <blockquote className="border-l-2 border-amber/60 pl-3 font-serif leading-relaxed text-fg">
+                      <blockquote className="marker font-serif leading-relaxed text-fg">
                         {highlight.text}
                       </blockquote>
                       <p className="mt-2 text-xs text-subtle">

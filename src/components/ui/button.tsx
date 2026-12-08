@@ -16,7 +16,7 @@ const variants: Record<Variant, string> = {
   soft: "border border-line-strong bg-surface text-fg hover:border-fg/60 hover:bg-surface-raised disabled:hover:border-line-strong disabled:hover:bg-surface",
   ghost: "text-muted hover:bg-surface-raised hover:text-fg disabled:hover:bg-transparent disabled:hover:text-muted",
   /** A quiet action in the accent color, like a link: "Need a hint?", "Edit", "Write in your journal". */
-  link: "text-accent hover:bg-accent-soft hover:text-accent-strong disabled:hover:bg-transparent",
+  link: "text-accent underline decoration-accent/35 decoration-[1.5px] underline-offset-4 hover:text-accent-strong hover:decoration-accent disabled:hover:bg-transparent",
   danger:
     "border border-danger/40 text-danger hover:bg-danger-soft disabled:hover:bg-transparent",
 };

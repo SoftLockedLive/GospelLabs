@@ -42,7 +42,8 @@ export default function StudyPage() {
         <h2 id="study-modes" className="sr-only">
           Ways to study
         </h2>
-        <ul className="grid gap-3 sm:grid-cols-2">
+        {/* A contents page (2026-12-07): the four ways down the ruled lines, each one's tools written in under it. */}
+        <ul className="border-t-[1.5px] border-line sm:grid sm:grid-cols-2 sm:gap-x-10">
           {MODES.map((mode) => (
             <li key={mode.href}>
               <ModeCard {...mode} />
@@ -60,22 +61,21 @@ export default function StudyPage() {
  */
 function ModeCard({ href, title, detail, tools }: StudyLink) {
   return (
-    <div className="group relative flex h-full min-h-20 flex-col gap-1 rounded-xl border border-line bg-surface p-4 transition-colors hover:border-line-strong hover:bg-surface-raised sm:p-5">
-      {/* The focus ring goes round the whole card, which is what the link opens. */}
+    <div className="group relative flex h-full flex-col border-b border-line py-4">
+      {/* The whole row opens it; the focus ring goes round the row. */}
       <Link
         href={href}
-        className="flex items-center justify-between gap-2 font-serif text-xl font-medium text-fg outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:after:outline-2 focus-visible:after:outline-solid focus-visible:after:outline-offset-2 focus-visible:after:outline-accent"
+        className="flex items-center justify-between gap-2 font-serif text-[1.5rem] leading-tight font-semibold text-fg outline-none after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:outline-solid focus-visible:after:outline-offset-2 focus-visible:after:outline-accent group-hover:underline group-hover:decoration-margin group-hover:decoration-2 group-hover:underline-offset-6"
       >
         {title}
         <ChevronRight aria-hidden className="size-5 shrink-0 text-muted transition-transform group-hover:translate-x-0.5" />
       </Link>
-      <span className="text-sm text-muted">{detail}</span>
+      <span className="mt-1 text-[0.9375rem] text-muted">{detail}</span>
       {tools && (
-        <ul aria-label={`More in ${title}`} className="relative mt-2 flex flex-wrap gap-x-4 gap-y-1">
-          {tools.map(({ href: toolHref, label, icon: Icon }) => (
+        <ul aria-label={`More in ${title}`} className="relative mt-1 flex flex-wrap gap-x-5">
+          {tools.map(({ href: toolHref, label }) => (
             <li key={toolHref}>
-              <Link href={toolHref} className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-accent hover:text-accent-strong">
-                <Icon aria-hidden className="size-4 shrink-0" strokeWidth={1.75} />
+              <Link href={toolHref} className="font-hand inline-flex min-h-11 items-center text-base font-semibold text-accent underline decoration-accent/35 decoration-[1.5px] underline-offset-4 hover:text-accent-strong">
                 {label}
               </Link>
             </li>

@@ -83,7 +83,10 @@ export function ResultView({ puzzle, detail, number, mode, today, results, hasPu
         )}
         <h2 id="result-heading" ref={heading} tabIndex={-1} className="motion-success outline-none font-serif text-[2.25rem] leading-[2.625rem] font-medium tracking-[-0.01em] text-balance text-fg">
           {puzzle.type === "verse-wordle" ? (
-            <span className="uppercase tracking-wide">{puzzle.answer.word}</span>
+            <span className="relative inline-block px-3 py-1">
+              <span className="uppercase tracking-wide">{puzzle.answer.word}</span>
+              {solved && <PenCircle />}
+            </span>
           ) : puzzle.type === "verse-detective" ? (
             `“${answerPhrase(puzzle).phrase}”`
           ) : puzzle.type === "connections" ? (
@@ -152,7 +155,7 @@ export function ResultView({ puzzle, detail, number, mode, today, results, hasPu
           </h2>
           <Link
             href={next.kind === "passage" ? explorerHref(next.id) : connectHref(next.id)}
-            className="group flex min-h-16 items-center gap-4 rounded-xl border border-line bg-surface p-4 hover:bg-surface-raised"
+            className="group flex min-h-16 items-center gap-4 border-y border-line py-3 hover:bg-surface-raised"
           >
             <span className="min-w-0 flex-1">
               <span className="block font-semibold text-fg">{next.title}</span>
@@ -270,7 +273,7 @@ function GroupsAnswer({ puzzle, detail }: { puzzle: Extract<Puzzle, { type: "con
           <div key={group.id} className="flex flex-col gap-2">
             <h3 className="font-semibold text-fg">
               {group.label}
-              {shownTag(group.id) && <span className="ml-2 inline-flex items-center rounded-full border border-line-strong px-2 align-[0.1em] text-xs font-semibold text-muted">Shown</span>}
+              {shownTag(group.id) && <span className="ml-2 font-hand text-sm font-semibold text-muted underline decoration-line-strong decoration-wavy underline-offset-4">Shown</span>}
               <span className="block font-normal text-muted">{words.join(" · ")}</span>
             </h3>
             {source && <SourceCard source={source} />}
@@ -518,5 +521,32 @@ function ShareImage(props: ShareProps) {
         {status}
       </span>
     </>
+  );
+}
+
+/**
+ * The found word circled in pen (2026-12-07, the study notebook): one loop drawn round it as the result opens, the
+ * way you'd circle the answer on a puzzle page. Drawn with motion-draw; with motion off it's simply there.
+ */
+function PenCircle() {
+  return (
+    <svg
+      aria-hidden
+      data-pen-circle
+      viewBox="0 0 200 80"
+      preserveAspectRatio="none"
+      className="pointer-events-none absolute -top-1 -left-1 h-[calc(100%+0.5rem)] w-[calc(100%+0.5rem)] overflow-visible text-green"
+    >
+      <path
+        className="motion-draw"
+        pathLength={1}
+        d="M 30 16 C 70 2, 160 4, 188 26 C 204 40, 186 70, 120 76 C 60 80, 8 68, 6 42 C 4 22, 40 10, 92 8"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.75"
+        strokeLinecap="round"
+        vectorEffect="non-scaling-stroke"
+      />
+    </svg>
   );
 }

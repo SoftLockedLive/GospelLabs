@@ -7,12 +7,11 @@
  * shows too. From December 1 to January 6 the card wears a small star in the warm
  * `season` colour; nothing moves, so it's the same with reduced motion.
  */
-import { ArrowRight, Check, ChevronRight, Puzzle, Star } from "lucide-react";
+import { ArrowRight, Check, ChevronRight, Star } from "lucide-react";
 import Link from "next/link";
 import type { DailyHomeContent } from "@/components/daily/daily-home-card";
 import { StreakLine, streakWords } from "@/components/daily/streak";
 import { useToday } from "@/components/daily/use-today";
-import { PuzzleTypeMark } from "@/components/daily/puzzle-type";
 import { buttonClasses } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { daysBetween, localDateKey } from "@/domain/daily/date";
@@ -27,7 +26,7 @@ import { isChristmasSeason } from "@/lib/season";
 import { useDailyResults, useExplorations, usePuzzleDraft } from "@/persistence/study-hooks";
 import { keepPlaying, type KeepPlayingItem, type PackSummary } from "./keep-playing";
 
-const CARD = "w-full max-w-xl rounded-xl border bg-surface p-5 sm:p-6 lg:max-w-none";
+const CARD = "w-full max-w-xl border-y-2 py-4 lg:max-w-none";
 
 export function TodayPuzzle({ content, packs }: { content: DailyHomeContent; packs: readonly PackSummary[] }) {
   const now = useToday();
@@ -53,34 +52,28 @@ export function TodayPuzzle({ content, packs }: { content: DailyHomeContent; pac
 
   if (puzzle && !done) {
     return (
-      // A tile (globals.css): the whole card is the link, and pressing it pushes it down onto its base, which wears
-      // the puzzle type's tint (the season's colour from December 1 to January 6).
+      // The puzzle clipped from a puzzle page and taped into the notebook (2026-12-07): a heavy ink box on graph
+      // paper, set a little crooked; the whole clipping is the link, and pressing it straightens it.
       <Link
         href={dailyHref()}
         data-puzzle-type={puzzle.type}
-        className={cn("tile group w-full max-w-xl lg:max-w-none xl:flex-1", season && "[--tile-edge:color-mix(in_srgb,var(--season)_60%,var(--surface))]")}
+        className={cn("clipping graph tape group w-full max-w-xl p-5 pt-6 sm:p-6 sm:pt-7 lg:max-w-none xl:flex-1", season && "border-season")}
       >
-        <span className={cn("tile-face flex-col items-stretch justify-between p-5 sm:p-6", season && "border-season/60")}>
-          {/* With very big text the mark goes above the words instead of squeezing them. */}
-          <span className="flex flex-wrap items-start gap-4">
-            <PuzzleTypeMark type={puzzle.type} className="mt-1" />
-            <span className="min-w-0 flex-1 basis-[min(10rem,100%)]">
-              <span className="flex items-center gap-2">
-                <span className="kicker text-muted">Today’s puzzle{number && ` · #${number}`}</span>
-                {season && <SeasonStar />}
-              </span>
-              <span className="mt-0.5 block font-serif text-[1.75rem] leading-[2.125rem] font-medium text-fg">{DAILY_TYPE_LABELS[puzzle.type]}</span>
-              <span className="mt-1 block text-[0.9375rem] text-pretty text-muted">
-                {puzzle.title} · About {DAILY_TYPE_MINUTES[puzzle.type]} min
-              </span>
-            </span>
-          </span>
-          <span className="mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
-            {streak ? <span className="block">{streak}</span> : <span aria-hidden />}
-            <span className={cn(buttonClasses({ size: "lg" }), "ml-auto min-w-32 border-b-4 border-accent-strong px-6 group-hover:bg-accent-strong")}>
-              {progress ? `Continue · ${progress}` : "Play"}
-              <ArrowRight aria-hidden />
-            </span>
+        <span className="flex items-baseline justify-between gap-3">
+          <span className="kicker text-muted">Today’s puzzle{number && ` · #${number}`}</span>
+          {season && <SeasonStar />}
+        </span>
+        <span className="mt-2 block font-serif text-[2.125rem] leading-[2.5rem] font-bold tracking-[-0.015em] text-fg">
+          <span className="marker [--marker:var(--puzzle)] [--marker-strength:30%]">{DAILY_TYPE_LABELS[puzzle.type]}</span>
+        </span>
+        <span className="mt-1.5 block text-[0.9375rem] text-pretty text-muted">
+          {puzzle.title} · About {DAILY_TYPE_MINUTES[puzzle.type]} min
+        </span>
+        <span className="mt-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+          {streak ? <span className="block">{streak}</span> : <span aria-hidden />}
+          <span className={cn(buttonClasses({ size: "lg" }), "ml-auto min-w-32 border-b-4 border-accent-strong px-6 group-hover:bg-accent-strong")}>
+            {progress ? `Continue · ${progress}` : "Play"}
+            <ArrowRight aria-hidden />
           </span>
         </span>
       </Link>
@@ -90,7 +83,7 @@ export function TodayPuzzle({ content, packs }: { content: DailyHomeContent; pac
   return (
     <div className="flex flex-col gap-8">
       {done ? (
-        <section aria-label="Today’s puzzle" className={cn(CARD, "flex flex-col gap-1", season ? "border-season/60" : "border-line")}>
+        <section aria-label="Today’s puzzle" className={cn(CARD, "flex flex-col gap-1", season ? "border-season/60" : "border-fg")}>
           <p className="flex items-center gap-2 font-semibold text-fg">
             <Check aria-hidden className="size-5 shrink-0 text-green" />
             Today’s puzzle is done
@@ -108,8 +101,7 @@ export function TodayPuzzle({ content, packs }: { content: DailyHomeContent; pac
         </section>
       ) : (
         started && (
-          <Link href={dailyHref()} className="group flex min-h-16 w-full max-w-xl items-center gap-4 rounded-xl border border-line bg-surface p-4 hover:bg-surface-raised lg:max-w-none">
-            <Puzzle aria-hidden className="size-6 shrink-0 text-muted" />
+          <Link href={dailyHref()} className="group flex min-h-16 w-full max-w-xl items-center gap-4 border-y-2 border-fg py-4 hover:bg-surface-raised lg:max-w-none">
             <span className="min-w-0 flex-1">
               <span className="flex items-center gap-2 font-semibold text-fg">
                 Play a past puzzle
@@ -148,7 +140,7 @@ function MorePuzzles({ items }: { items: readonly KeepPlayingItem[] }) {
   return (
     <section aria-labelledby="more-puzzles-heading" className="motion-reveal min-w-0">
       <div className="mb-3 flex items-end justify-between gap-4">
-        <h2 id="more-puzzles-heading" className="text-heading text-fg">
+        <h2 id="more-puzzles-heading" className="font-hand text-2xl font-semibold text-fg">
           More puzzles
         </h2>
         <Link href={puzzlesHref()} className="inline-flex min-h-11 items-center gap-1.5 text-[0.9375rem] font-semibold text-accent hover:text-accent-strong">
@@ -157,12 +149,12 @@ function MorePuzzles({ items }: { items: readonly KeepPlayingItem[] }) {
         </Link>
       </div>
       {/* Three across, except beside Connect on wide screens (xl), where they stack under the done card. */}
-      <ul className="flex flex-col divide-y divide-line border-y border-line sm:grid sm:grid-cols-3 sm:gap-3 sm:divide-y-0 sm:border-0 xl:grid-cols-1 xl:gap-2">
+      <ul className="flex flex-col divide-y divide-line border-y border-line sm:grid sm:grid-cols-3 sm:gap-x-6 sm:divide-y-0 xl:grid-cols-1 xl:gap-0 xl:divide-y">
         {items.map(({ pack, puzzle }) => (
           <li key={puzzle.id} className="min-w-0">
             <Link
               href={puzzlesHref({ pack: pack.id, puzzle: puzzle.id })}
-              className="group flex h-full min-h-16 items-center gap-3 py-3 hover:bg-surface-raised sm:rounded-xl sm:border sm:border-line sm:bg-surface sm:p-4 sm:hover:border-line-strong"
+              className="group flex h-full min-h-16 items-center gap-3 py-3 hover:bg-surface-raised"
             >
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-sm text-muted">{pack.title}</span>

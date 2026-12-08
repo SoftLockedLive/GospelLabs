@@ -14,7 +14,9 @@ export function SettingsPage({ title, description, children }: SettingsPageProps
     <PageContainer narrow className="flex flex-col gap-6">
       <div>
         <BackLink href="/settings">Settings</BackLink>
-        <h1 className="text-title mt-2 text-fg">{title}</h1>
+        <h1 className="text-page mt-2 text-fg">
+          <span className="page-swipe">{title}</span>
+        </h1>
         {description && <p className="mt-2 text-base leading-relaxed text-muted">{description}</p>}
       </div>
       {children}
@@ -28,7 +30,7 @@ export function SettingsGroup({ title, description, children }: { title: string;
   return (
     <section aria-labelledby={headingId} className="flex flex-col gap-4 border-t border-line pt-6">
       <div>
-        <h2 id={headingId} className="text-heading text-fg">
+        <h2 id={headingId} className="font-hand text-2xl font-semibold text-fg">
           {title}
         </h2>
         {description && <p className="mt-1 text-base leading-relaxed text-muted">{description}</p>}

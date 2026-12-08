@@ -62,13 +62,13 @@ interface StudyRowProps {
 /** Painting, kicker, serif title, details, and the action, as one tappable row between hairlines. */
 function StudyRow({ href, kicker, title, art, action, children }: StudyRowProps) {
   return (
-    <Link href={href} className="motion-reveal group flex items-center gap-4 border-y border-line py-3 hover:bg-surface-raised sm:px-2">
-      {art && <ArtImage use={art} ratio="square" decorative sizes="5rem" className="size-[min(5rem,22vw)] shrink-0 rounded-lg" />}
+    <Link href={href} className="motion-reveal group flex items-center gap-4 border-y border-line py-3 hover:bg-surface-raised">
+      {art && <ArtImage use={art} ratio="square" decorative sizes="5rem" className="size-[min(5rem,22vw)] shrink-0 rounded-sm" />}
       <span className="min-w-0 flex-1">
         <span className="kicker block text-muted">{kicker}</span>
         <h2 className="mt-0.5 font-serif text-xl leading-snug font-medium text-balance text-fg">{title}</h2>
         {children}
-        <span className="mt-1 block text-[0.9375rem] font-semibold text-accent group-hover:text-accent-strong">{action}</span>
+        <span className="mt-1 block text-[0.9375rem] font-semibold text-accent underline decoration-accent/35 decoration-[1.5px] underline-offset-4 group-hover:text-accent-strong">{action}</span>
       </span>
       <ChevronRight aria-hidden className="size-5 shrink-0 text-muted transition-transform group-hover:translate-x-0.5" />
     </Link>

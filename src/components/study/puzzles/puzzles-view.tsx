@@ -39,7 +39,6 @@ import { dailyHistoryHref, puzzlesHref } from "@/lib/routes";
 import type { Exploration } from "@/domain/study/user-data";
 import { useDailyResults, useExplorations } from "@/persistence/study-hooks";
 import { useExplorationRecord } from "../shared/use-exploration-record";
-import { PuzzleTypeMark } from "@/components/daily/puzzle-type";
 
 export interface PuzzlesViewProps {
   packs: PuzzlePack[];
@@ -184,9 +183,10 @@ function PackView({ pack }: { pack: PuzzlePack }) {
         <ul aria-label="The games" className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-x-12">
           {packGames(pack).map(({ type }) => (
             <li key={type} data-puzzle-type={type} className="flex items-center gap-3">
-              <PuzzleTypeMark type={type} size="sm" />
               <span className="min-w-0">
-                <span className="block font-semibold text-fg">{DAILY_TYPE_LABELS[type]}</span>
+                <span className="block font-semibold text-fg">
+                  <span className="marker [--marker:var(--puzzle)] [--marker-strength:30%]">{DAILY_TYPE_LABELS[type]}</span>
+                </span>
                 <span className="block text-sm text-muted">{GAME_HOW[type]}</span>
               </span>
             </li>
@@ -316,13 +316,12 @@ function PackPuzzle({ pack, puzzle, steps }: { pack: PuzzlePack; puzzle: Puzzle;
   }
 
   const header = (
-    <header className="flex flex-col gap-1">
+    <header className="flex flex-col gap-1 border-b-2 border-fg pb-3">
       <p className="kicker text-muted">
         Puzzle {index + 1} of {pack.puzzles.length} · {pack.title}
       </p>
-      <h1 className="mt-1 flex items-center gap-3 text-title text-fg">
-        <PuzzleTypeMark type={puzzle.type} size="sm" />
-        {DAILY_TYPE_LABELS[puzzle.type]}
+      <h1 data-puzzle-type={puzzle.type} className="mt-1 font-serif text-[2.125rem] leading-[2.5rem] font-bold tracking-[-0.015em] text-fg">
+        <span className="marker [--marker:var(--puzzle)] [--marker-strength:30%]">{DAILY_TYPE_LABELS[puzzle.type]}</span>
       </h1>
       <p className="text-base text-muted">{puzzle.title}</p>
     </header>

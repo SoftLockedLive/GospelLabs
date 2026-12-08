@@ -1,4 +1,3 @@
-import { Highlighter, Link2, NotebookPen, Quote } from "lucide-react";
 import Link from "next/link";
 import { ORIGIN_LABELS, splitConcepts } from "@/domain/study/notebook";
 import type { DiscoveryCard } from "@/domain/study/user-data";
@@ -20,66 +19,60 @@ export function DiscoveryCardItem({ card }: { card: DiscoveryCard }) {
   const headingId = `${cardLinkId(card.id)}-title`;
 
   return (
-    <article
-      aria-labelledby={headingId}
-      className="group relative flex h-full flex-col rounded-xl border border-line bg-surface p-4 transition-colors hover:border-accent/40 hover:bg-surface-raised sm:p-5"
-    >
-      <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-subtle">
-        <span className="inline-flex items-center gap-1.5 font-medium text-muted">
-          <Icon aria-hidden className="size-3.5 text-accent" />
+    // A 3x5 index card (2026-12-07): the title over the red rule, the question on the blue rules below it, and
+    // the date written in the corner. The whole card opens it.
+    <article aria-labelledby={headingId} className="index-card group relative flex h-full flex-col transition-colors hover:border-fg/60">
+      <div className="index-card-head flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 px-4 pt-3 pb-1.5 sm:px-5">
+        <h3 id={headingId} className="min-w-0 font-serif text-[1.1875rem] leading-snug font-semibold break-words text-fg">
+          <Link
+            id={cardLinkId(card.id)}
+            href={notebookHref(card.id)}
+            className="rounded-sm after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-solid focus-visible:after:outline-offset-2 focus-visible:after:outline-accent group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4"
+          >
+            {card.title}
+          </Link>
+        </h3>
+        <time dateTime={card.createdAt} className="kicker shrink-0 text-muted">
+          {formatDate(card.createdAt)}
+        </time>
+      </div>
+      <div className="ruled flex flex-1 flex-col px-4 pb-1 [--rule-gap:1.75rem] sm:px-5">
+        <p className="text-xs leading-[1.75rem] text-muted">
+          <Icon aria-hidden className="mr-1.5 inline size-3.5 align-[-2px]" />
           {ORIGIN_LABELS[card.origin.kind]}
-        </span>
-        <span aria-hidden>·</span>
-        <time dateTime={card.createdAt}>{formatDate(card.createdAt)}</time>
-      </p>
-      <h3 id={headingId} className="mt-2 font-medium break-words text-fg">
-        <Link
-          id={cardLinkId(card.id)}
-          href={notebookHref(card.id)}
-          className="rounded-sm after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-solid focus-visible:after:outline-offset-2 focus-visible:after:outline-accent group-hover:text-accent"
-        >
-          {card.title}
-        </Link>
-      </h3>
-      {card.question && <p className="mt-1 line-clamp-2 text-sm leading-relaxed break-words text-muted">{card.question}</p>}
+        </p>
+        {card.question && <p className="line-clamp-2 text-[0.9375rem] break-words text-fg">{card.question}</p>}
 
-      {shown.length > 0 && (
-        <ul aria-label="Concepts" className="mt-3 flex flex-wrap gap-1.5">
-          {shown.map((concept) => (
-            <li key={concept.ref} className="max-w-full">
-              <ConceptChip concept={concept} />
-            </li>
-          ))}
-          {chips.length > shown.length && (
-            <li className="self-center text-xs text-subtle">+{chips.length - shown.length} more</li>
+        {shown.length > 0 && (
+          <ul aria-label="Concepts" className="flex flex-wrap gap-x-3">
+            {shown.map((concept) => (
+              <li key={concept.ref} className="max-w-full">
+                <ConceptChip concept={concept} />
+              </li>
+            ))}
+            {chips.length > shown.length && <li className="text-xs text-subtle">+{chips.length - shown.length} more</li>}
+          </ul>
+        )}
+
+        <dl className="mt-auto flex flex-wrap gap-x-3 text-xs text-subtle">
+          {card.sources.length > 0 && <Stat term="Sources" value={card.sources.length} one="source" many="sources" />}
+          {card.connections.length > 0 && <Stat term="Connections" value={card.connections.length} one="connection" many="connections" />}
+          {card.highlights.length > 0 && <Stat term="Highlights" value={card.highlights.length} one="highlight" many="highlights" />}
+          {card.notes.trim() && (
+            <div className="inline-flex items-center">
+              <dt className="sr-only">Notes</dt>
+              <dd className="font-hand text-sm text-fg">Your note</dd>
+            </div>
           )}
-        </ul>
-      )}
-
-      <dl className="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-4 text-xs text-subtle">
-        {card.sources.length > 0 && <Stat icon={Quote} term="Sources" value={card.sources.length} one="source" many="sources" />}
-        {card.connections.length > 0 && (
-          <Stat icon={Link2} term="Connections" value={card.connections.length} one="connection" many="connections" />
-        )}
-        {card.highlights.length > 0 && (
-          <Stat icon={Highlighter} term="Highlights" value={card.highlights.length} one="highlight" many="highlights" />
-        )}
-        {card.notes.trim() && (
-          <div className="inline-flex items-center gap-1">
-            <NotebookPen aria-hidden className="size-3.5" />
-            <dt className="sr-only">Notes</dt>
-            <dd>Your note</dd>
-          </div>
-        )}
-      </dl>
+        </dl>
+      </div>
     </article>
   );
 }
 
-function Stat({ icon: Icon, term, value, one, many }: { icon: typeof Quote; term: string; value: number; one: string; many: string }) {
+function Stat({ term, value, one, many }: { term: string; value: number; one: string; many: string }) {
   return (
     <div className="inline-flex items-center gap-1">
-      <Icon aria-hidden className="size-3.5" />
       <dt className="sr-only">{term}</dt>
       <dd>
         <span className="text-muted">{value}</span> {value === 1 ? one : many}

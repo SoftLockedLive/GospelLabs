@@ -19,26 +19,28 @@ interface DashboardHeroProps {
 export function DashboardHero({ now, name, children }: DashboardHeroProps) {
   return (
     <section aria-labelledby="dashboard-title" className="flex min-w-0 flex-col">
-      <Wordmark className="mb-4 flex pr-14 sm:mb-5 lg:hidden" />
-      {/* The hour is only known in the browser; the line keeps its height until then. */}
-      <p className="kicker min-h-5 text-muted">
+      <Wordmark className="mb-5 flex pr-14 lg:hidden" />
+      {/* The top line of a notebook page: the greeting written on it, the date at its right end. The hour is only
+          known in the browser; the line keeps its height until then. */}
+      <p className="kicker flex min-h-7 items-end justify-between gap-x-4 border-b-[1.5px] border-line pb-1 text-muted">
         {now && (
-          <span className="motion-reveal inline-block">
-            {greetingFor(now)}
-            {name && `, ${name}`}
-            <span aria-hidden className="mx-2">
-              ·
+          <>
+            <span className="motion-reveal">
+              {greetingFor(now)}
+              {name && `, ${name}`}
             </span>
-            <span className="whitespace-nowrap sm:hidden">{formatShortDate(now)}</span>
-            <span className="hidden sm:inline">{formatLongDate(now)}</span>
-          </span>
+            <span className="motion-reveal whitespace-nowrap">
+              <span className="sm:hidden">{formatShortDate(now)}</span>
+              <span className="hidden sm:inline">{formatLongDate(now)}</span>
+            </span>
+          </>
         )}
       </p>
       {/* "Search the scriptures" (John 5:39) and come to know Jesus Christ (John 17:3). */}
-      <h1 id="dashboard-title" className="text-title mt-1 max-w-xl text-fg">
+      <h1 id="dashboard-title" className="text-title mt-4 max-w-xl text-fg">
         Search the scriptures. Know&nbsp;Him.
       </h1>
-      {children && <div className="mt-4 sm:mt-6">{children}</div>}
+      {children && <div className="mt-8 sm:mt-10">{children}</div>}
     </section>
   );
 }

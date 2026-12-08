@@ -33,7 +33,6 @@ import { useToday } from "./use-today";
 import { PuzzleList } from "./history-view";
 import { ResumableGame } from "./resumable-game";
 import { ResultView } from "./result-view";
-import { PuzzleTypeMark } from "./puzzle-type";
 
 export interface DailyViewProps {
   puzzles: DailyPuzzle[];
@@ -119,7 +118,7 @@ function DailyFor({ date, later, today, puzzles, schedule, steps, results, showS
   }
 
   const header = (
-    <header className="flex flex-col gap-1">
+    <header className="flex flex-col gap-1 border-b-2 border-fg pb-3">
       <p className="kicker text-muted">
         {isToday ? "Today’s puzzle" : "Practice"}
         {number && ` · #${number}`}
@@ -128,9 +127,9 @@ function DailyFor({ date, later, today, puzzles, schedule, steps, results, showS
         </span>
         {formatLongDateKey(date)}
       </p>
-      <h1 className="mt-1 flex items-center gap-3 text-title text-fg">
-        <PuzzleTypeMark type={puzzle.type} size="sm" />
-        {DAILY_TYPE_LABELS[puzzle.type]}
+      {/* The puzzle's name, highlighted in its type's tint, like a puzzle page's heading marked up in pen. */}
+      <h1 data-puzzle-type={puzzle.type} className="mt-1 font-serif text-[2.125rem] leading-[2.5rem] font-bold tracking-[-0.015em] text-fg lg:text-[2.5rem] lg:leading-[3rem]">
+        <span className="marker [--marker:var(--puzzle)] [--marker-strength:30%]">{DAILY_TYPE_LABELS[puzzle.type]}</span>
       </h1>
       <p className="text-base text-muted">{puzzle.title}</p>
     </header>
@@ -201,7 +200,7 @@ function DailyFor({ date, later, today, puzzles, schedule, steps, results, showS
 /** A link asked for a puzzle after this device's today (sent from a time zone ahead): it isn't shown yet. */
 function OpensLater({ date, today, showingToday }: { date: DateKey; today: DateKey; showingToday: boolean }) {
   return (
-    <p data-opens-later className="rounded-xl bg-surface-sunken p-4 text-sm text-fg">
+    <p data-opens-later className="sticky-note p-4 text-sm">
       {daysBetween(today, date) === 1 ? "This puzzle opens tomorrow." : `This puzzle opens on ${formatLongDateKey(date)}.`}
       {showingToday && " Here’s today’s."}
     </p>

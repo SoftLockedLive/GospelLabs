@@ -5,7 +5,6 @@
  * Stuck? The hint is the verse the word comes from, with the word hidden; after it, each wrong guess opens one
  * more verse around it. How the word points to Jesus Christ is on the result.
  */
-import { Lightbulb } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { VerseWordlePuzzle } from "@/domain/daily/schema";
 import {
@@ -127,7 +126,8 @@ export function VerseWordleGame({ puzzle, onFinish, confirmReveal = false, onMov
 
   return (
     <div className="flex flex-col gap-5">
-      <div ref={grid} className="flex flex-col items-center gap-3">
+      {/* The board, on a square of graph paper like the puzzle page it came from. */}
+      <div ref={grid} className="graph -mx-2 flex flex-col items-center gap-3 border-y border-line px-2 pt-5 pb-2">
         <GuessGrid
           guesses={state.guesses.map((guess) => ({ guess, marks: markGuess(guess, word) }))}
           current={typed}
@@ -158,13 +158,12 @@ export function VerseWordleGame({ puzzle, onFinish, confirmReveal = false, onMov
       <div className="flex flex-wrap items-center justify-center gap-3">
         {!hint && !state.outcome && (
           <Button
-            variant="secondary"
+            variant="link"
             onClick={() => {
               onMove?.();
               setHint(true);
             }}
           >
-            <Lightbulb aria-hidden />
             Hint
           </Button>
         )}

@@ -27,7 +27,7 @@ export function AdventHomeRow({ className }: { className?: string }) {
     <Link
       href={christmasHref()}
       data-advent-entry
-      className={cn("group flex min-h-12 w-full max-w-xl items-center gap-3 rounded-xl border border-line px-4 py-2.5 hover:bg-surface-raised", className)}
+      className={cn("group flex min-h-12 w-full max-w-xl items-center gap-3 border-b border-line py-2.5 hover:bg-surface-raised", className)}
     >
       <Star aria-hidden fill="currentColor" strokeWidth={1.5} className="size-4 shrink-0 text-season" />
       <span className="min-w-0 flex-1 text-fg">

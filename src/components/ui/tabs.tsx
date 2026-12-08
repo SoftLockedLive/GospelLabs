@@ -74,8 +74,8 @@ export function Tabs<T extends string>({ label, items, value, onChange, keepMoun
               tabIndex={selected ? 0 : -1}
               onClick={() => onChange(item.value)}
               className={cn(
-                "relative -mb-px flex min-h-11 shrink-0 items-center gap-2 border-b-2 px-3 text-sm font-medium whitespace-nowrap transition-colors",
-                selected ? "border-accent text-fg" : "border-transparent text-muted hover:text-fg",
+                "font-hand relative -mb-px flex min-h-11 shrink-0 items-center gap-2 border-b-2 px-3 text-base font-medium whitespace-nowrap transition-colors",
+                selected ? "border-accent font-bold text-fg" : "border-transparent text-muted hover:text-fg",
               )}
             >
               {item.label}

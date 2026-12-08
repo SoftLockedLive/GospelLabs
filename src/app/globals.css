@@ -99,8 +99,17 @@
   --surface: #11232c;
   --surface-raised: #162d38;
   --surface-sunken: #0b1a21;
-  --line: rgb(160 179 187 / 0.14);
-  --line-strong: rgb(160 179 187 / 0.26);
+  --line: rgb(110 190 210 / 0.2);
+  --line-strong: rgb(160 179 187 / 0.4);
+  --margin: rgb(232 128 140 / 0.5);
+  --tape: rgb(220 230 200 / 0.22);
+  --graph: rgb(110 190 210 / 0.09);
+  --note: #2c3a2a;
+  --note-fg: #eef5e4;
+  --tab-home: #3b3a22;
+  --tab-connect: #3f2a30;
+  --tab-study: #1d3646;
+  --tab-notebook: #233d2e;
   --fg: #f1f7f9;
   --muted: #a3b5bd;
   --subtle: #8ea3ac;
@@ -114,8 +123,8 @@
   --green-soft: rgb(92 214 166 / 0.13);
   --danger: #f2877e;
   --danger-soft: rgb(242 135 126 / 0.13);
-  --sacred: #19252b;
-  --sacred-line: rgb(230 196 126 / 0.2);
+  --sacred: #071116;
+  --sacred-line: rgb(110 190 210 / 0.2);
   --sacred-fg: #f4efe4;
   --sacred-muted: #c2b8a6;
   --sacred-accent: #e6c47e;
@@ -145,10 +154,21 @@
   color-scheme: light;
   --canvas: #ffffff;
   --surface: #ffffff;
-  --surface-raised: #f6f6f3;
-  --surface-sunken: #f3f3f0;
-  --line: #e3e3df;
-  --line-strong: #94948f;
+  --surface-raised: #f4f7fc;
+  --surface-sunken: #eef2f8;
+  /* The notebook's blue rule: every hairline is a ruled line. */
+  --line: #c9d7ee;
+  --line-strong: #8d929c;
+  /* The red margin line, tape, graph paper, a sticky note, and the four divider tabs. Decoration only. */
+  --margin: #e9a3a3;
+  --tape: rgb(226 214 160 / 0.62);
+  --graph: rgb(31 78 156 / 0.075);
+  --note: #fff0a3;
+  --note-fg: #2b2610;
+  --tab-home: #ffe8a1;
+  --tab-connect: #fcd6c8;
+  --tab-study: #cfe1f6;
+  --tab-notebook: #d4ebc8;
   --fg: #1c1c1c;
   --muted: #4b4b4b;
   --subtle: #5e5e5e;
@@ -162,8 +182,8 @@
   --green-soft: rgb(31 158 112 / 0.12);
   --danger: #9a2d24;
   --danger-soft: rgb(180 56 45 / 0.1);
-  --sacred: #fbf6ec;
-  --sacred-line: rgb(127 90 18 / 0.18);
+  --sacred: #ffffff;
+  --sacred-line: #c9d7ee;
   --sacred-fg: #2a2217;
   --sacred-muted: #5f5241;
   --sacred-accent: #7f5a12;
@@ -193,8 +213,17 @@
   --surface: #fbf7ef;
   --surface-raised: #fffdf8;
   --surface-sunken: #ede4d3;
-  --line: rgb(74 52 24 / 0.12);
-  --line-strong: rgb(74 52 24 / 0.24);
+  --line: rgb(36 80 143 / 0.18);
+  --line-strong: rgb(74 52 24 / 0.42);
+  --margin: rgb(196 92 80 / 0.42);
+  --tape: rgb(255 250 230 / 0.6);
+  --graph: rgb(36 80 143 / 0.08);
+  --note: #f7e08a;
+  --note-fg: #2b2118;
+  --tab-home: #f2dc95;
+  --tab-connect: #efcdbd;
+  --tab-study: #cfdcec;
+  --tab-notebook: #d3e2c3;
   --fg: #2b2118;
   --muted: #5d4f3f;
   --subtle: #66574a;
@@ -239,8 +268,17 @@
   --surface: #161a33;
   --surface-raised: #1d2240;
   --surface-sunken: #0b0d1d;
-  --line: rgb(180 186 230 / 0.13);
-  --line-strong: rgb(180 186 230 / 0.26);
+  --line: rgb(140 160 235 / 0.22);
+  --line-strong: rgb(180 186 230 / 0.42);
+  --margin: rgb(232 130 150 / 0.45);
+  --tape: rgb(232 222 180 / 0.2);
+  --graph: rgb(140 160 235 / 0.08);
+  --note: #3d3620;
+  --note-fg: #fcf2d8;
+  --tab-home: #3d3622;
+  --tab-connect: #40283a;
+  --tab-study: #213056;
+  --tab-notebook: #23392f;
   --fg: #eef0fa;
   --muted: #b2b7d4;
   --subtle: #979cc0;
@@ -254,8 +292,8 @@
   --green-soft: rgb(130 214 174 / 0.13);
   --danger: #f59c9c;
   --danger-soft: rgb(245 156 156 / 0.13);
-  --sacred: #1f1e3a;
-  --sacred-line: rgb(232 196 111 / 0.2);
+  --sacred: #0e1124;
+  --sacred-line: rgb(140 160 235 / 0.22);
   --sacred-fg: #f5efdf;
   --sacred-muted: #c6bea9;
   --sacred-accent: #e8c46f;
@@ -317,19 +355,28 @@
   --color-puzzle: var(--puzzle, var(--fg));
   --color-puzzle-soft: var(--puzzle-soft, var(--surface-sunken));
   --color-wash: var(--wash);
+  --color-margin: var(--margin);
+  --color-tape: var(--tape);
+  --color-note: var(--note);
+  --color-note-fg: var(--note-fg);
   --color-scrim: var(--scrim);
   --shadow-soft: var(--elevation-1);
   --shadow-lifted: var(--elevation-2);
-  /* Source Sans 3: a warm, open humanist sans, easy to read at small sizes (and its zero isn't slashed, which reads as code). */
-  --font-sans: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
+  /* Atkinson Hyperlegible Next: the printed labels and everything you operate. */
+  --font-sans: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
+  /* Shantell Sans: the learner's hand. Page names, margin notes, Your note. `font-hand`. */
+  --font-hand: var(--font-shantell), "Comic Neue", ui-rounded, sans-serif;
   /* Scripture, titles, reflections, and other contemplative text: `font-serif` or `prose-scripture`. */
   --font-serif: var(--font-literata), ui-serif, Georgia, "Times New Roman", serif;
   /* Not loaded since 3.0: monospace reads as a developer tool. Kept only for code-like values. */
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
-  /* Three radii (docs/DESIGN.md): 8px controls (rounded-lg), 12px objects (rounded-xl), and pills (rounded-full).
-     Larger Tailwind radii collapse to 12px, so nothing on the page is softer than a card. */
-  --radius-2xl: 0.75rem;
-  --radius-3xl: 0.75rem;
+  /* Paper has corners (2026-12-07, the study notebook): controls 4px (rounded-lg), paper objects 3px
+     (rounded-xl and up). rounded-full stays for switches, dots and the keys of the streak week. */
+  --radius-md: 0.25rem;
+  --radius-lg: 0.25rem;
+  --radius-xl: 0.1875rem;
+  --radius-2xl: 0.1875rem;
+  --radius-3xl: 0.1875rem;
   --ease-gentle: cubic-bezier(0.22, 1, 0.36, 1);
   /* Strong ease-out for press feedback: answers at once, settles quickly. */
   --ease-snap: cubic-bezier(0.23, 1, 0.32, 1);
@@ -365,9 +412,19 @@
     overflow-wrap: break-word;
   }
 
+  /* Selecting text marks it like the highlighter. */
   ::selection {
-    background-color: var(--accent-soft);
+    background-color: color-mix(in srgb, var(--highlight) 70%, transparent);
     color: var(--fg);
+  }
+
+  /* Pen-blue caret and the notebook's rules on scrollbars. */
+  input,
+  textarea {
+    caret-color: var(--accent);
+  }
+  html {
+    scrollbar-color: var(--line-strong) transparent;
   }
 
   :focus-visible {
@@ -430,24 +487,63 @@
   }
 }
 
+/* A section heading, written in the learner's hand like a heading in their notes. */
 @utility text-heading {
-  font-size: 1.25rem;
+  font-family: var(--font-hand);
+  font-variation-settings: "INFM" 50;
+  font-size: 1.375rem;
   line-height: 1.75rem;
-  font-weight: 650;
+  font-weight: 600;
   letter-spacing: -0.005em;
   text-wrap: balance;
   @media (width >= 40rem) {
-    font-size: 1.5rem;
+    font-size: 1.625rem;
     line-height: 2rem;
   }
 }
 
+/* A margin note: the small line above or beside a title, written in the learner's hand (not a label in capitals). */
 @utility kicker {
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
+  font-family: var(--font-hand);
+  font-variation-settings: "INFM" 60;
+  font-size: 0.9375rem;
   line-height: 1.25rem;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0;
+}
+
+/* The learner's hand, for anything they "wrote": page names, margin notes, Your note. */
+@utility font-hand {
+  font-family: var(--font-hand);
+  font-variation-settings: "INFM" 60;
+}
+
+/* A page's name, written on its divider in marker: Shantell Sans, heavy, with a highlighter swipe under it
+   (`.page-swipe` draws it). One per tab page and settings page. */
+@utility text-page {
+  font-family: var(--font-hand);
+  font-variation-settings: "INFM" 55;
+  font-size: 2.25rem;
+  line-height: 2.625rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  @media (width >= 64rem) {
+    font-size: 2.75rem;
+    line-height: 3.125rem;
+  }
+}
+
+/* A highlighter stroke under a word (the puzzle's name, in its type's tint; a phrase you want to stand out).
+   Drawn as a fat underline, so it wraps with the text and sits under the letters. */
+@utility marker {
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in srgb, var(--marker, var(--highlight)) var(--marker-strength, 55%), transparent);
+  text-decoration-thickness: 0.42em;
+  text-underline-offset: -0.26em;
+  text-decoration-skip-ink: none;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 @utility scripture-caps {
@@ -726,7 +822,7 @@
     --tile-edge: color-mix(in srgb, var(--puzzle, var(--fg)) 75%, var(--surface));
     position: relative;
     display: flex;
-    border-radius: 0.75rem;
+    border-radius: 0.25rem;
     padding-bottom: var(--tile-depth);
     background-color: var(--tile-edge);
     touch-action: manipulation;
@@ -781,6 +877,157 @@
     border-color: var(--line);
     color: var(--subtle);
     translate: 0 var(--tile-depth);
+  }
+}
+
+/*
+ * ============================================================================
+ *  The study notebook (2026-12-07)
+ * ============================================================================
+ * Gospel Labs is the learner's own study notebook: ruled pages with a red margin line, divider tabs for its four
+ * places, the daily puzzle clipped from a puzzle page and taped in, Discovery Cards as index cards, a sticky note
+ * for anything temporary, and a highlighter. Every piece is drawn with borders and flat fills: no shadows on the
+ * page, no glow. Decoration (rules, margin, tape, graph paper) is aria-hidden or a background, never content.
+ *
+ *   .page-margin   the red margin line down the left of a page (phones: 0.75rem in; wide: beside the column)
+ *   .ruled         ruled lines every --rule-gap (default 1.75rem), for a "Your note" box or an index card body
+ *   .graph         graph paper, for the puzzle clipping and the puzzle board
+ *   .clipping      a puzzle clipped from a puzzle page: a heavy ink box on graph paper, set slightly crooked
+ *   .tape          a strip of tape over a clipping's or a painting's top edge (a ::before; give the parent
+ *                  position: relative)
+ *   .sticky-note   a yellow sticky note (the welcome, an install tip): square, flat, slightly turned
+ *   .index-card    a 3x5 index card: white, square, a red rule under its heading, blue rules below
+ *   .page-swipe    the highlighter swipe under a page's name; it is drawn once, left to right, as the page opens
+ */
+@layer components {
+  .page-margin {
+    position: relative;
+  }
+  .page-margin::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0.9375rem;
+    width: 1.5px;
+    background-color: var(--margin);
+    pointer-events: none;
+    z-index: -1;
+  }
+  @media (width >= 40rem) {
+    .page-margin::before {
+      left: 1.5rem;
+    }
+  }
+  @media (width >= 64rem) {
+    /* The sidebar's edge is the margin line on large screens. */
+    .page-margin::before {
+      display: none;
+    }
+  }
+
+  .ruled {
+    --rule-gap: 1.75rem;
+    background-image: repeating-linear-gradient(to bottom, transparent 0 calc(var(--rule-gap) - 1px), var(--line) calc(var(--rule-gap) - 1px) var(--rule-gap));
+    background-position: 0 var(--rule-offset, 0);
+    background-attachment: local;
+    line-height: var(--rule-gap);
+  }
+
+  .graph {
+    --graph-gap: 1rem;
+    background-color: var(--surface);
+    background-image:
+      repeating-linear-gradient(to right, var(--graph) 0 1px, transparent 1px var(--graph-gap)),
+      repeating-linear-gradient(to bottom, var(--graph) 0 1px, transparent 1px var(--graph-gap));
+  }
+
+  .clipping {
+    position: relative;
+    display: block;
+    border: 2px solid var(--fg);
+    rotate: -0.6deg;
+    color: var(--fg);
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: manipulation;
+  }
+  .clipping:where(a) {
+    transition: rotate 180ms var(--ease-snap), translate 180ms var(--ease-snap);
+  }
+  .clipping:where(a):active {
+    rotate: 0deg;
+    translate: 0 1px;
+    transition-duration: 70ms;
+  }
+
+  .tape {
+    position: relative;
+  }
+  .tape::before {
+    content: "";
+    position: absolute;
+    top: -0.6rem;
+    left: 50%;
+    width: 4.5rem;
+    height: 1.25rem;
+    translate: -50% 0;
+    rotate: var(--tape-turn, 2deg);
+    background-color: var(--tape);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .sticky-note {
+    background-color: var(--note);
+    color: var(--note-fg);
+    rotate: 0.8deg;
+  }
+
+  .index-card {
+    --rule-gap: 1.625rem;
+    position: relative;
+    background-color: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: 2px;
+  }
+  .index-card-head {
+    border-bottom: 1.5px solid var(--margin);
+  }
+
+  .page-swipe {
+    position: relative;
+    display: inline-block;
+    isolation: isolate;
+  }
+  .page-swipe::after {
+    content: "";
+    position: absolute;
+    left: -0.25rem;
+    right: -0.5rem;
+    bottom: 0.2rem;
+    height: 0.55em;
+    background-color: var(--swipe, var(--highlight));
+    opacity: 0.75;
+    rotate: -1deg;
+    z-index: -1;
+    transform-origin: left center;
+    animation: var(--motion-swipe, none);
+  }
+}
+
+:root[data-motion="full"] {
+  --motion-swipe: gl-swipe 420ms cubic-bezier(0.23, 1, 0.32, 1) 120ms both;
+}
+:root[data-motion="subtle"] {
+  --motion-swipe: gl-swipe 260ms ease-out 60ms both;
+}
+@keyframes gl-swipe {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1 1;
   }
 }
 

@@ -27,7 +27,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       {/* The sidebar is a column of the page, so its edge and background run the page's full height; its contents
           stay in view (sticky, one screen tall), with the privacy line at the bottom of the screen. */}
-      <aside className="z-30 hidden w-64 shrink-0 border-r border-line bg-canvas lg:block">
+      <aside className="z-30 hidden w-64 shrink-0 border-r-[1.5px] border-margin bg-canvas lg:block">
         <div className="sticky top-0 flex h-dvh flex-col">
           <div className="flex items-center justify-between gap-2 pt-6 pr-3 pb-6 pl-6">
             <Brand showTagline={false} />
@@ -52,7 +52,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <WhatsNew />
         {/* overflow-x-clip: anything too wide is cut off here instead of widening the page, which on phones also
             pushes the fixed tab bar off screen. e2e/study-responsive.spec.ts still finds such elements. */}
-        <main id="main" className="relative isolate flex-1 overflow-x-clip pb-[calc(6rem+env(safe-area-inset-bottom))] lg:pb-0">
+        <main id="main" className="page-margin relative isolate flex-1 overflow-x-clip pb-[calc(6rem+env(safe-area-inset-bottom))] lg:pb-0">
           <Suspense fallback={null}>
             <PhoneSettingsCorner />
           </Suspense>
@@ -63,7 +63,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <nav
         aria-label="Primary"
         data-tabbar
-        className="pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-line bg-canvas px-0.5 min-[360px]:px-1.5 lg:hidden"
+        className="pb-safe fixed inset-x-0 bottom-0 z-30 border-t-[1.5px] border-line-strong bg-canvas pt-1.5 lg:hidden"
       >
         <Suspense fallback={<BottomNavList pathname={null} />}>
           <BottomNav />
@@ -81,7 +81,7 @@ export function AppShell({ children }: { children: ReactNode }) {
  */
 export function PageContainer({ children, className = "", narrow = false }: { children: ReactNode; className?: string; narrow?: boolean }) {
   return (
-    <div className="mx-auto w-full max-w-6xl px-5 pt-6 pb-8 sm:px-6 sm:py-10 lg:px-10 lg:py-12">
+    <div className="mx-auto w-full max-w-6xl pt-6 pr-5 pb-8 pl-7 sm:py-10 sm:pr-6 sm:pl-10 lg:px-10 lg:py-12">
       <div className={cn("mx-auto w-full min-w-0", narrow && "max-w-3xl", className)}>{children}</div>
     </div>
   );

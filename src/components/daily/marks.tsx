@@ -72,16 +72,35 @@ export const markClasses: Record<LetterMark, string> = {
   absent: "border border-line bg-surface-sunken text-subtle",
 };
 
+/**
+ * In the board's joined grid (2026-12-07: a crossword-style grid, the squares sharing their rules) the marks are
+ * fills; the corner icon still says which is which without colour.
+ */
+const gridMarkClasses: Record<LetterMark, string> = {
+  correct: "bg-fg text-canvas",
+  present: "bg-amber-soft text-fg outline-2 -outline-offset-4 outline-dashed outline-amber",
+  absent: "bg-surface-sunken text-subtle",
+};
+
 export function LetterTile({ letter, mark, size = "md", index = 0, hop = false }: { letter?: string; mark?: LetterMark; size?: "sm" | "md"; index?: number; hop?: boolean }) {
   const Icon = mark ? MARK_ICONS[mark] : null;
   const tile = (
     <span
       className={cn(
-        "relative inline-flex items-center justify-center rounded-lg font-semibold uppercase",
+        "relative inline-flex items-center justify-center font-semibold uppercase",
         // 36px on phones, so the grid and the keyboard fit on one screen; never wider than the screen with big text.
-        size === "sm" ? "size-[min(1.75rem,9vw)] text-xs" : "size-[min(2.25rem,12vw)] text-base sm:size-[min(3.25rem,12vw)] sm:text-xl",
-        // A guess's marks flip over one by one; a typed letter pops into its tile in the puzzle's tint.
-        mark ? cn(markClasses[mark], "motion-flip") : letter ? "motion-pop border-2 border-puzzle bg-surface text-fg" : "border-2 border-line-strong/70 bg-surface",
+        // The full-size board is one joined grid: its squares have no gaps or corners of their own (GuessGrid).
+        size === "sm" ? "size-[min(1.75rem,9vw)] rounded-sm text-xs" : "size-[min(2.5rem,12vw)] text-lg sm:size-[min(3.25rem,12vw)] sm:text-2xl",
+        // A guess's marks flip over one by one; a typed letter is pencilled into its square in the learner's hand.
+        size === "sm"
+          ? mark
+            ? markClasses[mark]
+            : "border-2 border-line-strong/70 bg-surface"
+          : mark
+            ? cn(gridMarkClasses[mark], "motion-flip")
+            : letter
+              ? "motion-pop bg-surface font-hand text-fg"
+              : "bg-surface",
       )}
       style={mark ? ({ "--motion-index": index } as React.CSSProperties) : undefined}
     >
@@ -111,9 +130,9 @@ export function GuessGrid({ guesses, current, rows, size = "md", label, win = fa
   if (current !== undefined && lines.length < rows) lines.push({ letters: current, key: "current" });
   while (lines.length < rows) lines.push({ letters: "", key: `e${lines.length}` });
   return (
-    <ol aria-label={label} className={cn("flex flex-col", size === "sm" ? "gap-1" : "gap-1.5")}>
+    <ol aria-label={label} className={cn("flex flex-col", size === "sm" ? "gap-1" : "w-fit gap-px border-2 border-fg bg-line-strong")}>
       {lines.map((line, rowIndex) => (
-        <li key={line.key} data-current={line.key === "current" || undefined} className={cn("flex", size === "sm" ? "gap-1" : "gap-1.5")}>
+        <li key={line.key} data-current={line.key === "current" || undefined} className={cn("flex", size === "sm" ? "gap-1" : "gap-px")}>
           <span className="sr-only">{line.marks ? `Guess ${rowIndex + 1}: ` : line.key === "current" && line.letters ? "Typing: " : ""}</span>
           {Array.from({ length: 5 }, (_, i) => (
             <LetterTile key={i} letter={line.letters[i]} mark={line.marks?.[i]} size={size} index={i} hop={win && rowIndex === guesses.length - 1} />

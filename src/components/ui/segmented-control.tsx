@@ -41,7 +41,7 @@ export function SegmentedControl<T extends string>({
   return (
     <fieldset className={cn("min-w-0", className)}>
       <legend className={cn(showLabel ? "mb-2 text-sm font-medium text-fg" : "sr-only")}>{label}</legend>
-      <div className="inline-flex w-full rounded-xl border border-line-strong bg-surface-sunken p-1 sm:w-auto">
+      <div className="inline-flex w-full gap-1 border-b border-line pb-1 sm:w-auto">
         {options.map((option) => {
           const selected = option.value === value;
           const Icon = option.icon;
@@ -49,10 +49,11 @@ export function SegmentedControl<T extends string>({
             <label
               key={option.value}
               className={cn(
-                "motion-press relative flex min-w-0 flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg px-3 text-sm font-medium whitespace-nowrap transition-colors select-none sm:flex-none sm:px-4",
+                "motion-press relative flex min-w-0 flex-1 cursor-pointer items-center justify-center gap-2 rounded-[50%] border-2 px-3 text-sm font-medium whitespace-nowrap transition-colors select-none sm:flex-none sm:px-4",
                 "has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent",
                 size === "lg" ? "min-h-12" : "min-h-11",
-                selected ? "bg-surface text-fg shadow-soft ring-1 ring-accent/80" : "text-muted hover:text-fg",
+                // The choice is circled in pen (2026-12-07), and bold, so it never rests on colour alone.
+                selected ? "-rotate-1 border-accent font-bold text-fg" : "border-transparent text-muted hover:text-fg",
               )}
             >
               <input

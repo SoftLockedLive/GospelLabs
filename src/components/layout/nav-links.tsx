@@ -54,10 +54,10 @@ function SidebarLink({ item, active }: { item: NavItem; active: boolean }) {
       aria-current={active ? "page" : undefined}
       className={cn(
         "group relative flex min-h-10 items-center gap-3 rounded-lg px-3 text-base transition-colors",
-        active ? "bg-accent-soft font-semibold text-accent" : "text-fg hover:bg-surface-raised",
+        active ? "bg-surface-sunken font-bold text-fg underline decoration-margin decoration-2 underline-offset-4" : "text-fg hover:bg-surface-raised",
       )}
     >
-      <Icon aria-hidden className={cn("size-[1.125rem] shrink-0 transition-colors", active ? "text-accent" : "text-muted group-hover:text-fg")} />
+      <Icon aria-hidden className={cn("size-[1.125rem] shrink-0 transition-colors", active ? "text-fg" : "text-muted group-hover:text-fg")} />
       {item.label}
     </Link>
   );
@@ -75,7 +75,7 @@ export function SettingsCornerLink({ pathname, className }: { pathname: string |
       aria-current={active ? "page" : undefined}
       className={cn(
         "flex size-11 shrink-0 items-center justify-center rounded-lg transition-colors",
-        active ? "bg-accent-soft text-accent" : "text-muted hover:bg-surface-raised hover:text-fg",
+        active ? "bg-surface-sunken text-fg" : "text-muted hover:bg-surface-raised hover:text-fg",
         className,
       )}
     >
@@ -110,17 +110,28 @@ export function BottomNav() {
   return <BottomNavList pathname={usePathname()} />;
 }
 
-/** The tab bar without an active item; also the Suspense fallback. */
+/** Each place's divider colour (globals.css --tab-*): the tab's paper, never a state or an action. */
+const TAB_PAPER: Record<string, string> = {
+  "/": "bg-[var(--tab-home)]",
+  "/connect": "bg-[var(--tab-connect)]",
+  "/study": "bg-[var(--tab-study)]",
+  "/notebook": "bg-[var(--tab-notebook)]",
+};
+
+/**
+ * The tab bar without an active item; also the Suspense fallback. The four places are the notebook's divider
+ * tabs (2026-12-07): coloured paper tabs along the bottom edge, each with its name written on it. The current one
+ * stands taller and its name is heavier, so "current" never rests on colour alone.
+ */
 export function BottomNavList({ pathname }: { pathname: string | null }) {
   const active = pathname === null ? undefined : activeNavHref(TAB_ITEMS, pathname);
   return (
-    <ul className="mx-auto grid max-w-xl grid-cols-4">
+    <ul className="mx-auto grid max-w-xl grid-cols-4 items-end gap-1 px-1">
       {TAB_ITEMS.map((item) => {
         const current = item.href === active;
         return (
-          <li key={item.href}>
-            <Link href={item.href} aria-current={current ? "page" : undefined} className={tabClasses(current)}>
-              <TabIcon item={item} active={current} />
+          <li key={item.href} className="min-w-0">
+            <Link href={item.href} aria-current={current ? "page" : undefined} className={tabClasses(current, item.href)}>
               <span className="max-w-full truncate">{item.shortLabel ?? item.label}</span>
             </Link>
           </li>
@@ -130,20 +141,9 @@ export function BottomNavList({ pathname }: { pathname: string | null }) {
   );
 }
 
-const tabClasses = (active: boolean) =>
+const tabClasses = (active: boolean, href: string) =>
   cn(
-    "flex min-h-16 flex-col items-center justify-center gap-1 rounded-xl pt-2 pb-1.5 text-xs transition-colors",
-    active ? "font-semibold text-accent" : "text-muted hover:text-fg",
+    "font-hand flex items-center justify-center rounded-t-md border border-b-0 px-0.5 text-base tracking-[-0.01em] text-fg transition-[min-height] duration-150",
+    TAB_PAPER[href],
+    active ? "min-h-14 border-line-strong font-semibold" : "min-h-12 border-transparent font-normal text-fg/80 hover:min-h-13",
   );
-
-const iconPill = (active: boolean) =>
-  cn("flex h-8 w-14 items-center justify-center rounded-full transition-colors", active ? "bg-accent-soft text-accent" : "text-current");
-
-function TabIcon({ item, active }: { item: NavItem; active: boolean }) {
-  const Icon = item.icon;
-  return (
-    <span className={iconPill(active)}>
-      <Icon aria-hidden className="size-6" strokeWidth={active ? 2 : 1.75} />
-    </span>
-  );
-}

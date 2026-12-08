@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Literata, Source_Sans_3 } from "next/font/google";
+import { Atkinson_Hyperlegible_Next, Literata, Shantell_Sans } from "next/font/google";
 import { AppShell } from "@/components/layout/app-shell";
 import { ThemeColorSync } from "@/components/layout/theme-color";
 import { ServiceWorkerRegistration } from "@/components/pwa/service-worker-registration";
@@ -8,8 +8,17 @@ import { themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
 // Fonts are downloaded at build time and served from this site (no requests to other sites).
-/** Source Sans 3: a warm, open humanist sans for everything you operate, with plain figures (no slashed zero). */
-const sourceSans = Source_Sans_3({ subsets: ["latin"], variable: "--font-source-sans", display: "swap" });
+/*
+ * The notebook's three hands (2026-12-07, "the study notebook"):
+ *   Atkinson Hyperlegible Next  the printed labels and everything you operate (made for low-vision readers; clear
+ *                               for young and ESL readers)
+ *   Literata                    the printed scriptures: scripture, questions, study titles
+ *   Shantell Sans               the learner's own hand: page names written on the divider, margin notes, Your note
+ * All three are OFL, downloaded at build time and served from this site.
+ */
+const atkinson = Atkinson_Hyperlegible_Next({ subsets: ["latin"], variable: "--font-atkinson", display: "swap" });
+/** Shantell Sans with its "informal" axis, so it reads as handwriting rather than a typeface. */
+const shantell = Shantell_Sans({ subsets: ["latin"], axes: ["INFM"], variable: "--font-shantell", display: "swap" });
 /** Literata was designed for long-form reading on screens: scripture, titles, and reflections. */
 const literata = Literata({
   subsets: ["latin"],
@@ -59,7 +68,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       data-theme="light"
       suppressHydrationWarning
-      className={`${sourceSans.variable} ${literata.variable} antialiased`}
+      className={`${atkinson.variable} ${literata.variable} ${shantell.variable} antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />

@@ -1,4 +1,4 @@
-import { CircleCheck } from "lucide-react";
+import { Check } from "lucide-react";
 import Link from "next/link";
 import { cn } from "@/lib/cn";
 import { mapHref } from "@/lib/routes";
@@ -11,16 +11,19 @@ interface ConceptChipProps {
   className?: string;
 }
 
-/** A concept from a card. Discovered concepts carry a small sparkle; the label says which is which where it matters. */
+/**
+ * A concept from a card, written as a word rather than a pill (2026-12-07): a discovered one is ticked in green
+ * and underlined; a suggested one is plain. The label says which is which where it matters.
+ */
 export function ConceptChip({ concept, linked = false, className }: ConceptChipProps) {
   const classes = cn(
-    "inline-flex max-w-full items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium",
-    concept.demonstrated ? "border-green/30 bg-green-soft text-green" : "border-line-strong text-muted",
+    "inline-flex max-w-full items-center gap-1 text-sm font-semibold",
+    concept.demonstrated ? "text-green" : "text-muted",
     className,
   );
   const content = (
     <>
-      {concept.demonstrated && <CircleCheck aria-hidden className="size-3 shrink-0" />}
+      {concept.demonstrated && <Check aria-hidden strokeWidth={3} className="size-3.5 shrink-0" />}
       <span className="truncate">{concept.label}</span>
     </>
   );
@@ -28,7 +31,7 @@ export function ConceptChip({ concept, linked = false, className }: ConceptChipP
   return (
     <Link
       href={mapHref(concept.ref)}
-      className={cn(classes, "min-h-11 py-1 transition-colors hover:border-accent/50 hover:text-fg sm:min-h-8")}
+      className={cn(classes, "min-h-11 underline decoration-line-strong decoration-dotted underline-offset-4 transition-colors hover:text-fg sm:min-h-8")}
       aria-label={`${concept.label}: see on Map`}
     >
       {content}

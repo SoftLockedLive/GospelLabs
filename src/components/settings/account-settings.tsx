@@ -79,7 +79,7 @@ function emailProblem(email: string): string | undefined {
 }
 
 function LastUsed() {
-  return <span className="rounded-full bg-accent-soft px-2 py-0.5 text-xs font-semibold text-accent">Last used</span>;
+  return <span className="sticky-note inline-block px-2 py-0.5 font-hand text-xs font-semibold">Last used</span>;
 }
 
 function Spinner() {

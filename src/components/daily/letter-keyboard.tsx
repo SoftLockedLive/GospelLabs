@@ -22,7 +22,7 @@ interface LetterKeyboardProps {
 }
 
 /** Keys are tiles (globals.css) with a shallower base. */
-const keyBase = "tile h-12 min-w-0 flex-1 rounded-lg [--tile-depth:3px] disabled:opacity-45 sm:h-14";
+const keyBase = "tile h-12 min-w-0 flex-1 rounded-md [--tile-depth:3px] [--tile-edge:var(--line-strong)] disabled:opacity-45 sm:h-14";
 const faceBase = "tile-face justify-center [--tile-line:var(--line-strong)] text-base font-semibold uppercase select-none";
 
 /** A marked key's face: the same marks as the tiles, as fills that sit over the key's base. */

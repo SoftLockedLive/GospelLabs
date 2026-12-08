@@ -110,7 +110,7 @@ export function NotebookBrowser({ filters, onFiltersChange, returnFocusTo, annou
       <div className="flex flex-col gap-6">
         <div role="search" aria-label="Search and filter discoveries" className="flex flex-col gap-3">
           {searchBox}
-          <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
             <Select
               aria-label="Where it came from"
               className="h-11"
@@ -187,7 +187,7 @@ export function NotebookBrowser({ filters, onFiltersChange, returnFocusTo, annou
                 <h2 id={`notebook-month-${group.key}`} className="kicker text-muted">
                   {group.label}
                 </h2>
-                <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 [&>li:nth-child(odd)]:-rotate-[0.4deg] [&>li:nth-child(even)]:rotate-[0.5deg]">
                   {group.cards.map((card, index) => (
                     <li key={card.id} className="motion-reveal min-w-0" style={{ "--motion-index": Math.min(index, 8) } as CSSProperties}>
                       <DiscoveryCardItem card={card} />

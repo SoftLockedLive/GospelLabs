@@ -41,7 +41,7 @@ export function FormatPicker({ value, today, onChange, available, series }: Form
     <fieldset className="mt-8 min-w-0">
       <legend className="sr-only">Choose a way to spend these minutes</legend>
       <div
-        className="mx-auto grid max-w-md gap-1 rounded-2xl border border-sacred-line p-1"
+        className="mx-auto grid max-w-md gap-1 border-b border-sacred-line pb-1"
         style={{ gridTemplateColumns: `repeat(${choices.length}, minmax(0, 1fr))` }}
       >
         {choices.map(({ lane, label }) => {
@@ -51,9 +51,10 @@ export function FormatPicker({ value, today, onChange, available, series }: Form
             <label
               key={lane}
               className={cn(
-                "motion-press flex min-h-12 cursor-pointer flex-col items-center justify-center rounded-xl px-1 py-1.5 text-center text-sm font-medium transition-colors select-none",
+                "motion-press flex min-h-12 cursor-pointer flex-col items-center justify-center rounded-[50%] border-2 px-1 py-1.5 text-center text-sm font-medium transition-colors select-none",
                 "has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent",
-                selected ? "bg-surface text-fg shadow-soft" : "text-sacred-muted hover:text-sacred-fg",
+                // Circled in pen, and bold (2026-12-07).
+                selected ? "-rotate-1 border-accent font-bold text-fg" : "border-transparent text-sacred-muted hover:text-sacred-fg",
               )}
             >
               <input
@@ -69,7 +70,7 @@ export function FormatPicker({ value, today, onChange, available, series }: Form
                 <span className="sr-only sm:not-sr-only">{rest}</span>
               </span>
               {lane === today && (
-                <span className={cn("text-xs leading-tight font-normal", selected ? "text-muted" : "text-sacred-muted")}>
+                <span className={cn("font-hand text-xs leading-tight font-normal", selected ? "text-muted" : "text-sacred-muted")}>
                   <span className="sr-only">, </span>Today’s pick
                 </span>
               )}

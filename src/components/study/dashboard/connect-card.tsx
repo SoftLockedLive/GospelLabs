@@ -42,37 +42,34 @@ export function ConnectCard({
   const art = session && artFor(connectArtUse(session.id)) ? connectArtUse(session.id) : "connect";
 
   return (
+    // A painting taped onto the page beside today's moment (2026-12-07): no box; the print is set a little turned
+    // with a strip of tape over its top edge, and the words sit on the page's ruled line.
     <article
       className={cn(
-        "group relative flex gap-4 overflow-hidden rounded-xl border border-sacred-line bg-sacred p-3 text-sacred-fg transition-colors has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-accent hover:border-sacred-accent/50",
-        hero && "xl:gap-5 xl:self-start xl:p-4",
+        "group relative flex items-start gap-5 rounded-sm py-2 text-fg has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-accent",
+        hero && "xl:gap-6",
         className,
       )}
     >
-      {hero ? (
-        // From xl the painting fills a column as tall as the card (at least 11rem), whatever the title's length.
-        <div className="relative size-24 shrink-0 empty:hidden xl:size-auto xl:min-h-44 xl:w-2/5 xl:max-w-56 xl:self-stretch">
-          <ArtImage key={art} use={art} ratio="square" decorative sizes="(min-width: 80rem) 14rem, 6rem" className="size-[min(6rem,26vw)] rounded-lg xl:absolute xl:inset-0 xl:aspect-auto xl:size-full" />
-        </div>
-      ) : (
-        <ArtImage key={art} use={art} ratio="square" decorative sizes="6rem" className="size-[min(6rem,26vw)] shrink-0 rounded-lg" />
-      )}
+      <div className={cn("tape relative mt-2 shrink-0 rotate-2 border-4 border-white bg-white outline outline-1 outline-line-strong/40 [--tape-turn:-4deg] empty:hidden dark:border-surface-raised dark:bg-surface-raised", hero && "xl:w-2/5 xl:max-w-56")}>
+        <ArtImage key={art} use={art} ratio="square" decorative sizes={hero ? "(min-width: 80rem) 14rem, 6.5rem" : "6.5rem"} className={cn("size-[min(6.5rem,28vw)]", hero && "xl:size-full")} />
+      </div>
       <div className="flex min-w-0 flex-1 flex-col">
-        <Heading className={cn("text-[1.0625rem] font-bold", hero && "xl:pt-1 xl:text-lg")}>
-          <Link href={connectHref()} className="outline-none after:absolute after:inset-0 after:z-10 after:rounded-xl group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">
+        <Heading className={cn("font-hand text-xl font-semibold", hero && "xl:text-2xl")}>
+          <Link href={connectHref()} className="outline-none after:absolute after:inset-0 after:z-10 group-hover:underline group-hover:decoration-margin group-hover:decoration-2 group-hover:underline-offset-4">
             Connect with Christ
           </Link>
         </Heading>
-        <div className={cn("mt-3 border-t border-sacred-line pt-3", hero && "xl:mt-4 xl:pt-4")} aria-live="polite">
+        <div className="mt-1.5" aria-live="polite">
           {format ? (
             <div className="motion-reveal">
-              <p className="kicker text-sacred-muted">Today · {CONNECT_FORMAT_LABELS[format]}</p>
-              <p className={cn("mt-1 font-serif text-[0.9375rem] leading-relaxed", hero && "xl:mt-1.5 xl:text-[1.75rem] xl:leading-[2.125rem] xl:font-medium xl:text-balance")}>{session ? session.title : CONNECT_FORMAT_DESCRIPTIONS[format]}</p>
+              <p className={cn("font-serif text-lg leading-snug font-semibold text-pretty", hero && "xl:text-[1.75rem] xl:leading-[2.125rem]")}>{session ? session.title : CONNECT_FORMAT_DESCRIPTIONS[format]}</p>
+              <p className="mt-1 text-sm text-muted">Today · {CONNECT_FORMAT_LABELS[format]}</p>
             </div>
           ) : (
             <div aria-hidden className="flex flex-col gap-2">
-              <div className="h-3 w-28 animate-pulse rounded-lg bg-sacred-line" />
-              <div className="h-4 w-3/4 animate-pulse rounded-lg bg-sacred-line" />
+              <div className="h-4 w-3/4 animate-pulse rounded-sm bg-line" />
+              <div className="h-3 w-28 animate-pulse rounded-sm bg-line" />
             </div>
           )}
         </div>

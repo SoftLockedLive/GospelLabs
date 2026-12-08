@@ -4,7 +4,6 @@
  * Server-safe (no hooks), so the static page can render it before scripts load.
  */
 import type { ReactNode } from "react";
-import { ArtImage } from "@/components/ui/art-image";
 import { LoadingRegion, Skeleton, SkeletonText } from "@/components/ui/skeleton";
 
 export function ConnectFrame({ children }: { children: ReactNode }) {
@@ -19,9 +18,10 @@ export function ConnectFrame({ children }: { children: ReactNode }) {
 export function ConnectHeader() {
   return (
     <header className="text-center">
-      <ArtImage use="connect" ratio="square" decorative sizes="6rem" priority className="mx-auto mb-5 hidden size-24 rounded-full ring-1 ring-sacred-line sm:block" />
-      {/* On phones the Settings icon sits in the top corner (the painting above takes that room from sm up). */}
-      <h1 className="text-title mt-7 sm:mt-0">Connect with Christ</h1>
+      {/* The page's name on its divider, like every tab page; on phones the Settings icon sits in the top corner. */}
+      <h1 className="text-page mt-7 sm:mt-0">
+        <span className="marker [--marker:var(--tab-connect)] [--marker-strength:100%]">Connect with Christ</span>
+      </h1>
     </header>
   );
 }
@@ -30,7 +30,7 @@ export function ConnectHeader() {
 export function ConnectLoading() {
   return (
     <LoadingRegion label="Preparing today’s session" className="mt-10">
-      <Skeleton className="mx-auto h-12 w-full max-w-md rounded-2xl" />
+      <Skeleton className="mx-auto h-12 w-full max-w-md" />
       <Skeleton className="mx-auto mt-12 h-7 w-2/3" />
       <SkeletonText lines={4} className="mt-8" />
     </LoadingRegion>

@@ -108,10 +108,13 @@ export function ConnectSessionView({
 
   return (
     <article aria-labelledby={titleId} className="mt-12 sm:mt-14">
+      {/* A print taped onto the page, a little turned, with its museum label written under it. */}
       {artwork && (
         <figure className="mb-8">
-          <ArtImage use={artUse} ratio="standard" priority sizes="(min-width: 40rem) 38rem, 100vw" className="w-full rounded-2xl" />
-          <figcaption className="mt-2 text-center text-[13px] leading-snug text-sacred-muted">{artCredit(artwork)}</figcaption>
+          <div className="tape -rotate-[0.8deg] border-[6px] border-white bg-white outline outline-1 outline-line-strong/40 [--tape-turn:-3deg] dark:border-surface-raised dark:bg-surface-raised">
+            <ArtImage use={artUse} ratio="standard" priority sizes="(min-width: 40rem) 38rem, 100vw" className="w-full" />
+          </div>
+          <figcaption className="mt-3 text-center font-hand text-sm leading-snug text-sacred-muted">{artCredit(artwork)}</figcaption>
         </figure>
       )}
 
@@ -129,7 +132,7 @@ export function ConnectSessionView({
       <p className="mt-6 font-serif text-[1.0625rem] leading-relaxed text-pretty text-sacred-muted">{session.intro}</p>
 
       {session.question && (
-        <div className="mt-8 border-l-2 border-sacred-accent/60 pl-4">
+        <div className="mt-8 border-t-[1.5px] border-margin pt-3">
           <p className="kicker text-sacred-accent">The question</p>
           <p className="mt-1.5 font-serif text-xl leading-snug text-pretty text-sacred-fg">{session.question}</p>
         </div>
@@ -162,7 +165,7 @@ export function ConnectSessionView({
                   >
                     {reflection.phrase}
                   </p>
-                  <p className="mx-auto mt-4 max-w-sm font-serif text-lg leading-relaxed text-pretty text-sacred-muted italic">{reflection.prompt}</p>
+                  <p className="mx-auto mt-4 max-w-sm font-serif text-lg leading-relaxed text-pretty text-sacred-muted">{reflection.prompt}</p>
                 </div>
               </div>
               ))}
@@ -188,7 +191,7 @@ export function ConnectSessionView({
                   Ponder
                 </h3>
                 {moment.questions.map((question) => (
-                  <p key={question} className="mx-auto mt-5 max-w-md font-serif text-lg leading-relaxed text-pretty italic">
+                  <p key={question} className="mx-auto mt-5 max-w-md font-serif text-lg leading-relaxed text-pretty">
                     {question}
                   </p>
                 ))}
@@ -315,7 +318,7 @@ function GoDeeper({
           {insights.length > 0 && (
             <ul className="mt-6 flex flex-col gap-6">
               {insights.map((insight) => (
-                <li key={insight.text} className="border-l-2 border-sacred-line pl-4">
+                <li key={insight.text} className="border-t border-sacred-line pt-3">
                   <p className="font-serif text-[1.0625rem] leading-relaxed text-pretty">{insight.text}</p>
                   <p className="mt-1 flex flex-wrap items-center gap-x-3 text-xs text-sacred-muted">
                     <span>From</span>
@@ -358,7 +361,7 @@ function GoDeeper({
               <li key={`${phrase.verse}-${phrase.phrase}`} className="text-center">
                 {multiVerse && <p className="mb-2 scripture-caps text-sacred-accent">{verseReference(source.label, phrase.verse)}</p>}
                 <p className="mx-auto max-w-md font-serif text-xl leading-snug text-balance text-sacred-fg">{phrase.phrase}</p>
-                <p className="mx-auto mt-3 max-w-sm font-serif text-[1.0625rem] leading-relaxed text-pretty text-sacred-muted italic">{phrase.prompt}</p>
+                <p className="mx-auto mt-3 max-w-sm font-serif text-[1.0625rem] leading-relaxed text-pretty text-sacred-muted">{phrase.prompt}</p>
               </li>
             ))}
           </ul>
@@ -377,7 +380,7 @@ function GoDeeper({
           )}
           <ul className="flex flex-col gap-5">
             {questions.map((question) => (
-              <li key={question} className="text-center font-serif text-lg leading-relaxed text-pretty italic">
+              <li key={question} className="text-center font-serif text-lg leading-relaxed text-pretty">
                 {question}
               </li>
             ))}
@@ -410,7 +413,7 @@ export function verseReference(label: string, verse: number): string {
 function Scripture({ source, notices = [], className = "mt-8" }: { source: Source; notices?: readonly ConnectNoticeAt[]; className?: string }) {
   const headingId = useId();
   return (
-    <section aria-labelledby={headingId} className={`${className} rounded-2xl border border-sacred-line px-5 py-6 sm:px-8 sm:py-8`}>
+    <section aria-labelledby={headingId} className={`${className} border-y-[1.5px] border-sacred-line py-6 sm:py-8`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 id={headingId} className="font-serif text-lg font-semibold">
           {source.label}

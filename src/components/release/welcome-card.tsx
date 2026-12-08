@@ -10,7 +10,6 @@
  */
 import { X } from "lucide-react";
 import { useState, useSyncExternalStore } from "react";
-import { Button } from "@/components/ui/button";
 import { readWelcome, setWelcome, subscribeToReleaseState } from "@/lib/release-state";
 import { useDailyResults, useStudyProgressList } from "@/persistence/study-hooks";
 import { TourDialog } from "./tour-dialog";
@@ -41,18 +40,18 @@ export function WelcomeCard({ className }: { className?: string }) {
   };
 
   return (
-    <section aria-labelledby="welcome-heading" className={cn("motion-reveal flex max-w-xl items-center gap-1 border-y border-line py-1.5", className)}>
-      <h2 id="welcome-heading" className="min-w-0 flex-1 text-[0.9375rem] font-semibold text-fg">
+    <section aria-labelledby="welcome-heading" className={cn("motion-reveal sticky-note flex max-w-sm items-center gap-1 py-1.5 pr-1 pl-4", className)}>
+      <h2 id="welcome-heading" className="min-w-0 flex-1 font-hand text-base font-semibold">
         Welcome to Gospel Labs
       </h2>
-      <Button variant="link" className="px-3" onClick={() => setTour(true)}>
+      <button type="button" className="motion-press inline-flex min-h-11 items-center rounded-lg px-3 font-semibold underline decoration-[1.5px] underline-offset-4" onClick={() => setTour(true)}>
         Take a tour
-      </Button>
+      </button>
       <button
         type="button"
         aria-label="Close the welcome"
         onClick={done}
-        className="-mr-2 flex size-11 shrink-0 items-center justify-center rounded-lg text-subtle hover:bg-surface-raised hover:text-fg"
+        className="flex size-11 shrink-0 items-center justify-center rounded-lg text-note-fg/80 hover:text-note-fg"
       >
         <X aria-hidden className="size-4" />
       </button>
