@@ -63,7 +63,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <nav
         aria-label="Primary"
         data-tabbar
-        className="pb-safe fixed inset-x-0 bottom-0 z-30 border-t-[1.5px] border-line-strong bg-canvas pt-1.5 lg:hidden"
+        className="glass-bar fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-30 mx-auto max-w-xl rounded-full p-1 lg:hidden"
       >
         <Suspense fallback={<BottomNavList pathname={null} />}>
           <BottomNav />

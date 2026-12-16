@@ -1,4 +1,5 @@
 import { PageContainer } from "@/components/layout/app-shell";
+import { HomeCover } from "@/components/study/dashboard/home-cover";
 import { StudyDashboard } from "@/components/study/dashboard/study-dashboard";
 import type { DashboardContent, InvestigationSummary } from "@/components/study/dashboard/types";
 import type { StudyInvestigation } from "@/domain/study/content-schema";
@@ -60,8 +61,10 @@ function dashboardContent(): DashboardContent {
 
 export default function HomePage() {
   return (
-    <PageContainer>
-      <StudyDashboard content={dashboardContent()} />
-    </PageContainer>
+    <HomeCover>
+      <PageContainer>
+        <StudyDashboard content={dashboardContent()} />
+      </PageContainer>
+    </HomeCover>
   );
 }

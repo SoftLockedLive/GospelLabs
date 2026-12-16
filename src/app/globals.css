@@ -1196,3 +1196,118 @@
     scroll-behavior: auto !important;
   }
 }
+
+
+/*
+ * "Painting first" (trial, Home only): the Home painting fills the top of the page and the page is a sheet of
+ * frosted glass over it. The tab bar is a floating glass bar on every page.
+ *   .home-cover   the painting behind the top of <main>, with its credit on it
+ *   .home-sheet   the glass page that slides up over the painting
+ *   .glass-bar    the floating tab bar
+ */
+@layer components {
+  .glass-bar {
+    background-color: color-mix(in srgb, var(--canvas) 72%, transparent);
+    border: 1px solid color-mix(in srgb, var(--fg) 14%, transparent);
+    -webkit-backdrop-filter: blur(22px) saturate(170%);
+    backdrop-filter: blur(22px) saturate(170%);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.16);
+  }
+
+  .home-cover {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 26rem;
+    margin: 0;
+    z-index: -1;
+    background-color: var(--surface-sunken);
+  }
+  .home-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .home-cover figcaption {
+    position: absolute;
+    left: 1.25rem;
+    right: 4rem;
+    top: 9.75rem;
+    font-size: 0.8125rem;
+    line-height: 1.3;
+    color: #fff;
+    text-shadow: 0 1px 6px rgb(0 0 0 / 0.85);
+  }
+  .home-sheet {
+    margin-top: 12rem;
+    min-height: calc(100dvh - 12rem);
+    border-radius: 1.75rem 1.75rem 0 0;
+    border-top: 1px solid color-mix(in srgb, #fff 55%, transparent);
+    background-color: color-mix(in srgb, var(--canvas) 78%, transparent);
+    -webkit-backdrop-filter: blur(26px) saturate(150%);
+    backdrop-filter: blur(26px) saturate(150%);
+  }
+  /* The notebook's margin line stops at the glass. */
+  main:has(> .home-cover)::before {
+    display: none;
+  }
+  main:has(> .home-cover) [data-settings-corner] a {
+    border-radius: 9999px;
+    background-color: color-mix(in srgb, var(--canvas) 72%, transparent);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+  @media (width >= 64rem) {
+    /* Wide screens crop the painting to a band, so more of it shows before the sheet starts. */
+    .home-cover {
+      height: 34rem;
+    }
+    .home-cover figcaption {
+      left: 2.5rem;
+      top: 17.75rem;
+    }
+    .home-sheet {
+      margin-top: 20rem;
+      min-height: calc(100dvh - 20rem);
+    }
+  }
+}
+
+/* Painting first: on the glass sheet the notebook's paper pieces become plain glass panels (no tape, no tilt,
+   no handwriting). Unlayered so they win over the utilities on those pieces. Trial: if the look stays, move
+   these into the components themselves. */
+.home-sheet .tape::before {
+  display: none;
+}
+.home-sheet :is(.clipping, .sticky-note, .index-card, .tape, li) {
+  rotate: none;
+}
+.home-sheet .clipping {
+  border: 1px solid color-mix(in srgb, var(--fg) 12%, transparent);
+  border-radius: 1.25rem;
+  background-image: none;
+  background-color: color-mix(in srgb, var(--surface) 66%, transparent);
+}
+.home-sheet .sticky-note {
+  border-radius: 1rem;
+}
+.home-sheet .index-card {
+  border-radius: 1rem;
+}
+.home-sheet .tape {
+  border-radius: 0.875rem;
+  overflow: hidden;
+  outline: none;
+  border-width: 0;
+}
+.home-sheet :is(.font-hand, .kicker) {
+  font-family: var(--font-sans);
+  letter-spacing: 0;
+}
+.home-cover figcaption {
+  width: fit-content;
+  max-width: calc(100% - 5.25rem);
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.5rem;
+  background-color: rgb(0 0 0 / 0.42);
+  text-shadow: none;
+}

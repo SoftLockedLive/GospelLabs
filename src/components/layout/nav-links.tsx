@@ -110,28 +110,19 @@ export function BottomNav() {
   return <BottomNavList pathname={usePathname()} />;
 }
 
-/** Each place's divider colour (globals.css --tab-*): the tab's paper, never a state or an action. */
-const TAB_PAPER: Record<string, string> = {
-  "/": "bg-[var(--tab-home)]",
-  "/connect": "bg-[var(--tab-connect)]",
-  "/study": "bg-[var(--tab-study)]",
-  "/notebook": "bg-[var(--tab-notebook)]",
-};
-
 /**
- * The tab bar without an active item; also the Suspense fallback. The four places are the notebook's divider
- * tabs (2026-12-07): coloured paper tabs along the bottom edge, each with its name written on it. The current one
- * stands taller and its name is heavier, so "current" never rests on colour alone.
+ * The tab bar without an active item; also the Suspense fallback. The four places sit in a floating glass
+ * bar (painting-first trial); the current one is a filled pill, so "current" never rests on colour alone.
  */
 export function BottomNavList({ pathname }: { pathname: string | null }) {
   const active = pathname === null ? undefined : activeNavHref(TAB_ITEMS, pathname);
   return (
-    <ul className="mx-auto grid max-w-xl grid-cols-4 items-end gap-1 px-1">
+    <ul className="grid grid-cols-4 gap-1">
       {TAB_ITEMS.map((item) => {
         const current = item.href === active;
         return (
           <li key={item.href} className="min-w-0">
-            <Link href={item.href} aria-current={current ? "page" : undefined} className={tabClasses(current, item.href)}>
+            <Link href={item.href} aria-current={current ? "page" : undefined} className={tabClasses(current)}>
               <span className="max-w-full truncate">{item.shortLabel ?? item.label}</span>
             </Link>
           </li>
@@ -141,9 +132,8 @@ export function BottomNavList({ pathname }: { pathname: string | null }) {
   );
 }
 
-const tabClasses = (active: boolean, href: string) =>
+const tabClasses = (active: boolean) =>
   cn(
-    "font-hand flex items-center justify-center rounded-t-md border border-b-0 px-0.5 text-base tracking-[-0.01em] text-fg transition-[min-height] duration-150",
-    TAB_PAPER[href],
-    active ? "min-h-14 border-line-strong font-semibold" : "min-h-12 border-transparent font-normal text-fg/80 hover:min-h-13",
+    "flex min-h-12 items-center justify-center rounded-full px-0.5 text-[0.9375rem] font-semibold transition-colors duration-150",
+    active ? "bg-fg text-canvas" : "text-fg/80 hover:bg-fg/10",
   );
