@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PageContainer } from "@/components/layout/app-shell";
+import { PaintingPage } from "@/components/ui/painting-page";
 import { journalPlacesData } from "@/components/study/journal/journal-places-data";
 import { NotebookSkeleton } from "@/components/study/notebook/notebook-browser";
 import { NotebookView } from "@/components/study/notebook/notebook-view";
@@ -15,10 +16,12 @@ export const metadata: Metadata = { title: "Notebook" };
  */
 export default function NotebookPage() {
   return (
-    <PageContainer>
-      <Suspense fallback={<NotebookSkeleton />}>
-        <NotebookView places={journalPlacesData()} />
-      </Suspense>
-    </PageContainer>
+    <PaintingPage use="journal">
+      <PageContainer>
+        <Suspense fallback={<NotebookSkeleton />}>
+          <NotebookView places={journalPlacesData()} />
+        </Suspense>
+      </PageContainer>
+    </PaintingPage>
   );
 }

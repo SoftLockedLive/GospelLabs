@@ -22,7 +22,7 @@ export function RecentDiscoveries({ cards, now }: { cards: readonly DiscoveryCar
   return (
     <div className="flex flex-col gap-4">
       {/* The newest index cards, a little out of line, the way they sit in a pocket of the notebook. */}
-      <ul className="flex flex-col gap-4 pt-3 sm:grid sm:grid-cols-3 [&>li:nth-child(odd)]:-rotate-[0.5deg] [&>li:nth-child(even)]:rotate-[0.6deg]">
+      <ul className="flex flex-col gap-4 pt-3 sm:grid sm:grid-cols-3">
         {cards.map((card, index) => (
           <li key={card.id} className="motion-reveal" style={{ "--motion-index": index } as CSSProperties}>
             <article className="index-card group relative h-full has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-accent">

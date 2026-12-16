@@ -53,7 +53,7 @@ export function SegmentedControl<T extends string>({
                 "has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent",
                 size === "lg" ? "min-h-12" : "min-h-11",
                 // The choice is circled in pen (2026-12-07), and bold, so it never rests on colour alone.
-                selected ? "-rotate-1 border-accent font-bold text-fg" : "border-transparent text-muted hover:text-fg",
+                selected ? "border-accent font-bold text-fg" : "border-transparent text-muted hover:text-fg",
               )}
             >
               <input

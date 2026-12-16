@@ -111,7 +111,7 @@ export function ConnectSessionView({
       {/* A print taped onto the page, a little turned, with its museum label written under it. */}
       {artwork && (
         <figure className="mb-8">
-          <div className="tape -rotate-[0.8deg] border-[6px] border-white bg-white outline outline-1 outline-line-strong/40 [--tape-turn:-3deg] dark:border-surface-raised dark:bg-surface-raised">
+          <div className="overflow-hidden rounded-2xl">
             <ArtImage use={artUse} ratio="standard" priority sizes="(min-width: 40rem) 38rem, 100vw" className="w-full" />
           </div>
           <figcaption className="mt-3 text-center font-hand text-sm leading-snug text-sacred-muted">{artCredit(artwork)}</figcaption>

@@ -135,5 +135,5 @@ export function BottomNavList({ pathname }: { pathname: string | null }) {
 const tabClasses = (active: boolean) =>
   cn(
     "flex min-h-12 items-center justify-center rounded-full px-0.5 text-[0.9375rem] font-semibold transition-colors duration-150",
-    active ? "bg-fg text-canvas" : "text-fg/80 hover:bg-fg/10",
+    active ? "bg-fg text-canvas" : "text-fg hover:bg-fg/10",
   );

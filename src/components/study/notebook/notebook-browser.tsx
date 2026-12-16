@@ -187,7 +187,7 @@ export function NotebookBrowser({ filters, onFiltersChange, returnFocusTo, annou
                 <h2 id={`notebook-month-${group.key}`} className="kicker text-muted">
                   {group.label}
                 </h2>
-                <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 [&>li:nth-child(odd)]:-rotate-[0.4deg] [&>li:nth-child(even)]:rotate-[0.5deg]">
+                <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   {group.cards.map((card, index) => (
                     <li key={card.id} className="motion-reveal min-w-0" style={{ "--motion-index": Math.min(index, 8) } as CSSProperties}>
                       <DiscoveryCardItem card={card} />

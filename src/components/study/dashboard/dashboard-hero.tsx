@@ -1,7 +1,6 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Wordmark } from "@/components/layout/brand";
 import { formatLongDate, formatShortDate, greetingFor } from "./time";
 
 interface DashboardHeroProps {
@@ -13,13 +12,12 @@ interface DashboardHeroProps {
 }
 
 /**
- * The top of Home: the wordmark (phones), a greeting (by name, if one is set) and the date, the title, then
+ * The top of Home: a greeting (by name, if one is set) and the date, the title, then
  * today's puzzle, so on a phone the puzzle's Play button is on the first screen.
  */
 export function DashboardHero({ now, name, children }: DashboardHeroProps) {
   return (
     <section aria-labelledby="dashboard-title" className="flex min-w-0 flex-col">
-      <Wordmark className="mb-5 flex pr-14 lg:hidden" />
       {/* The top line of a notebook page: the greeting written on it, the date at its right end. The hour is only
           known in the browser; the line keeps its height until then. */}
       <p className="kicker flex min-h-7 items-end justify-between gap-x-4 border-b-[1.5px] border-line pb-1 text-muted">

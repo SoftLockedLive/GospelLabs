@@ -81,7 +81,7 @@ export function AppShell({ children }: { children: ReactNode }) {
  */
 export function PageContainer({ children, className = "", narrow = false }: { children: ReactNode; className?: string; narrow?: boolean }) {
   return (
-    <div className="mx-auto w-full max-w-6xl pt-6 pr-5 pb-8 pl-7 sm:py-10 sm:pr-6 sm:pl-10 lg:px-10 lg:py-12">
+    <div className="mx-auto w-full max-w-6xl px-5 pt-6 pb-8 sm:px-8 sm:py-10 lg:px-10 lg:py-12">
       <div className={cn("mx-auto w-full min-w-0", narrow && "max-w-3xl", className)}>{children}</div>
     </div>
   );

@@ -1,3 +1,10 @@
+> **2026-12-16, painting first (trial on branch `ui/painting-first`).** Peyton chose a new direction that
+> overrides parts of this file: a painting fills the top of Home, Study and Notebook, the page is a frosted
+> glass sheet over it, panels are plain and rounded, and the tab bar is a floating glass pill. The notebook's
+> paper (tape, tilt, ruled lines, handwriting) is retired. Blur is allowed for the sheet and the bars only;
+> gradients, glow and decorative blobs stay banned. Tokens and classes: the end of `src/app/globals.css`;
+> frame: `src/components/ui/painting-page.tsx`. Rewrite this file once the look is approved.
+
 ---
 name: Gospel Labs
 description: Search the scriptures. Know Him. White pages, real paintings, scripture set like the printed books, and one ink-blue accent.

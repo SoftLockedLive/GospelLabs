@@ -139,7 +139,7 @@ function LoadedCard({ card, onDeleted, onUnsavedNotesChange, gone }: LoadedCardP
 
       {card.question && (
         // The front of the index card: the question written on its ruled lines, under the red rule.
-        <section aria-labelledby="card-question" className="index-card -rotate-[0.3deg]">
+        <section aria-labelledby="card-question" className="index-card">
           <h2 id="card-question" className="kicker index-card-head px-5 pt-3 pb-1.5 text-muted">
             The question
           </h2>

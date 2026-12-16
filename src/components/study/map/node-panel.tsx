@@ -44,7 +44,7 @@ export const NODE_PANEL_TITLE_ID = "map-node-panel-title";
  * items behind it.
  */
 export const MAP_SHEET_CLASS = cn(
-  "motion-reveal fixed inset-x-0 bottom-[calc(3.5rem+1px+env(safe-area-inset-bottom))] z-40 flex max-h-[62dvh] flex-col rounded-t-2xl border-t border-line-strong bg-surface shadow-[0_-12px_40px_-12px_rgb(0_0_0/0.45)]",
+  "motion-reveal fixed inset-x-0 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-40 flex max-h-[62dvh] flex-col rounded-t-2xl border-t border-line-strong bg-surface shadow-[0_-12px_40px_-12px_rgb(0_0_0/0.45)]",
   "lg:sticky lg:top-6 lg:bottom-auto lg:z-auto lg:max-h-[calc(100dvh-3rem)] lg:self-start lg:rounded-2xl lg:border lg:shadow-none",
 );
 

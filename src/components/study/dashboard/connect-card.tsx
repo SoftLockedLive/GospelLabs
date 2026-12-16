@@ -51,7 +51,7 @@ export function ConnectCard({
         className,
       )}
     >
-      <div className={cn("tape relative mt-2 shrink-0 rotate-2 border-4 border-white bg-white outline outline-1 outline-line-strong/40 [--tape-turn:-4deg] empty:hidden dark:border-surface-raised dark:bg-surface-raised", hero && "xl:w-2/5 xl:max-w-56")}>
+      <div className={cn("relative mt-2 shrink-0 overflow-hidden rounded-2xl empty:hidden", hero && "xl:w-2/5 xl:max-w-56")}>
         <ArtImage key={art} use={art} ratio="square" decorative sizes={hero ? "(min-width: 80rem) 14rem, 6.5rem" : "6.5rem"} className={cn("size-[min(6.5rem,28vw)]", hero && "xl:size-full")} />
       </div>
       <div className="flex min-w-0 flex-1 flex-col">

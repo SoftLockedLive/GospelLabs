@@ -1,23 +1,38 @@
 import { PageContainer } from "@/components/layout/app-shell";
-import { HomeCover } from "@/components/study/dashboard/home-cover";
+import { PaintingPage } from "@/components/ui/painting-page";
 import { StudyDashboard } from "@/components/study/dashboard/study-dashboard";
-import type { DashboardContent, InvestigationSummary } from "@/components/study/dashboard/types";
+import type {
+  DashboardContent,
+  InvestigationSummary,
+} from "@/components/study/dashboard/types";
 import type { StudyInvestigation } from "@/domain/study/content-schema";
 import { parseNodeRef, type NodeRef } from "@/domain/study/vocabulary";
 import { DAILY_CONTENT } from "@/lib/daily-content";
 import { listPuzzlePacks } from "@/lib/puzzle-packs";
-import { listConnectSessions, listInvestigations, STUDY_CONTENT } from "@/lib/study-content";
+import {
+  listConnectSessions,
+  listInvestigations,
+  STUDY_CONTENT,
+} from "@/lib/study-content";
 
 const RELATED_KINDS = new Set(["concept", "vocabulary", "attribute"]);
 
 /** Concept, vocabulary, and attribute nodes an investigation works with, for "related to your discoveries". */
 function relatedNodes(investigation: StudyInvestigation): NodeRef[] {
   const refs = new Set<NodeRef>();
-  const localConcepts = new Map(investigation.concepts.map((concept) => [concept.id, concept.kind]));
-  const steps = [...investigation.steps, ...investigation.branches.flatMap((branch) => branch.steps)];
+  const localConcepts = new Map(
+    investigation.concepts.map((concept) => [concept.id, concept.kind]),
+  );
+  const steps = [
+    ...investigation.steps,
+    ...investigation.branches.flatMap((branch) => branch.steps),
+  ];
   for (const step of steps) {
     for (const id of step.concepts) {
-      const kind = localConcepts.get(id) ?? STUDY_CONTENT.concepts.get(id)?.kind ?? "concept";
+      const kind =
+        localConcepts.get(id) ??
+        STUDY_CONTENT.concepts.get(id)?.kind ??
+        "concept";
       refs.add(`${kind}:${id}`);
     }
     for (const connection of step.connections) {
@@ -40,7 +55,12 @@ function summarize(investigation: StudyInvestigation): InvestigationSummary {
     primaryQuestion: investigation.primaryQuestion.id,
     estimatedMinutes: investigation.estimatedMinutes,
     steps: investigation.steps.map((step) => ({ id: step.id })),
-    resumeAt: Object.fromEntries(investigation.retiredSteps.map((retired) => [retired.id, retired.resumeAt])),
+    resumeAt: Object.fromEntries(
+      investigation.retiredSteps.map((retired) => [
+        retired.id,
+        retired.resumeAt,
+      ]),
+    ),
     branches: investigation.branches.length,
     related: relatedNodes(investigation),
   };
@@ -50,21 +70,34 @@ function summarize(investigation: StudyInvestigation): InvestigationSummary {
 function dashboardContent(): DashboardContent {
   return {
     investigations: listInvestigations().map(summarize),
-    connectSessions: listConnectSessions().map(({ id, format, title }) => ({ id, format, title })),
+    connectSessions: listConnectSessions().map(({ id, format, title }) => ({
+      id,
+      format,
+      title,
+    })),
     daily: {
-      puzzles: DAILY_CONTENT.puzzles.map(({ id, date, type, title }) => ({ id, date, type, title })),
+      puzzles: DAILY_CONTENT.puzzles.map(({ id, date, type, title }) => ({
+        id,
+        date,
+        type,
+        title,
+      })),
       schedule: { startDate: DAILY_CONTENT.schedule.startDate },
     },
-    packs: listPuzzlePacks().map(({ id, title, puzzles }) => ({ id, title, puzzles: puzzles.map(({ id, type, title }) => ({ id, type, title })) })),
+    packs: listPuzzlePacks().map(({ id, title, puzzles }) => ({
+      id,
+      title,
+      puzzles: puzzles.map(({ id, type, title }) => ({ id, type, title })),
+    })),
   };
 }
 
 export default function HomePage() {
   return (
-    <HomeCover>
+    <PaintingPage use="home" size="full" brand>
       <PageContainer>
         <StudyDashboard content={dashboardContent()} />
       </PageContainer>
-    </HomeCover>
+    </PaintingPage>
   );
 }

@@ -365,18 +365,19 @@
   /* Atkinson Hyperlegible Next: the printed labels and everything you operate. */
   --font-sans: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
   /* Shantell Sans: the learner's hand. Page names, margin notes, Your note. `font-hand`. */
-  --font-hand: var(--font-shantell), "Comic Neue", ui-rounded, sans-serif;
+  /* Painting first (2026-12-16): no handwriting; `font-hand` is the plain sans until the classes are renamed. */
+  --font-hand: var(--font-sans);
   /* Scripture, titles, reflections, and other contemplative text: `font-serif` or `prose-scripture`. */
   --font-serif: var(--font-literata), ui-serif, Georgia, "Times New Roman", serif;
   /* Not loaded since 3.0: monospace reads as a developer tool. Kept only for code-like values. */
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
   /* Paper has corners (2026-12-07, the study notebook): controls 4px (rounded-lg), paper objects 3px
      (rounded-xl and up). rounded-full stays for switches, dots and the keys of the streak week. */
-  --radius-md: 0.25rem;
-  --radius-lg: 0.25rem;
-  --radius-xl: 0.1875rem;
-  --radius-2xl: 0.1875rem;
-  --radius-3xl: 0.1875rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+  --radius-3xl: 1.5rem;
   --ease-gentle: cubic-bezier(0.22, 1, 0.36, 1);
   /* Strong ease-out for press feedback: answers at once, settles quickly. */
   --ease-snap: cubic-bezier(0.23, 1, 0.32, 1);
@@ -521,11 +522,10 @@
 /* A page's name, written on its divider in marker: Shantell Sans, heavy, with a highlighter swipe under it
    (`.page-swipe` draws it). One per tab page and settings page. */
 @utility text-page {
-  font-family: var(--font-hand);
-  font-variation-settings: "INFM" 55;
+  font-family: var(--font-serif);
   font-size: 2.25rem;
   line-height: 2.625rem;
-  font-weight: 650;
+  font-weight: 500;
   letter-spacing: -0.01em;
   text-wrap: balance;
   @media (width >= 64rem) {
@@ -537,13 +537,8 @@
 /* A highlighter stroke under a word (the puzzle's name, in its type's tint; a phrase you want to stand out).
    Drawn as a fat underline, so it wraps with the text and sits under the letters. */
 @utility marker {
-  text-decoration-line: underline;
-  text-decoration-color: color-mix(in srgb, var(--marker, var(--highlight)) var(--marker-strength, 55%), transparent);
-  text-decoration-thickness: 0.42em;
-  text-underline-offset: -0.26em;
-  text-decoration-skip-ink: none;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+  /* Painting first: the highlighter stroke is gone; the class stays on the elements that had it. */
+  text-decoration-line: none;
 }
 
 @utility scripture-caps {
@@ -1199,115 +1194,178 @@
 
 
 /*
- * "Painting first" (trial, Home only): the Home painting fills the top of the page and the page is a sheet of
- * frosted glass over it. The tab bar is a floating glass bar on every page.
- *   .home-cover   the painting behind the top of <main>, with its credit on it
- *   .home-sheet   the glass page that slides up over the painting
- *   .glass-bar    the floating tab bar
+ * ============================================================================
+ *  Painting first (2026-12-16): the glass look
+ * ============================================================================
+ * A painting fills the top of a page and the page is a sheet of frosted glass over it; things on the sheet are
+ * plain rounded panels; the tab bar is a floating glass pill. It replaces the study notebook's paper. The
+ * notebook's classes above keep their names and are restyled here (later rules in the same layer win), so the
+ * components that use them did not have to change. If the look stays: rename them and delete the paper rules.
+ *
+ *   --glass-sheet   the page sheet over a painting. Nearly opaque: text on it keeps its contrast over any painting.
+ *   --glass-panel   a panel on the sheet (never blurred: a blur inside the sheet would only see the sheet).
+ *   --glass-bar     the floating tab bar and the buttons that sit on a painting.
+ *   --glass-line    a panel's hairline edge.
+ *
+ *   <PaintingPage>  src/components/ui/painting-page.tsx: .painting-page, .painting-cover, .painting-sheet
  */
+:root,
+[data-theme] {
+  --glass-sheet: color-mix(in srgb, var(--canvas) 90%, transparent);
+  --glass-panel: color-mix(in srgb, var(--surface-raised) 82%, transparent);
+  --glass-bar: color-mix(in srgb, var(--canvas) 80%, transparent);
+  --glass-line: color-mix(in srgb, var(--fg) 13%, transparent);
+}
+/* No blur available, or the device asks for less transparency: solid surfaces. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root,
+  [data-theme] {
+    --glass-sheet: var(--canvas);
+    --glass-bar: var(--canvas);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root,
+  [data-theme] {
+    --glass-sheet: var(--canvas);
+    --glass-bar: var(--canvas);
+  }
+}
+
 @layer components {
+  /* The notebook's paper, restyled. */
+  .page-margin::before,
+  .tape::before,
+  .page-swipe::after {
+    display: none;
+  }
+  .ruled {
+    background-image: none;
+  }
+  .graph {
+    background-image: none;
+    background-color: var(--glass-panel);
+  }
+  .clipping {
+    border: 1px solid var(--glass-line);
+    border-radius: 1.25rem;
+    rotate: none;
+    background-color: var(--glass-panel);
+  }
+  .sticky-note {
+    border: 1px solid var(--glass-line);
+    border-radius: 1rem;
+    rotate: none;
+    background-color: var(--surface-raised);
+    color: var(--fg);
+  }
+  .index-card {
+    border: 1px solid var(--glass-line);
+    border-radius: 1rem;
+    background-color: var(--glass-panel);
+  }
+  .index-card-head {
+    border-bottom: 1px solid var(--line);
+  }
+
   .glass-bar {
-    background-color: color-mix(in srgb, var(--canvas) 72%, transparent);
-    border: 1px solid color-mix(in srgb, var(--fg) 14%, transparent);
+    background-color: var(--glass-bar);
+    border: 1px solid var(--glass-line);
     -webkit-backdrop-filter: blur(22px) saturate(170%);
     backdrop-filter: blur(22px) saturate(170%);
     box-shadow: 0 8px 24px rgb(0 0 0 / 0.16);
   }
 
-  .home-cover {
+  /* A page with a painting. --sheet-top: where the sheet starts; --cover-h: how far the painting runs under it. */
+  .painting-page {
+    --sheet-top: 13rem;
+    --cover-h: 21rem;
+  }
+  .painting-page[data-size="compact"] {
+    --sheet-top: 9.5rem;
+    --cover-h: 16rem;
+  }
+  @media (width >= 64rem) {
+    .painting-page {
+      --sheet-top: 17rem;
+      --cover-h: 26rem;
+    }
+    .painting-page[data-size="compact"] {
+      --sheet-top: 12rem;
+      --cover-h: 20rem;
+    }
+  }
+  .painting-cover {
     position: absolute;
     inset: 0 0 auto 0;
-    height: 26rem;
+    height: var(--cover-h);
     margin: 0;
+    overflow: hidden;
     z-index: -1;
     background-color: var(--surface-sunken);
   }
-  .home-cover img {
+  .painting-cover img {
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
-  .home-cover figcaption {
+  /* The credit sits on the painting just above the sheet, like a museum label; a long one wraps upward. */
+  .painting-cover figcaption {
     position: absolute;
-    left: 1.25rem;
-    right: 4rem;
-    top: 9.75rem;
+    inset: 0 0 auto 0;
+    height: var(--sheet-top);
+    display: flex;
+    align-items: flex-end;
+    padding: 0 1.25rem 0.5rem;
+  }
+  .painting-cover figcaption span {
+    max-width: 100%;
+    padding: 0.125rem 0.5rem;
+    border-radius: 0.5rem;
+    background-color: rgb(0 0 0 / 0.62);
+    color: #fff;
     font-size: 0.8125rem;
     line-height: 1.3;
-    color: #fff;
-    text-shadow: 0 1px 6px rgb(0 0 0 / 0.85);
   }
-  .home-sheet {
-    margin-top: 12rem;
-    min-height: calc(100dvh - 12rem);
+  .painting-brand {
+    position: absolute;
+    top: calc(0.5rem + env(safe-area-inset-top));
+    left: 0.75rem;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 0.875rem;
+    border-radius: 9999px;
+  }
+  @media (width >= 64rem) {
+    .painting-brand {
+      display: none;
+    }
+    .painting-cover figcaption {
+      padding-left: 2.5rem;
+    }
+  }
+  .painting-sheet {
+    margin-top: var(--sheet-top);
+    min-height: calc(100dvh - var(--sheet-top));
     border-radius: 1.75rem 1.75rem 0 0;
     border-top: 1px solid color-mix(in srgb, #fff 55%, transparent);
-    background-color: color-mix(in srgb, var(--canvas) 78%, transparent);
+    background-color: var(--glass-sheet);
     -webkit-backdrop-filter: blur(26px) saturate(150%);
     backdrop-filter: blur(26px) saturate(150%);
   }
-  /* The notebook's margin line stops at the glass. */
-  main:has(> .home-cover)::before {
-    display: none;
-  }
-  main:has(> .home-cover) [data-settings-corner] a {
-    border-radius: 9999px;
-    background-color: color-mix(in srgb, var(--canvas) 72%, transparent);
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
-  }
-  @media (width >= 64rem) {
-    /* Wide screens crop the painting to a band, so more of it shows before the sheet starts. */
-    .home-cover {
-      height: 34rem;
-    }
-    .home-cover figcaption {
-      left: 2.5rem;
-      top: 17.75rem;
-    }
-    .home-sheet {
-      margin-top: 20rem;
-      min-height: calc(100dvh - 20rem);
-    }
-  }
 }
 
-/* Painting first: on the glass sheet the notebook's paper pieces become plain glass panels (no tape, no tilt,
-   no handwriting). Unlayered so they win over the utilities on those pieces. Trial: if the look stays, move
-   these into the components themselves. */
-.home-sheet .tape::before {
-  display: none;
+/* The settings button on a painting: a round glass button, below the phone's status bar. Unlayered, to win over
+   the utilities on it. */
+[data-settings-corner] {
+  top: calc(0.5rem + env(safe-area-inset-top));
 }
-.home-sheet :is(.clipping, .sticky-note, .index-card, .tape, li) {
-  rotate: none;
-}
-.home-sheet .clipping {
-  border: 1px solid color-mix(in srgb, var(--fg) 12%, transparent);
-  border-radius: 1.25rem;
-  background-image: none;
-  background-color: color-mix(in srgb, var(--surface) 66%, transparent);
-}
-.home-sheet .sticky-note {
-  border-radius: 1rem;
-}
-.home-sheet .index-card {
-  border-radius: 1rem;
-}
-.home-sheet .tape {
-  border-radius: 0.875rem;
-  overflow: hidden;
-  outline: none;
-  border-width: 0;
-}
-.home-sheet :is(.font-hand, .kicker) {
-  font-family: var(--font-sans);
-  letter-spacing: 0;
-}
-.home-cover figcaption {
-  width: fit-content;
-  max-width: calc(100% - 5.25rem);
-  padding: 0.125rem 0.5rem;
-  border-radius: 0.5rem;
-  background-color: rgb(0 0 0 / 0.42);
-  text-shadow: none;
+main:has(.painting-cover) [data-settings-corner] a {
+  border-radius: 9999px;
+  border: 1px solid var(--glass-line);
+  background-color: var(--glass-bar);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
 }

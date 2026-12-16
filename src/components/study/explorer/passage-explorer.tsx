@@ -311,7 +311,7 @@ export function PassageExplorer({ bundle }: { bundle: PassageBundle }) {
             // Save saves whatever was chosen and written there.
             <>
               <div aria-hidden className="h-16 lg:hidden" />
-              <div className="motion-reveal fixed inset-x-0 bottom-[calc(3.5rem+1px+env(safe-area-inset-bottom))] z-30 border-t border-line-strong bg-surface/95 px-4 py-2 backdrop-blur-md lg:hidden">
+              <div className="motion-reveal fixed inset-x-0 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-30 border-t border-line-strong bg-surface/95 px-4 py-2 backdrop-blur-md lg:hidden">
                 <div className="mx-auto flex max-w-3xl items-center gap-2">
                   <p className="min-w-0 flex-1 truncate font-serif text-sm text-fg">
                     <span className="sr-only">Selected: </span>“{selectedText}”

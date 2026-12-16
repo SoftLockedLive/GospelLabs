@@ -54,7 +54,7 @@ export function FormatPicker({ value, today, onChange, available, series }: Form
                 "motion-press flex min-h-12 cursor-pointer flex-col items-center justify-center rounded-[50%] border-2 px-1 py-1.5 text-center text-sm font-medium transition-colors select-none",
                 "has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent",
                 // Circled in pen, and bold (2026-12-07).
-                selected ? "-rotate-1 border-accent font-bold text-fg" : "border-transparent text-sacred-muted hover:text-sacred-fg",
+                selected ? "border-accent font-bold text-fg" : "border-transparent text-sacred-muted hover:text-sacred-fg",
               )}
             >
               <input
