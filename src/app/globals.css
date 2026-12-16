@@ -1276,23 +1276,21 @@
     box-shadow: 0 8px 24px rgb(0 0 0 / 0.16);
   }
 
-  /* A page with a painting. --sheet-top: where the sheet starts; --cover-h: how far the painting runs under it. */
+  /* A page with a painting. --sheet-top: where the sheet starts; --cover-h: where the painting ends. It ends just
+     under the sheet's rounded top, so the painting's focus point lands in the part that shows. */
   .painting-page {
     --sheet-top: 13rem;
-    --cover-h: 21rem;
+    --cover-h: calc(var(--sheet-top) + 3rem);
   }
   .painting-page[data-size="compact"] {
-    --sheet-top: 9.5rem;
-    --cover-h: 16rem;
+    --sheet-top: 11.5rem;
   }
   @media (width >= 64rem) {
     .painting-page {
       --sheet-top: 17rem;
-      --cover-h: 26rem;
     }
     .painting-page[data-size="compact"] {
-      --sheet-top: 12rem;
-      --cover-h: 20rem;
+      --sheet-top: 13.5rem;
     }
   }
   .painting-cover {

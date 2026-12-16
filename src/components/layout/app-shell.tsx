@@ -27,7 +27,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       {/* The sidebar is a column of the page, so its edge and background run the page's full height; its contents
           stay in view (sticky, one screen tall), with the privacy line at the bottom of the screen. */}
-      <aside className="z-30 hidden w-64 shrink-0 border-r-[1.5px] border-margin bg-canvas lg:block">
+      <aside className="z-30 hidden w-64 shrink-0 border-r border-line bg-canvas lg:block">
         <div className="sticky top-0 flex h-dvh flex-col">
           <div className="flex items-center justify-between gap-2 pt-6 pr-3 pb-6 pl-6">
             <Brand showTagline={false} />

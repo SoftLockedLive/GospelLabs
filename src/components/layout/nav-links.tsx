@@ -54,7 +54,7 @@ function SidebarLink({ item, active }: { item: NavItem; active: boolean }) {
       aria-current={active ? "page" : undefined}
       className={cn(
         "group relative flex min-h-10 items-center gap-3 rounded-lg px-3 text-base transition-colors",
-        active ? "bg-surface-sunken font-bold text-fg underline decoration-margin decoration-2 underline-offset-4" : "text-fg hover:bg-surface-raised",
+        active ? "bg-surface-sunken font-bold text-fg" : "text-fg hover:bg-surface-raised",
       )}
     >
       <Icon aria-hidden className={cn("size-[1.125rem] shrink-0 transition-colors", active ? "text-fg" : "text-muted group-hover:text-fg")} />
